@@ -1,5 +1,5 @@
 // @ts-check
-// The typings model Groq as an ES default export; the CommonJS entry is the class itself.
+
 const Groq = /** @type {typeof import('groq-sdk').default} */ (/** @type {unknown} */ (require('groq-sdk')));
 const { toFile } = require('groq-sdk');
 const { buildSystemPrompt } = require('../prompts/systemPrompt');
@@ -22,8 +22,8 @@ function createClient(apiKey) {
     return new Groq({
         apiKey,
         fetch: typeof globalThis.fetch === 'function' ? nativeFetchWithStreamBodies : undefined,
-        // Fail fast: generateMQL's loop is the only retry layer, and no call
-        // may hold a request open for the SDK's long default timeout.
+
+
         maxRetries: 0,
         timeout: 30_000,
     });
@@ -78,7 +78,7 @@ async function validateApiKey(apiKey, factory = createClient) {
         if (status === 401 || status === 403) {
             throw new ProviderError('provider_key_invalid', 'Groq rejected this API key. Check it and try again.', 422, { payer: 'personal' });
         }
-        // Never echo SDK text: it can quote request details.
+
         log.warn({ status }, 'Groq key validation failed for a reason other than the key');
         throw new ProviderError('provider_unavailable', 'Groq could not be reached to check the key. Please try again.', 502, { payer: 'personal' });
     }
@@ -283,7 +283,7 @@ async function generateMQL(naturalLanguage, schemaContext, fewShotExamples, mode
     let systemPrompt = buildSystemPrompt(schemaContext, fewShotExamples, options);
     const defaultModel = (provider && provider.defaultModel) || DEFAULT_MODEL;
     let targetModel = model || defaultModel;
-    // Managed traffic can't select a model outside the budgeted list.
+
     if (provider && provider.payer === 'managed' && !provider.allowedModels.includes(targetModel)) {
         targetModel = defaultModel;
     }
@@ -299,7 +299,7 @@ async function generateMQL(naturalLanguage, schemaContext, fewShotExamples, mode
         try {
             jsonModeUsed = await llm.resolveJsonMode(client, targetModel);
         } catch {
-            // Default to JSON mode if the probe fails non-definitively
+
             jsonModeUsed = true;
         }
     }
@@ -355,7 +355,7 @@ async function generateMQL(naturalLanguage, schemaContext, fewShotExamples, mode
 
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
         try {
-            // extraParams come from an ExperimentConfig and are passed through as is.
+
             const createParams = /** @type {import('groq-sdk/resources/chat/completions').ChatCompletionCreateParamsNonStreaming} */ ({
                 messages,
                 model: targetModel,
@@ -369,17 +369,17 @@ async function generateMQL(naturalLanguage, schemaContext, fewShotExamples, mode
             break;
         } catch (err) {
             if (provider) {
-                // An exhausted allowance (or a ledger outage) is final: no retry, no fallback.
+
                 if (err instanceof ProviderError) {
                     if (typeof llm.onFailure === 'function') llm.onFailure(ticket, err);
                     throw err;
                 }
-                // A rejected key never retries, falls back, or switches to another key.
+
                 if (isKeyRejected(err)) {
                     if (typeof llm.onFailure === 'function') llm.onFailure(ticket, err);
                     throw classify(err);
                 }
-                // A long retry-after is surfaced at once instead of holding the request.
+
                 const retryAfter = statusOf(err) === 429 ? retryAfterOf(err) : null;
                 if (retryAfter !== null && retryAfter * 1000 > MAX_RETRY_DELAY_MS) {
                     if (typeof llm.onFailure === 'function') llm.onFailure(ticket, err);
@@ -404,7 +404,7 @@ async function generateMQL(naturalLanguage, schemaContext, fewShotExamples, mode
                 throw classify(err);
             }
 
-            // A rate limit is per key: another model would only spend more of it.
+
             if (provider && statusOf(err) === 429) {
                 throw classify(err);
             }
@@ -445,12 +445,12 @@ async function generateMQL(naturalLanguage, schemaContext, fewShotExamples, mode
         throw new Error('LLM returned empty response');
     }
 
-    // Parse the JSON response
+
     let parsed;
     try {
         parsed = JSON.parse(content);
     } catch (parseError) {
-        // Try to extract JSON from markdown code blocks
+
         const jsonMatch = content.match(/```(?:json)?\s*([\s\S]*?)```/);
         if (jsonMatch) {
             parsed = JSON.parse(jsonMatch[1].trim());
@@ -467,7 +467,7 @@ async function generateMQL(naturalLanguage, schemaContext, fewShotExamples, mode
     const modelId = chatCompletion?.model || targetModel;
     const finishReason = chatCompletion?.choices?.[0]?.finish_reason || 'stop';
 
-    // If the LLM indicates clarification is needed
+
     if (parsed.needsClarification === true) {
         return {
             needsClarification: true,
@@ -487,7 +487,7 @@ async function generateMQL(naturalLanguage, schemaContext, fewShotExamples, mode
         };
     }
 
-    // Validate the response structure
+
     const validationErrors = [];
     if (!parsed.pipeline || !Array.isArray(parsed.pipeline)) {
         validationErrors.push('missing or invalid "pipeline" array');
@@ -500,7 +500,7 @@ async function generateMQL(naturalLanguage, schemaContext, fewShotExamples, mode
     }
 
     if (validationErrors.length > 0) {
-        // The raw LLM output can echo the question, so only its length is logged.
+
         log.error({ validationErrors, contentLength: content.length }, 'LLM response validation failed');
         throw new Error(`LLM response validation failed: ${validationErrors[0]}`);
     }
@@ -577,7 +577,7 @@ async function transcribeAudio(audioBuffer, filename = 'recording.webm', provide
     try {
         transcription = await transcribe('whisper-large-v3-turbo');
     } catch (err) {
-        // An exhausted allowance, a rejected key or a rate limit applies to both Whisper models.
+
         if (err instanceof ProviderError) throw err;
         if (provider && (isKeyRejected(err) || statusOf(err) === 429)) throw classify(err);
         log.warn({ err: provider ? { status: statusOf(err) } : err }, 'whisper-large-v3-turbo transcription failed, trying whisper-large-v3');

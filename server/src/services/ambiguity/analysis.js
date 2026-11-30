@@ -14,7 +14,7 @@ const EXPLICIT_QUALIFIER_PATTERNS = [
     /\bmost\s+voted\b/i,
 ];
 
-// Synonyms and stems for common schema metrics
+
 const METRIC_SYNONYM_MAP = {
     expensive: 'price',
     inexpensive: 'price',
@@ -128,7 +128,7 @@ function queryAlreadyNamesSpecificField(lowerQuery, numericFields, enableBindFix
 
     const bindFixActive = Boolean(enableBindFix);
 
-    // Explicit bound or comparison operator with numeric constants
+
     const hasNumericBound = bindFixActive && (
         /\b(?:priced\s+at|rating\s+of|aged|score\s+of|runtime\s+of|quantity\s+of)\s+\d+(?:\.\d+)?\b/i.test(lowerQuery) ||
         /\b\d+(?:\.\d+)?\s*(?:years\s+old|minutes|mins|stars|reviews|votes|items|dollars)\b/i.test(lowerQuery) ||
@@ -141,7 +141,7 @@ function queryAlreadyNamesSpecificField(lowerQuery, numericFields, enableBindFix
         const originalField = nf.field;
         const labelLower = nf.label.toLowerCase();
 
-        // Check if the field is compound (snake_case, dot-path, or camelCase)
+
         const isCompound =
             originalField.includes("_") ||
             originalField.includes(".") ||
@@ -161,7 +161,7 @@ function queryAlreadyNamesSpecificField(lowerQuery, numericFields, enableBindFix
                     return true;
                 }
 
-                // Reversed two-part order: e.g. "rotten tomatoes" for "tomatoes.rotten"
+
                 const parts = originalField.split(/[._]/).map((p) => p.toLowerCase());
                 if (parts.length === 2) {
                     const reversed = parts[1] + " " + parts[0];
@@ -172,7 +172,7 @@ function queryAlreadyNamesSpecificField(lowerQuery, numericFields, enableBindFix
             }
         }
 
-        // "by <field>" / "by <label>" applies to all fields
+
         if (
             lowerQuery.includes("by " + rawField) ||
             lowerQuery.includes("by " + labelLower)
@@ -209,7 +209,7 @@ function queryAlreadyNamesSpecificField(lowerQuery, numericFields, enableBindFix
                 return true;
             }
 
-            // Leaf with quantifier or metric descriptor
+
             if (leaf.length >= 3 && (
                 lowerQuery.includes(leaf + " count") ||
                 lowerQuery.includes(leaf + " purchased") ||
@@ -219,7 +219,7 @@ function queryAlreadyNamesSpecificField(lowerQuery, numericFields, enableBindFix
                 return true;
             }
 
-            // If explicit bound is present and leaf/field is named in query
+
             if (hasNumericBound && leaf && leaf.length >= 3) {
                 if (lowerQuery.includes(leaf) ||
                     (leaf === "price" && lowerQuery.includes("priced")) ||
@@ -249,8 +249,8 @@ function queryAlreadyNamesSpecificField(lowerQuery, numericFields, enableBindFix
     return false;
 }
 
-// Core API
-// ---------------------------------------------------------------------------
+
+
 
 /**
  * Why the deterministic check did (or did not) ask.
@@ -305,7 +305,7 @@ function analyzeAmbiguity(queryText, schemaObject, gateOptions = {}) {
     const words = lower.replace(/[^a-z0-9_]/g, ' ').split(/\s+/).filter(Boolean);
     let matchedTerms = words.filter((word) => vagueTerms.has(word));
 
-    // Strip idiomatic non-metric collocations
+
     for (const idiomRe of IDIOMATIC_COLLOCATIONS) {
         const m = lower.match(idiomRe);
         if (m) {

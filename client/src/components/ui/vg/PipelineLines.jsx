@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { cn } from '../../../lib/utils';
 import { formatPipelineLines } from '../../../lib/pipelineFormat';
 
-/* Operators bright, strings in the code-string tint, everything else text-2 (matches the chat designs). */
+
 const TOKEN_RE = /("(?:[^"\\]|\\.)*")|(\$\$?[A-Za-z_][\w]*)/g;
 
 function tokenize(text) {

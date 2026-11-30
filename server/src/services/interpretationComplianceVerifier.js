@@ -39,7 +39,7 @@ function inferExpectedDirection(queryText) {
     if (ASC_KEYWORDS.has(w)) return 1;
     if (DESC_KEYWORDS.has(w)) return -1;
   }
-  return -1; // Default to desc for vague superlative queries
+  return -1;
 }
 
 /**
@@ -69,7 +69,7 @@ function verifyInterpretationCompliance(pipeline, clarifiedMetric, queryText = '
     };
   }
 
-  // Extract metric name
+
   let targetMetricRaw = '';
   if (typeof clarifiedMetric === 'string') {
     targetMetricRaw = clarifiedMetric;
@@ -78,7 +78,7 @@ function verifyInterpretationCompliance(pipeline, clarifiedMetric, queryText = '
   }
 
   if (!targetMetricRaw || targetMetricRaw === '__other__') {
-    // If user provided a raw text interpretation in __other__, check if a field can be identified
+
     const metricObj = /** @type {Record<string, any>} */ (clarifiedMetric);
     if (metricObj?.customText) {
       targetMetricRaw = metricObj.customText;
@@ -90,16 +90,16 @@ function verifyInterpretationCompliance(pipeline, clarifiedMetric, queryText = '
   const { clean: targetClean, leaf: targetLeaf } = normalizeMetricField(targetMetricRaw);
   const expectedDirection = inferExpectedDirection(queryText);
 
-  // Track aliases defined in pipeline stages ($group, $addFields, $project)
+
   const aliasToFieldMap = new Map();
   let hasUnwindForArray = false;
   let arrayRoot = targetClean.includes('.') ? targetClean.split('.')[0] : null;
 
-  // Scan stages in sequence
+
   for (const stage of pipeline) {
     if (!stage || typeof stage !== 'object') continue;
 
-    // Check $unwind
+
     if (stage.$unwind) {
       const unwindPath = typeof stage.$unwind === 'string'
         ? stage.$unwind
@@ -110,12 +110,12 @@ function verifyInterpretationCompliance(pipeline, clarifiedMetric, queryText = '
       }
     }
 
-    // Check $group accumulators
+
     if (stage.$group && typeof stage.$group === 'object') {
       for (const [key, expr] of Object.entries(stage.$group)) {
         if (key === '_id') continue;
         if (expr && typeof expr === 'object') {
-          const accOp = Object.keys(expr)[0]; // e.g. $sum, $avg, $max, $min
+          const accOp = Object.keys(expr)[0];
           const accVal = expr[accOp];
           const accValStr = JSON.stringify(accVal);
           if (
@@ -130,7 +130,7 @@ function verifyInterpretationCompliance(pipeline, clarifiedMetric, queryText = '
       }
     }
 
-    // Check $addFields / $set
+
     const addFieldsStage = stage.$addFields || stage.$set;
     if (addFieldsStage && typeof addFieldsStage === 'object') {
       for (const [key, expr] of Object.entries(addFieldsStage)) {
@@ -146,7 +146,7 @@ function verifyInterpretationCompliance(pipeline, clarifiedMetric, queryText = '
       }
     }
 
-    // Check $project
+
     if (stage.$project && typeof stage.$project === 'object') {
       for (const [key, expr] of Object.entries(stage.$project)) {
         if (expr && typeof expr === 'object') {
@@ -162,10 +162,10 @@ function verifyInterpretationCompliance(pipeline, clarifiedMetric, queryText = '
     }
   }
 
-  // Find $sort stages
+
   const sortStages = pipeline.filter((s) => s && s.$sort && typeof s.$sort === 'object');
   if (sortStages.length === 0) {
-    // Pipeline has no sort stage, but query asked for ranking (top/best/worst)
+
     return {
       compliant: false,
       reason: `Query requested ranking but pipeline contains no $sort stage for metric "${targetClean}"`,
@@ -173,7 +173,7 @@ function verifyInterpretationCompliance(pipeline, clarifiedMetric, queryText = '
     };
   }
 
-  // Check the last $sort stage (or any $sort stage)
+
   let foundCompliantSort = false;
   let sortMismatchReason = '';
 
@@ -190,7 +190,7 @@ function verifyInterpretationCompliance(pipeline, clarifiedMetric, queryText = '
       const isCompliantMetric = isDirectTarget || Boolean(aliasMatch);
 
       if (isCompliantMetric) {
-        // Metric matches! Now check direction:
+
         const dirNum = Number(sortDir);
         if (dirNum === expectedDirection) {
           foundCompliantSort = true;

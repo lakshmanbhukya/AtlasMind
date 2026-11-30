@@ -11,7 +11,7 @@ import SchemaView from './SchemaView';
 import SettingsDialog from './SettingsDialog';
 import WorkspacesDialog from './WorkspacesDialog';
 
-// Dashboards (and the Recharts code they share with chat answers) load on demand.
+
 const DashboardPage = lazyWithReload(() => import('../../pages/DashboardPage'));
 
 /**
@@ -57,7 +57,7 @@ export default function AppShell({
     setSettingsDialog({ editKey: true, onSaved });
   }, []);
 
-  // On phones, any sidebar navigation closes the drawer.
+
   const afterNav = (fn) => (...args) => {
     fn(...args);
     if (isMobile) closeDrawer();

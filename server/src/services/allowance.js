@@ -132,7 +132,7 @@ function createMeter(connectionId) {
             try {
                 await store.adjust({ day: ticket.day, connectionId, unit: ticket.unit, delta: charged - ticket.estimate });
             } catch (err) {
-                // The estimate stays charged: safe, just conservative.
+
                 log.warn({ err, unit: ticket.unit }, 'Could not settle managed usage');
             }
         },

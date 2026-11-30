@@ -72,7 +72,7 @@ export default function SharedDashboardPage() {
                     type={pin.chartType || 'bar'}
                     title={pin.name || pin.query || 'Shared Visualization'}
                     pinId={pin._id || id}
-                    hideActions={true} // We don't want to allow re-sharing or downloading if we want to restrict, but maybe download is fine.
+                    hideActions={true}
                 />
             </main>
         </div>

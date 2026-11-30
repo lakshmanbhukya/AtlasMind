@@ -30,8 +30,8 @@ export function useChat(selectedHistoryItem, onQuerySuccess, connectionId, chose
     const selectedModel = pickModel(chosenModel, models);
 
     const counter = useRef(0);
-    // The last failed recording, for Resend after a voice `settings_changed`. Kept out of
-    // reducer state (a Blob is not chat data) and gone after a reload.
+
+
     const failedRecording = useRef(null);
     const newId = useCallback(() => `t${Date.now()}-${(counter.current += 1)}`, []);
 

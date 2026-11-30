@@ -3,7 +3,7 @@
 const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
 
-// Central DB mock
+
 const mockApprovalTokensCollection = {
     createIndex: jest.fn().mockResolvedValue('ok'),
     insertOne: jest.fn().mockResolvedValue({ acknowledged: true }),
@@ -21,7 +21,7 @@ jest.mock('../db/connection', () => ({
     getDb: jest.fn(() => mockCentralDb),
 }));
 
-// User DB mock
+
 const mockUserDb = {
     databaseName: 'test_engine_db',
     listCollections: () => ({
@@ -38,14 +38,14 @@ jest.mock('../services/userDbPool', () => ({
     getUserDb: (...args) => mockGetUserDb(...args),
 }));
 
-// Schema profiler mock
+
 const mockProfileSchema = jest.fn();
 jest.mock('../services/schemaProfiler', () => ({
     ...jest.requireActual('../services/schemaProfiler'),
     profileSchema: (...args) => mockProfileSchema(...args),
 }));
 
-// Few shot mock
+
 const mockGetSimilarExamples = jest.fn();
 const mockAddExample = jest.fn();
 jest.mock('../services/fewShotRetriever', () => ({
@@ -54,14 +54,14 @@ jest.mock('../services/fewShotRetriever', () => ({
     addExample: (...args) => mockAddExample(...args),
 }));
 
-// Groq service mock
+
 const mockGenerateMQL = jest.fn();
 jest.mock('../services/groqService', () => ({
     ...jest.requireActual('../services/groqService'),
     generateMQL: (...args) => mockGenerateMQL(...args),
 }));
 
-// Query executor mock
+
 const mockExecutePipeline = jest.fn();
 const mockSaveQueryHistory = jest.fn();
 jest.mock('../services/queryExecutor', () => ({
@@ -72,7 +72,7 @@ jest.mock('../stores/queryHistoryStore', () => ({
     record: (...args) => mockSaveQueryHistory(...args),
 }));
 
-// Workspace model mock (Effective Scope resolves workspaces through it)
+
 const mockGetWorkspaceById = jest.fn();
 jest.mock('../models/Workspace', () => ({
     getWorkspaceById: (...args) => mockGetWorkspaceById(...args),
@@ -193,7 +193,7 @@ describe('QueryExecutionEngine Interface Tests', () => {
         });
 
         test('returns { type: "clarification_required", data } for vague queries triggering ambiguity gate', async () => {
-            // "top orders" has multiple numeric fields (amount, units) and vague term "top"
+
             const outcome = await QueryExecutionEngine.executeNaturalLanguageQuery({
                 connectionId: testConnectionId,
                 text: 'get the top orders',
@@ -227,14 +227,14 @@ describe('QueryExecutionEngine Interface Tests', () => {
             expect(outcome.data.safetyBlocked).toBe(false);
             expect(mockExecutePipeline).not.toHaveBeenCalled();
 
-            // Verify the generated approvalToken
+
             const decoded = jwt.verify(outcome.approvalToken, testSecret);
             expect(decoded.connectionId).toBe(testConnectionId);
             expect(decoded.collection).toBe('orders');
             expect(decoded.type).toBe('write-approval');
             expect(decoded.jti).toBeDefined();
 
-            // Structured approval details for the approval card
+
             expect(outcome.data.approval).toEqual({
                 expiresAt: new Date(decoded.exp * 1000).toISOString(),
                 writeStage: '$out',

@@ -43,7 +43,7 @@ export function lazyWithReload(factory) {
       reloadedThisPage = true;
       writeFlag(true);
       window.location.reload();
-      // Keep Suspense showing its fallback until the reload happens.
+
       return new Promise(() => {});
     }
   });

@@ -36,7 +36,7 @@ describe('Interpretation Compliance Verifier Tests', () => {
   });
 
   test('detects noncompliance when pipeline sorts on wrong metric', () => {
-    // User clarified quantity, but LLM sorted on price!
+
     const pipeline = [
       { $unwind: '$items' },
       { $group: { _id: '$items.name', totalRevenue: { $sum: '$items.price' } } },
@@ -49,7 +49,7 @@ describe('Interpretation Compliance Verifier Tests', () => {
   });
 
   test('detects noncompliance when pipeline sorts in wrong direction', () => {
-    // Query asked for "highest", but pipeline sorts ascending (1)
+
     const pipeline = [
       { $sort: { 'imdb.rating': 1 } },
       { $limit: 10 }

@@ -21,7 +21,7 @@ export function createSseParser(onEvent) {
 
     const line = (text) => {
         if (text === '') return dispatch();
-        if (text.startsWith(':')) return undefined; // comment / keep-alive ping
+        if (text.startsWith(':')) return undefined;
         const colon = text.indexOf(':');
         const field = colon === -1 ? text : text.slice(0, colon);
         let value = colon === -1 ? '' : text.slice(colon + 1);
@@ -34,7 +34,7 @@ export function createSseParser(onEvent) {
     return {
         push(chunk) {
             buffer += chunk;
-            // A trailing '\r' may be the first half of '\r\n': keep it until the next chunk.
+
             const re = /\r\n|\n|\r(?!$)/g;
             let start = 0;
             let match;

@@ -3,7 +3,7 @@
 const { isMetricCandidate, profileSchema, invalidateSchemaCache, formatFieldNamesOnly } = require('../services/schemaProfiler');
 
 describe('A1: schemaProfiler', () => {
-    // ── isMetricCandidate ────────────────────────────────────────────────────
+
     describe('isMetricCandidate', () => {
         test('accepts plain metric names', () => {
             expect(isMetricCandidate('revenue')).toBe(true);
@@ -49,12 +49,12 @@ describe('A1: schemaProfiler', () => {
         });
     });
 
-    // ── profileSchema — embed skip ──────────────────────────────────────────
+
     describe('profileSchema — embed-collection skip', () => {
         afterEach(() => invalidateSchemaCache());
 
         test('skips collections whose name contains "embed"', async () => {
-            // Mock DB
+
             const mockDb = {
                 databaseName: 'test_embed_db',
                 listCollections: () => ({
@@ -80,7 +80,7 @@ describe('A1: schemaProfiler', () => {
         });
     });
 
-    // ── profileSchema — sampleSize cache key ────────────────────────────────
+
     describe('profileSchema — sampleSize cache isolation', () => {
         afterEach(() => invalidateSchemaCache());
 
@@ -103,14 +103,14 @@ describe('A1: schemaProfiler', () => {
             };
 
             await profileSchema(mockDb, { forceRefresh: true, sampleSize: 5 });
-            await profileSchema(mockDb, { forceRefresh: false, sampleSize: 10 }); // different key → fresh fetch
+            await profileSchema(mockDb, { forceRefresh: false, sampleSize: 10 });
 
             expect(capturedSizes).toContain(5);
             expect(capturedSizes).toContain(10);
         });
     });
 
-    // ── flattenSubDoc — via profileSchema ───────────────────────────────────
+
     describe('profileSchema — sub-document flattening', () => {
         afterEach(() => invalidateSchemaCache());
 
@@ -178,7 +178,7 @@ describe('A1: schemaProfiler', () => {
         });
     });
 
-    // ── inferType — BSON numeric types ──────────────────────────────────────
+
     describe('BSON numeric type inference via profileSchema', () => {
         afterEach(() => invalidateSchemaCache());
 
@@ -228,7 +228,7 @@ describe('A1: schemaProfiler', () => {
         });
     });
 
-    // ── formatFieldNamesOnly — ablation context format ───────────────────────
+
     describe('formatFieldNamesOnly', () => {
         test('formats collection and field names only without types, samples, or relationship hints', () => {
             const schema = {
@@ -268,7 +268,7 @@ describe('A1: schemaProfiler', () => {
         });
     });
 
-    // ── Schema snapshot option (ExperimentConfig.schemaSnapshot) ─────────────
+
     describe('profileSchema — snapshot option', () => {
         const snapshot = {
             snap_db: {

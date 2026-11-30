@@ -3,9 +3,9 @@
 
 const log = require('../../utils/logger').logger.child({ module: 'ambiguityGate' });
 
-// ---------------------------------------------------------------------------
-// Lightweight Instrumentation / Metrics
-// ---------------------------------------------------------------------------
+
+
+
 
 const metricsStore = {
     totalQueriesEvaluated: 0,

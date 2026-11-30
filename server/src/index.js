@@ -3,7 +3,7 @@ require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
-// The typings model these as ES default exports; the CommonJS entry is the function itself.
+
 const helmet = /** @type {typeof import("helmet").default} */ (/** @type {unknown} */ (require("helmet")));
 const cookieParser = require("cookie-parser");
 const crypto = require("crypto");
@@ -27,7 +27,7 @@ const { errorHandler } = require("./middleware/errorHandler");
 const { generalLimiter, authLimiter, llmLimiter } = require("./middleware/rateLimiter");
 const { cleanupPool, getPoolSize } = require("./services/userDbPool");
 
-// Import routes
+
 const authRoutes = require("./routes/auth");
 const queryRoutes = require("./routes/query");
 const voiceRoutes = require("./routes/voice");
@@ -48,28 +48,28 @@ const allowedOrigins = (process.env.CORS_ALLOWED_ORIGINS || "")
   .filter(Boolean);
 
 function isAllowedOrigin(origin) {
-  // Allow non-browser clients (curl, health checks) with no Origin header.
+
   if (!origin) return true;
 
-  // In non-production, preserve permissive behavior for local development.
+
   if (process.env.NODE_ENV !== "production") return true;
 
-  // In production, require explicit origin allow-list.
+
   return allowedOrigins.includes(origin);
 }
 
-// ---------------------------------------------------------------------------
-// Middleware
-// ---------------------------------------------------------------------------
 
-// Trust proxy for rate limit headers (if behind HEROKU/Vercel/Nginx etc)
+
+
+
+
 if (process.env.NODE_ENV === "production") {
   app.set("trust proxy", 1);
 }
 
-// Structured request logging. Mounted first so every response carries
-// X-Request-Id, including ones helmet, CORS or the rate limiters end early.
-// An incoming x-request-id is reused only when it is a short safe token.
+
+
+
 const REQUEST_ID_PATTERN = /^[\w-]{1,64}$/;
 app.use(
   pinoHttp({
@@ -83,13 +83,13 @@ app.use(
       res.setHeader("X-Request-Id", id);
       return id;
     },
-    // The Docker HEALTHCHECK polls this; don't log every hit.
+
     autoLogging: { ignore: (req) => req.url === "/api/health" },
-    // Evaluated again when the response finishes, so the "request completed"
-    // line carries the tenant once requireAuth has set it.
+
+
     customProps: (req) =>
       req.connectionId ? { connectionId: req.connectionId } : {},
-    // Keep access lines short: no request or response headers.
+
     serializers: {
       req: (req) => ({ id: req.id, method: req.method, url: req.url }),
       res: (res) => ({ statusCode: res.statusCode }),
@@ -102,13 +102,13 @@ app.use(
   }),
 );
 
-// Security headers. The API only returns JSON, so helmet's defaults fit; the
-// default Cross-Origin-Resource-Policy only affects no-cors loads, and the
-// cross-site client calls the API with CORS requests, so it is unaffected.
+
+
+
 app.use(helmet());
 
-// Reject state-changing /api requests from a foreign Origin (403) before CORS,
-// so a cross-site page can't spend the managed Groq allowance with the cookie.
+
+
 app.use("/api/", originCheck);
 
 app.use(
@@ -129,21 +129,21 @@ app.use(
 );
 
 app.use(express.json({ limit: "5mb" }));
-app.use(cookieParser()); // Parses 'am_token' cookie into req.cookies
+app.use(cookieParser());
 
-// Apply general rate limiter to all API requests
+
 app.use("/api/", generalLimiter);
 
-// ---------------------------------------------------------------------------
-// Public Routes (no auth required)
-// ---------------------------------------------------------------------------
 
-// Apply stricter rate limits to auth-related public routes
-app.use("/api/auth", authLimiter, authRoutes); // GET /api/auth/me, POST /api/auth/logout
-app.use("/api/connections", authLimiter, connectionsRoutes); // POST /api/connections/connect
+
+
+
+
+app.use("/api/auth", authLimiter, authRoutes);
+app.use("/api/connections", authLimiter, connectionsRoutes);
 app.use("/api/dashboard/shared", sharedDashboardRoutes);
 
-// Health check
+
 app.get("/api/health", (_req, res) => {
   res.json({
     success: true,
@@ -154,9 +154,9 @@ app.get("/api/health", (_req, res) => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// Protected Routes (require valid JWT cookie)
-// ---------------------------------------------------------------------------
+
+
+
 app.use("/api/query", requireAuth, llmLimiter, queryRoutes);
 app.use("/api/voice", requireAuth, llmLimiter, voiceRoutes);
 app.use("/api/schema", requireAuth, schemaRoutes);
@@ -165,9 +165,9 @@ app.use("/api/workspaces", requireAuth, workspaceRoutes);
 app.use("/api/scope", requireAuth, scopeSuggestRoutes);
 app.use("/api/provider-settings", requireAuth, providerSettingsRoutes);
 
-// ---------------------------------------------------------------------------
-// Error handlers
-// ---------------------------------------------------------------------------
+
+
+
 app.use((_req, res) => {
   res.status(404).json({
     success: false,
@@ -177,9 +177,9 @@ app.use((_req, res) => {
 
 app.use(errorHandler);
 
-// ---------------------------------------------------------------------------
-// Start server
-// ---------------------------------------------------------------------------
+
+
+
 async function startServer() {
   try {
     await connectToDatabase();
@@ -198,8 +198,8 @@ async function startServer() {
       );
     });
 
-    // Graceful shutdown (the only signal handler): stop accepting requests,
-    // close the user DB pool, then the central DB connection.
+
+
     let shuttingDown = false;
     const shutdown = async () => {
       if (shuttingDown) return;

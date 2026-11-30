@@ -3,9 +3,9 @@
 
 const { isMetricCandidate } = require('../schemaProfiler');
 
-// ---------------------------------------------------------------------------
-// Term Sets
-// ---------------------------------------------------------------------------
+
+
+
 
 /**
  * Default vague terms that MAY indicate ambiguity when multiple metrics exist in schema.
@@ -55,7 +55,7 @@ const IDIOMATIC_COLLOCATIONS = [
     /\bsales\s+(location|rep|store|person|channel|district)\b/i,
 ];
 
-// Non-metric container / entity words to ignore as field fragments
+
 const CONTAINER_WORDS = new Set(['items', 'transactions', 'accounts', 'movies', 'customers', 'sales']);
 
 function getFieldMetadata(numericFields) {
@@ -93,9 +93,9 @@ function getFieldMetadata(numericFields) {
     return { leaves, spacedNames, fieldFragments, fullFields };
 }
 
-// ---------------------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------------------
+
+
+
 
 /**
  * Check if query contains write intent — skip clarification for these.

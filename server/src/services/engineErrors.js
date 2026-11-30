@@ -1,7 +1,7 @@
 // @ts-check
 'use strict';
 
-// Domain Error Hierarchy
+
 class QueryEngineError extends Error {
     constructor(message, code, statusCode) {
         super(message);

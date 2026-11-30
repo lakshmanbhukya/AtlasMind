@@ -23,7 +23,7 @@ router.get('/me', requireAuth, async (req, res) => {
         const conn = await getConnectionById(req.connectionId);
 
         if (!conn) {
-            // Connection was deleted from DB but cookie still valid — clear it
+
             clearSession(res);
             return res.status(401).json({
                 success: false,
@@ -63,7 +63,7 @@ router.post('/logout', async (req, res) => {
         try {
             await providerSettings.revokeSession(claims);
         } catch (err) {
-            // The cookie is still cleared; the credential expires with the session.
+
             forRequest(req).error({ err }, 'Failed to revoke provider credential on logout');
         }
     }

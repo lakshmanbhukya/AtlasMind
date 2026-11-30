@@ -7,8 +7,8 @@ const { forRequest } = require('../utils/logger');
 
 const router = express.Router();
 
-// requireAuth is applied in index.js: req.connectionId, req.sessionId and
-// req.sessionExpiresAt are set here. The key is never returned or logged.
+
+
 
 router.use((_req, res, next) => {
     res.setHeader('Cache-Control', 'no-store');

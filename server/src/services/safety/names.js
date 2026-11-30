@@ -42,7 +42,7 @@ function validateCollectionName(collectionName) {
         return { safe: false, reason: 'Collection name is required and must be a string' };
     }
 
-    // Block system collections
+
     if (isProtectedCollectionName(collectionName)) {
         return { safe: false, reason: `Access to "${collectionName}" is not allowed` };
     }

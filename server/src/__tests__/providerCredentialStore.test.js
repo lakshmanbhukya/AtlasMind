@@ -92,7 +92,7 @@ describe('logout tombstone', () => {
     });
 
     test('a tombstone written while a save is in flight wins', async () => {
-        // The save starts first but the logout's write lands first.
+
         const save = store.saveKey('conn', 'sid-a', { apiKey: KEY, expiresAt: inAWeek() });
         await store.revoke('conn', 'sid-a', inAWeek());
         const saved = await save;
@@ -100,7 +100,7 @@ describe('logout tombstone', () => {
         await expect(store.getActiveKey('conn', 'sid-a')).resolves.toBeNull();
         expect(mockColl.docs.filter((d) => d.sessionId === 'sid-a')).toHaveLength(1);
         expect(mockColl.docs[0].revoked).toBe(true);
-        // Either the save landed before the tombstone (then overwritten) or was refused.
+
         expect(typeof saved).toBe('boolean');
     });
 

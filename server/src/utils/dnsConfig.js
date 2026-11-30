@@ -31,5 +31,5 @@ function configureDns() {
     }
 }
 
-// Automatically configure DNS when imported
+
 configureDns();

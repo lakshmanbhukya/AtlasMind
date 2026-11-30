@@ -1,7 +1,7 @@
 // @ts-check
 const crypto = require('crypto');
 
-// The key MUST be a 64-character hexadecimal string (32 bytes) in process.env.ENCRYPTION_KEY.
+
 const HEX_64_REGEX = /^[0-9a-fA-F]{64}$/;
 const rawKey = process.env.ENCRYPTION_KEY;
 
@@ -11,14 +11,14 @@ if (!rawKey || typeof rawKey !== 'string' || !HEX_64_REGEX.test(rawKey)) {
 
 const KEY = Buffer.from(rawKey, 'hex');
 
-// Current format: "v2:<iv hex>:<auth tag hex>:<ciphertext hex>" (AES-256-GCM).
+
 const GCM_ALGO = 'aes-256-gcm';
 const GCM_IV_LENGTH = 12;
 const GCM_TAG_LENGTH = 16;
 const V2_PREFIX = 'v2:';
 
-// Legacy format: "<iv hex>:<ciphertext hex>" (AES-256-CBC). Decrypt only; /connect
-// re-encrypts on every upsert, so stored values move to v2 as users reconnect.
+
+
 const LEGACY_ALGO = 'aes-256-cbc';
 
 const HEX_RE = /^(?:[0-9a-f]{2})*$/i;
@@ -45,7 +45,7 @@ function decryptV2(payload) {
 
   const decipher = crypto.createDecipheriv(GCM_ALGO, KEY, iv, { authTagLength: GCM_TAG_LENGTH });
   decipher.setAuthTag(tag);
-  // final() throws if the ciphertext or tag was modified.
+
   return Buffer.concat([decipher.update(Buffer.from(ctHex, 'hex')), decipher.final()]).toString('utf8');
 }
 

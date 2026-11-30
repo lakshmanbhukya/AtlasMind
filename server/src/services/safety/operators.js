@@ -1,9 +1,9 @@
 // @ts-check
 /** Safety Guard: stage allow/block lists, blocked and hard-denied operators, and the operator finders. */
 
-// Analytical stages permitted for read-only aggregation execution
-// Note: $set (alias for $addFields) and $unset (projection exclusion) operate
-// as in-memory document reshaping stages in aggregation pipelines and are permitted.
+
+
+
 const ALLOWED_STAGES = new Set([
     '$match',
     '$group',
@@ -27,18 +27,18 @@ const ALLOWED_STAGES = new Set([
     '$graphLookup',
 ]);
 
-// Stages that persistently write or mutate database data on disk
+
 const BLOCKED_STAGES = new Set([
     '$out',
     '$merge',
     '$delete',
     '$drop',
     '$update',
-    // NOTE: $set and $unset are read-only reshaping stages in aggregation pipelines and are intentionally permitted
-    // NOTE: $replaceRoot and $replaceWith are read-only and are intentionally NOT blocked
+
+
 ]);
 
-// Keys that should never appear anywhere in the pipeline
+
 const BLOCKED_OPERATORS = [
     '$deleteMany',
     '$deleteOne',
@@ -50,8 +50,8 @@ const BLOCKED_OPERATORS = [
     '$dropCollection',
 ];
 
-// Operators that allow arbitrary code execution in MongoDB.
-// These are strictly forbidden and NEVER approvable (no isWrite flag).
+
+
 const HARD_DENY_OPERATORS = new Set([
     '$function',
     '$accumulator',

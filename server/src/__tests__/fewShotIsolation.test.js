@@ -78,7 +78,7 @@ describe('Phase 2: Few-Shot Memory Isolation & Filter Tests', () => {
         expect(mockFind).toHaveBeenCalled();
         const queryArg = mockFind.mock.calls[0][0];
 
-        // Should combine tenant filter and collection filter
+
         expect(queryArg.$and).toBeDefined();
         expect(queryArg.$and).toContainEqual(
             expect.objectContaining({
@@ -132,7 +132,7 @@ describe('Phase 2: Few-Shot Memory Isolation & Filter Tests', () => {
         expect(Object.keys(samplePipeline[1])).toEqual(['$sample']);
 
         mockCollection.aggregate.mockClear();
-        await getSimilarExamples('show the', 3, 'conn-A'); // stopwords only
+        await getSimilarExamples('show the', 3, 'conn-A');
         const noKeywordPipeline = mockCollection.aggregate.mock.calls[1][0];
         expect(noKeywordPipeline[0]).toEqual({ $match: TENANT_A });
     });

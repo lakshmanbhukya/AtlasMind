@@ -9,10 +9,10 @@ export function useSchema(connectionId) {
     const queryClient = useQueryClient();
 
     const { data: schema, isLoading, error } = useQuery({
-        // Keyed by connection and held until a session exists: fetching on the landing page
-        // caches a 401 that outlives the connect, and one connection's schema must not serve another.
+
+
         queryKey: ['schema', connectionId],
-        // Wrapped so React Query's context object is not passed as `forceRefresh`.
+
         queryFn: () => fetchSchema(),
         enabled: Boolean(connectionId),
     });

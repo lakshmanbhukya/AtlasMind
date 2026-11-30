@@ -53,7 +53,7 @@ async function runNaturalLanguageQuery(params) {
         provider,
     } = params;
 
-    // Input validation
+
     const rawText = text !== undefined ? text : queryParam;
     if (!rawText || typeof rawText !== 'string' || rawText.trim().length === 0) {
         throw new ValidationError('Request body must include a non-empty "text" field', 'validation_error');
@@ -68,14 +68,14 @@ async function runNaturalLanguageQuery(params) {
         throw new ValidationError('connectionId is required', 'validation_error');
     }
 
-    // Research seam: only in-process callers can supply an ExperimentConfig.
+
     const evalOpts = resolveExperiment(experimentInput);
     const collectDiagnostics = Boolean(evalOpts.diagnostics);
 
-    // Stage progress for streaming callers: scope, schema, ambiguity,
-    // generating, safety, executing. Like `experiment`, it is passed in-process
-    // by the route, never read from a request body. A throwing callback is
-    // ignored, so it can never break a query.
+
+
+
+
     const progress = (stage) => {
         if (typeof onProgress !== 'function') return;
         try {
@@ -145,11 +145,11 @@ async function runNaturalLanguageQuery(params) {
         }),
     });
 
-    // 1. Get User DB from pool (an experiment may supply its own)
+
     progress('scope');
     const userDb = evalOpts.db || await getUserDb(connectionId);
 
-    // 2. Resolve the Effective Scope (explicit collections, else workspace, else all); fails closed
+
     const scope = await resolveEffectiveScope({
         userDb,
         connectionId,
@@ -161,13 +161,13 @@ async function runNaturalLanguageQuery(params) {
     let effectiveScope = scope.collections;
     let isRestrictedScope = scope.restricted;
 
-    // experiment.disableScope: override scoping to all user collections
+
     if (evalOpts.disableScope) {
         effectiveScope = scope.all;
         isRestrictedScope = false;
     }
 
-    // 3. Profile schema + retrieve few-shot examples (scoped by connectionId and collections)
+
     progress('schema');
     const fewShotLimit = evalOpts.fewShotLimit !== undefined ? evalOpts.fewShotLimit : 3;
 
@@ -194,14 +194,14 @@ async function runNaturalLanguageQuery(params) {
     }
     fewShotMs = toMs(tFewShotStart);
 
-    // experiment.disableSchemaContext: field names only without types, samples, or relationship hints
+
     const schemaContext = evalOpts.disableSchemaContext
         ? formatFieldNamesOnly(rawSchema)
         : formatMinifiedSchema(rawSchema);
 
     const similarQueriesCount = fewShotExamples.length;
 
-    // 4. Ambiguity Gate: clarification validation, prompt enrichment, deterministic check
+
     progress('ambiguity');
     const gateContext = { connectionId, source };
     const gate = ambiguityGate.decide({
@@ -230,7 +230,7 @@ async function runNaturalLanguageQuery(params) {
         return clarificationOutcome(gate.questions);
     }
 
-    // 5. Generate MQL via Groq LLM
+
     progress('generating');
     const targetModel = evalOpts.model || model;
     const llmGenOptions = {
@@ -242,7 +242,7 @@ async function runNaturalLanguageQuery(params) {
         scopedCollections: isRestrictedScope ? effectiveScope : [],
         ...(evalOpts.temperature !== undefined ? { temperature: evalOpts.temperature } : {}),
         ...(evalOpts.llm ? { llm: evalOpts.llm } : {}),
-        // Who pays (groqService.resolveProvider), passed in-process by the route.
+
         ...(provider ? { provider } : {}),
     };
 
@@ -257,14 +257,14 @@ async function runNaturalLanguageQuery(params) {
     llmMs = llmResult.timings?.llmMs !== undefined ? llmResult.timings.llmMs : toMs(tLlmStart);
     currentLlmResult = llmResult;
 
-    // The LLM may ask for clarification; the gate only shows schema-valid questions
+
     const modelReview = ambiguityGate.reviewModelQuestions(gate, llmResult, rawSchema, gateContext);
     if (modelReview.action === 'ask') {
         clarificationSource = 'llm';
         return clarificationOutcome(modelReview.questions);
     }
 
-    // 6. Check for LLM-signaled missing collections (scope-insufficient)
+
     if (Array.isArray(llmResult.missingCollections) && llmResult.missingCollections.length > 0) {
         return {
             type: 'success',
@@ -298,7 +298,7 @@ async function runNaturalLanguageQuery(params) {
         };
     }
 
-    // 7. Handle AI fallback (no pipeline generated)
+
     if (!llmResult.pipeline || llmResult.pipeline.length === 0) {
         return {
             type: 'success',
@@ -333,7 +333,7 @@ async function runNaturalLanguageQuery(params) {
         };
     }
 
-    // 7.5 Interpretation Compliance Check (Post-Clarification Verification)
+
     if (sanitizedClarifications && sanitizedClarifications.length > 0 && Array.isArray(llmResult.pipeline) && llmResult.pipeline.length > 0) {
         const targetClarification = sanitizedClarifications.find((c) => typeof c.value === 'string' && c.value && c.value !== '__other__')
             || sanitizedClarifications.find((c) => typeof c.value === 'string')
@@ -350,7 +350,7 @@ async function runNaturalLanguageQuery(params) {
         }
     }
 
-    // 8. Safe Execution verdict: one classification of (collection, pipeline, Effective Scope)
+
     progress('safety');
     let pipelineToRun;
 
@@ -366,7 +366,7 @@ async function runNaturalLanguageQuery(params) {
             tenantDatabase: tenantDatabaseOf(userDb),
         });
         validateMs = toMs(tValStart);
-        // Only blocked and scope_insufficient verdicts carry code/reason.
+
         const verdictInfo = /** @type {{ code?: string, reason?: string }} */ (verdict);
         safetyInfo = { code: verdictInfo.code || null, reason: verdictInfo.reason || null };
 
@@ -402,14 +402,14 @@ async function runNaturalLanguageQuery(params) {
             };
         }
 
-        // A write that is safe in every other respect: intercepted for human approval
+
         if (verdict.kind === 'needs_approval') {
             const approvalToken = signApprovalToken({
                 connectionId,
                 collection: llmResult.collection,
                 pipeline: llmResult.pipeline,
                 query,
-                // Unrestricted scope is signed as null so the approve path classifies it the same way.
+
                 scope: isRestrictedScope ? effectiveScope : null,
             });
 
@@ -474,7 +474,7 @@ async function runNaturalLanguageQuery(params) {
         pipelineToRun = verdict.pipeline;
     }
 
-    // 9. Execute aggregation against USER DB
+
     progress('executing');
     const tDbStart = hrNow();
     const { results, executionTimeMs } = await executePipeline(
@@ -488,13 +488,13 @@ async function runNaturalLanguageQuery(params) {
     );
     dbMs = toMs(tDbStart);
 
-    // 10. Confidence score
+
     const CONFIDENCE_MAP = { 0: 60, 1: 75, 2: 85, 3: 92 };
     const confidenceScore = CONFIDENCE_MAP[Math.min(similarQueriesCount, 3)] || 92;
 
     ambiguityGate.recordGeneration(gate, gateContext);
 
-    // 11. Save to query_history and few-shot examples
+
     queryHistoryStore.record({
         connectionId,
         naturalLanguage: query,
@@ -514,7 +514,7 @@ async function runNaturalLanguageQuery(params) {
         source,
     });
 
-    // Add example only when result is non-empty and memory writing is not disabled
+
     if (results && results.length > 0 && !evalOpts.disableMemoryWrite) {
         addExample({
             naturalLanguage: query,

@@ -16,7 +16,7 @@ const classify = (pipeline, { scope = SCOPE, tenantDatabase = TENANT_DB, collect
 
 describe('classifyExecution', () => {
     test.each([
-        // [label, pipeline, options, expected kind, expected block code]
+
         ['safe read', [{ $match: { status: 'paid' } }], {}, 'runnable', null],
         ['read + out-of-scope $lookup', [lookup('secrets')], {}, 'scope_insufficient', 'out_of_scope_collection'],
         ['read + protected $lookup', [lookup('system.users')], {}, 'blocked', 'protected_collection'],

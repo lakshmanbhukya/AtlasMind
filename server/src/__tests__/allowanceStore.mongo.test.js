@@ -64,7 +64,7 @@ describeMongo('real MongoDB', () => {
             );
             const granted = results.filter(Boolean).length;
             const used = await store.usage({ day, connectionId: 'connA' });
-            expect(granted).toBe(Math.floor(1000 / 70)); // 14
+            expect(granted).toBe(Math.floor(1000 / 70));
             expect(used.connTokens).toBe(granted * 70);
             expect(used.connTokens).toBeLessThanOrEqual(limits.connection);
             expect(used.tokens).toBe(used.connTokens);
@@ -84,7 +84,7 @@ describeMongo('real MongoDB', () => {
             const total = per[0].tokens;
             expect(total).toBe(granted * 60);
             expect(total).toBeLessThanOrEqual(limits.global);
-            expect(granted).toBe(Math.floor(1000 / 60)); // 16
+            expect(granted).toBe(Math.floor(1000 / 60));
             per.forEach((u) => expect(u.connTokens).toBeLessThanOrEqual(limits.connection));
             expect(per.reduce((sum, u) => sum + u.connTokens, 0)).toBe(total);
         });

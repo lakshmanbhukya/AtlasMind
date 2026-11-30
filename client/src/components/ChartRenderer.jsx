@@ -9,10 +9,10 @@ import {
     XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
 } from 'recharts';
 import { flattenValue } from '../lib/turnFormat';
-/* ------------------------------------------------------------------ */
-/* Design tokens — Verdigris palette (hex mirrors of the vg-* CSS vars)  */
-/* ------------------------------------------------------------------ */
-// accent, clay, amber, text-2, accent-deep, red
+
+
+
+
 const COLORS = ['#4FC79B', '#C98F5C', '#D4A961', '#A9B5AC', '#2A8467', '#DF6A57'];
 
 const BG_TOOLTIP = '#121A16';
@@ -23,9 +23,9 @@ const LINE_COLOR = '#2B3730';
 const BG_BASE = '#0B100D';
 const TICK_FONT  = '"DM Sans", system-ui, sans-serif';
 
-/* ------------------------------------------------------------------ */
-/* Custom tooltip                                                       */
-/* ------------------------------------------------------------------ */
+
+
+
 function AtlasTooltip({ active, payload, label }) {
     if (!active || !payload?.length) return null;
     return (
@@ -53,9 +53,9 @@ function AtlasTooltip({ active, payload, label }) {
     );
 }
 
-/* ------------------------------------------------------------------ */
-/* Smart key detection                                                  */
-/* ------------------------------------------------------------------ */
+
+
+
 function useChartKeys(data) {
     return useMemo(() => {
         if (!data?.length) return { labelKey: null, valueKeys: [] };
@@ -73,7 +73,7 @@ function useChartKeys(data) {
             else if (typeof v === 'string') stringKeys.push(key);
         }
 
-        // Prefer a string key or _id for labels
+
         if (typeof first._id === 'string' || typeof first._id === 'number') {
             labelKey = '_id';
         } else if (stringKeys.length > 0) {
@@ -82,7 +82,7 @@ function useChartKeys(data) {
             labelKey = keys[0];
         }
 
-        // Fallback: try parsing all keys as numbers
+
         if (numericKeys.length === 0) {
             for (const key of keys) {
                 if (key !== labelKey && !isNaN(Number(first[key]))) {
@@ -100,12 +100,12 @@ function useChartKeys(data) {
     }, [data]);
 }
 
-/* ------------------------------------------------------------------ */
-/* ChartRenderer                                                        */
-/* ------------------------------------------------------------------ */
+
+
+
 export default function ChartRenderer({ data, chartType = 'bar' }) {
 
-    // Clean/flatten data for Recharts to handle nested MongoDB _id / other objects smoothly
+
     const processedData = useMemo(() => {
         if (!data?.length) return [];
         return data.map((item) => {
@@ -124,7 +124,7 @@ export default function ChartRenderer({ data, chartType = 'bar' }) {
 
     if (!data?.length || !labelKey) return null;
 
-    /* --- Chart bodies --- */
+
     const commonProps = { data: processedData, margin: { top: 12, right: 20, left: 0, bottom: processedData.length > 8 ? 48 : 4 } };
     const tickAngle   = data.length > 8 ? -35 : 0;
     const axisProps   = {
@@ -296,9 +296,9 @@ export default function ChartRenderer({ data, chartType = 'bar' }) {
         }
     };
 
-    /* ------------------------------------------------------------------ */
-    /* Render                                                               */
-    /* ------------------------------------------------------------------ */
+
+
+
     return (
         <div style={{ padding: '16px 8px 8px' }}>
             <ResponsiveContainer width="100%" height={280}>

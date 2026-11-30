@@ -170,8 +170,8 @@ describe('dashboard pins go through the guard', () => {
     });
 
     test('a 500 returns a generic message, not the internal error text', async () => {
-        // The internal error is logged server-side (the router runs without
-        // pino-http here, so it goes to the root logger), never sent back.
+
+
         const spy = jest.spyOn(logger, 'error').mockImplementation(() => {});
         const internal = new Error('connection to mongodb://secret-host failed');
         pins.findOne.mockRejectedValue(internal);

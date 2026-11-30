@@ -2,7 +2,7 @@ const regressionData = require('../data/ambiguity-regression.json');
 const { decide } = require('../services/ambiguityGate');
 
 describe('Ambiguity Regression Evaluation Dataset Tests', () => {
-    // Representative schema with multiple numerical fields
+
     const mockSchema = {
         database: 'analytics_db',
         collections: [

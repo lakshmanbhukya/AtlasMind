@@ -167,7 +167,7 @@ async function setMode(connectionId, sessionId, mode) {
         ...(mode === 'personal' ? { encryptedKey: { $type: 'string' } } : {}),
     };
     const result = await credentials().updateOne(filter, { $set: { mode, updatedAt: new Date() } });
-    // Managed is the default, so "no document" already means managed.
+
     return mode === 'managed' ? true : result.matchedCount > 0;
 }
 

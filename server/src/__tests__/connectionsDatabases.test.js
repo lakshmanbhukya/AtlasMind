@@ -19,7 +19,7 @@ jest.mock('mongodb', () => ({
     })),
 }));
 
-// The router module pulls these in; this test never reaches them.
+
 jest.mock('../models/UserConnection', () => ({ upsertConnection: jest.fn(), getConnectionById: jest.fn() }));
 jest.mock('../auth/session', () => ({ issueSession: jest.fn() }));
 jest.mock('../middleware/auth', () => ({ requireAuth: (_req, _res, next) => next() }));

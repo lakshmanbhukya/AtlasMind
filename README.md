@@ -10,7 +10,7 @@
   <p>
     <img alt="GitHub Stars" src="https://img.shields.io/github/stars/lakshmanbhukya/AtlasMind?style=for-the-badge&logo=github" />
     <img alt="License" src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" />
-    <img alt="Node" src="https://img.shields.io/badge/Node-%3E%3D18-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />
+    <img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />
   </p>
 
   <p>
@@ -18,7 +18,6 @@
     <img alt="Vite" src="https://img.shields.io/badge/Vite-7-646CFF?style=for-the-badge&logo=vite&logoColor=white" />
     <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" />
     <img alt="TanStack Query" src="https://img.shields.io/badge/TanStack_Query-5-FF4154?style=for-the-badge&logo=reactquery&logoColor=white" />
-    <img alt="Node.js" src="https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />
     <img alt="Express" src="https://img.shields.io/badge/Express-4-000000?style=for-the-badge&logo=express&logoColor=white" />
     <img alt="MongoDB" src="https://img.shields.io/badge/MongoDB-6_Driver-47A248?style=for-the-badge&logo=mongodb&logoColor=white" />
     <img alt="Groq" src="https://img.shields.io/badge/Groq-LLM-F55036?style=for-the-badge" />
@@ -55,19 +54,21 @@ Full details and sequence diagrams: [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.m
 
 ## Quick start
 
+Use Node.js 24, the version CI and the server image use. Install FFmpeg on your `PATH` for managed voice transcription and its server tests.
+
 ```bash
 git clone https://github.com/lakshmanbhukya/AtlasMind.git
 cd AtlasMind
 
 # Backend
 cd server
-npm install
+npm ci
 cp .env.example .env   # set MONGODB_URI, GROQ_API_KEY, ENCRYPTION_KEY, JWT_SECRET
 npm run dev            # http://localhost:3001
 
 # Frontend (new terminal)
 cd client
-npm install
+npm ci
 npm run dev            # http://localhost:5173
 ```
 

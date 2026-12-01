@@ -32,7 +32,8 @@ export default function ConnectForm({ onConnected }) {
   const [error, setError] = useState(null);
   const [fieldError, setFieldError] = useState({});
 
-  const listedFor = useRef('');
+  const discovery = useRef(null);
+  const pickedFromList = useRef(false);
   const dropRef = useRef(null);
   const dbInputRef = useRef(null);
   const listId = useId();
@@ -40,19 +41,20 @@ export default function ConnectForm({ onConnected }) {
 
   const loadDatabases = async () => {
     const uri = connStr.trim();
-    if (!isMongoUri(uri) || listedFor.current === uri) return;
-    listedFor.current = uri;
+    if (!isMongoUri(uri) || discovery.current?.uri === uri) return;
+    const request = { uri };
+    discovery.current = request;
     setDbState('loading');
     try {
       const list = await listDatabases(uri);
-      if (listedFor.current !== uri) return;
+      if (discovery.current !== request) return;
       setDatabases(list);
       setDbState('loaded');
     } catch {
-      if (listedFor.current !== uri) return;
+      if (discovery.current !== request) return;
       setDatabases([]);
       setDbState('error');
-      listedFor.current = '';
+      discovery.current = null;
     }
   };
 
@@ -64,6 +66,7 @@ export default function ConnectForm({ onConnected }) {
   };
 
   const pickDb = (name) => {
+    pickedFromList.current = true;
     setDbName(name);
     setFieldError((f) => ({ ...f, db: null }));
     setMenuOpen(false);
@@ -93,7 +96,7 @@ export default function ConnectForm({ onConnected }) {
       if (available?.length) {
         setDatabases(available.map(({ name, collectionCount }) => ({ name, collectionCount })));
         setDbState('loaded');
-        listedFor.current = uri;
+        discovery.current = { uri };
         setMenuOpen(true);
       }
       setError(apiErrorMessage(err, 'Could not connect. Check the connection string and database.'));
@@ -130,10 +133,22 @@ export default function ConnectForm({ onConnected }) {
               autoComplete="off"
               spellCheck={false}
               value={connStr}
+              disabled={submitting}
               aria-invalid={!!fieldError.conn}
               onChange={(e) => {
-                setConnStr(e.target.value);
+                const value = e.target.value;
+                setConnStr(value);
                 setFieldError((f) => ({ ...f, conn: null }));
+                if (value.trim() === connStr.trim()) return;
+                discovery.current = null;
+                setDatabases([]);
+                setDbState('idle');
+                setMenuOpen(false);
+                setError(null);
+                if (pickedFromList.current) {
+                  setDbName('');
+                  pickedFromList.current = false;
+                }
               }}
               onBlur={loadDatabases}
               placeholder="mongodb+srv://user:password@cluster0.mongodb.net"
@@ -174,7 +189,9 @@ export default function ConnectForm({ onConnected }) {
                   autoComplete="off"
                   spellCheck={false}
                   value={dbName}
+                  disabled={submitting}
                   onChange={(e) => {
+                    pickedFromList.current = false;
                     setDbName(e.target.value);
                     setFieldError((f) => ({ ...f, db: null }));
                   }}
@@ -198,6 +215,7 @@ export default function ConnectForm({ onConnected }) {
             <button
               type="button"
               onClick={toggleMenu}
+              disabled={submitting}
               aria-label="Show databases"
               aria-expanded={menuOpen}
               aria-controls={listId}
@@ -244,6 +262,7 @@ export default function ConnectForm({ onConnected }) {
                       <button
                         type="button"
                         role="option"
+                        disabled={submitting}
                         aria-selected={on}
                         onClick={() => pickDb(d.name)}
                         onKeyDown={(e) => {

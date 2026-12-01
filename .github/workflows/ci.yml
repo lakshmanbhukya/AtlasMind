@@ -1,19 +1,18 @@
 name: AtlasMind CI
 
-# Server only, by choice: typecheck and test, then build and push the server
-# image from main. The client deploys to Netlify and has no CI job here; run its
-# checks locally (lint, unit tests, build, Playwright e2e).
-# The `changes` job keeps a workflow-only change from releasing an image.
+# Check the affected packages. Only a server change can release an image.
 on:
   push:
     branches: [ main ]
     paths:
       - 'server/**'
+      - 'client/**'
       - '.github/workflows/ci.yml'
   pull_request:
     branches: [ main ]
     paths:
       - 'server/**'
+      - 'client/**'
       - '.github/workflows/ci.yml'
 
 jobs:
@@ -25,6 +24,7 @@ jobs:
     outputs:
       server: ${{ steps.filter.outputs.server }}
       server_src: ${{ steps.filter.outputs.server_src }}
+      client: ${{ steps.filter.outputs.client }}
     steps:
     - uses: actions/checkout@v4
     - uses: dorny/paths-filter@v3
@@ -36,6 +36,31 @@ jobs:
             - '.github/workflows/ci.yml'
           server_src:
             - 'server/**'
+          client:
+            - 'client/**'
+            - '.github/workflows/ci.yml'
+
+  build-and-test-client:
+    needs: [changes]
+    if: needs.changes.outputs.client == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+    - uses: actions/checkout@v4
+    - name: Use Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+        cache: 'npm'
+        cache-dependency-path: client/package-lock.json
+    - run: npm ci
+    - run: npm run lint
+    - run: npm test
+    - run: npm run build
+    - run: npx playwright install --with-deps chromium webkit
+    - run: npm run test:e2e
 
   build-and-test-server:
     needs: [changes]

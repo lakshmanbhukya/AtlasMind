@@ -68,8 +68,8 @@ If Node cannot resolve a `mongodb+srv` address (`querySrv ECONNREFUSED`), also s
 Frontend tests:
 
 - Unit (Vitest, node environment): the Conversation module `src/lib/conversation.js` (server response to chat turn, reducer, selectors) and `src/lib/apiError.js`.
-- End to end (Playwright): `tests/e2e/chat.spec.ts` walks one chat turn of each kind against a stubbed API, using the response fixtures in `src/lib/__fixtures__/`. Run `npx playwright install chromium` once before the first run.
-- CI runs only the server tests, so run the frontend checks locally before opening a client PR. If a server response shape changes, update the fixtures in the same PR.
+- End to end (Playwright): `tests/e2e/chat.spec.ts` walks chat turns against a stubbed API, using the response fixtures in `src/lib/__fixtures__/`. Chromium runs the full suite and WebKit runs the recording format tests. Run `npx playwright install chromium webkit` before the first run.
+- CI runs lint, unit tests, a production build, and the stubbed browser tests for client changes. If a server response shape changes, update the fixtures in the same PR.
 
 ## Code Workflow
 

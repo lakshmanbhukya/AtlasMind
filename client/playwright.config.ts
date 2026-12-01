@@ -19,7 +19,8 @@ export default defineConfig({
     navigationTimeout: 30000,
   },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } }
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'webkit', testMatch: '**/voice-format.spec.ts', use: { ...devices['Desktop Safari'] } },
   ],
   webServer: {
     command: 'npm run dev',

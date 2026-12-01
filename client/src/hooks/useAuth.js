@@ -42,7 +42,7 @@ export function useAuth() {
                 setConnectionMeta(null);
             }
         } catch {
-            // 401 = no cookie / expired — not an error, just unauthenticated
+
             setIsAuthenticated(false);
             setConnectionMeta(null);
         } finally {

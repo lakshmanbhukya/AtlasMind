@@ -4,9 +4,9 @@ const { validatePipeline, validateCollectionName } = require('../services/safety
 
 describe('Phase 3: Nested Pipeline Safety & Document-form $lookup Validation', () => {
 
-  // -------------------------------------------------------------------------
-  // 1. Nested Stage Allowlist & Blocklist Validation
-  // -------------------------------------------------------------------------
+
+
+
   describe('Nested Stage Validation ($facet, $lookup.pipeline, $unionWith.pipeline)', () => {
     const allowed = ['orders', 'customers', 'products'];
 
@@ -82,9 +82,9 @@ describe('Phase 3: Nested Pipeline Safety & Document-form $lookup Validation', (
     });
   });
 
-  // -------------------------------------------------------------------------
-  // 2. Document-form $lookup.from Validation
-  // -------------------------------------------------------------------------
+
+
+
   describe('Document-form $lookup.from Validation', () => {
     const allowed = ['orders', 'customers'];
 

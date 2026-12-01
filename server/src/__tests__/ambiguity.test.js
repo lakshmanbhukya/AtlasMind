@@ -46,13 +46,13 @@ describe('Ambiguity-Aware Query Generation — Complete Test Suite (Tests 1–10
         resetAmbiguityMetrics();
     });
 
-    // Test 1 — clear query
+
     test('Test 1 — clear query: "find all customers" does not trigger clarification', () => {
         const result = checkDeterministicAmbiguity('find all customers', multiMetricSchema);
         expect(result).toBeNull();
     });
 
-    // Test 2 — ambiguous metric
+
     test('Test 2 — ambiguous metric: "get the top sales" with multiple metrics returns needsClarification: true', () => {
         const result = checkDeterministicAmbiguity('get the top sales', multiMetricSchema);
         expect(result).not.toBeNull();
@@ -78,13 +78,13 @@ describe('Ambiguity-Aware Query Generation — Complete Test Suite (Tests 1–10
         }
     });
 
-    // Test 3 — unambiguous metric
+
     test('Test 3 — unambiguous metric: schema with only sales_amount does not trigger clarification', () => {
         const result = checkDeterministicAmbiguity('get the top sales', singleMetricSchema);
         expect(result).toBeNull();
     });
 
-    // Test 4 — clarification validation
+
     test('Test 4 — clarification validation: valid sales_amount passes, invalid dropDatabase() fails', () => {
         const validRes = validateClarifications([{ id: 'metric', value: 'sales_amount' }], multiMetricSchema);
         expect(validRes.valid).toBe(true);
@@ -110,7 +110,7 @@ describe('Ambiguity-Aware Query Generation — Complete Test Suite (Tests 1–10
         expect(enriched).toContain('metric:\nsales_amount');
     });
 
-    // Test 5 — loop prevention
+
     test('Test 5 — loop prevention: second request with bypassAmbiguity: true never returns another clarification', () => {
         const { buildSystemPrompt } = require('../prompts/systemPrompt');
         const secondPassPrompt = buildSystemPrompt('Database: test_db', [], { isClarificationPass: true });
@@ -120,12 +120,12 @@ describe('Ambiguity-Aware Query Generation — Complete Test Suite (Tests 1–10
         expect(secondPassPrompt).not.toContain('### CLARIFICATION MODE');
     });
 
-    // Test 6 — malformed clarification
+
     test('Test 6 — malformed clarification: validateModelClarification rejects invalid/hallucinated fields or counts', () => {
-        // Missing options
+
         expect(validateModelClarification([], multiMetricSchema).valid).toBe(false);
 
-        // Too many questions (>3)
+
         const fourQuestions = [1, 2, 3, 4].map((i) => ({
             id: `q${i}`,
             question: 'Question?',
@@ -137,7 +137,7 @@ describe('Ambiguity-Aware Query Generation — Complete Test Suite (Tests 1–10
         }));
         expect(validateModelClarification(fourQuestions, multiMetricSchema).valid).toBe(false);
 
-        // Hallucinated schema field
+
         const inventedField = [
             {
                 id: 'metric',
@@ -151,7 +151,7 @@ describe('Ambiguity-Aware Query Generation — Complete Test Suite (Tests 1–10
         ];
         expect(validateModelClarification(inventedField, multiMetricSchema).valid).toBe(false);
 
-        // Valid model clarification
+
         const validModelQuestions = [
             {
                 id: 'metric',
@@ -168,7 +168,7 @@ describe('Ambiguity-Aware Query Generation — Complete Test Suite (Tests 1–10
         expect(validCheck.questions[0].options.some((o) => o.value === '__other__')).toBe(true);
     });
 
-    // Test 7 — write query
+
     test('Test 7 — write query: "delete old orders" bypasses ambiguity', () => {
         expect(hasWriteIntent('delete old orders')).toBe(true);
         expect(hasWriteIntent('update the stipend')).toBe(true);
@@ -193,7 +193,7 @@ describe('Ambiguity-Aware Query Generation — Complete Test Suite (Tests 1–10
         expect(hasWriteIntent(mergeAsk)).toBe(true);
     });
 
-    // Test 8 — few-shot isolation (covered in detail in fewShotIsolation.test.js)
+
     test('Test 8 — few-shot isolation: connection-A query does not leak to connection-B', async () => {
         const { getDb } = require('../db/connection');
         const { getSimilarExamples } = require('../services/fewShotRetriever');
@@ -223,7 +223,7 @@ describe('Ambiguity-Aware Query Generation — Complete Test Suite (Tests 1–10
         spy.mockRestore();
     });
 
-    // Test 9 — history consolidation
+
     test('Test 9 — history: record stores one consolidated entry and updates in-place on isEdit:true', async () => {
         const { record: saveQueryHistory } = require('../stores/queryHistoryStore');
         const mockInsertOne = jest.fn().mockResolvedValue({ insertedId: 'h1' });
@@ -236,7 +236,7 @@ describe('Ambiguity-Aware Query Generation — Complete Test Suite (Tests 1–10
             }),
         });
 
-        // Initial resolved query after clarification
+
         await saveQueryHistory({
             connectionId: 'conn-1',
             naturalLanguage: 'get the top sales',
@@ -248,7 +248,7 @@ describe('Ambiguity-Aware Query Generation — Complete Test Suite (Tests 1–10
         });
         expect(mockInsertOne).toHaveBeenCalledTimes(1);
 
-        // User edits clarification after results -> updates in-place without inserting a second row
+
         await saveQueryHistory({
             connectionId: 'conn-1',
             naturalLanguage: 'get the top sales',
@@ -260,12 +260,12 @@ describe('Ambiguity-Aware Query Generation — Complete Test Suite (Tests 1–10
             resultCount: 10,
         });
         expect(mockFindOneAndUpdate).toHaveBeenCalledTimes(1);
-        expect(mockInsertOne).toHaveBeenCalledTimes(1); // Still only 1 insert!
+        expect(mockInsertOne).toHaveBeenCalledTimes(1);
 
         spy.mockRestore();
     });
 
-    // Test 10 — ambiguity metrics tracking
+
     test('Test 10 — ambiguity instrumentation tracks asked, resolved, bypassed, and edit rates', () => {
         recordAmbiguityMetric('query_evaluated');
         recordAmbiguityMetric('ambiguity_asked');

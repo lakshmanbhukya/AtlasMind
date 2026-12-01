@@ -13,24 +13,24 @@ export { apiErrorMessage };
 const api = axios.create({
     baseURL: (import.meta.env.VITE_SERVER_URL || window.location.origin).replace(/\/$/, '') + '/api/',
     timeout: 60000,
-    withCredentials: true, // Send cookies on every request
+    withCredentials: true,
     headers: {
         'Content-Type': 'application/json',
     },
 });
 
-// Response interceptor — log errors (dev only) but preserve the full response for callers
+
 api.interceptors.response.use(
     (response) => response,
     (error) => {
         if (import.meta.env.DEV) console.error('[API Error]', apiErrorMessage(error));
-        // IMPORTANT: re-throw the original error, not a plain Error,
-        // so callers can access error.response.data (e.g. availableDatabases)
+
+
         return Promise.reject(error);
     }
 );
 
-// ─── Connections API ────────────────────────────────────────────────────────
+
 
 /**
  * List the non-empty databases a connection string can see (public, no session).
@@ -42,7 +42,7 @@ export async function listDatabases(connectionString) {
     return data.databases || [];
 }
 
-// ─── Query API ──────────────────────────────────────────────────────────────
+
 
 /**
  * Send a natural language query → MQL → execute → visualize.
@@ -82,7 +82,7 @@ export async function streamQuery(payload, onProgress) {
                 signal: controller.signal,
             });
         } catch (err) {
-            // Nothing was streamed yet (network error, blocked request): use the plain endpoint.
+
             if (controller.signal.aborted) throw new Error('The query timed out. Please try again.');
             if (import.meta.env.DEV) console.warn('[API] query stream unavailable, falling back:', err?.message);
             return await sendQuery(payload);
@@ -120,7 +120,7 @@ export async function sendVoice(audioBlob, model, scopeOptions = {}) {
     if (model) {
         formData.append('model', model);
     }
-    // Multipart fields are strings, so the collection list travels as JSON
+
     if (Array.isArray(scopeOptions.collections) && scopeOptions.collections.length > 0) {
         formData.append('collections', JSON.stringify(scopeOptions.collections));
     }
@@ -137,7 +137,7 @@ export async function sendVoice(audioBlob, model, scopeOptions = {}) {
     return data;
 }
 
-// ─── Schema API ─────────────────────────────────────────────────────────────
+
 
 /**
  * Fetch the database schema (collections + fields) for the authenticated user's DB.
@@ -150,7 +150,7 @@ export async function fetchSchema(forceRefresh = false) {
     return data.data || data;
 }
 
-// ─── Query History ──────────────────────────────────────────────────────────
+
 
 /**
  * Fetch recent query history for the sidebar.
@@ -194,7 +194,7 @@ export async function setQueryHistoryPinned(id, pinned) {
 }
 
 
-// ─── Dashboard API ──────────────────────────────────────────────────────────
+
 
 /** @returns {Promise<Array>} */
 export async function fetchDashboard() {
@@ -240,7 +240,7 @@ export async function fetchSharedDashboardPin(shareToken) {
     return data;
 }
 
-// ─── Workspace API ──────────────────────────────────────────────────────────
+
 
 /**
  * Fetch all saved workspaces for the active connection.
@@ -282,7 +282,7 @@ export async function deleteWorkspace(id) {
     return data.data || data;
 }
 
-// ─── Provider settings (who pays for Groq calls) ────────────────────────────
+
 
 /**
  * This sign-in's Groq settings. Never contains the key itself.
@@ -322,7 +322,7 @@ export async function deleteProviderKey() {
     return data;
 }
 
-// ─── Auth / connection API ──────────────────────────────────────────────────
+
 
 /** Current session (`auth/me`). */
 export async function getSession() {

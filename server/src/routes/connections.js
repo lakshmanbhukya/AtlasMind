@@ -53,13 +53,13 @@ router.post('/connect', async (req, res) => {
             });
         }
 
-        // ── Validate the connection + database BEFORE storing ──
+
         client = await openTemporaryClient(connectionString);
 
         const userCollections = await listUserCollections(client.db(dbName));
 
         if (userCollections.length === 0) {
-            // Database might not exist or is empty — list available ones for the user
+
             const availableDbs = await listUserDatabases(client);
 
             return res.status(400).json({
@@ -72,7 +72,7 @@ router.post('/connect', async (req, res) => {
             });
         }
 
-        // ── Database is valid — proceed with storing ──
+
         const connectionId = connectionIdFor(connectionString, dbName);
         const encryptedUri = encrypt(connectionString);
 
@@ -83,7 +83,7 @@ router.post('/connect', async (req, res) => {
             label: label || 'My Database',
         });
 
-        // Drop any pooled handle so the next request reopens with the stored record
+
         await evictUserDb(connectionId);
 
         issueSession(res, connectionId);
@@ -102,7 +102,7 @@ router.post('/connect', async (req, res) => {
 
         forRequest(req).error({ err }, 'Connect failed');
 
-        // Distinguish connection errors from other errors
+
         if (connectionFailed(err)) {
             return res.status(400).json({
                 success: false,

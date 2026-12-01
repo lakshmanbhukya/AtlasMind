@@ -4,13 +4,13 @@ import InsightDashboard from '../components/InsightDashboard';
 
 const EXIT_MS = 180;
 
-// Inlined rather than imported from landing/motion.js, which pulls in GSAP.
+
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Dashboards view: every chart pinned from an answer. */
 export default function DashboardPage({ pins = [], onRemovePin, isLoading }) {
-  // Ids fading out; the pin is removed once the fade finishes.
+
   const [removing, setRemoving] = useState(() => new Set());
 
   const removeWithFade = (id) => {
@@ -19,7 +19,7 @@ export default function DashboardPage({ pins = [], onRemovePin, isLoading }) {
       try {
         await onRemovePin(id);
       } finally {
-        // On failure the pin is still listed, so it fades back in.
+
         setRemoving((prev) => {
           const next = new Set(prev);
           next.delete(id);

@@ -25,9 +25,9 @@ const log = require('../utils/logger').logger.child({ module: 'userDbPool' });
 /** @type {Map<string, { client: MongoClient, db: import('mongodb').Db, lastUsed: number }>} */
 const pool = new Map();
 
-const IDLE_TTL_MS = Number(process.env.USER_DB_IDLE_TTL_MS) || 5 * 60 * 1000;      // 5 minutes
+const IDLE_TTL_MS = Number(process.env.USER_DB_IDLE_TTL_MS) || 5 * 60 * 1000;
 const MAX_CACHED_CLIENTS = Number(process.env.USER_DB_MAX_CLIENTS) || 50;
-const EVICTION_INTERVAL_MS = 60 * 1000; // Check every 60 seconds
+const EVICTION_INTERVAL_MS = 60 * 1000;
 
 /** In-flight client creations, so concurrent cache misses share one client. */
 /** @type {Map<string, Promise<import('mongodb').Db>>} */
@@ -46,12 +46,12 @@ let evictionTimer = null;
 async function getUserDb(connectionId) {
     const now = Date.now();
 
-    // ── Cache hit ──────────────────────────────────────────────────────────
+
     if (pool.has(connectionId)) {
         const entry = pool.get(connectionId);
         entry.lastUsed = now;
 
-        // Lightweight liveness check — if the connection died (failover, timeout),
+
         // evict and fall through to create a fresh one.
         try {
             await entry.db.admin().ping();
@@ -63,7 +63,7 @@ async function getUserDb(connectionId) {
         }
     }
 
-    // ── Cache miss — create new client (once, even for concurrent callers) ──
+
     if (pending.has(connectionId)) {
         return pending.get(connectionId);
     }
@@ -73,7 +73,7 @@ async function getUserDb(connectionId) {
 }
 
 async function createEntry(connectionId, now) {
-    // Enforce max-client cap: evict least-recently-used entry if at capacity.
+
     if (pool.size >= MAX_CACHED_CLIENTS) {
         evictLRU();
     }
@@ -87,7 +87,7 @@ async function createEntry(connectionId, now) {
 
     const client = new MongoClient(uri, {
         serverSelectionTimeoutMS: 5000,
-        maxPoolSize: 5,          // Slightly larger pool per-client for concurrent requests
+        maxPoolSize: 5,
         minPoolSize: 1,
         connectTimeoutMS: 10000,
     });
@@ -102,13 +102,13 @@ async function createEntry(connectionId, now) {
         'New connection cached'
     );
 
-    // Ensure eviction timer is running
+
     startEvictionTimer();
 
     return db;
 }
 
-// ── Internal helpers ────────────────────────────────────────────────────────
+
 
 /**
  * Evict the least-recently-used entry from the pool.
@@ -145,7 +145,7 @@ function evictIdleEntries() {
         }
     }
 
-    // Stop timer if pool is empty to avoid unnecessary wakeups.
+
     if (pool.size === 0) {
         stopEvictionTimer();
     }
@@ -157,7 +157,7 @@ function evictIdleEntries() {
 function startEvictionTimer() {
     if (evictionTimer) return;
     evictionTimer = setInterval(evictIdleEntries, EVICTION_INTERVAL_MS);
-    // Unref so the timer doesn't prevent graceful Node.js shutdown.
+
     if (typeof evictionTimer.unref === 'function') {
         evictionTimer.unref();
     }

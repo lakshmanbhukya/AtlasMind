@@ -110,7 +110,7 @@ export default function ClarificationTurn({ message, onSubmit, onBypass, isLoadi
   const questions = message.questions || [];
   const [answers, setAnswers] = useState(() => initialAnswers(questions));
   const [customTexts, setCustomTexts] = useState({});
-  const [submitting, setSubmitting] = useState(null); // 'continue' | 'bypass'
+  const [submitting, setSubmitting] = useState(null);
 
   const select = (q, v) => {
     setAnswers((prev) => {

@@ -13,7 +13,7 @@ export function useWorkspaces(connectionId) {
         error,
         refetch,
     } = useQuery({
-        // Per connection, and only once a session exists (see useSchema).
+
         queryKey: ['workspaces', connectionId],
         queryFn: fetchWorkspaces,
         staleTime: 60000,

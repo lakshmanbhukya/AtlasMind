@@ -56,8 +56,8 @@ async function resolve({ userDb, connectionId, collections, workspaceId, dropMis
             dropped.push(name);
         }
         const kept = Array.from(new Set(collections.filter((c) => known.has(c))));
-        // Legacy behaviour: an explicit list that loses every entry to dropMissing
-        // falls back to all collections (still flagged restricted).
+
+
         return {
             collections: kept.length > 0 ? kept : all,
             restricted: true,

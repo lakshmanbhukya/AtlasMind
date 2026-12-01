@@ -13,8 +13,8 @@ import {
   deleteQueryHistoryItem,
 } from './services/api';
 
-// Separate chunks: visitors never download the app, and signed-in users never
-// download the GSAP landing page.
+
+
 const AppShell = lazyWithReload(() => import('./components/app/AppShell'));
 const LandingPage = lazyWithReload(() => import('./components/landing/LandingPage'));
 
@@ -79,7 +79,7 @@ function ConnectedApp({ connectionMeta, logout }) {
 
   const [chatKey, setChatKey] = useState(0);
   const [pins, setPins] = useState([]);
-  const [activeView, setActiveView] = useState('chat'); // 'chat' | 'dashboard' | 'schema'
+  const [activeView, setActiveView] = useState('chat');
   const [pinsLoading, setPinsLoading] = useState(false);
   const [history, setHistory] = useState([]);
   const [historyLoading, setHistoryLoading] = useState(true);
@@ -134,7 +134,7 @@ function ConnectedApp({ connectionMeta, logout }) {
     setSelectedHistoryItem(item);
   }, []);
 
-  // History row actions: optimistic, reverted by a reload on failure.
+
   const handleRenameHistory = useCallback(async (id, name) => {
     setHistory((prev) => prev.map((h) => (h.id === id ? { ...h, query: name } : h)));
     try {

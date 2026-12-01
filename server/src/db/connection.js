@@ -61,7 +61,7 @@ async function closeConnection() {
     }
 }
 
-// Shutdown is owned by index.js, which closes the user DB pool first and then
-// calls closeConnection(); registering exit handlers here raced that sequence.
+
+
 
 module.exports = { connectToDatabase, getDb, closeConnection };

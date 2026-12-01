@@ -9,7 +9,7 @@ describe('Phase 3: Join Hints and Relationship Inference', () => {
                 { name: 'customerId', type: 'objectId', sample: '60d5ec49f1b24b1234567890' },
                 { name: 'product_id', type: 'string', sample: 'PROD-100' },
                 { name: 'amount', type: 'number', sample: 49.99 },
-                { name: 'supplierId', type: 'string', sample: 'SUP-1' }, // supplier not in scope!
+                { name: 'supplierId', type: 'string', sample: 'SUP-1' },
             ],
         },
         {
@@ -35,7 +35,7 @@ describe('Phase 3: Join Hints and Relationship Inference', () => {
 
         expect(hints).toContain('orders.customerId -> customers._id');
         expect(hints).toContain('orders.product_id -> products._id');
-        // supplierId should NOT be inferred because suppliers is not in scope!
+
         expect(hints.some((h) => h.includes('supplierId'))).toBe(false);
     });
 

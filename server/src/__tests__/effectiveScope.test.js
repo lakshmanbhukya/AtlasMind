@@ -24,7 +24,7 @@ function fakeDb(names) {
     };
 }
 
-// system.* and the central app collections are never user collections
+
 const userDb = fakeDb(['orders', 'customers', 'inventory', 'system.views', 'query_history']);
 const ALL = ['orders', 'customers', 'inventory'];
 
@@ -110,7 +110,7 @@ describe('effectiveScope.resolve', () => {
         ['another tenant\'s or unknown id', WORKSPACE_ID],
         ['an invalid ObjectId', 'not-an-id'],
     ])('a workspace that is not found (%s) → workspace_not_found', async (_label, workspaceId) => {
-        mockGetWorkspaceById.mockResolvedValueOnce(null); // the model returns null for both
+        mockGetWorkspaceById.mockResolvedValueOnce(null);
         await expect(resolve({ userDb, connectionId: CONNECTION_ID, workspaceId }))
             .rejects.toMatchObject({ name: 'ScopeError', code: 'workspace_not_found' });
     });

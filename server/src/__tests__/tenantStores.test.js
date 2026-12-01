@@ -162,7 +162,7 @@ describe('queries are filtered by the caller', () => {
     });
 
     test('after unshare, the old token no longer resolves', async () => {
-        // Small stateful fake: one pin document, honouring the filters the store sends.
+
         const id = new ObjectId();
         const doc = { _id: id, connectionId: 'tenant-a', name: 'pin' };
         const matches = (filter) => Object.entries(filter).every(([k, v]) =>

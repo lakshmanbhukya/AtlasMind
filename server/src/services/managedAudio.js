@@ -39,7 +39,7 @@ async function prepareManagedAudio(input) {
             }
             throw new ValidationError('Could not read the audio recording.', 'upload_error');
         }
-        // FFmpeg's bitexact mono PCM writer emits a 44-byte RIFF header.
+
         const wav = await readFile(output);
         if (wav.length <= 44 || wav.toString('ascii', 36, 40) !== 'data'
             || wav.readUInt32LE(40) !== wav.length - 44) {
@@ -50,7 +50,7 @@ async function prepareManagedAudio(input) {
             throw new ValidationError('Recordings over 60 seconds need your own Groq key.', 'upload_error');
         }
         if (seconds > MAX_SECONDS) {
-            // A browser timer can stop the recorder late. Send only the first minute of PCM.
+
             const dataBytes = MAX_SECONDS * BYTES_PER_SECOND;
             const trimmed = wav.subarray(0, 44 + dataBytes);
             trimmed.writeUInt32LE(trimmed.length - 8, 4);

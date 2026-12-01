@@ -22,7 +22,7 @@ export function formatTokens(n) {
 /** 540 → "9 min", 589 → "9 min 49 s", 45 → "45 s". */
 export function formatAudioSeconds(s) {
     if (typeof s !== 'number' || !Number.isFinite(s)) return '';
-    // Exact to the second: a short recording must visibly move the counter.
+
     const total = Math.max(0, Math.floor(s));
     const min = Math.floor(total / 60);
     const sec = total % 60;

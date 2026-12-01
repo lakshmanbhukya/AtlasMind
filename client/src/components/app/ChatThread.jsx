@@ -83,9 +83,9 @@ function Conversation({
   const voicePending = pending === 'voice';
   const dbName = connectionMeta?.dbName || 'your database';
 
-  // Keep the newest turn in view. A finished response is aligned by its top, so a tall answer
-  // reads from its title instead of being scrolled past to its end; while waiting, follow the bottom.
-  // Keyed on the last message's identity so in-place updates (discard, approval error) don't scroll.
+
+
+
   const lastMessage = messages[messages.length - 1];
   const lastId = lastMessage?.id;
   const lastIsAssistant = lastMessage?.role === 'assistant';
@@ -96,7 +96,7 @@ function Conversation({
     else endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [lastId, lastIsAssistant, busy, highlightedMessageId]);
 
-  // A history item was opened: briefly ring its answer.
+
   useEffect(() => {
     if (!highlightedMessageId) return undefined;
     const el = document.getElementById(`msg-assistant-${highlightedMessageId}`);
@@ -107,7 +107,7 @@ function Conversation({
     return () => clearTimeout(t);
   }, [highlightedMessageId, messages]);
 
-  // Request scope for the current selection; the server resolves the Effective Scope from it.
+
   const buildScopeOptions = useCallback(() => {
     const opts = {};
     if (scope.scopeMode === 'selected' && scope.selectedCollections?.length > 0) opts.collections = scope.selectedCollections;
@@ -117,15 +117,15 @@ function Conversation({
 
   const ask = useCallback((text) => sendMessage(text, buildScopeOptions()), [sendMessage, buildScopeOptions]);
 
-  // A recording that reaches the 60 s limit is sent as if Send was pressed.
+
   const sendRecording = useCallback(
     (blob) => sendVoiceMessage(blob, buildScopeOptions()),
     [sendVoiceMessage, buildScopeOptions]
   );
   const { isRecording, startRecording, stopRecording, cancelRecording, error: voiceError } = useVoice({ onLimit: sendRecording });
 
-  // Error turn actions for Groq provider failures; Retry (or Resend) re-asks afterwards.
-  // A carried-out action hides that turn's actions; a cancelled key form leaves them.
+
+
   const { setMode: setProviderMode, refresh: refreshProvider } = provider;
   const currentPayer = provider.settings?.mode;
   const handleProviderAction = useCallback(
@@ -145,7 +145,7 @@ function Conversation({
     [onRequestKeyEntry, setProviderMode, refreshProvider, resolveTurnActions]
   );
 
-  // Retry re-asks a text question; Resend sends a kept recording again (hidden once it is gone).
+
   const retryFor = (msg) => {
     if (msg.naturalLanguage) {
       return () => sendMessage(msg.naturalLanguage, { ...buildScopeOptions(), ...(msg.retryOptions || {}), skipUserMessage: true });
@@ -175,14 +175,14 @@ function Conversation({
     onPinAdded?.();
   }, [onPinAdded]);
 
-  // Voice: Send transcribes and runs; Cancel discards the recording.
+
   const voiceSend = async () => {
     const blob = await stopRecording();
     if (!blob) return;
     await sendRecording(blob);
   };
 
-  // The newest clarification is the only one still answerable.
+
   const answerableId = answerableClarificationId(messages);
 
   const composer = (
@@ -298,11 +298,11 @@ function Conversation({
               <PendingTurn label={pendingLabel({ pending, pendingStage })} />
             </div>
           )}
-          {/* Clearance for the floating composer; also the scroll anchor, so the newest turn lands above it. */}
+          { }
           <div ref={endRef} aria-hidden="true" className="h-[200px] shrink-0" />
         </div>
       </section>
-      {/* Composer floats over the thread; the fade keeps content readable behind it without a hard edge. */}
+      { }
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 pt-16 pb-6 px-4 flex flex-col items-center"
         style={{

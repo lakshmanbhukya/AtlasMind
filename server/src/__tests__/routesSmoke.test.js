@@ -3,7 +3,7 @@
 const express = require('express');
 const request = require('supertest');
 
-// Mock groqService transcribeAudio and generateMQL
+
 const mockProvider = { payer: 'managed', client: {}, allowedModels: ['openai/gpt-oss-120b'], defaultModel: 'openai/gpt-oss-120b' };
 const mockResolveProvider = jest.fn(async () => mockProvider);
 jest.mock('../services/groqService', () => ({
@@ -12,7 +12,7 @@ jest.mock('../services/groqService', () => ({
     resolveProvider: (...args) => mockResolveProvider(...args),
 }));
 
-// Mock QueryExecutionEngine
+
 const mockExecuteNaturalLanguageQuery = jest.fn();
 const mockExecuteApprovedWrite = jest.fn();
 const {
@@ -34,7 +34,7 @@ jest.mock('../services/queryExecutionEngine', () => ({
     },
 }));
 
-// Central DB mock for query router history endpoints
+
 const mockHistoryUpdateOne = jest.fn();
 const mockCentralDb = {
     collection: jest.fn().mockReturnValue({
@@ -60,7 +60,7 @@ describe('Route Adapters Smoke Tests (POST /api/query and POST /api/voice)', () 
         jest.clearAllMocks();
         app = express();
         app.use(express.json());
-        // Simulating requireAuth middleware
+
         app.use((req, _res, next) => {
             req.connectionId = testConnectionId;
             next();

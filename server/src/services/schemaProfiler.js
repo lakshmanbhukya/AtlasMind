@@ -1,18 +1,18 @@
 // @ts-check
 const { isUserCollection } = require('../db/systemCollections');
 
-// Skip collections whose name contains 'embed' (evaluation default; cannot be overridden by options)
+
 const EMBED_SKIP_RE = /embed/i;
 
-// Cache for schema results, keyed by ${connectionId}:${db.databaseName}:sz${sampleSize}.
-// Calls without a connectionId are never cached, so tenants cannot share an entry.
-const schemaCache = new Map();
-const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
 
-// ── Metric Candidate ────────────────────────────────────────────────────────
-// Tests the *last segment* of a dot-path (e.g. "customer.id" → test "id").
-// id-like: id, _id, *Id, *_id, *ID (patterns: id, _id, *Id, *_id, *ID)
-// year-like: year, *Year, *_year
+
+const schemaCache = new Map();
+const CACHE_TTL_MS = 5 * 60 * 1000;
+
+
+
+
+
 const ID_LIKE_LAST_SEG_RE   = /^_?id$|Id$|_id$|ID$/;
 const YEAR_LIKE_LAST_SEG_RE = /^year$|Year$|_year$/;
 
@@ -60,9 +60,9 @@ function inferType(value) {
  * @param {number} subLevel - nesting level relative to parent (1 for "a.b", 2 for "a.b.c")
  */
 function flattenSubDoc(parentKey, subDoc, fieldMap, subLevel) {
-    // subLevel 1 yields 2-segment keys ("a.b")
-    // subLevel 2 yields 3-segment keys ("a.b.c")
-    // subLevel 3 would yield 4-segment keys ("a.b.c.d") and is halted
+
+
+
     if (subLevel > 2) return;
     if (!subDoc || typeof subDoc !== 'object') return;
     if (Array.isArray(subDoc) || subDoc instanceof Date) return;
@@ -108,7 +108,7 @@ function extractArraySubFields(parentKey, arrayValue, fieldMap) {
                 sample: subValue instanceof Date
                     ? subValue.toISOString()
                     : (typeof subValue === 'object' ? JSON.stringify(subValue).slice(0, 50) : subValue),
-                // Mark as a nested array field so the LLM knows to $unwind the parent first
+
                 isArrayItem: true,
                 parentArray: parentKey,
             });
@@ -127,17 +127,17 @@ function extractArraySubFields(parentKey, arrayValue, fieldMap) {
 async function profileCollection(db, collectionName, { sampleSize = 5 } = {}) {
     const collection = db.collection(collectionName);
 
-    // Get document count
+
     const documentCount = await collection.estimatedDocumentCount();
 
-    // Sample documents to extract field names, types, and sample values
+
     const sampleDocs = await collection.aggregate([{ $sample: { size: sampleSize } }]).toArray();
 
     const fieldMap = new Map();
 
     for (const doc of sampleDocs) {
         for (const [key, value] of Object.entries(doc)) {
-            if (key === '_id') continue; // Skip _id field
+            if (key === '_id') continue;
 
             if (!fieldMap.has(key)) {
                 fieldMap.set(key, {
@@ -151,19 +151,19 @@ async function profileCollection(db, collectionName, { sampleSize = 5 } = {}) {
                 });
             }
 
-            // Flatten plain sub-documents (max depth 3)
+
             if (inferType(value) === 'object') {
                 flattenSubDoc(key, value, fieldMap, 1);
             }
 
-            // Recurse into arrays of objects to expose sub-fields to the LLM
+
             if (Array.isArray(value) && value.length > 0) {
                 extractArraySubFields(key, value, fieldMap);
             }
         }
     }
 
-    // Truncate long sample values for prompt efficiency
+
     const fields = Array.from(fieldMap.values()).map((field) => ({
         ...field,
         sample: typeof field.sample === 'string' && field.sample.length > 60
@@ -269,18 +269,18 @@ function inferRelationships(collections) {
     }
 
     const hints = [];
-    // Map collection base names (e.g. "customers" -> "customer", "products" -> "product")
+
     const colMap = new Map();
     for (const col of collections) {
         if (!col || !col.name) continue;
         const nameLower = col.name.toLowerCase();
-        // exact name
+
         colMap.set(nameLower, col.name);
-        // singular without trailing 's'
+
         if (nameLower.endsWith('s')) {
             colMap.set(nameLower.slice(0, -1), col.name);
         }
-        // singular without trailing 'es' (e.g. boxes -> box)
+
         if (nameLower.endsWith('es')) {
             colMap.set(nameLower.slice(0, -2), col.name);
         }
@@ -292,7 +292,7 @@ function inferRelationships(collections) {
             const fieldName = field.name;
             const fieldLower = fieldName.toLowerCase();
 
-            // Match patterns like customerId, customer_id, product_id, productId
+
             let stem = null;
             if (fieldLower.endsWith('_id') && fieldLower.length > 3) {
                 stem = fieldLower.slice(0, -3);

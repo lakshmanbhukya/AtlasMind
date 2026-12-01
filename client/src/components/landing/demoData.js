@@ -18,7 +18,7 @@ export const NAV_SECTIONS = [
   { id: 'source', label: 'Open source' },
 ];
 
-/* ── Hero answer card ───────────────────────────────────────────── */
+
 
 export const HERO_QUESTIONS = {
   answer: 'Show October 2026 sales by region using order date.',
@@ -79,7 +79,7 @@ export const SAVED_RESULTS = [
   { title: 'Orders by status, last 30 days', rows: 5, pinned: 'Pinned Oct 22', icon: 'pie' },
 ];
 
-/* ── Clarification section ──────────────────────────────────────── */
+
 
 export const CLARIFY_FIELDS = [
   { id: 'ordered_at', recommended: true },
@@ -119,7 +119,7 @@ export const CHOICE_TYPES = [
   { term: 'Other', desc: 'a field you type in' },
 ];
 
-/* ── Execution path ─────────────────────────────────────────────── */
+
 
 export const SCENARIOS = [
   { id: 'read', label: 'Read-only query' },
@@ -177,7 +177,7 @@ export const GENERATED_MQL = `[{ $match: { ordered_at: { $gte: …, $lt: … } }
  { $sort: { sales: -1 } },
  { $project: { _id: 0, region: "$_id", sales: 1 } }]`;
 
-/* ── Models & voice ─────────────────────────────────────────────── */
+
 
 export const VOICE_TRANSCRIPT = 'What were total refunds by product category last quarter?';
 
@@ -189,7 +189,7 @@ export const REFUNDS = [
 ];
 export const REFUND_SCALE = 60250;
 
-/* ── Open source ────────────────────────────────────────────────── */
+
 
 export const DOCS_LEFT = [
   { title: 'Architecture', path: 'docs/ARCHITECTURE.md' },

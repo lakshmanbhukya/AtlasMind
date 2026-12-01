@@ -1,7 +1,7 @@
 import { Leaf, ShieldCheck, TriangleAlert, Ban } from 'lucide-react';
 import { cn } from '../../../lib/utils';
 
-/* ── MQL token colouring ────────────────────────────────────────── */
+
 
 const TOKEN_RE = /(ISODate\("[^"]*"\))|("(?:[^"\\]|\\.)*")|(\$[A-Za-z_]+)|((?<![\w$.])-?\d+(?:\.\d+)?)|([{}[\]]+(?:\s+[{}[\]]+)*)/g;
 const TOKEN_CLASS = ['text-[var(--vg-tok-str)]', 'text-[var(--vg-tok-str)]', 'text-[var(--vg-tok-key)]', 'text-[var(--vg-tok-num)]', 'text-vg-text-3'];
@@ -61,7 +61,7 @@ export function PipelineCode({ code, lineNumbers = false, className, lineClassNa
   );
 }
 
-/* ── Controls ───────────────────────────────────────────────────── */
+
 
 export const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vg-accent focus-visible:ring-offset-2 focus-visible:ring-offset-vg-bg';

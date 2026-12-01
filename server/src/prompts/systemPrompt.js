@@ -36,7 +36,7 @@ The user asked to save the results into a collection. The save is staged for hum
  * @returns {string}
  */
 function buildSystemPrompt(schemaContext, fewShotExamples = [], options = {}) {
-    const currentDate = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+    const currentDate = new Date().toISOString().split('T')[0];
     const currentMonth = new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' });
 
     const allowWriteStage = options.allowWriteStage === true;
@@ -48,7 +48,7 @@ function buildSystemPrompt(schemaContext, fewShotExamples = [], options = {}) {
         ? `\n## FINAL QUERY MODE (REQUIRED)\nDO NOT return needsClarification:true. You MUST return a concrete aggregation pipeline.\n`
         : `\n### CLARIFICATION MODE\nIf the query is ambiguous, missing required metrics or parameters, you may return { "needsClarification": true, "questions": [...] }.\n`;
 
-    // Build few-shot examples section
+
     let examplesSection = '';
     if (fewShotExamples.length > 0) {
         const exampleStrings = fewShotExamples.map((ex, i) => {

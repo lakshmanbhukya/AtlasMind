@@ -12,7 +12,7 @@ const ACTION_LABELS = {
 /** Whole seconds until `at` (epoch ms), ticking down to 0. */
 function useSecondsUntil(at) {
   const left = () => (at ? Math.max(0, Math.ceil((at - Date.now()) / 1000)) : 0);
-  // A turn's retryAt never changes, so the initial value is current for its card.
+
   const [secs, setSecs] = useState(left);
   useEffect(() => {
     if (!at) return undefined;

@@ -5,8 +5,8 @@ const { forRequest } = require('../utils/logger');
 
 const router = express.Router();
 
-// Note: requireAuth middleware is applied at index.js level.
-// req.connectionId is guaranteed to be set here.
+
+
 
 /**
  * GET /api/schema

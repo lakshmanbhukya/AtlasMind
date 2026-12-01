@@ -20,7 +20,7 @@ export function useProviderSettings(connectionId) {
         queryKey: [PROVIDER_SETTINGS_KEY, connectionId],
         queryFn: getProviderSettings,
         enabled: Boolean(connectionId),
-        // The allowance moves with every question; useChat invalidates after each response.
+
         staleTime: 30_000,
     });
 

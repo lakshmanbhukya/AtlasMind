@@ -99,7 +99,7 @@ export default function AnswerTurn({ message, onPin }) {
   const hasResults = results.length > 0;
   const [view, setView] = useState(message.chartType === 'table' ? 'table' : 'chart');
   const [pipelineOpen, setPipelineOpen] = useState(true);
-  const [pinState, setPinState] = useState('idle'); // idle | saving | pinned | error
+  const [pinState, setPinState] = useState('idle');
 
   const isWrite = message.safetyStatus === 'write-executed';
   const question = message.naturalLanguage || message.content;

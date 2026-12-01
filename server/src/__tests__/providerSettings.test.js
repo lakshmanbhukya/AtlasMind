@@ -151,7 +151,7 @@ describe('PUT /api/provider-settings/key', () => {
     test('a logout tombstone beats a PUT that was still validating', async () => {
         let release;
         validate.mockImplementationOnce(() => new Promise((resolve) => { release = resolve; }));
-        // supertest sends on .then(); start the PUT, then wait until it is parked in validation.
+
         const pending = putKey(sessionA).then((r) => r);
         for (let i = 0; i < 400 && !release; i++) await new Promise((r) => setTimeout(r, 5));
         expect(release).toEqual(expect.any(Function));
@@ -226,7 +226,7 @@ describe('POST /api/auth/logout', () => {
 });
 
 describe('personal client cache', () => {
-    // Writes go through the service, not HTTP: the key route's rate limiter is shared across this file.
+
     const store = require('../stores/providerCredentialStore');
     const providerSettings = require('../services/providerSettings');
     const scopeA = { connectionId: 'conn-1', sessionId: 'sid-a' };

@@ -9,7 +9,7 @@ export default {
         code: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
-        /* Verdigris (landing page) — scoped to the vg-* namespace */
+
         vg: {
           bg: 'var(--vg-bg)',
           char: 'var(--vg-char)',

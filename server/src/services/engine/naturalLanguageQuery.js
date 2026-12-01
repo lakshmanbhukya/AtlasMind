@@ -502,7 +502,7 @@ async function runNaturalLanguageQuery(params) {
     ambiguityGate.recordGeneration(gate, gateContext);
 
     // 11. Save to query_history and few-shot examples
-    queryHistoryStore.record({
+    const historySave = queryHistoryStore.record({
         connectionId,
         naturalLanguage: query,
         clarifications: sanitizedClarifications || null,
@@ -531,6 +531,7 @@ async function runNaturalLanguageQuery(params) {
         });
     }
 
+    const historySaved = await historySave;
     const totalTimeMs = Date.now() - startTime;
 
     return {
@@ -548,6 +549,7 @@ async function runNaturalLanguageQuery(params) {
             chartType: llmResult.chartType,
             safetyStatus: 'read-only',
             safetyBlocked: false,
+            historySaved,
             results,
             result: results,
             executionTimeMs,

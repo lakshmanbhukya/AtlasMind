@@ -278,6 +278,7 @@ Returned when a query is unambiguous or has been successfully clarified:
   "confidenceScore": 92,
   "safetyStatus": "read-only",
   "safetyBlocked": false,
+  "historySaved": true,
   "meta": {
     "resultCount": 2,
     "executionTimeMs": 24,
@@ -315,6 +316,8 @@ data: {"status":200,"body":{"success":true,"aiMessage":"...","pipeline":[...]}}
 
 ---
 
+Completed text and voice queries, including streamed text queries, return `historySaved`. A value of `false` means AtlasMind could not confirm the history save within its storage budget. The result is still available in the response.
+
 ## 4. Cryptographic Write Approval API
 
 ### POST `/api/query/approve`
@@ -331,14 +334,18 @@ Safely executes an intercepted mutating query using the signed `approvalToken` i
 ```json
 {
   "success": true,
-  "naturalLanguage": "Delete inactive customers",
-  "action": "execute-approved-write",
-  "collection": "customers",
-  "acknowledged": true,
-  "deletedCount": 14,
-  "executionTimeMs": 18
+  "naturalLanguage": "Copy paid orders into orders_archive",
+  "collection": "orders",
+  "chartType": "table",
+  "results": [],
+  "safetyStatus": "write-executed",
+  "historySaved": true,
+  "executionTimeMs": 20,
+  "meta": { "resultCount": 0, "executionTimeMs": 20, "totalTimeMs": 60 }
 }
 ```
+
+For an approved write, `historySaved` reports the history save separately from query execution. A value of `false` can accompany a successfully executed write.
 
 Before executing, the server verifies the token signature and 10-minute expiry, checks that the token's `connectionId` matches the session, re-runs the safety guard with the token's scope (the pipeline must still be approvable; see E2), and only then records the token's `jti` so it can be used once.
 

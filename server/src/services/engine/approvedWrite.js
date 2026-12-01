@@ -137,7 +137,7 @@ async function runApprovedWrite(params) {
     }
 
     // Log transaction to central query history
-    queryHistoryStore.record({
+    const historySaved = await queryHistoryStore.record({
         connectionId,
         naturalLanguage: query,
         generatedPipeline: pipeline,
@@ -163,6 +163,7 @@ async function runApprovedWrite(params) {
             results,
             executionTimeMs,
             safetyStatus: 'write-executed',
+            historySaved,
             meta: {
                 resultCount: results.length,
                 executionTimeMs,

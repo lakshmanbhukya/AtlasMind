@@ -122,6 +122,7 @@ describe('QueryExecutionEngine Interface Tests', () => {
         });
 
         mockGetSimilarExamples.mockResolvedValue([]);
+        mockSaveQueryHistory.mockResolvedValue(true);
 
         mockGenerateMQL.mockResolvedValue({
             pipeline: [{ $match: { amount: { $gt: 100 } } }],
@@ -163,6 +164,30 @@ describe('QueryExecutionEngine Interface Tests', () => {
             expect(outcome.data.results).toEqual([{ _id: '1', amount: 150 }]);
             expect(mockExecutePipeline).toHaveBeenCalledTimes(1);
             expect(mockSaveQueryHistory).toHaveBeenCalledTimes(1);
+        });
+
+        test.each(['query', 'voice'])('waits for history before returning a %s answer', async (source) => {
+            const save = Promise.withResolvers();
+            const started = Promise.withResolvers();
+            mockSaveQueryHistory.mockImplementationOnce((entry) => {
+                started.resolve(entry);
+                return save.promise;
+            });
+            const completed = jest.fn();
+            const outcome = QueryExecutionEngine.executeNaturalLanguageQuery({
+                connectionId: testConnectionId,
+                text: 'show high value orders',
+                source,
+            }).then(completed);
+
+            expect(await started.promise).toMatchObject({ source });
+            await new Promise(setImmediate);
+            expect(completed).not.toHaveBeenCalled();
+            save.resolve(true);
+            await outcome;
+            expect(completed).toHaveBeenCalledWith(expect.objectContaining({
+                data: expect.objectContaining({ historySaved: true }),
+            }));
         });
 
         test('onProgress receives every stage in order', async () => {
@@ -703,14 +728,27 @@ describe('QueryExecutionEngine Interface Tests', () => {
         test('successfully executes approved write query', async () => {
             const token = createValidToken();
 
-            const outcome = await QueryExecutionEngine.executeApprovedWrite({
+            const save = Promise.withResolvers();
+            const started = Promise.withResolvers();
+            mockSaveQueryHistory.mockImplementationOnce(() => {
+                started.resolve();
+                return save.promise;
+            });
+            const completed = jest.fn((value) => value);
+            const pending = QueryExecutionEngine.executeApprovedWrite({
                 connectionId: testConnectionId,
                 approvalToken: token,
-            });
+            }).then(completed);
+            await started.promise;
+            await new Promise(setImmediate);
+            expect(completed).not.toHaveBeenCalled();
+            save.resolve(false);
+            const outcome = await pending;
 
             expect(outcome.type).toBe('success');
             expect(outcome.data.success).toBe(true);
             expect(outcome.data.safetyStatus).toBe('write-executed');
+            expect(outcome.data.historySaved).toBe(false);
             expect(outcome.data.aiMessage).toContain('"archived_orders"');
             expect(mockApprovalTokensCollection.insertOne).toHaveBeenCalledTimes(1);
             expect(mockExecutePipeline).toHaveBeenCalledWith(

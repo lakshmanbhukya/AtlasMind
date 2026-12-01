@@ -174,6 +174,12 @@ export default function AnswerTurn({ message, onPin }) {
         )
       )}
 
+      {message.historySaved === false && (
+        <p role="status" className="mt-3 text-[13px] text-vg-text-2">
+          AtlasMind couldn’t confirm the history save. This answer is still available in this chat.
+        </p>
+      )}
+
       {explanation && (
         <div className="mt-5">
           <p className="font-read text-[16px] leading-6 text-vg-text max-w-[760px]">

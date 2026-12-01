@@ -65,6 +65,26 @@ describe.each([undefined, null, ''])('connectionId = %p', (missing) => {
 });
 
 describe('queries are filtered by the caller', () => {
+    test('history saves use a storage deadline and report a failed insert', async () => {
+        const entry = { connectionId: 'tenant-a', naturalLanguage: 'q' };
+        coll.insertOne.mockRejectedValueOnce(new Error('timed out'));
+
+        await expect(queryHistoryStore.record(entry)).resolves.toBe(false);
+        expect(coll.insertOne).toHaveBeenCalledWith(expect.objectContaining(entry), { timeoutMS: 2000 });
+    });
+
+    test('a history edit can create an entry within the same tenant', async () => {
+        const entry = { connectionId: 'tenant-a', naturalLanguage: 'q', isEdit: true };
+        coll.findOneAndUpdate.mockResolvedValueOnce({ _id: new ObjectId() });
+
+        await expect(queryHistoryStore.record(entry)).resolves.toBe(true);
+        expect(coll.findOneAndUpdate).toHaveBeenCalledWith(
+            { connectionId: 'tenant-a', naturalLanguage: 'q' },
+            { $set: expect.objectContaining(entry), $setOnInsert: { timestamp: expect.any(Date) } },
+            expect.objectContaining({ upsert: true, timeoutMS: 2000 })
+        );
+    });
+
     test('history list, rename and remove filter on connectionId', async () => {
         const id = new ObjectId();
         await queryHistoryStore.listRecent('tenant-a');

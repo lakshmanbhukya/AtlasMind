@@ -14,6 +14,7 @@ const log = require('../utils/logger').logger.child({ module: 'queryHistoryStore
 
 const COLLECTION = 'query_history';
 const RESULT_SNAPSHOT_LIMIT = 100;
+const HISTORY_WRITE_TIMEOUT_MS = 2000;
 const DEFAULT_LIST_LIMIT = 20;
 const MAX_PINNED = 50;
 
@@ -41,11 +42,11 @@ function relativeTimeLabel(timestamp, now = Date.now()) {
  * connectionId are dropped rather than stored untenanted.
  *
  * With `isEdit: true` the most recent entry for the same question is updated
- * in place (a clarification edit), instead of adding a second row.
+ * in place if it exists.
  *
  * @param {{ connectionId: string, naturalLanguage: string, isEdit?: boolean, results?: unknown[], [field: string]: any }} entry
  *   must include connectionId and naturalLanguage
- * @returns {Promise<void>}
+ * @returns {Promise<boolean>} Whether the save was confirmed.
  */
 async function record(entry) {
     try {
@@ -57,16 +58,18 @@ async function record(entry) {
         }
 
         const coll = historyCollection();
+        const timestamp = new Date();
         if (entry.isEdit === true && entry.naturalLanguage) {
-            await coll.findOneAndUpdate(
+            const saved = await coll.findOneAndUpdate(
                 { connectionId: entry.connectionId, naturalLanguage: entry.naturalLanguage },
-                { $set: { ...doc, updatedAt: new Date() } },
-                { sort: { timestamp: -1 } }
+                { $set: { ...doc, updatedAt: timestamp }, $setOnInsert: { timestamp } },
+                { sort: { timestamp: -1 }, upsert: true, returnDocument: 'after', projection: { _id: 1 }, timeoutMS: HISTORY_WRITE_TIMEOUT_MS }
             );
-            return;
+            return Boolean(saved);
         }
 
-        await coll.insertOne({ ...doc, timestamp: new Date() });
+        const saved = await coll.insertOne({ ...doc, timestamp }, { timeoutMS: HISTORY_WRITE_TIMEOUT_MS });
+        return saved.acknowledged;
     } catch (error) {
         log.warn({ err: error }, 'Failed to save query history');
     }

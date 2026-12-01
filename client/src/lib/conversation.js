@@ -66,6 +66,7 @@ function turnFields(body) {
         collection: body.collection || '',
         chartType: body.chartType || 'table',
         results: body.results || body.result || [],
+        ...(body.historySaved === false ? { historySaved: false } : {}),
         safetyStatus: blocked ? 'blocked' : (body.safetyStatus || (scopeInsufficient ? 'scope-insufficient' : 'read-only')),
         safetyBlock: body.safetyBlock || null,
         errorCode: body.error?.code || null,

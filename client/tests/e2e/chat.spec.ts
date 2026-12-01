@@ -180,7 +180,7 @@ test.describe('Session recovery', () => {
 });
 
 test.describe('Chat thread', () => {
-  test('stream progress: the stage label shows, then the answer renders', async ({ page }) => {
+  test('draft, stream progress, and answer survive switching views', async ({ page }) => {
     await stubApi(page, []);
     // A routed body arrives all at once, so stream from a stubbed fetch that pauses after a
     // progress event until the test releases it (`window.releaseStream()`).
@@ -210,12 +210,67 @@ test.describe('Chat thread', () => {
     });
 
     await openApp(page);
+    const question = page.getByRole('textbox', { name: 'Question' });
+    const chat = page.getByRole('button', { name: 'Chat', exact: true });
+    const schema = page.getByRole('button', { name: 'Schema explorer' });
+    const dashboards = page.getByRole('button', { name: 'Dashboards', exact: true });
+    await question.fill('Unsent draft');
+    await schema.click();
+    await expect(question).toBeHidden();
+    await dashboards.click();
+    await chat.click();
+    await expect(question).toHaveValue('Unsent draft');
     await ask(page, 'Total revenue by region');
 
     await expect(page.getByRole('status').getByText('Running safety checks…')).toBeVisible();
+    await schema.click();
+    await chat.click();
+    await expect(page.getByRole('status').getByText('Running safety checks…')).toBeVisible();
+    await dashboards.click();
     await page.evaluate(() => (window as unknown as { releaseStream: () => void }).releaseStream());
+    await expect(page.getByText('Read-only verified')).toHaveCount(1);
+    await expect(page.getByText('Read-only verified')).toBeHidden();
+    await chat.click();
     await expect(conversation(page).getByText('Read-only verified')).toBeVisible();
     await expect(page.getByText('Running safety checks…')).toHaveCount(0);
+    await question.fill('A follow-up draft');
+    await page.getByRole('button', { name: 'New query' }).click();
+    await expect(question).toHaveValue('');
+    await expect(page.getByText('Read-only verified')).toHaveCount(0);
+  });
+
+  test('a dropped response after submission waits for an explicit retry', async ({ page }) => {
+    const { queryBodies } = await stubApi(page, []);
+    let providerAttempts = 0;
+    await page.route('**/api/query/stream', (route) => {
+      providerAttempts += 1;
+      if (providerAttempts === 1) return route.abort('connectionreset');
+      return route.fulfill({
+        contentType: 'text/event-stream',
+        body: sseStream({ status: 200, body: fixture('answer') }),
+      });
+    });
+    await openApp(page);
+    await ask(page, 'Total revenue by region');
+    await expect(conversation(page).getByText(/The query may have reached the server/)).toBeVisible();
+    expect(providerAttempts + queryBodies.length).toBe(1);
+    await conversation(page).getByRole('button', { name: 'Retry' }).click();
+    await expect(conversation(page).getByText('Read-only verified')).toBeVisible();
+    expect(providerAttempts).toBe(2);
+    expect(queryBodies).toHaveLength(0);
+  });
+
+  test('explicit pre-stream unsupported response falls back to JSON once', async ({ page }) => {
+    const { queryBodies } = await stubApi(page, [{ body: fixture('answer') }]);
+    await page.route('**/api/query/stream', (route) => route.fulfill({
+      status: 501,
+      json: { success: false, error: { code: 'streaming_unsupported' } },
+    }));
+    await openApp(page);
+    await ask(page, 'Total revenue by region');
+    await expect(conversation(page).getByText('Read-only verified')).toBeVisible();
+    expect(queryBodies).toHaveLength(1);
+    expect(queryBodies[0]).toMatchObject({ text: 'Total revenue by region' });
   });
 
   test('answer turn', async ({ page }) => {

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Plus, Search, LayoutDashboard, Database, Folder, ChevronDown, Settings, PanelLeft, X,
+  Plus, Search, MessageSquare, LayoutDashboard, Database, Folder, ChevronDown, Settings, PanelLeft, X,
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { focusRing, LogoMark } from '../ui/vg/primitives';
@@ -177,7 +177,7 @@ export default function Sidebar({
       </div>
 
       <div className="px-2 flex flex-col gap-0.5">
-        <NavItem icon={Plus} label="New query" active={activeView === 'chat' && !activeHistoryId} onClick={onNewQuery} />
+        <NavItem icon={Plus} label="New query" onClick={onNewQuery} />
         {searchOpen ? (
           <div className="h-10 px-3 rounded-lg bg-vg-surface flex items-center gap-3">
             <Search size={17} className="text-vg-text-3 shrink-0" aria-hidden="true" />
@@ -211,6 +211,7 @@ export default function Sidebar({
         ) : (
           <NavItem icon={Search} label="Search" onClick={() => setSearchOpen(true)} />
         )}
+        <NavItem icon={MessageSquare} label="Chat" active={activeView === 'chat'} onClick={() => onViewChange('chat')} />
         <NavItem icon={LayoutDashboard} label="Dashboards" active={activeView === 'dashboard'} onClick={() => onViewChange('dashboard')} />
         <NavItem icon={Database} label="Schema explorer" active={activeView === 'schema'} onClick={() => onViewChange('schema')} />
         <NavItem icon={Folder} label="Workspaces" onClick={onOpenWorkspaces} aria-haspopup="dialog" />

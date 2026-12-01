@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useChat } from '../../hooks/useChat';
 import { DEFAULT_MODEL_ID } from '../../lib/models';
 import { useVoice } from '../../hooks/useVoice';
@@ -48,6 +48,7 @@ export default function ChatThread(props) {
 }
 
 function Conversation({
+  active,
   draft,
   onDraftChange,
   chosenModel,
@@ -90,11 +91,11 @@ function Conversation({
   const lastId = lastMessage?.id;
   const lastIsAssistant = lastMessage?.role === 'assistant';
   useEffect(() => {
-    if (highlightedMessageId) return;
+    if (!active || highlightedMessageId) return;
     const answerEl = !busy && lastIsAssistant ? document.getElementById(`msg-${lastId}`) : null;
     if (answerEl) answerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     else endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
-  }, [lastId, lastIsAssistant, busy, highlightedMessageId]);
+  }, [active, lastId, lastIsAssistant, busy, highlightedMessageId]);
 
   // A history item was opened: briefly ring its answer.
   useEffect(() => {
@@ -123,6 +124,9 @@ function Conversation({
     [sendVoiceMessage, buildScopeOptions]
   );
   const { isRecording, startRecording, stopRecording, cancelRecording, error: voiceError } = useVoice({ onLimit: sendRecording });
+  useLayoutEffect(() => {
+    if (!active) cancelRecording();
+  }, [active, cancelRecording]);
 
   // Error turn actions for Groq provider failures; Retry (or Resend) re-asks afterwards.
   // A carried-out action hides that turn's actions; a cancelled key form leaves them.

@@ -70,6 +70,7 @@ export default function AppShell({
     ? schema.collections.length + (schema.unavailableCollections?.length || 0)
     : undefined;
   const scopeWithDialog = { ...scope, collections: schema?.collections || [], onManageWorkspaces: () => setWorkspacesOpen(true) };
+  const showChat = activeView === 'chat';
 
   return (
     <div className="vg-app flex h-[100dvh] w-full bg-vg-bg text-vg-text font-ui antialiased overflow-hidden">
@@ -130,10 +131,11 @@ export default function AppShell({
           <ErrorBoundary label="Schema explorer">
             <SchemaView schema={schema} isLoading={schemaLoading} isRefreshing={isRefreshing} error={schemaError} onRefresh={refreshSchema} dbName={connectionMeta?.dbName} />
           </ErrorBoundary>
-        ) : (
-          <ErrorBoundary label="Chat">
+        ) : null}
+        <div className={showChat ? 'flex flex-1 min-h-0 flex-col' : 'hidden'}>
+          <ErrorBoundary label="Chat" key={chatKey}>
             <ChatThread
-              key={chatKey}
+              active={showChat}
               connectionMeta={connectionMeta}
               schema={schema}
               selectedHistoryItem={selectedHistoryItem}
@@ -143,7 +145,7 @@ export default function AppShell({
               onRequestKeyEntry={requestKeyEntry}
             />
           </ErrorBoundary>
-        )}
+        </div>
       </main>
 
       {settingsDialog && (

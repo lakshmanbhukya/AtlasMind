@@ -451,10 +451,12 @@ If the transcribed speech is ambiguous, returns `{ success: true, needsClarifica
 ## 7. Schema Introspection API
 
 ### GET `/api/schema`
-Returns the cached minified schema profile for the current database connection.
+Returns `{ success: true, data: { database, collections, unavailableCollections, profiledAt } }` for the current connection. Each successful collection includes sampled fields and a document count. `unavailableCollections` names collections whose profiles could not be read. Successful collection profiles are cached for five minutes.
 
 ### GET `/api/schema/refresh`
-Invalidates the per-connection schema cache and executes a fresh sampling pass.
+Refreshes the collection catalog and resamples the schema. Concurrent requests for the same tenant share in-flight work and run at most eight collection probes in parallel per sampling configuration.
+
+Query profiling samples only the requested scope. If a collection in that scope is unavailable, the query returns `503 schema_unavailable` before query generation. If every explicitly selected collection is missing, the query returns `400 scope_empty`.
 
 ---
 
@@ -577,6 +579,8 @@ Common Error Codes:
 - `validation_error` (400): Invalid parameters, unknown collection, or prompt-injection attempt in clarifications.
 - `workspace_not_found` (400): `workspaceId` does not name a workspace of the current connection.
 - `workspace_empty` (400): None of the workspace's collections exist in the database any more.
+- `scope_empty` (400): Every explicitly selected collection is missing.
+- `schema_unavailable` (503): At least one collection in the query scope could not be profiled.
 - `connection_not_found` (404): The session's stored connection no longer exists.
 - `expired_token` (401), `forbidden` (403), `token_already_used` (409): Write approval failures (see section 4).
 - `safety_violation` (422): Unsafe stage or operator (`$function`, `$where`, system collection, restricted stage). On `POST /api/query` and `/api/voice` the body also carries `safetyBlock` (see section 3, E2). An approvable write (a single final `$out`/`$merge`) is not a 422 there: it returns the approval response (E).

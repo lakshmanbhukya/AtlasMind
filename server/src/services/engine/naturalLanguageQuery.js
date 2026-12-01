@@ -179,6 +179,13 @@ async function runNaturalLanguageQuery(params) {
         snapshot: evalOpts.schemaSnapshot,
     });
     schemaMs = toMs(tSchemaStart);
+    if (rawSchema.unavailableCollections?.length) {
+        throw new QueryEngineError(
+            'Some collections in this query’s scope could not be profiled. Refresh the schema and retry, or submit the question with available collections.',
+            'schema_unavailable',
+            503
+        );
+    }
 
     const tFewShotStart = hrNow();
     let fewShotExamples = [];

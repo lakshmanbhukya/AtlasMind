@@ -137,6 +137,16 @@ describe('QueryExecutionEngine Interface Tests', () => {
     });
 
     describe('executeNaturalLanguageQuery', () => {
+        test('a failed collection probe stops a scoped query before generation or execution', async () => {
+            mockProfileSchema.mockResolvedValueOnce({ collections: [], unavailableCollections: ['orders'] });
+            await expect(QueryExecutionEngine.executeNaturalLanguageQuery({
+                connectionId: testConnectionId, text: 'show orders', collections: ['orders'],
+            })).rejects.toMatchObject({ code: 'schema_unavailable', statusCode: 503 });
+            expect(mockProfileSchema).toHaveBeenCalledWith(mockUserDb, expect.objectContaining({ collections: ['orders'] }));
+            expect(mockGenerateMQL).not.toHaveBeenCalled();
+            expect(mockExecutePipeline).not.toHaveBeenCalled();
+        });
+
         test('returns { type: "success", data } for valid query', async () => {
             const outcome = await QueryExecutionEngine.executeNaturalLanguageQuery({
                 connectionId: testConnectionId,

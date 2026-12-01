@@ -64,7 +64,9 @@ export default function AppShell({
   };
 
   const { schema, isLoading: schemaLoading, isRefreshing, error: schemaError, refreshSchema } = schemaState;
-  const collectionCount = Array.isArray(schema?.collections) ? schema.collections.length : undefined;
+  const collectionCount = Array.isArray(schema?.collections)
+    ? schema.collections.length + (schema.unavailableCollections?.length || 0)
+    : undefined;
   const scopeWithDialog = { ...scope, collections: schema?.collections || [], onManageWorkspaces: () => setWorkspacesOpen(true) };
 
   return (

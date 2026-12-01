@@ -136,6 +136,7 @@ export default function Sidebar({
   const [query, setQuery] = useState('');
   const [pinnedOpen, setPinnedOpen] = useState(true);
   const [recentsOpen, setRecentsOpen] = useState(true);
+  const [avatarStatus, setAvatarStatus] = useState('loading');
   const searchRef = useRef(null);
 
   useEffect(() => {
@@ -253,8 +254,19 @@ export default function Sidebar({
       </div>
 
       <div className="relative h-16 shrink-0 px-3 border-t border-vg-line-soft flex items-center gap-3">
-        <span aria-hidden="true" className="w-8 h-8 shrink-0 rounded-full bg-[var(--vg-avatar)] flex items-center justify-center text-[12px] font-semibold">
-          {initials(label)}
+        <span aria-hidden="true" className="relative w-8 h-8 shrink-0 overflow-hidden rounded-full bg-[var(--vg-avatar)] flex items-center justify-center text-[12px] font-semibold">
+          {avatarStatus !== 'loaded' && initials(label)}
+          {avatarStatus !== 'failed' && (
+            <img
+              src="https://open-bot-avatars-api.vercel.app/api/avatar"
+              alt=""
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              className={cn('absolute inset-0 h-full w-full object-cover', avatarStatus !== 'loaded' && 'invisible')}
+              onLoad={() => setAvatarStatus('loaded')}
+              onError={() => setAvatarStatus('failed')}
+            />
+          )}
         </span>
         <span className="flex-1 min-w-0 text-[14px] text-vg-text truncate" title={label}>{label}</span>
         <button

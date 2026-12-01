@@ -433,7 +433,7 @@ Deletes a specific query history entry.
 Accepts `multipart/form-data` audio recordings and performs Whisper Large v3 Turbo transcription followed by the unified ambiguity and query pipeline. If the managed audio decoder is unavailable, the server returns 503 `audio_processing_unavailable`.
 
 **Form Fields**:
-- `audio`: Audio file blob (`audio/webm`, `audio/mp3`, `audio/wav`, `audio/m4a`).
+- `audio`: Audio file with its recorded MIME type and matching filename extension. Supported containers include WebM, MP4/M4A, Ogg, WAV, MP3, and FLAC.
 - `model` (optional): LLM model ID.
 - `bypassAmbiguity` (optional): `"true"` to bypass clarification.
 - `clarifications` (optional): JSON string of validated clarification answers.

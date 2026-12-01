@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { apiErrorMessage } from '../lib/apiError';
 import { readQueryStream } from '../lib/queryStream';
+import { recordingExtension } from '../lib/recordingFormat';
 
 export { apiErrorMessage };
 
@@ -115,8 +116,10 @@ export async function approveWriteQuery(approvalToken) {
  * @returns {Promise<object>}
  */
 export async function sendVoice(audioBlob, model, scopeOptions = {}) {
+    const extension = recordingExtension(audioBlob.type);
+    if (!extension) throw new Error('Unsupported recording format.');
     const formData = new FormData();
-    formData.append('audio', audioBlob, 'recording.webm');
+    formData.append('audio', audioBlob, `recording.${extension}`);
     if (model) {
         formData.append('model', model);
     }

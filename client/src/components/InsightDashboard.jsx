@@ -6,6 +6,7 @@ import {
 import { TrendingUp, Download, Share2, Link2Off, X } from 'lucide-react';
 import { downloadCsv } from '../lib/csv';
 import { shareDashboardPin, unshareDashboardPin } from '../services/api';
+import ResultTable from './ResultTable';
 
 // Verdigris: accent, clay, amber, text-2, accent-deep, red
 const COLORS = ['#4FC79B', '#C98F5C', '#D4A961', '#A9B5AC', '#2A8467', '#DF6A57'];
@@ -45,7 +46,7 @@ const InsightDashboard = ({ data, type = 'bar', title, pinId, shared = false, on
         return { nameKey, valueKey };
     };
 
-    const { nameKey, valueKey } = getChartKeys(data);
+    const { nameKey, valueKey } = type === 'table' ? {} : getChartKeys(data);
 
     const showToast = (msg) => {
         setToastMsg(msg);
@@ -236,13 +237,15 @@ const InsightDashboard = ({ data, type = 'bar', title, pinId, shared = false, on
             </div>
 
             <div className="flex-1 w-full min-h-0">
-                {hasData ? (
+                {hasData && type === 'table' && <ResultTable results={data} className="max-h-full" />}
+                {hasData && type !== 'table' && (
                     <ResponsiveContainer width="100%" height="100%">
                         {renderChart()}
                     </ResponsiveContainer>
-                ) : (
+                )}
+                {!hasData && (
                     <p className="h-full flex items-center justify-center text-[13px] text-vg-text-3">
-                        No results to chart
+                        No results
                     </p>
                 )}
             </div>

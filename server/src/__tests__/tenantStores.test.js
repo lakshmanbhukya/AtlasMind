@@ -42,6 +42,7 @@ beforeEach(() => {
 describe.each([undefined, null, ''])('connectionId = %p', (missing) => {
     test.each([
         ['history listRecent', () => queryHistoryStore.listRecent(missing)],
+        ['history getSnapshot', () => queryHistoryStore.getSnapshot(missing, new ObjectId().toString())],
         ['history rename', () => queryHistoryStore.rename(missing, new ObjectId().toString(), 'n')],
         ['history remove', () => queryHistoryStore.remove(missing, new ObjectId().toString())],
         ['dashboard list', () => dashboardStore.list(missing)],
@@ -53,13 +54,15 @@ describe.each([undefined, null, ''])('connectionId = %p', (missing) => {
     ])('%s throws TenantRequiredError and touches nothing', async (_label, call) => {
         await expect(call()).rejects.toBeInstanceOf(TenantRequiredError);
         expect(coll.find).not.toHaveBeenCalled();
+        expect(coll.findOne).not.toHaveBeenCalled();
+        expect(coll.findOneAndUpdate).not.toHaveBeenCalled();
         expect(coll.updateOne).not.toHaveBeenCalled();
         expect(coll.deleteOne).not.toHaveBeenCalled();
         expect(coll.insertOne).not.toHaveBeenCalled();
     });
 
     test('history record drops the entry instead of storing it untenanted', async () => {
-        await queryHistoryStore.record({ connectionId: missing, naturalLanguage: 'q' });
+        await expect(queryHistoryStore.record({ connectionId: missing, naturalLanguage: 'q' })).resolves.toBe(false);
         expect(coll.insertOne).not.toHaveBeenCalled();
     });
 });
@@ -112,6 +115,40 @@ describe('queries are filtered by the caller', () => {
             ['a', '5 min ago', true],
             ['b', 'Yesterday', false],
         ]);
+        expect(coll.cursor.project).toHaveBeenCalledWith({
+            _id: 1, naturalLanguage: 1, timestamp: 1, collection: 1, resultCount: 1, chartType: 1, pinned: 1,
+        });
+        expect(items[0]).not.toHaveProperty('pipeline');
+        expect(items[0]).not.toHaveProperty('results');
+    });
+
+    test('history snapshot is tenant-filtered and retains the original result count', async () => {
+        const id = new ObjectId();
+        coll.findOne.mockResolvedValueOnce({
+            _id: id, naturalLanguage: 'Renamed order report', pinned: true, resultCount: 345,
+            results: Array.from({ length: 100 }, (_, index) => ({ index })),
+            generatedPipeline: [{ $match: {} }],
+        });
+        const item = await queryHistoryStore.getSnapshot('tenant-a', id.toString());
+        expect(coll.findOne).toHaveBeenCalledWith({ _id: id, connectionId: 'tenant-a' }, {
+            projection: expect.objectContaining({ results: 1, generatedPipeline: 1 }),
+        });
+        expect(item).toMatchObject({
+            query: 'Renamed order report', pinned: true, resultCount: 345,
+            snapshotTruncated: true, pipeline: [{ $match: {} }],
+        });
+        expect(item.results).toHaveLength(100);
+        await expect(queryHistoryStore.getSnapshot('tenant-b', id.toString())).resolves.toBeNull();
+        await expect(queryHistoryStore.getSnapshot('tenant-a', 'bad-id')).resolves.toBeNull();
+        expect(coll.findOne).toHaveBeenCalledTimes(2);
+    });
+
+    test('older history with no count replays the saved rows', async () => {
+        const id = new ObjectId();
+        coll.findOne.mockResolvedValueOnce({ _id: id, results: [{ total: 1 }] });
+        await expect(queryHistoryStore.getSnapshot('tenant-a', id.toString())).resolves.toMatchObject({
+            resultCount: 1, snapshotTruncated: false, results: [{ total: 1 }],
+        });
     });
 
     test('dashboard refresh only loads a pin owned by the caller', async () => {
@@ -120,14 +157,17 @@ describe('queries are filtered by the caller', () => {
         expect(coll.findOne).toHaveBeenCalledWith({ _id: id, connectionId: 'tenant-a' });
     });
 
-    test('shared view looks up by share token and projects out connectionId', async () => {
+    test('shared view looks up by share token and projects only display fields', async () => {
         const token = 'a'.repeat(32);
         await dashboardStore.getShared(token);
         const [filter, options] = coll.findOne.mock.calls[0];
         expect(filter).toEqual({ shareToken: token });
-        expect(options.projection.connectionId).toBeUndefined();
-        expect(options.projection.shareToken).toBeUndefined();
-        expect(Object.values(options.projection).every((v) => v === 1)).toBe(true);
+        expect(options.projection).toEqual({
+            _id: 0,
+            name: { $ifNull: ['$name', '$query'] },
+            results: 1,
+            chartType: 1,
+        });
     });
 
     test.each([
@@ -144,27 +184,7 @@ describe('queries are filtered by the caller', () => {
     test("share is tenant-filtered and returns null for another tenant's pin", async () => {
         const id = new ObjectId();
         await expect(dashboardStore.share('tenant-a', id.toString())).resolves.toBeNull();
-        expect(coll.findOne.mock.calls[0][0]).toEqual({ _id: id, connectionId: 'tenant-a' });
-        expect(coll.updateOne).not.toHaveBeenCalled();
-    });
-
-    test('share creates a 32-char token with a tenant-filtered update', async () => {
-        const id = new ObjectId();
-        coll.findOne.mockResolvedValue({ _id: id });
-        const { shareToken } = await dashboardStore.share('tenant-a', id.toString());
-        expect(shareToken).toMatch(dashboardStore.SHARE_TOKEN_PATTERN);
-        expect(coll.updateOne).toHaveBeenCalledWith(
-            { _id: id, connectionId: 'tenant-a' },
-            { $set: { shareToken } }
-        );
-    });
-
-    test('share reuses an existing token', async () => {
-        const id = new ObjectId();
-        const existing = 'b'.repeat(32);
-        coll.findOne.mockResolvedValue({ _id: id, shareToken: existing });
-        await expect(dashboardStore.share('tenant-a', id.toString())).resolves.toEqual({ shareToken: existing });
-        expect(coll.updateOne).not.toHaveBeenCalled();
+        expect(coll.findOneAndUpdate.mock.calls[0][0]).toEqual({ _id: id, connectionId: 'tenant-a' });
     });
 
     test("unshare is tenant-filtered and returns false for another tenant's pin", async () => {
@@ -181,13 +201,20 @@ describe('queries are filtered by the caller', () => {
         expect(coll.updateOne).not.toHaveBeenCalled();
     });
 
-    test('after unshare, the old token no longer resolves', async () => {
+    test('concurrent shares reuse a token and revocation invalidates it', async () => {
         // Small stateful fake: one pin document, honouring the filters the store sends.
         const id = new ObjectId();
         const doc = { _id: id, connectionId: 'tenant-a', name: 'pin' };
         const matches = (filter) => Object.entries(filter).every(([k, v]) =>
             (v instanceof ObjectId ? v.equals(doc[k]) : doc[k] === v));
         coll.findOne.mockImplementation(async (filter) => (matches(filter) ? { ...doc } : null));
+        coll.findOneAndUpdate.mockImplementation(async (filter, update) => {
+            if (!matches(filter)) return null;
+            const [existing, candidate] = update[0].$set.shareToken.$ifNull;
+            expect(existing).toBe('$shareToken');
+            doc.shareToken ??= candidate;
+            return { shareToken: doc.shareToken };
+        });
         coll.updateOne.mockImplementation(async (filter, update) => {
             if (!matches(filter)) return { matchedCount: 0 };
             Object.assign(doc, update.$set || {});
@@ -195,7 +222,16 @@ describe('queries are filtered by the caller', () => {
             return { matchedCount: 1 };
         });
 
-        const { shareToken } = await dashboardStore.share('tenant-a', id.toString());
+        const [{ shareToken }, second] = await Promise.all([
+            dashboardStore.share('tenant-a', id.toString()),
+            dashboardStore.share('tenant-a', id.toString()),
+        ]);
+        expect(shareToken).toMatch(dashboardStore.SHARE_TOKEN_PATTERN);
+        expect(second).toEqual({ shareToken });
+        expect(coll.findOneAndUpdate.mock.calls[0][2]).toEqual({
+            projection: { shareToken: 1, _id: 0 },
+            returnDocument: 'after',
+        });
         await expect(dashboardStore.getShared(shareToken)).resolves.toMatchObject({ name: 'pin' });
 
         await expect(dashboardStore.unshare('tenant-b', id.toString())).resolves.toBe(false);
@@ -203,6 +239,8 @@ describe('queries are filtered by the caller', () => {
 
         await expect(dashboardStore.unshare('tenant-a', id.toString())).resolves.toBe(true);
         await expect(dashboardStore.getShared(shareToken)).resolves.toBeNull();
+        const reshared = await dashboardStore.share('tenant-a', id.toString());
+        expect(reshared.shareToken).not.toBe(shareToken);
     });
 
     test('list exposes a shared flag but never the share token', async () => {
@@ -217,6 +255,6 @@ describe('queries are filtered by the caller', () => {
 
     test('share with an invalid id is "not found" without a DB call', async () => {
         await expect(dashboardStore.share('tenant-a', 'not-an-id')).resolves.toBeNull();
-        expect(coll.findOne).not.toHaveBeenCalled();
+        expect(coll.findOneAndUpdate).not.toHaveBeenCalled();
     });
 });

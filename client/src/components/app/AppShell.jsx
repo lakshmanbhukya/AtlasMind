@@ -10,6 +10,7 @@ import ChatThread from './ChatThread';
 import SchemaView from './SchemaView';
 import SettingsDialog from './SettingsDialog';
 import WorkspacesDialog from './WorkspacesDialog';
+import LoadProblem from './LoadProblem';
 
 // Dashboards (and the Recharts code they share with chat answers) load on demand.
 const DashboardPage = lazyWithReload(() => import('../../pages/DashboardPage'));
@@ -30,6 +31,9 @@ export default function AppShell({
   onNewQuery,
   history,
   historyLoading,
+  historyError,
+  historyActionError,
+  historyOpen,
   selectedHistoryItem,
   onSelectHistory,
   onRenameHistory,
@@ -38,8 +42,12 @@ export default function AppShell({
   onQuerySuccess,
   pins,
   pinsLoading,
+  pinsError,
+  pinActionError,
+  onRefreshPins,
   onPinAdded,
   onRemovePin,
+  onShareChange,
   scope,
   workspaceActions,
 }) {
@@ -70,7 +78,7 @@ export default function AppShell({
     ? schema.collections.length + (schema.unavailableCollections?.length || 0)
     : undefined;
   const scopeWithDialog = { ...scope, collections: schema?.collections || [], onManageWorkspaces: () => setWorkspacesOpen(true) };
-  const showChat = activeView === 'chat';
+  const showChat = activeView === 'chat' && !historyOpen?.loading;
 
   return (
     <div className="vg-app flex h-[100dvh] w-full bg-vg-bg text-vg-text font-ui antialiased overflow-hidden">
@@ -95,7 +103,10 @@ export default function AppShell({
             onOpenWorkspaces={afterNav(() => setWorkspacesOpen(true))}
             history={history}
             historyLoading={historyLoading}
-            activeHistoryId={activeView === 'chat' ? selectedHistoryItem?.id : null}
+            historyError={historyError}
+            historyActionError={historyActionError}
+            onRefreshHistory={onQuerySuccess}
+            activeHistoryId={activeView === 'chat' ? historyOpen?.id ?? selectedHistoryItem?.id : null}
             onSelectHistory={afterNav(onSelectHistory)}
             onRenameHistory={onRenameHistory}
             onTogglePin={onTogglePin}
@@ -124,7 +135,15 @@ export default function AppShell({
         {activeView === 'dashboard' ? (
           <ErrorBoundary label="Dashboard">
             <Suspense fallback={<div className="flex-1" aria-busy="true" />}>
-              <DashboardPage pins={pins} onRemovePin={onRemovePin} isLoading={pinsLoading} />
+              <DashboardPage
+                pins={pins}
+                onRemovePin={onRemovePin}
+                onShareChange={onShareChange}
+                isLoading={pinsLoading}
+                error={pinsError}
+                actionError={pinActionError}
+                onRefresh={onRefreshPins}
+              />
             </Suspense>
           </ErrorBoundary>
         ) : activeView === 'schema' ? (
@@ -132,6 +151,19 @@ export default function AppShell({
             <SchemaView schema={schema} isLoading={schemaLoading} isRefreshing={isRefreshing} error={schemaError} onRefresh={refreshSchema} dbName={connectionMeta?.dbName} />
           </ErrorBoundary>
         ) : null}
+        {activeView === 'chat' && historyOpen && (
+          <div className="px-5">
+            {historyOpen.loading ? (
+              <p role="status" className="py-2 text-sm text-vg-text-2">Opening saved answer…</p>
+            ) : (
+              <LoadProblem
+                message={historyOpen.message}
+                onRetry={historyOpen.canRetry ? () => onSelectHistory(historyOpen.id) : undefined}
+                retryLabel="Retry saved answer"
+              />
+            )}
+          </div>
+        )}
         <div className={showChat ? 'flex flex-1 min-h-0 flex-col' : 'hidden'}>
           <ErrorBoundary label="Chat" key={chatKey}>
             <ChatThread

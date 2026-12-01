@@ -72,6 +72,7 @@ async function record(entry) {
         return saved.acknowledged;
     } catch (error) {
         log.warn({ err: error }, 'Failed to save query history');
+        return false;
     }
 }
 
@@ -81,16 +82,32 @@ const LIST_PROJECTION = {
     timestamp: 1,
     collection: 1,
     resultCount: 1,
-    schemaContext: 1,
-    generatedPipeline: 1,
     chartType: 1,
+    pinned: 1,
+};
+
+const SNAPSHOT_PROJECTION = {
+    ...LIST_PROJECTION,
+    generatedPipeline: 1,
     results: 1,
     explanation: 1,
     executionTimeMs: 1,
     confidenceScore: 1,
     scope: 1,
-    pinned: 1,
 };
+
+function historyMetadata(item, now) {
+    return {
+        id: item._id.toString(),
+        query: item.naturalLanguage,
+        time: item.timestamp ? relativeTimeLabel(item.timestamp, now) : '',
+        timestamp: item.timestamp ? new Date(item.timestamp).toISOString() : null,
+        collection: item.collection || '',
+        resultCount: item.resultCount || 0,
+        chartType: item.chartType || 'table',
+        pinned: item.pinned === true,
+    };
+}
 
 /**
  * Most recent history items for a tenant, shaped for the client sidebar.
@@ -116,23 +133,32 @@ async function listRecent(connectionId, { limit = DEFAULT_LIST_LIMIT, now = Date
     rows.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
 
     return rows.map((item, index) => ({
-        id: item._id.toString(),
-        query: item.naturalLanguage,
-        time: relativeTimeLabel(item.timestamp, now),
-        timestamp: item.timestamp ? new Date(item.timestamp).toISOString() : null,
-        collection: item.collection || '',
-        resultCount: item.resultCount || 0,
-        schemaContext: item.schemaContext || '',
+        ...historyMetadata(item, now),
+        active: index === 0,
+    }));
+}
+
+/** Load a saved result only for its owner. Older entries may lack a result count. */
+async function getSnapshot(connectionId, id) {
+    requireTenant(connectionId, 'reading a query history snapshot');
+    const _id = toObjectId(id);
+    if (!_id) return null;
+    const item = await historyCollection().findOne({ _id, connectionId }, { projection: SNAPSHOT_PROJECTION });
+    if (!item) return null;
+    const savedRows = Array.isArray(item.results) ? item.results : [];
+    const results = savedRows.slice(0, RESULT_SNAPSHOT_LIMIT);
+    const resultCount = Math.max(item.resultCount || 0, savedRows.length);
+    return {
+        ...historyMetadata(item, Date.now()),
+        resultCount,
+        snapshotTruncated: resultCount > results.length,
         pipeline: item.generatedPipeline || [],
-        chartType: item.chartType || 'table',
-        results: item.results || [],
+        results,
         explanation: item.explanation || '',
         executionTimeMs: typeof item.executionTimeMs === 'number' ? item.executionTimeMs : null,
         confidenceScore: typeof item.confidenceScore === 'number' ? item.confidenceScore : null,
         scope: Array.isArray(item.scope) ? item.scope : null,
-        pinned: item.pinned === true,
-        active: index === 0,
-    }));
+    };
 }
 
 /**
@@ -199,6 +225,7 @@ async function ensureIndexes() {
 module.exports = {
     record,
     listRecent,
+    getSnapshot,
     rename,
     update,
     remove,

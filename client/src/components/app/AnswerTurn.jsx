@@ -163,8 +163,12 @@ export default function AnswerTurn({ message, onPin }) {
           <SurfaceCard className="mt-3 px-4 py-3.5 flex items-start gap-3">
             <SearchX size={17} className="mt-0.5 shrink-0 text-vg-text-3" aria-hidden="true" />
             <div>
-              <p className="text-[14px] font-medium text-vg-text">{isWrite ? 'The write ran and returned no rows' : 'No matching documents'}</p>
-              {!isWrite && (
+              <p className="text-[14px] font-medium text-vg-text">
+                {message.originalResultCount !== undefined
+                  ? 'No saved result rows'
+                  : isWrite ? 'The write ran and returned no rows' : 'No matching documents'}
+              </p>
+              {!isWrite && message.originalResultCount === undefined && (
                 <p className="mt-1 text-[13.5px] leading-5 text-vg-text-2">
                   The pipeline ran without errors but matched 0 documents. Check the field names and filters in the pipeline below, or rephrase with exact field names.
                 </p>
@@ -172,6 +176,12 @@ export default function AnswerTurn({ message, onPin }) {
             </div>
           </SurfaceCard>
         )
+      )}
+
+      {message.originalResultCount !== undefined && (
+        <p className="mt-3 text-[13px] text-vg-text-2">
+          Saved snapshot shows {results.length.toLocaleString()} of {message.originalResultCount.toLocaleString()} original results.
+        </p>
       )}
 
       {message.historySaved === false && (

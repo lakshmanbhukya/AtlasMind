@@ -175,8 +175,7 @@ router.post('/export', async (req, res) => {
 /**
  * GET /api/query/history
  *
- * Recent query history for this connection, with pipelines and result
- * snapshots for client-side session replay.
+ * Recent and pinned query history metadata for this connection.
  */
 router.get('/history', async (req, res) => {
     try {
@@ -190,7 +189,28 @@ router.get('/history', async (req, res) => {
         forRequest(req).error({ err: error }, 'Chat history error');
         return res.status(500).json({
             success: false,
-            error: { code: 'history_error', message: error.message },
+            error: { code: 'history_error', message: 'Could not load query history' },
+        });
+    }
+});
+
+/** GET /api/query/history/:id — saved answer snapshot for the active connection. */
+router.get('/history/:id', async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    try {
+        const item = await queryHistoryStore.getSnapshot(req.connectionId, req.params.id);
+        if (!item) {
+            return res.status(404).json({
+                success: false,
+                error: { code: 'not_found', message: 'History item not found or unauthorized' },
+            });
+        }
+        return res.json({ success: true, data: item });
+    } catch (error) {
+        forRequest(req).error({ err: error }, 'Query history snapshot error');
+        return res.status(500).json({
+            success: false,
+            error: { code: 'history_error', message: 'Could not load saved answer' },
         });
     }
 });

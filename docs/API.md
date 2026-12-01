@@ -373,7 +373,7 @@ Before executing, the server verifies the token signature and 10-minute expiry, 
 ## 5. Query History Management
 
 ### GET `/api/query/history`
-Returns the 20 most recent history items for the active connection, plus every pinned item (up to 50) even when it is older. Items are sorted newest first, and the newest is marked `active`.
+Returns sidebar metadata for the 20 most recent history items for the active connection, plus every pinned item (up to 50) even when it is older. Items are sorted newest first, and the newest is marked `active`. Load a saved answer from the detail endpoint when opening an entry.
 
 **Success Response (HTTP 200)**:
 ```json
@@ -388,13 +388,6 @@ Returns the 20 most recent history items for the active connection, plus every p
       "collection": "orders",
       "resultCount": 10,
       "chartType": "bar",
-      "pipeline": [{ "$group": { "_id": "$customerId", "total_sales": { "$sum": "$sales_amount" } } }],
-      "results": [{ "_id": "CUST-104", "total_sales": 84200 }],
-      "schemaContext": "orders: _id, customerId, sales_amount, …",
-      "explanation": "Aggregates orders grouped by customer…",
-      "executionTimeMs": 24,
-      "confidenceScore": 92,
-      "scope": ["orders"],
       "pinned": false,
       "active": true
     }
@@ -403,7 +396,9 @@ Returns the 20 most recent history items for the active connection, plus every p
 }
 ```
 
-`explanation`, `executionTimeMs`, `confidenceScore` and `scope` are `""`/`null` for items recorded before they were stored.
+### GET `/api/query/history/:id`
+
+Returns `{ success: true, data: snapshot }` for a saved answer owned by the active connection. The snapshot includes the entry's metadata, pipeline, up to 100 saved result rows, explanation, execution time, confidence score, and scope. It retains `resultCount` from the original query and sets `snapshotTruncated` when fewer rows were saved. For older entries without a count, the endpoint uses the number of saved rows. Fields unavailable on older entries use empty values. Missing, invalid, and cross-connection IDs return `404 not_found`.
 
 ### PATCH `/api/query/history/:id`
 Renames and/or pins a saved query history item. Send at least one field.
@@ -552,7 +547,7 @@ Revokes a pin's public link without deleting the pin. The old token stops resolv
 ```
 
 ### GET `/api/dashboard/shared/:token` *(Public Endpoint - No Auth Required)*
-Fetches a read-only, sanitized dashboard widget for public sharing, by its share token. Only pins explicitly shared via `POST /api/dashboard/:id/share` are reachable; a pin's ObjectId does not work here. Excludes internal credentials, connection URIs and the share token. A malformed or unknown token returns **404**.
+Fetches the widget name, chart type, and result rows. Anyone with a valid share token can view these fields. A malformed, unknown, or revoked token returns **404**. Responses use `Cache-Control: no-store` so a revoked link is checked on subsequent visits.
 
 **Success Response (HTTP 200)**:
 ```json
@@ -560,13 +555,11 @@ Fetches a read-only, sanitized dashboard widget for public sharing, by its share
   "success": true,
   "data": {
     "name": "Top Customers by Revenue",
-    "query": "Top 5 customers by revenue",
     "chartType": "bar",
     "results": [
       { "_id": "C1", "rev": 84200 },
       { "_id": "C2", "rev": 71500 }
-    ],
-    "lastRefreshedAt": "2026-10-07T14:30:00.000Z"
+    ]
   }
 }
 ```

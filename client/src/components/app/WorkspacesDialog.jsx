@@ -3,6 +3,7 @@ import { X, Plus, Folder, Pencil, Trash2, Search, Check, LoaderCircle, ArrowLeft
 import { cn, workspaceId } from '../../lib/utils';
 import { focusRing } from '../ui/vg/primitives';
 import { TurnButton } from './turnParts';
+import LoadProblem from './LoadProblem';
 
 /**
  * Manage saved workspaces (named collection scopes): list, create, edit, delete.
@@ -12,6 +13,9 @@ export default function WorkspacesDialog({
   open,
   onClose,
   workspaces = [],
+  workspacesLoading,
+  workspacesError,
+  onRefreshWorkspaces,
   collections = [],
   activeWorkspaceId,
   onSelectWorkspace,
@@ -73,19 +77,23 @@ export default function WorkspacesDialog({
       }
       setEditing(null);
     } catch (err) {
-      setError(err.response?.data?.error?.message || err.message || 'Could not save the workspace.');
+      setError(err.response?.data?.error?.message || 'Couldn’t save the workspace. Try saving it again.');
     } finally {
       setSaving(false);
     }
   };
 
   const remove = async (ws) => {
+    setSaving(true);
+    setError(null);
     try {
       await onDeleteWorkspace(workspaceId(ws));
       if (workspaceId(ws) === activeWorkspaceId) onSelectWorkspace(null, []);
       setConfirmDelete(null);
     } catch (err) {
-      setError(err.response?.data?.error?.message || err.message || 'Could not delete the workspace.');
+      setError(err.response?.data?.error?.message || 'Couldn’t delete the workspace. Try deleting it again.');
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -125,7 +133,15 @@ export default function WorkspacesDialog({
             <p className="px-2 pb-3 text-[13.5px] text-vg-text-2">
               A workspace limits questions to a fixed set of collections.
             </p>
-            {workspaces.length === 0 && (
+            {workspacesError && (
+              <div className="px-2">
+                <LoadProblem message="Couldn’t load workspaces." onRetry={onRefreshWorkspaces} retryLabel="Retry workspaces" busy={workspacesLoading} />
+              </div>
+            )}
+            {workspacesLoading && workspaces.length === 0 && (
+              <p role="status" className="px-2 py-6 text-center text-[13.5px] text-vg-text-3">Loading workspaces…</p>
+            )}
+            {!workspacesLoading && !workspacesError && workspaces.length === 0 && (
               <p className="px-2 py-6 text-center text-[13.5px] text-vg-text-3">No workspaces yet.</p>
             )}
             <ul className="flex flex-col gap-0.5">
@@ -141,7 +157,7 @@ export default function WorkspacesDialog({
                   </div>
                   {confirmDelete === workspaceId(w) ? (
                     <span className="flex items-center gap-1">
-                      <button type="button" onClick={() => remove(w)} className={cn('h-8 px-2.5 rounded-md text-[13px] text-vg-red hover:bg-vg-red-wash', focusRing)}>Delete</button>
+                      <button type="button" disabled={saving} onClick={() => remove(w)} className={cn('h-8 px-2.5 rounded-md text-[13px] text-vg-red hover:bg-vg-red-wash disabled:opacity-50', focusRing)}>Delete</button>
                       <button type="button" onClick={() => setConfirmDelete(null)} className={cn('h-8 px-2.5 rounded-md text-[13px] text-vg-text-2 hover:bg-vg-surface-2', focusRing)}>Keep</button>
                     </span>
                   ) : (
@@ -158,11 +174,12 @@ export default function WorkspacesDialog({
               ))}
             </ul>
             {error && <p role="alert" className="px-2 pt-2 text-[13px] text-vg-red">{error}</p>}
-            <div className="px-2 pt-3">
+            <div className="flex flex-wrap gap-2 px-2 pt-3">
               <TurnButton variant="outline" onClick={() => startEdit(null)}>
                 <Plus size={15} className="text-vg-text-2" aria-hidden="true" />
                 New workspace
               </TurnButton>
+              <TurnButton onClick={onRefreshWorkspaces} disabled={workspacesLoading}>Refresh workspaces</TurnButton>
             </div>
           </div>
         ) : (

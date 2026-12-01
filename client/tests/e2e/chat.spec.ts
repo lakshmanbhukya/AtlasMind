@@ -180,6 +180,82 @@ test.describe('Session recovery', () => {
 });
 
 test.describe('Chat thread', () => {
+  test('a sparse table pin can be shared after clipboard denial and revoked', async ({ page, browser }) => {
+    const token = 't'.repeat(32);
+    const results = [{ region: 'North' }, { region: 'South', status: 'Ready' }];
+    const answer = { ...fixture('answer'), chartType: 'table', results, historySaved: false };
+    let pin: Record<string, unknown> | undefined;
+    let shared = false;
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        value: { writeText: async () => { throw new DOMException('Denied', 'NotAllowedError'); } },
+      });
+    });
+    await stubApi(page, [{ body: answer }]);
+    await page.route('**/api/dashboard/pin', (route) => {
+      pin = { ...route.request().postDataJSON(), _id: 'table-pin' };
+      return route.fulfill({ status: 201, json: { success: true, data: pin } });
+    });
+    await page.route('**/api/dashboard', (route) =>
+      route.fulfill({ json: { success: true, data: pin ? [{ ...pin, shared }] : [] } })
+    );
+    await page.route('**/api/dashboard/table-pin/share', (route) => {
+      shared = route.request().method() === 'POST';
+      return route.fulfill({ json: { success: true, ...(shared ? { data: { shareToken: token } } : {}) } });
+    });
+
+    await openApp(page);
+    await ask(page, 'Show status by region');
+    await expect(page.getByRole('columnheader', { name: 'status' })).toBeVisible();
+    await expect(page.getByText('AtlasMind couldn’t confirm the history save.', { exact: false })).toBeVisible();
+    await page.getByRole('button', { name: 'Pin to dashboard' }).click();
+    await expect(page.getByRole('button', { name: 'Pinned', exact: true })).toBeVisible();
+    expect(pin?.chartType).toBe('table');
+
+    await page.reload();
+    await page.getByRole('button', { name: 'Dashboards', exact: true }).click();
+    await expect(page.getByRole('cell', { name: 'Ready' })).toBeVisible();
+    await page.getByRole('button', { name: 'Share as public link' }).click();
+    await expect(page.getByRole('alert')).toContainText('Couldn’t copy the link automatically');
+    await expect(page.getByText('Anyone with the link can view this widget.')).toBeVisible();
+    const link = page.getByRole('textbox', { name: 'Public link' });
+    await expect(link).toHaveValue(new URL(`/shared/${token}`, page.url()).href);
+    const url = await link.inputValue();
+
+    const guest = await browser.newPage();
+    try {
+      let publicFailure = true;
+      const authRequests: string[] = [];
+      guest.on('request', (request) => {
+        if (request.url().includes('/api/auth/')) authRequests.push(request.url());
+      });
+      await guest.route(`**/api/dashboard/shared/${token}`, (route) => {
+        if (!shared) return route.fulfill({ status: 404, json: { success: false } });
+        if (publicFailure) return route.fulfill({ status: 503, json: { success: false } });
+        return route.fulfill({ json: { success: true, data: { name: 'Status by region', chartType: 'table', results } } });
+      });
+      await guest.goto(url);
+      await expect(guest.getByRole('heading', { name: 'Couldn’t load shared dashboard' })).toBeVisible();
+      publicFailure = false;
+      await guest.getByRole('button', { name: 'Retry' }).click();
+      await expect(guest.getByRole('columnheader', { name: 'status' })).toBeVisible();
+      await expect(guest.getByRole('cell', { name: 'Ready' })).toBeVisible();
+      expect(await guest.context().cookies()).toEqual([]);
+      expect(authRequests).toEqual([]);
+
+      await page.getByRole('button', { name: 'Chat', exact: true }).click();
+      await page.getByRole('button', { name: 'Dashboards', exact: true }).click();
+      await page.getByRole('button', { name: 'Stop sharing' }).click();
+      await expect(page.getByText('Public link revoked')).toBeVisible();
+      await expect(page.getByText('Private widget')).toBeVisible();
+      await expect(link).toHaveCount(0);
+      await guest.reload();
+      await expect(guest.getByRole('heading', { name: 'Dashboard link unavailable' })).toBeVisible();
+    } finally {
+      await guest.close();
+    }
+  });
+
   test('draft, stream progress, and answer survive switching views', async ({ page }) => {
     await stubApi(page, []);
     // A routed body arrives all at once, so stream from a stubbed fetch that pauses after a
@@ -415,24 +491,45 @@ test.describe('Chat thread', () => {
     await expect(page.getByRole('textbox', { name: 'Rename query' })).toBeFocused();
   });
 
-  test('history selection replays locally and a sidebar refresh preserves follow-ups', async ({ page }) => {
+  test('history loads saved answers on demand and preserves follow-ups during sidebar refresh', async ({ page }) => {
     await stubApi(page, [{ body: fixture('answer') }]);
     const first = fixture('history').data[0];
-    const second = { ...first, id: 'second', query: 'Second saved question' };
+    const second = { ...first, id: 'second', query: 'Renamed saved question', pinned: true };
+    const stored = fixture('history-snapshot').data;
+    const opened: string[] = [];
+    let deleted = false;
+    let detailFailed = false;
     let reads = 0;
     await page.route('**/api/query/history', (route) => {
       reads++;
-      return route.fulfill({ json: { data: [first, second] } });
+      return route.fulfill({ json: { data: deleted ? [first] : [first, second] } });
     });
-    await page.route('**/api/query/history/second', (route) => route.fulfill({ json: { success: true } }));
+    await page.route('**/api/query/history/*', (route) => {
+      const id = new URL(route.request().url()).pathname.split('/').at(-1);
+      if (route.request().method() === 'DELETE') {
+        deleted = true;
+        return route.fulfill({ json: { success: true } });
+      }
+      const item = id === first.id ? first : second;
+      opened.push(item.id);
+      if (item === second && !detailFailed) {
+        detailFailed = true;
+        return route.fulfill({ status: 503, json: { success: false } });
+      }
+      return route.fulfill({ json: { success: true, data: { ...stored, ...item } } });
+    });
     await openApp(page);
     const row = (name: string) => page.getByRole('button', { name, exact: true });
     await expect(row(first.query)).toBeVisible();
+    expect(opened).toHaveLength(0);
     const initialReads = reads;
     const composer = page.getByRole('textbox', { name: 'Question' });
     await row(first.query).click();
     await composer.fill('Draft for the first question');
     await row(second.query).click();
+    await expect(page.getByRole('alert')).toContainText('Couldn’t open the saved answer');
+    await expect(composer).toHaveValue('Draft for the first question');
+    await page.getByRole('button', { name: 'Retry saved answer' }).click();
     await expect(composer).toHaveValue('');
     await composer.fill('Follow up');
     await row(first.query).click();
@@ -442,6 +539,8 @@ test.describe('Chat thread', () => {
     const answer = page.locator('#msg-assistant-second');
     await expect(answer).toHaveClass(/ring-2/);
     await expect(answer.getByText('Read-only verified')).toBeVisible();
+    await expect(answer.getByText('Saved snapshot shows 2 of 250 original results.')).toBeVisible();
+    expect(opened).toEqual([first.id, second.id, second.id, first.id, second.id]);
     expect(reads).toBe(initialReads);
 
     await composer.press('Enter');
@@ -451,6 +550,7 @@ test.describe('Chat thread', () => {
     await row('New query').click();
     await expect(answer).toHaveCount(0);
     await row(second.query).click();
+    await expect(answer).toBeVisible();
     await row('Options for ' + second.query).click();
     await page.getByRole('menuitem', { name: 'Delete' }).click();
     await expect(answer).toHaveCount(0);
@@ -479,6 +579,140 @@ test.describe('Chat thread', () => {
     await expect(page.getByRole('cell', { name: 'new_field' })).toBeVisible();
     await expect(page.getByRole('alert')).toHaveCount(0);
     expect(attempts).toBe(2);
+  });
+
+  test('schema explorer displays available fields and identifies unavailable collections', async ({ page }) => {
+    await stubApi(page, []);
+    const schema = fixture('schema');
+    await page.route('**/api/schema', (route) => route.fulfill({
+      json: { ...schema, data: { ...schema.data, unavailableCollections: ['invoices'] } },
+    }));
+    await page.route('**/api/schema/refresh', (route) => route.fulfill({ json: schema }));
+    await openApp(page);
+    await page.getByRole('button', { name: 'Schema explorer' }).click();
+    await expect(page.getByRole('status')).toContainText('Couldn’t read fields for invoices');
+    await page.getByRole('button', { name: /sample_sales/ }).click();
+    await expect(page.getByRole('cell', { name: 'region' })).toBeVisible();
+    await page.getByRole('button', { name: 'Refresh schema' }).click();
+    await expect(page.getByText(/Couldn’t read fields for/)).toHaveCount(0);
+  });
+});
+
+test.describe('List recovery', () => {
+  const failure = { status: 503, json: { success: false } };
+
+  test('history distinguishes an empty list and retains rows on refresh and action failures', async ({ page }) => {
+    await stubApi(page, []);
+    const items = fixture('history').data;
+    const entry = items[0];
+    let next = 'failure';
+    await page.route('**/api/query/history', (route) =>
+      route.fulfill(next === 'failure' ? failure : { json: { success: true, data: next === 'empty' ? [] : items } })
+    );
+    await page.route(`**/api/query/history/${entry.id}`, (route) => route.fulfill(failure));
+
+    await openApp(page);
+    const empty = page.getByText('Questions you ask appear here.');
+    const refresh = page.getByRole('button', { name: 'Refresh history' });
+    const retry = page.getByRole('button', { name: 'Retry history' });
+    await expect(retry).toBeVisible();
+    await expect(empty).toHaveCount(0);
+    next = 'empty';
+    await retry.click();
+    await expect(empty).toBeVisible();
+    next = 'loaded';
+    await refresh.click();
+    const row = page.getByRole('button', { name: entry.query, exact: true });
+    await expect(row).toBeVisible();
+    next = 'failure';
+    await refresh.click();
+    await expect(retry).toBeVisible();
+    await expect(row).toBeVisible();
+
+    const options = page.getByRole('button', { name: `Options for ${entry.query}` });
+    await row.hover();
+    await options.click();
+    await page.getByRole('menuitem', { name: 'Rename' }).click();
+    const rename = page.getByRole('textbox', { name: 'Rename query' });
+    await rename.fill('Renamed report');
+    await rename.press('Enter');
+    await expect(page.getByText(/Couldn’t rename the saved query/)).toBeVisible();
+    await row.hover();
+    await options.click();
+    await page.getByRole('menuitem', { name: 'Delete' }).click();
+    await expect(page.getByText(/Couldn’t delete the saved query/)).toBeVisible();
+    await expect(row).toBeVisible();
+  });
+
+  test('dashboards keep pins visible after failed refresh and removal', async ({ page }) => {
+    await stubApi(page, []);
+    const pin = { _id: 'pin', query: 'Regional dashboard', chartType: 'table', results: [{ region: 'North' }] };
+    let next = 'failure';
+    await page.route('**/api/dashboard', (route) =>
+      route.fulfill(next === 'failure' ? failure : { json: { success: true, data: next === 'empty' ? [] : [pin] } })
+    );
+    await page.route('**/api/dashboard/pin', (route) => route.fulfill(failure));
+    await openApp(page);
+    await page.getByRole('button', { name: 'Dashboards', exact: true }).click();
+    const empty = page.getByText('No pinned charts');
+    const refresh = page.getByRole('button', { name: 'Refresh dashboards' });
+    const retry = page.getByRole('button', { name: 'Retry dashboards' });
+    await expect(retry).toBeVisible();
+    await expect(empty).toHaveCount(0);
+    next = 'empty';
+    await retry.click();
+    await expect(empty).toBeVisible();
+    next = 'loaded';
+    await refresh.click();
+    const card = page.getByRole('heading', { name: pin.query });
+    await expect(card).toBeVisible();
+    next = 'failure';
+    await refresh.click();
+    await expect(retry).toBeVisible();
+    await expect(card).toBeVisible();
+    await page.getByRole('button', { name: `Remove ${pin.query} from dashboards` }).click();
+    await expect(page.getByText(/Couldn’t remove the dashboard pin/)).toBeVisible();
+    await expect(card).toBeVisible();
+  });
+
+  test('workspaces surface list and delete failures while keeping saved workspaces visible', async ({ page }) => {
+    await stubApi(page, []);
+    const workspace = { id: 'sales', name: 'Sales', collections: ['sample_sales'] };
+    let next = 'failure';
+    let allowDelete = false;
+    await page.route('**/api/workspaces', (route) =>
+      route.fulfill(next === 'failure' ? failure : { json: { success: true, data: next === 'empty' ? [] : [workspace] } })
+    );
+    await page.route('**/api/workspaces/sales', (route) =>
+      route.fulfill(allowDelete ? { json: { success: true } } : failure)
+    );
+    await openApp(page);
+    await page.getByRole('button', { name: 'Workspaces', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: 'Workspaces' });
+    const empty = dialog.getByText('No workspaces yet.');
+    const refresh = dialog.getByRole('button', { name: 'Refresh workspaces' });
+    const retry = dialog.getByRole('button', { name: 'Retry workspaces' });
+    await expect(retry).toBeVisible();
+    await expect(empty).toHaveCount(0);
+    next = 'empty';
+    await retry.click();
+    await expect(empty).toBeVisible();
+    next = 'loaded';
+    await refresh.click();
+    const row = dialog.getByText('Sales', { exact: true });
+    await expect(row).toBeVisible();
+    next = 'failure';
+    await refresh.click();
+    await expect(retry).toBeVisible();
+    await expect(row).toBeVisible();
+    await dialog.getByRole('button', { name: 'Delete Sales' }).click();
+    await dialog.getByRole('button', { name: 'Delete', exact: true }).click();
+    await expect(dialog.getByText(/Couldn’t delete the workspace/)).toBeVisible();
+    await expect(row).toBeVisible();
+    allowDelete = true;
+    await dialog.getByRole('button', { name: 'Delete', exact: true }).click();
+    await expect(row).toHaveCount(0);
+    await expect(retry).toBeVisible();
   });
 });
 

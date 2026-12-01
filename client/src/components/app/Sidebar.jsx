@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Plus, Search, MessageSquare, LayoutDashboard, Database, Folder, ChevronDown, Settings, PanelLeft, X,
+  Plus, Search, MessageSquare, LayoutDashboard, Database, Folder, ChevronDown, Settings, PanelLeft, X, RefreshCw,
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { focusRing, LogoMark } from '../ui/vg/primitives';
 import { initials } from '../../lib/turnFormat';
 import ChartTypeIcon from './ChartTypeIcon';
 import RowMenu from './RowMenu';
+import LoadProblem from './LoadProblem';
 
 function NavItem({ icon: Icon, label, active, onClick, ...props }) {
   return (
@@ -91,7 +92,7 @@ function HistoryRow({ item, active, onSelect, onRename, onTogglePin, onDelete })
     >
       <button
         type="button"
-        onClick={() => onSelect(item)}
+        onClick={() => onSelect(item.id)}
         aria-current={active ? 'true' : undefined}
         title={item.query}
         className={cn('h-full flex-1 min-w-0 pl-3 pr-9 rounded-lg text-left truncate', focusRing)}
@@ -124,6 +125,9 @@ export default function Sidebar({
   onOpenWorkspaces,
   history = [],
   historyLoading,
+  historyError,
+  historyActionError,
+  onRefreshHistory,
   activeHistoryId,
   onSelectHistory,
   onRenameHistory,
@@ -218,6 +222,23 @@ export default function Sidebar({
       </div>
 
       <div className="flex-1 min-h-0 overflow-y-auto pb-3">
+        <div className="mt-4 flex items-center justify-between px-3">
+          <span className="text-[12.5px] font-medium text-vg-text-2">Query history</span>
+          <button
+            type="button"
+            aria-label="Refresh history"
+            title="Refresh history"
+            onClick={onRefreshHistory}
+            disabled={historyLoading}
+            className={cn('rounded-md p-1.5 text-vg-text-3 hover:text-vg-text disabled:opacity-50', focusRing)}
+          >
+            <RefreshCw size={14} className={historyLoading ? 'animate-spin' : undefined} aria-hidden="true" />
+          </button>
+        </div>
+        <div className="px-3">
+          {historyError && <LoadProblem message={historyError} onRetry={onRefreshHistory} retryLabel="Retry history" busy={historyLoading} />}
+          {historyActionError && <LoadProblem message={historyActionError} />}
+        </div>
         {pinned.length > 0 && (
           <section className="mt-6 px-2" aria-label="Pinned queries">
             <SectionToggle label="Pinned" open={pinnedOpen} onToggle={() => setPinnedOpen((o) => !o)} controls="pinned-list" />
@@ -241,9 +262,9 @@ export default function Sidebar({
                     <span className="h-3 rounded bg-vg-surface vg-shimmer" style={{ width: `${w}%` }} />
                   </li>
                 ))}
-              {!historyLoading && recents.length === 0 && (
+              {!historyLoading && !historyError && recents.length === 0 && (
                 <li className="px-3 py-2 text-[13px] text-vg-text-3">
-                  {query ? 'No queries match.' : 'Questions you ask appear here.'}
+                  {query ? 'No queries match.' : pinned.length > 0 ? 'No recent queries.' : 'Questions you ask appear here.'}
                 </li>
               )}
               {recents.map((item) => (

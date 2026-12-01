@@ -261,7 +261,7 @@ describe('voice', () => {
 });
 
 describe('history replay', () => {
-    const item = fixture('history').data[0];
+    const item = fixture('history-snapshot').data;
 
     it('produces user-<id> and assistant-<id> turns, the answer read-only', () => {
         const [user, assistant] = historyToTurns(item, { now: NOW });
@@ -275,6 +275,7 @@ describe('history replay', () => {
             chartType: 'bar',
             safetyStatus: 'read-only',
             scope: [],
+            originalResultCount: 250,
         });
         expect(assistant.timestamp.toISOString()).toBe(item.timestamp);
     });

@@ -190,6 +190,12 @@ export async function fetchQueryHistory() {
     return data.data || [];
 }
 
+/** Load the saved answer when the sidebar entry is opened. */
+export async function fetchQueryHistorySnapshot(id, signal) {
+    const { data } = await api.get(`query/history/${encodeURIComponent(id)}`, { signal });
+    return data.data;
+}
+
 /**
  * Delete a specific query history item.
  * @param {string} id
@@ -263,9 +269,9 @@ export async function unshareDashboardPin(pinId) {
     await api.delete(`dashboard/${pinId}/share`);
 }
 
-/** @param {string} shareToken */
-export async function fetchSharedDashboardPin(shareToken) {
-    const { data } = await api.get(`dashboard/shared/${shareToken}`);
+/** @param {string} shareToken @param {AbortSignal} [signal] */
+export async function fetchSharedDashboardPin(shareToken, signal) {
+    const { data } = await api.get(`dashboard/shared/${encodeURIComponent(shareToken)}`, { signal });
     return data;
 }
 

@@ -2,6 +2,7 @@
 
 const express = require('express');
 const request = require('supertest');
+const { ObjectId } = require('mongodb');
 
 // Mock groqService transcribeAudio and generateMQL
 const mockProvider = { payer: 'managed', client: {}, allowedModels: ['openai/gpt-oss-120b'], defaultModel: 'openai/gpt-oss-120b' };
@@ -36,12 +37,14 @@ jest.mock('../services/queryExecutionEngine', () => ({
 
 // Central DB mock for query router history endpoints
 const mockHistoryUpdateOne = jest.fn();
+const mockHistoryFindOne = jest.fn();
 const mockCentralDb = {
     collection: jest.fn().mockReturnValue({
         find: jest.fn().mockReturnValue({
             sort: () => ({ limit: () => ({ project: () => ({ toArray: () => [] }) }) }),
         }),
         updateOne: (...args) => mockHistoryUpdateOne(...args),
+        findOne: (...args) => mockHistoryFindOne(...args),
     }),
 };
 jest.mock('../db/connection', () => ({
@@ -385,6 +388,23 @@ describe('Route Adapters Smoke Tests (POST /api/query and POST /api/voice)', () 
             expect(res.body.success).toBe(false);
             expect(res.body.error.code).toBe('safety_violation');
             expect(res.body.transcript).toBe('drop system users');
+        });
+    });
+
+    describe('GET /api/query/history/:id', () => {
+        const id = new ObjectId();
+
+        test('returns the saved answer for the current connection', async () => {
+            mockHistoryFindOne.mockResolvedValueOnce({ _id: id, naturalLanguage: 'Renamed', pinned: true, results: [{ total: 1 }] });
+            const response = await request(app).get(`/api/query/history/${id}`).expect(200);
+            expect(response.body.data).toMatchObject({ query: 'Renamed', pinned: true, results: [{ total: 1 }] });
+            expect(response.headers['cache-control']).toBe('no-store');
+            expect(mockHistoryFindOne).toHaveBeenCalledWith({ _id: id, connectionId: testConnectionId }, expect.any(Object));
+        });
+
+        test('returns 404 when the snapshot is missing or unavailable to the current connection', async () => {
+            mockHistoryFindOne.mockResolvedValueOnce(null);
+            await request(app).get(`/api/query/history/${id}`).expect(404);
         });
     });
 

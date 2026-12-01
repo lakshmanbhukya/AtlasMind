@@ -1,6 +1,6 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { getSession, logout as apiLogout } from '../services/api';
+import { getSession, logout as apiLogout, onSessionLoss } from '../services/api';
 import { PROVIDER_SETTINGS_KEY } from './useProviderSettings';
 
 /**
@@ -17,53 +17,67 @@ import { PROVIDER_SETTINGS_KEY } from './useProviderSettings';
  * belongs to one sign-in, so the next one must not show (or send) its mode.
  */
 export function useAuth() {
-    const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [connectionMeta, setConnectionMeta] = useState(null);
     const [initialLoading, setInitialLoading] = useState(true);
+    const [sessionCheckFailed, setSessionCheckFailed] = useState(false);
+    const [logoutPending, setLogoutPending] = useState(false);
+    const [logoutFailed, setLogoutFailed] = useState(false);
+    const sessionCheck = useRef(0);
     const queryClient = useQueryClient();
     const clearProviderSettings = useCallback(
         () => queryClient.removeQueries({ queryKey: [PROVIDER_SETTINGS_KEY] }),
         [queryClient]
     );
 
+    const clearSession = useCallback(() => {
+        sessionCheck.current += 1;
+        clearProviderSettings();
+        setConnectionMeta(null);
+        setSessionCheckFailed(false);
+        setInitialLoading(false);
+        setLogoutFailed(false);
+    }, [clearProviderSettings]);
+
     const checkSession = useCallback(async () => {
+        const request = ++sessionCheck.current;
+        setInitialLoading(true);
+        setSessionCheckFailed(false);
         try {
             const data = await getSession();
-            if (data.success) {
-                setIsAuthenticated(true);
-                setConnectionMeta({
-                    connectionId: data.connectionId,
-                    dbName: data.dbName,
-                    label: data.label,
-                    lastConnectedAt: data.lastConnectedAt,
-                });
-            } else {
-                setIsAuthenticated(false);
-                setConnectionMeta(null);
-            }
-        } catch {
-            // 401 = no cookie / expired — not an error, just unauthenticated
-            setIsAuthenticated(false);
-            setConnectionMeta(null);
+            if (request !== sessionCheck.current) return;
+            if (!data?.success || !data.connectionId) throw new Error('Invalid session response');
+            const { connectionId, dbName, label, lastConnectedAt } = data;
+            setConnectionMeta({ connectionId, dbName, label, lastConnectedAt });
+        } catch (error) {
+            if (request !== sessionCheck.current) return;
+            if (error?.response?.status === 401) clearSession();
+            else setSessionCheckFailed(true);
         } finally {
-            setInitialLoading(false);
+            if (request === sessionCheck.current) setInitialLoading(false);
         }
-    }, []);
+    }, [clearSession]);
 
     useEffect(() => {
+        const unsubscribe = onSessionLoss(clearSession);
         checkSession();
-    }, [checkSession]);
+        return () => {
+            unsubscribe();
+            sessionCheck.current += 1;
+        };
+    }, [checkSession, clearSession]);
 
     const logout = useCallback(async () => {
+        setLogoutPending(true);
+        setLogoutFailed(false);
         try {
             await apiLogout();
+            clearSession();
         } catch {
-            // Ignore logout errors — clear state regardless
+            setLogoutFailed(true);
+        } finally {
+            setLogoutPending(false);
         }
-        clearProviderSettings();
-        setIsAuthenticated(false);
-        setConnectionMeta(null);
-    }, [clearProviderSettings]);
+    }, [clearSession]);
 
     const refetch = useCallback(() => {
         clearProviderSettings();
@@ -71,10 +85,13 @@ export function useAuth() {
     }, [clearProviderSettings, checkSession]);
 
     return {
-        isAuthenticated,
+        isAuthenticated: Boolean(connectionMeta),
         connectionMeta,
         initialLoading,
+        sessionCheckFailed,
         logout,
+        logoutPending,
+        logoutFailed,
         refetch,
     };
 }

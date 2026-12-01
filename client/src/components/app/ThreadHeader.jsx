@@ -3,7 +3,7 @@ import { cn } from '../../lib/utils';
 import { focusRing } from '../ui/vg/primitives';
 
 /** Top bar of the main panel: sidebar toggle (when collapsed), connected database, disconnect. */
-export default function ThreadHeader({ dbName, collectionCount, onLogout, showSidebarToggle, onToggleSidebar }) {
+export default function ThreadHeader({ dbName, collectionCount, onLogout, logoutPending, showSidebarToggle, onToggleSidebar }) {
   return (
     <header className="h-14 shrink-0 px-3 sm:px-5 flex items-center gap-1">
       {showSidebarToggle && (
@@ -30,7 +30,8 @@ export default function ThreadHeader({ dbName, collectionCount, onLogout, showSi
         aria-label="Disconnect database"
         title="Disconnect"
         onClick={onLogout}
-        className={cn('w-9 h-9 rounded-lg flex items-center justify-center text-vg-text-3 hover:bg-vg-surface hover:text-vg-text', focusRing)}
+        disabled={logoutPending}
+        className={cn('w-9 h-9 rounded-lg flex items-center justify-center text-vg-text-3 hover:bg-vg-surface hover:text-vg-text disabled:opacity-50', focusRing)}
       >
         <LogOut size={16} aria-hidden="true" />
       </button>

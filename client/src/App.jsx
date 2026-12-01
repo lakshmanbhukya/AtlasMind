@@ -41,9 +41,18 @@ function LoadingScreen({ message }) {
  *   4. isAuthenticated=false → LandingPage; on connect → refetch() → AppShell
  */
 export default function App() {
-  const { isAuthenticated, connectionMeta, initialLoading, logout, refetch } = useAuth();
+  const { isAuthenticated, connectionMeta, initialLoading, sessionCheckFailed, logout, logoutPending, logoutFailed, refetch } = useAuth();
   if (initialLoading) {
     return <LoadingScreen message="Checking your session…" />;
+  }
+
+  if (sessionCheckFailed) {
+    return (
+      <div className="flex h-[100dvh] flex-col items-center justify-center gap-4 bg-vg-bg px-4 text-center font-ui text-vg-text">
+        <p role="alert">Couldn’t check your session. Please try again.</p>
+        <button type="button" className="rounded-lg border border-vg-line px-4 py-2" onClick={refetch}>Retry</button>
+      </div>
+    );
   }
 
   if (!isAuthenticated) {
@@ -54,10 +63,10 @@ export default function App() {
     );
   }
 
-  return <ConnectedApp key={connectionMeta.connectionId} connectionMeta={connectionMeta} logout={logout} />;
+  return <ConnectedApp key={connectionMeta.connectionId} connectionMeta={connectionMeta} logout={logout} logoutPending={logoutPending} logoutFailed={logoutFailed} />;
 }
 
-function ConnectedApp({ connectionMeta, logout }) {
+function ConnectedApp({ connectionMeta, logout, logoutPending, logoutFailed }) {
   const { connectionId } = connectionMeta;
   const { workspaces, createWorkspace, updateWorkspace, deleteWorkspace } = useWorkspaces(connectionId);
   const schemaState = useSchema(connectionId);
@@ -174,6 +183,8 @@ function ConnectedApp({ connectionMeta, logout }) {
       <AppShell
         connectionMeta={connectionMeta}
         onLogout={logout}
+        logoutPending={logoutPending}
+        logoutFailed={logoutFailed}
         schemaState={schemaState}
         activeView={activeView}
         onViewChange={setActiveView}

@@ -73,6 +73,8 @@ Returns the stored details (`connectionId`, `dbName`, `label`, `lastConnectedAt`
 ### GET `/api/auth/me`
 Validates the current session cookie and returns active connection metadata.
 
+HTTP 401 indicates a missing or invalid session. For a network error or a temporary server failure, the app offers to retry the session check.
+
 **Success Response (HTTP 200)**:
 ```json
 {
@@ -86,6 +88,8 @@ Validates the current session cookie and returns active connection metadata.
 
 ### POST `/api/auth/logout`
 Clears the `am_token` session cookie. When the cookie still verifies, the sign-in's personal Groq key (section 11) is revoked as well. A missing or expired cookie still returns 200.
+
+The app clears its connected workspace after the server confirms logout. If confirmation fails, the workspace stays open and the app offers to retry disconnecting.
 
 **Success Response (HTTP 200)**:
 ```json
@@ -307,6 +311,7 @@ data: {"status":200,"body":{"success":true,"aiMessage":"...","pipeline":[...]}}
 - Errors raised before the stream starts (401 from `requireAuth`, 429 from the rate limiter, 403 `origin_not_allowed`) are ordinary JSON responses, not event streams. Check `Content-Type` before parsing.
 - A provider error (`settings_changed`, `managed_allowance_exhausted`, `provider_rate_limited`, …; section 10) has the same body whether it arrives as plain JSON, inside the `result` event, or from `POST /api/voice`.
 - If the client disconnects, the server stops writing; the query itself still runs to completion.
+- AtlasMind asks the user to retry after a network interruption because the first request may still run. The client automatically falls back to `POST /api/query` only for an HTTP 501 JSON response with `error.code: "streaming_unsupported"` sent before processing begins.
 
 ---
 

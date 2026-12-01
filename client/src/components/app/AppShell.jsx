@@ -21,6 +21,8 @@ const DashboardPage = lazyWithReload(() => import('../../pages/DashboardPage'));
 export default function AppShell({
   connectionMeta,
   onLogout,
+  logoutPending,
+  logoutFailed,
   schemaState,
   activeView,
   onViewChange,
@@ -108,9 +110,16 @@ export default function AppShell({
           dbName={connectionMeta?.dbName}
           collectionCount={collectionCount}
           onLogout={onLogout}
+          logoutPending={logoutPending}
           showSidebarToggle={!sidebarVisible}
           onToggleSidebar={toggleSidebar}
         />
+        {logoutFailed && (
+          <div className="mx-3 mb-2 flex items-center justify-between gap-3 rounded-lg border border-vg-line px-3 py-2 text-sm text-vg-text-2 sm:mx-5">
+            <p role="alert">Couldn’t confirm that you were disconnected.</p>
+            <button type="button" className="shrink-0 text-vg-accent underline" onClick={onLogout}>Retry disconnect</button>
+          </div>
+        )}
         {activeView === 'dashboard' ? (
           <ErrorBoundary label="Dashboard">
             <Suspense fallback={<div className="flex-1" aria-busy="true" />}>

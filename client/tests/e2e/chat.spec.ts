@@ -113,6 +113,72 @@ async function ask(page: Page, text: string) {
 const conversation = (page: Page) => page.getByRole('region', { name: 'Conversation' });
 const userBubbles = (page: Page) => conversation(page).locator('[id^="msg-"]').filter({ has: page.locator('time') });
 
+test.describe('Session recovery', () => {
+  test('a temporary session check failure can be retried', async ({ page }) => {
+    await stubApi(page, []);
+    let available = false;
+    await page.route('**/api/auth/me', (route) =>
+      available ? route.fallback() : route.fulfill({ status: 503, json: { success: false } })
+    );
+    await page.goto('/');
+    await expect(page.getByRole('alert')).toContainText('Couldn’t check your session');
+    await expect(page.getByLabel('Connection string', { exact: true })).toHaveCount(0);
+    available = true;
+    await page.getByRole('button', { name: 'Retry', exact: true }).click();
+    await expect(page.getByRole('textbox', { name: 'Question' })).toBeVisible({ timeout: 30_000 });
+  });
+
+  for (const endpoint of ['schema/refresh', 'query/stream']) {
+    test(`an expired session during ${endpoint} returns to the connection form`, async ({ page }) => {
+      await stubApi(page, []);
+      await page.route(`**/api/${endpoint}`, (route) => route.fulfill({
+        status: 401,
+        json: { success: false, error: { code: 'session_expired', message: 'Please reconnect' } },
+      }));
+      await openApp(page);
+      if (endpoint === 'schema/refresh') {
+        await page.getByRole('button', { name: 'Schema explorer' }).click();
+        await page.getByRole('button', { name: 'Refresh schema' }).click();
+      } else {
+        await ask(page, 'Total revenue by region');
+      }
+      await expect(page.getByLabel('Connection string', { exact: true })).toBeVisible();
+      await expect(page.getByRole('textbox', { name: 'Question' })).toHaveCount(0);
+    });
+  }
+
+  test('an unconfirmed disconnect keeps the workspace and can be retried after reload', async ({ page }) => {
+    await stubApi(page, []);
+    let attempts = 0;
+    let connected = true;
+    await page.route('**/api/auth/me', (route) =>
+      connected ? route.fallback() : route.fulfill({ status: 401, json: { success: false } })
+    );
+    await page.route('**/api/auth/logout', (route) => {
+      attempts += 1;
+      if (attempts < 3) return route.abort('connectionreset');
+      connected = false;
+      return route.fulfill({ json: { success: true } });
+    });
+    await openApp(page);
+    const question = page.getByRole('textbox', { name: 'Question' });
+    const disconnect = page.getByRole('button', { name: 'Disconnect database' });
+    const retry = page.getByRole('button', { name: 'Retry disconnect' });
+    await question.fill('Draft before disconnect');
+    await disconnect.click();
+    await expect(retry).toBeVisible();
+    await expect(question).toHaveValue('Draft before disconnect');
+    await page.reload();
+    await expect(question).toBeVisible();
+    await disconnect.click();
+    await retry.click();
+    await expect(page.getByLabel('Connection string', { exact: true })).toBeVisible();
+    await page.reload();
+    await expect(page.getByLabel('Connection string', { exact: true })).toBeVisible();
+    expect(attempts).toBe(3);
+  });
+});
+
 test.describe('Chat thread', () => {
   test('stream progress: the stage label shows, then the answer renders', async ({ page }) => {
     await stubApi(page, []);

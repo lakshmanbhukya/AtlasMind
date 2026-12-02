@@ -12,10 +12,10 @@ const { rateLimit, ipKeyGenerator } = require('express-rate-limit');
  */
 
 const generalLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000, // 15 minutes
-    limit: 300,               // Coarse per-IP flood guard; LLM cost is bounded per connection by llmLimiter
-    standardHeaders: true,    // Return rate limit info in the `RateLimit-*` headers
-    legacyHeaders: false,    // Disable the `X-RateLimit-*` headers
+    windowMs: 15 * 60 * 1000,
+    limit: 300,
+    standardHeaders: true,
+    legacyHeaders: false,
     message: {
         success: false,
         error: {
@@ -29,8 +29,8 @@ const generalLimiter = rateLimit({
  * Strict limiter for sensitive endpoints like login/auth
  */
 const authLimiter = rateLimit({
-    windowMs: 60 * 60 * 1000, // 1 hour
-    limit: 50,                 // Limit each IP to 50 auth requests per hour
+    windowMs: 60 * 60 * 1000,
+    limit: 50,
     standardHeaders: true,
     legacyHeaders: false,
     message: {

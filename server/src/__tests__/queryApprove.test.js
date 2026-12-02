@@ -5,7 +5,7 @@ const request = require('supertest');
 const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
 
-// Central DB mock
+
 const mockApprovalTokensCollection = {
     createIndex: jest.fn().mockResolvedValue('ok'),
     insertOne: jest.fn().mockResolvedValue({ acknowledged: true }),
@@ -23,7 +23,7 @@ jest.mock('../db/connection', () => ({
     getDb: jest.fn(() => mockCentralDb),
 }));
 
-// User DB mock
+
 const mockUserDb = {
     databaseName: 'user_test_db',
     collection: jest.fn().mockReturnValue({
@@ -36,7 +36,7 @@ jest.mock('../services/userDbPool', () => ({
     getUserDb: jest.fn().mockResolvedValue(mockUserDb),
 }));
 
-// Query executor mock
+
 jest.mock('../services/queryExecutor', () => ({
     ...jest.requireActual('../services/queryExecutor'),
     executePipeline: jest.fn().mockResolvedValue({
@@ -60,7 +60,7 @@ describe('B3: POST /api/query/approve security guards', () => {
 
         app = express();
         app.use(express.json());
-        // Middleware simulating requireAuth
+
         app.use((req, _res, next) => {
             req.connectionId = testConnectionId;
             next();

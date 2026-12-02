@@ -69,7 +69,7 @@ describe('migration 001: connectionId = hash(uri + dbName)', () => {
         expect(db.data.dashboards[0]).toEqual({ connectionId: NEW_A, shareToken: 't1' });
         expect(db.data.workspaces[0].connectionId).toBe(NEW_B);
 
-        // No row is left on an old ID anywhere.
+
         for (const name of TENANT_COLLECTIONS) {
             expect(db.data[name].some((r) => r.connectionId === OLD_A || r.connectionId === OLD_B)).toBe(false);
         }
@@ -110,7 +110,7 @@ describe('migration 001: connectionId = hash(uri + dbName)', () => {
 
     test('finishes a run that was interrupted before the connection doc was updated', async () => {
         const data = seed();
-        // Tenant rows for A already moved, but user_connections still holds OLD_A.
+
         data.query_history = [{ connectionId: NEW_A }, { connectionId: OLD_A }, { connectionId: OLD_B }];
         const db = fakeDb(data);
 
@@ -129,7 +129,7 @@ describe('migration 001: connectionId = hash(uri + dbName)', () => {
         expect(summary).toMatchObject({ migrated: 1, failed: 1 });
         expect(db.data.user_connections[0].connectionId).toBe(OLD_A);
         expect(db.data.user_connections[1].connectionId).toBe(NEW_B);
-        // Logs never contain a connection string.
+
         expect(lines.join('\n')).not.toMatch(/mongodb/);
     });
 });

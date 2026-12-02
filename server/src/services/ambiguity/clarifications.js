@@ -46,7 +46,7 @@ function validateModelClarification(questions, schemaObject = null) {
             return { valid: false, questions: [], reason: 'each question must have between 2 and 4 schema options' };
         }
 
-        // Verify all option values exist in schema if schema has fields
+
         if (allFieldNames.size > 0) {
             for (const opt of realOptions) {
                 if (!allFieldNames.has(opt.value)) {
@@ -65,7 +65,7 @@ function validateModelClarification(questions, schemaObject = null) {
             ...(opt.recommended || idx === 0 ? { recommended: Boolean(opt.recommended || idx === 0) } : {}),
         }));
 
-        // Ensure at least one option is marked recommended
+
         if (!sanitizedOptions.some((o) => o.recommended)) {
             sanitizedOptions[0].recommended = true;
         }
@@ -107,7 +107,7 @@ function validateClarifications(clarifications, schemaObject, offeredQuestions =
             : (Array.isArray(offeredQuestions.questions) ? offeredQuestions.questions : null);
     }
 
-    // Build lookup maps of known schema field names and their human labels
+
     const allFieldNames = new Set();
     const labelToFieldMap = new Map();
     if (schemaObject?.collections) {
@@ -124,7 +124,7 @@ function validateClarifications(clarifications, schemaObject, offeredQuestions =
     const errors = [];
 
     for (const c of clarifications) {
-        // Multi-select answer: validate every entry exactly like a single value.
+
         if (c && typeof c.id === 'string' && Array.isArray(c.value)) {
             const entries = c.value;
             if (entries.length === 0 || entries.length > MAX_MULTI_VALUES || entries.some((v) => typeof v !== 'string')) {
@@ -151,7 +151,7 @@ function validateClarifications(clarifications, schemaObject, offeredQuestions =
             continue;
         }
 
-        // Structural check
+
         if (!c || typeof c.id !== 'string' || typeof c.value !== 'string') {
             errors.push(`Invalid clarification entry: ${JSON.stringify(c)}`);
             continue;
@@ -165,7 +165,7 @@ function validateClarifications(clarifications, schemaObject, offeredQuestions =
 
         const rawValue = c.value.trim();
 
-        // Handle __other__ escape hatch: if customText is provided, validate customText against schema
+
         if (rawValue === '__other__') {
             const custom = typeof c.customText === 'string' ? c.customText.trim() : '';
             if (!custom) {
@@ -183,7 +183,7 @@ function validateClarifications(clarifications, schemaObject, offeredQuestions =
             continue;
         }
 
-        // When offered options are provided, reject values that were not offered
+
         if (questionsList) {
             const targetQ = questionsList.find((q) => q && q.id === cleanId);
             if (targetQ && Array.isArray(targetQ.options)) {
@@ -206,7 +206,7 @@ function validateClarifications(clarifications, schemaObject, offeredQuestions =
             }
         }
 
-        // Strict allowlist: value MUST match an exact schema field name or its human-readable label
+
         const resolvedField = allFieldNames.has(rawValue)
             ? rawValue
             : labelToFieldMap.get(rawValue.toLowerCase());

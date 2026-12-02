@@ -8,7 +8,7 @@ import { downloadCsv } from '../lib/csv';
 import { shareDashboardPin, unshareDashboardPin } from '../services/api';
 import ResultTable from './ResultTable';
 
-// Verdigris: accent, clay, amber, text-2, accent-deep, red
+
 const COLORS = ['#4FC79B', '#C98F5C', '#D4A961', '#A9B5AC', '#2A8467', '#DF6A57'];
 
 const CustomTooltip = ({ active, payload, label }) => {
@@ -40,7 +40,7 @@ const InsightDashboard = ({ data, type = 'bar', title, pinId, shared = false, on
 
     const hasData = Array.isArray(data) && data.length > 0;
 
-    // Smart Key Detection
+
     const getChartKeys = (data) => {
         if (!data || data.length === 0) return { nameKey: 'name', valueKey: 'value' };
         const keys = Object.keys(data[0]);

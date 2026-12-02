@@ -55,7 +55,7 @@ export function formatPipelineLines(collection, pipeline) {
     const op = keys[0];
     const body = op ? stage[op] : undefined;
 
-    // Join stages always expand (one option per line) so a blocked `from` can be marked on its own line.
+
     const expand = inline.length > MAX_INLINE || EXPANDED_STAGES.has(op);
     if (!expand || keys.length !== 1 || !body || typeof body !== 'object' || Array.isArray(body)) {
       lines.push({ text: inline, stageIndex: i });

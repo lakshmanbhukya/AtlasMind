@@ -7,9 +7,9 @@ const { hasWriteIntent, hasSaveIntent } = require('./vagueTerms');
 const { buildEnrichedQuery, validateClarifications, validateModelClarification } = require('./clarifications');
 const { analyzeAmbiguity } = require('./analysis');
 
-// ---------------------------------------------------------------------------
-// Interface: the three calls the QueryExecutionEngine makes
-// ---------------------------------------------------------------------------
+
+
+
 
 /**
  * Decide, before MQL generation, whether to ask the user a clarification.
@@ -108,7 +108,7 @@ function decide({
         }
         return { ...decision, diagnostics, gateMs };
     } catch (err) {
-        // Fail open: a gate bug must not block the query
+
         log.warn({ err, source: context.source || 'query' }, 'Deterministic ambiguity gate error, failing open');
         return decision;
     }

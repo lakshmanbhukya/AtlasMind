@@ -7,7 +7,7 @@ const { forRequest } = require('../utils/logger');
 
 const router = express.Router();
 
-// requireAuth is applied in index.js, so req.connectionId is always set here.
+
 
 function invalidId(res) {
     return res.status(400).json({

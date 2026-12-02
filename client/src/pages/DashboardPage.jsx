@@ -6,7 +6,7 @@ import { TurnButton } from '../components/app/turnParts';
 
 const EXIT_MS = 180;
 
-// Inlined rather than imported from landing/motion.js, which pulls in GSAP.
+
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -21,7 +21,7 @@ export default function DashboardPage({ pins = [], onRemovePin, onShareChange, i
       try {
         await onRemovePin(id);
       } finally {
-        // On failure the pin is still listed, so it fades back in.
+
         setRemoving((prev) => {
           const next = new Set(prev);
           next.delete(id);

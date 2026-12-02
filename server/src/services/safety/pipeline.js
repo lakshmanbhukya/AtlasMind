@@ -57,7 +57,7 @@ function validateStagesRecursively(stages, context = '') {
             }
         }
 
-        // Deep-check for blocked mutating operators inside stage
+
         const blockedOp = findBlockedOperator(stage);
         if (blockedOp) {
             return {
@@ -68,7 +68,7 @@ function validateStagesRecursively(stages, context = '') {
             };
         }
 
-        // Recurse into nested subpipelines
+
         if (stage.$lookup && Array.isArray(stage.$lookup.pipeline)) {
             const nestedRes = validateStagesRecursively(stage.$lookup.pipeline, `${stageLoc}.$lookup.pipeline`);
             if (!nestedRes.safe) return nestedRes;
@@ -113,7 +113,7 @@ function validatePipelineCore(pipeline, options = {}) {
         return { safe: false, reason: 'Pipeline has too many stages (max 20)', pipeline };
     }
 
-    // Check for hard-denied code execution operators ($function, $accumulator, $where) anywhere in pipeline
+
     const hardDenyOp = findHardDenyOperator(pipeline);
     if (hardDenyOp) {
         return {
@@ -125,7 +125,7 @@ function validatePipelineCore(pipeline, options = {}) {
         };
     }
 
-    // Recursive stage allowlist & blocked stage validation (top-level and nested)
+
     const stageCheck = validateStagesRecursively(pipeline);
     if (!stageCheck.safe) {
         return {
@@ -138,7 +138,7 @@ function validatePipelineCore(pipeline, options = {}) {
         };
     }
 
-    // Target collection and referenced collections scope validation
+
     const { allowedCollections, targetCollection, targetDatabase, requireTargetDatabase } = options;
     if (allowedCollections !== undefined && allowedCollections !== null) {
         const allowedSet = allowedCollections instanceof Set ? allowedCollections : new Set(allowedCollections);
@@ -177,7 +177,7 @@ function validatePipelineCore(pipeline, options = {}) {
             };
         }
     } else {
-        // Even if allowedCollections not specified, validate collection name integrity and malformed document forms
+
         const collResult = extractAndValidateCollectionReferences(pipeline, { targetDatabase, requireTargetDatabase });
         if (!collResult.safe) {
             return {
@@ -191,9 +191,9 @@ function validatePipelineCore(pipeline, options = {}) {
         }
     }
 
-    // Always cap the result size. Only a final top-level `$limit` within the
-    // cap leaves the pipeline as-is: an earlier `$limit` can be multiplied by
-    // a later `$unwind`/`$lookup`, and a huge one is no cap at all.
+
+
+
     const last = pipeline[pipeline.length - 1];
     const lastLimit = last && typeof last === 'object' ? last.$limit : undefined;
     const alreadyCapped = Number.isInteger(lastLimit) && lastLimit >= 1 && lastLimit <= MAX_RESULT_LIMIT;
@@ -249,7 +249,7 @@ function describeBlock(result, pipeline, options = {}) {
         };
     }
 
-    // Write target of an approvable $out/$merge (set by classifyExecution); located at the write stage itself.
+
     if (result.writeTarget) {
         const { name, database, stageIndex } = result.writeTarget;
         const loc = { stage: firstKey(stages[stageIndex]), stageIndex };
@@ -304,7 +304,7 @@ function describeBlock(result, pipeline, options = {}) {
         };
     }
 
-    // Database-level violation in a $lookup.from: never resolvable by widening the collection scope.
+
     if (result.database !== undefined) {
         const isProtected = isProtectedDatabaseName(result.database);
         const loc = at(result.database);

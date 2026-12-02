@@ -17,7 +17,7 @@ export default function ClarifySection() {
   const pending = field !== shownField;
   const bars = MONTHLY_SALES[shownField];
 
-  // Grow the bars the first time the chart scrolls into view
+
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
@@ -32,7 +32,7 @@ export default function ClarifySection() {
     { scope }
   );
 
-  // Re-grow after "Run query" / "Run with assumptions"
+
   useGSAP(
     () => {
       if (!runKey) return;
@@ -47,7 +47,7 @@ export default function ClarifySection() {
     { scope, dependencies: [runKey] }
   );
 
-  // Fade the field name when the option changes
+
   useGSAP(
     () => {
       const mm = gsap.matchMedia();

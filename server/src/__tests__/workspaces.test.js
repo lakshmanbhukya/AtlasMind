@@ -51,7 +51,7 @@ describe('Phase 4: Saved Workspaces API & Model Tests', () => {
 
         app = express();
         app.use(express.json());
-        // Simulates requireAuth middleware setting req.connectionId
+
         app.use((req, _res, next) => {
             req.connectionId = 'tenant-123';
             next();

@@ -166,7 +166,7 @@ describe('groqService.generateMQL', () => {
             await expect(generateMQL('find users', 'Database: db', [])).rejects.toBe(rateLimited);
             expect(mockCreate).toHaveBeenCalledTimes(3);
             expect(delays).toHaveLength(2);
-            // retry-after (60 s) is honored only up to the 8 s cap (+ <500 ms jitter)
+
             delays.forEach((ms) => {
                 expect(ms).toBeGreaterThanOrEqual(8000);
                 expect(ms).toBeLessThan(8500);

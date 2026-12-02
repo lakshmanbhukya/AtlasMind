@@ -8,8 +8,8 @@ const { forRequest } = require('../utils/logger');
 
 const router = express.Router();
 
-// Note: requireAuth middleware is applied at index.js level for all /api/query routes.
-// req.connectionId is guaranteed to be set and valid here.
+
+
 
 /**
  * POST /api/query
@@ -33,7 +33,7 @@ router.post('/', async (req, res) => {
         } = req.body;
         const connectionId = req.connectionId;
 
-        // Resolved once per request; 409 settings_changed before any Groq call.
+
         const provider = await resolveProvider({ connectionId, sessionId: req.sessionId, expectedPayer });
 
         const outcome = await QueryExecutionEngine.executeNaturalLanguageQuery({
@@ -46,7 +46,7 @@ router.post('/', async (req, res) => {
             clarifications,
             bypassAmbiguity,
             isEdit,
-            // Never forward an ExperimentConfig from a request body.
+
             source: 'query',
             provider,
         });
@@ -91,8 +91,8 @@ router.post('/stream', async (req, res) => {
     res.setHeader('X-Accel-Buffering', 'no');
     res.flushHeaders();
 
-    // `res` 'close' fires when the client disconnects (or the response ends).
-    // `req` 'close' would fire as soon as the request body was read.
+
+
     let open = true;
     const ping = setInterval(() => {
         if (open) res.write(': ping\n\n');
@@ -120,7 +120,7 @@ router.post('/stream', async (req, res) => {
             clarifications,
             bypassAmbiguity,
             isEdit,
-            // Never forward an ExperimentConfig from a request body.
+
             source: 'query',
             provider,
             onProgress: (stage) => send('progress', { stage }),

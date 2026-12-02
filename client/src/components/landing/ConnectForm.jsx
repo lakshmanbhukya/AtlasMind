@@ -26,7 +26,7 @@ export default function ConnectForm({ onConnected }) {
   const [showConn, setShowConn] = useState(false);
   const [dbName, setDbName] = useState('');
   const [databases, setDatabases] = useState([]);
-  const [dbState, setDbState] = useState('idle'); // idle | loading | loaded | error
+  const [dbState, setDbState] = useState('idle');
   const [menuOpen, setMenuOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
@@ -117,7 +117,7 @@ export default function ConnectForm({ onConnected }) {
         aria-describedby={error ? errorId : undefined}
         className="hero-form rounded-[14px] border border-vg-line bg-vg-char flex flex-col md:flex-row md:items-center md:h-16 p-1 md:pl-0"
       >
-        {/* Connection string */}
+        { }
         <label
           className={cn(
             'md:flex-[1.55] h-14 md:h-full flex items-center gap-3 px-4 md:px-5 border-b md:border-b-0 md:border-r border-vg-line rounded-t-[13px] md:rounded-tr-none md:rounded-l-[13px] focus-within:bg-vg-surface-2 transition-colors min-w-0',
@@ -166,7 +166,7 @@ export default function ConnectForm({ onConnected }) {
           </button>
         </label>
 
-        {/* Database combobox */}
+        { }
         <div ref={dropRef} className="relative md:flex-[0.7] h-14 md:h-full min-w-0">
           <div
             className={cn(

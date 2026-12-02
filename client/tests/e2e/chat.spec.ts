@@ -258,8 +258,8 @@ test.describe('Chat thread', () => {
 
   test('draft, stream progress, and answer survive switching views', async ({ page }) => {
     await stubApi(page, []);
-    // A routed body arrives all at once, so stream from a stubbed fetch that pauses after a
-    // progress event until the test releases it (`window.releaseStream()`).
+
+
     const progress = JSON.stringify(sseEvent('progress', { stage: 'safety' }));
     const result = JSON.stringify(sseEvent('result', { status: 200, body: fixture('answer') }));
     await page.addInitScript({
@@ -882,7 +882,7 @@ test.describe('Groq payer', () => {
     await expect(conversation(page).getByText('Read-only verified')).toBeVisible();
     expect(queryBodies[1]).toMatchObject({ text: 'Total revenue by region', expectedPayer: 'personal' });
     await expect(userBubbles(page)).toHaveCount(1);
-    // The key never lands in browser storage.
+
     const stored = await page.evaluate(() => JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage }));
     expect(stored).not.toContain('gsk_test_SECRET');
   });
@@ -956,13 +956,13 @@ test.describe('Groq payer', () => {
     const updateKey = conversation(page).getByRole('button', { name: 'Update key' });
     await expect(updateKey).toBeVisible();
 
-    // Cancel: nothing changed, so the actions stay.
+
     await updateKey.click();
     await payerPanel(page).getByRole('button', { name: 'Cancel' }).click();
     await expect(updateKey).toBeVisible();
     await expect(conversation(page).getByRole('button', { name: 'Switch to AtlasMind allowance' })).toBeVisible();
 
-    // Save a new key: still personal, but this turn's actions are done.
+
     await updateKey.click();
     await payerPanel(page).getByLabel('Groq API key').fill('gsk_test_SECRET');
     await payerPanel(page).getByRole('button', { name: 'Save and use key' }).click();
@@ -1006,7 +1006,7 @@ test.describe('Groq payer', () => {
     await resend.click();
     await expect(conversation(page).getByText('Read-only verified')).toBeVisible();
     expect(voiceRequests).toHaveLength(2);
-    // Same audio both times (the multipart boundary differs, the recording does not).
+
     expect(voiceRequests[0]).toContain('fake-audio');
     expect(voiceRequests[1]).toContain('fake-audio');
   });

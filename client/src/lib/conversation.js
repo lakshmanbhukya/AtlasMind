@@ -35,7 +35,7 @@ const APPROVAL_ERROR_FALLBACK = 'Failed to authorize transaction.';
 const CLARIFY_DEFAULT = 'Please clarify a few details before executing this query:';
 const SCOPE_DEFAULT = 'This query requires collections outside your current scope.';
 
-// ─── Response → turn ─────────────────────────────────────────────────────────
+
 
 const isScopeInsufficient = (body) => Boolean(body.scopeInsufficient || body.safetyStatus === 'scope-insufficient');
 const isBlocked = (body) => Boolean(body.safetyBlocked || body.safetyStatus === 'blocked');
@@ -89,7 +89,7 @@ export function userTurn(content, { id, timestamp, isVoice = false }) {
     return { id, role: 'user', timestamp, content, ...(isVoice ? { isVoice: true } : {}) };
 }
 
-// ─── Failed request → turn ───────────────────────────────────────────────────
+
 
 /**
  * A 422 `safety_violation` from /query or /voice carries the full blocked outcome
@@ -124,7 +124,7 @@ export function errorTurn(err, { id, timestamp, source = 'text', question = '', 
     return { ...base, naturalLanguage: question, retryOptions: { ...retryOptions, skipUserMessage: true } };
 }
 
-// ─── Provider (Groq) failures ────────────────────────────────────────────────
+
 
 /**
  * Error codes about who pays for Groq calls (server `ProviderError` and the provider
@@ -196,7 +196,7 @@ export function providerErrorFields(err, { now = 0 } = {}) {
             if (typeof e.resetAt === 'string') fields.resetAt = e.resetAt;
             break;
         case 'provider_key_invalid':
-            // Only the user's own key can be fixed here; a rejected managed key is the operator's.
+
             if (e.payer === 'personal') fields.actions = ['updateKey', 'useManaged'];
             break;
         case 'provider_rate_limited':
@@ -205,7 +205,7 @@ export function providerErrorFields(err, { now = 0 } = {}) {
             }
             break;
         case 'settings_changed':
-            // useChat refetches the settings after every response, so a resend uses the new payer.
+
             fields.retryLabel = 'Resend';
             break;
         default:
@@ -214,7 +214,7 @@ export function providerErrorFields(err, { now = 0 } = {}) {
     return fields;
 }
 
-// ─── History item → turns ────────────────────────────────────────────────────
+
 
 /**
  * A history item replays as one question and its answer. The ids are
@@ -245,7 +245,7 @@ export function historyToTurns(item, { now }) {
     ];
 }
 
-// ─── Reducer ─────────────────────────────────────────────────────────────────
+
 
 /** Replace one turn by id, keeping its id (so in-place updates never look like a new turn). */
 const updateTurn = (turns, id, update) => turns.map((t) => (t.id === id ? { ...t, ...update(t), id: t.id } : t));
@@ -281,7 +281,7 @@ export function conversationReducer(state, action) {
             };
 
         case 'progressed':
-            // Late progress after the answer (or with nothing pending) is ignored.
+
             return state.pending ? { ...state, pendingStage: action.stage } : state;
 
         case 'answered': {
@@ -312,7 +312,7 @@ export function conversationReducer(state, action) {
         }
 
         case 'approved':
-            // The staged write becomes an executed answer, in place; the approval details stay.
+
             return {
                 turns: updateTurn(state.turns, action.turnId, (t) => ({
                     ...turnFields(action.body),
@@ -325,7 +325,7 @@ export function conversationReducer(state, action) {
             };
 
         case 'approveFailed':
-            // The approval card stays and says why it failed.
+
             return {
                 turns: updateTurn(state.turns, action.turnId, () => ({
                     approvalError: apiErrorMessage(action.error, APPROVAL_ERROR_FALLBACK),
@@ -350,7 +350,7 @@ export function conversationReducer(state, action) {
     }
 }
 
-// ─── Selectors ───────────────────────────────────────────────────────────────
+
 
 const STAGE_LABELS = {
     scope: 'Checking collections…',

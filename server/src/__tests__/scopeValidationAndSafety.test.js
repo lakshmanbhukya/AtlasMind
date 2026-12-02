@@ -177,27 +177,27 @@ describe('Phase 1: Scope Validation and Safety Enforcement', () => {
         });
 
         test('caches full schema and isolates cache by connectionId', async () => {
-            // First call with connection-1
+
             const schema1 = await profileSchema(mockDb, { connectionId: 'conn-1' });
             expect(schema1.collections.length).toBe(3);
             expect(mockDb.listCollections).toHaveBeenCalledTimes(1);
 
-            // Second call with same connection-1 hits cache
+
             const schema2 = await profileSchema(mockDb, { connectionId: 'conn-1' });
             expect(schema2.collections.length).toBe(3);
             expect(mockDb.listCollections).toHaveBeenCalledTimes(1);
 
-            // Third call with connection-2 uses distinct cache key even with identical databaseName
+
             const schema3 = await profileSchema(mockDb, { connectionId: 'conn-2' });
             expect(schema3.collections.length).toBe(3);
             expect(mockDb.listCollections).toHaveBeenCalledTimes(2);
         });
 
         test('filters collections AFTER cache lookup without mutating the cached full schema', async () => {
-            // Cache full schema first
+
             await profileSchema(mockDb, { connectionId: 'conn-filter-test' });
 
-            // Request with filtered collections
+
             const scopedSchema = await profileSchema(mockDb, {
                 connectionId: 'conn-filter-test',
                 collections: ['orders'],
@@ -206,7 +206,7 @@ describe('Phase 1: Scope Validation and Safety Enforcement', () => {
             expect(scopedSchema.collections.length).toBe(1);
             expect(scopedSchema.collections[0].name).toBe('orders');
 
-            // Subsequent call requesting all collections still has full schema in cache
+
             const fullSchemaAgain = await profileSchema(mockDb, {
                 connectionId: 'conn-filter-test',
             });
@@ -259,7 +259,7 @@ describe('Phase 1: Scope Validation and Safety Enforcement', () => {
             const lookupDb = (db) => [{ $lookup: { from: { db, coll: 'orders' }, localField: 'a', foreignField: 'b', as: 'c' } }];
             expect(validatePipeline(lookupDb('admin')).block.code).toBe('protected_collection');
             expect(validatePipeline(lookupDb('sales.2024')).safe).toBe(false);
-            // $merge into another database is never allowed, protected or not.
+
             const verdict = classifyExecution({ collection: 'orders', pipeline: [{ $merge: { into: { db: 'config', coll: 'orders' } } }], tenantDatabase: 'shop' });
             expect(verdict.kind).toBe('blocked');
         });

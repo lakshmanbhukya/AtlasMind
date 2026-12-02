@@ -73,7 +73,7 @@ async function getSimilarExamples(queryText, limit = 3, connectionId = null, col
     }
     const collection = db.collection('few_shot_examples');
 
-    // Check if the collection exists and has documents
+
     const count = await collection.estimatedDocumentCount();
     if (count === 0) {
         log.warn('No few-shot examples found');
@@ -82,18 +82,18 @@ async function getSimilarExamples(queryText, limit = 3, connectionId = null, col
 
     const tenantFilter = buildExampleFilter(connectionId, collections);
 
-    // Try Atlas Search first (requires a search index)
+
     try {
         const vectorResults = await attemptAtlasSearch(collection, queryText, limit, tenantFilter);
         if (vectorResults.length > 0) {
             return vectorResults;
         }
     } catch (error) {
-        // Vector search index not configured — fall back to text matching
+
         log.warn({ err: error }, 'Vector search unavailable, using text fallback');
     }
 
-    // Fallback: regex-based text matching
+
     return await textFallbackSearch(collection, queryText, limit, tenantFilter);
 }
 
@@ -118,9 +118,9 @@ function sampleExamples(collection, limit, tenantFilter) {
  * @returns {Promise<Record<string, any>[]>}
  */
 async function attemptAtlasSearch(collection, queryText, limit, tenantFilter) {
-    // For vector search, we need an embedding of the query text.
-    // In a production system, you'd call an embedding API here.
-    // For now, we use Atlas Search text-based approach as a proxy.
+
+
+
     const pipeline = [
         {
             $search: {
@@ -159,7 +159,7 @@ async function attemptAtlasSearch(collection, queryText, limit, tenantFilter) {
  * @returns {Promise<Record<string, any>[]>}
  */
 async function textFallbackSearch(collection, queryText, limit, tenantFilter) {
-    // Extract significant keywords (remove stopwords)
+
     const stopwords = new Set([
         'the', 'a', 'an', 'is', 'are', 'was', 'were', 'be', 'been',
         'being', 'have', 'has', 'had', 'do', 'does', 'did', 'will',
@@ -186,11 +186,11 @@ async function textFallbackSearch(collection, queryText, limit, tenantFilter) {
         .filter((word) => word.length > 2 && !stopwords.has(word));
 
     if (keywords.length === 0) {
-        // Return random examples if no meaningful keywords
+
         return await sampleExamples(collection, limit, tenantFilter);
     }
 
-    // Build a regex OR pattern from escaped keywords
+
     const regexPattern = keywords.map(escapeRegex).join('|');
 
     const searchQuery = {
@@ -206,7 +206,7 @@ async function textFallbackSearch(collection, queryText, limit, tenantFilter) {
         .limit(limit)
         .toArray();
 
-    // If regex finds nothing, return random samples
+
     if (results.length === 0) {
         return await sampleExamples(collection, limit, tenantFilter);
     }
@@ -233,7 +233,7 @@ async function addExample({ naturalLanguage, mqlPipeline, collection, connection
         const db = dbConnection.getDb();
         const coll = db.collection('few_shot_examples');
 
-        // Check if this query already exists for this tenant to avoid duplicates
+
         const exists = await coll.findOne({ natural_language: naturalLanguage, connectionId });
         if (exists) return;
 

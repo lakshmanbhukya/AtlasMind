@@ -17,7 +17,7 @@ function AnswerPanel({ replayKey }) {
   const [chip, setChip] = useState(0);
   const [copied, setCopied] = useState(false);
 
-  // Cycle the highlighted stage chip, as in the design
+
   useEffect(() => {
     if (prefersReducedMotion()) return;
     const t = setInterval(() => setChip((c) => (c + 1) % HERO_STAGES.length), 1600);

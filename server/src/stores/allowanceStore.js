@@ -94,15 +94,15 @@ async function ensureDay(day) {
 async function reserve({ day, connectionId, unit, amount, limits }) {
     const path = `${connPath(connectionId, 'reserving managed allowance')}.${unit}`;
     assertUnit(unit);
-    // The connection filter below matches a missing field, so an amount larger
-    // than a whole limit must be refused here.
+
+
     if (limits && (amount > limits.global || amount > limits.connection)) return false;
     await ensureDay(day);
     /** @type {Record<string, any>} */
     const filter = { _id: day };
     if (limits) {
         filter[unit] = { $lte: limits.global - amount };
-        // A connection with no usage yet has no field: $not/$gt matches it.
+
         filter[path] = { $not: { $gt: limits.connection - amount } };
     }
     const result = await ledger().updateOne(filter, { $inc: { [unit]: amount, [path]: amount } });

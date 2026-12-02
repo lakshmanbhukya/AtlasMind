@@ -103,7 +103,7 @@ export function CodeAwareText({ text, fields = [] }) {
   let last = 0;
   let m;
   while ((m = re.exec(source))) {
-    // Field names are code-formatted on first mention only, so prose ("the largest region") stays prose.
+
     if (m[2] && seen.has(m[2])) continue;
     if (m[2]) seen.add(m[2]);
     if (m.index > last) out.push(source.slice(last, m.index));

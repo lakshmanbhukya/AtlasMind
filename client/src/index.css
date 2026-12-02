@@ -6,7 +6,7 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Verdigris (landing page) — new variables only, nothing overridden */
+
 :root {
   --vg-bg: #0B100D;
   --vg-char: #111915;
@@ -19,7 +19,7 @@ html {
   --vg-line-soft: #1A231E;
   --vg-text: #E9EFE9;
   --vg-text-2: #A9B5AC;
-  --vg-text-3: #808C84; /* design #737F77, lifted for WCAG AA on card surfaces */
+  --vg-text-3: #808C84;
   --vg-muted: #4A564F;
   --vg-accent: #4FC79B;
   --vg-accent-deep: #2A8467;
@@ -38,7 +38,7 @@ html {
   --vg-avatar: #26322B;
 }
 
-/* Base radius for the rounded-* scale (tailwind.config.js); the app shell uses tighter corners. */
+
 :root {
   --radius: 1rem;
 }
@@ -47,7 +47,7 @@ html {
   --radius: 0.5rem;
 }
 
-/* --- Reset --- */
+
 *,
 *::before,
 *::after {
@@ -73,7 +73,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* --- Scrollbar --- */
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -92,7 +92,7 @@ body {
   background: rgba(255, 255, 255, 0.12);
 }
 
-/* --- Recharts overrides --- */
+
 .recharts-cartesian-grid-horizontal line,
 .recharts-cartesian-grid-vertical line {
   stroke: rgba(255, 255, 255, 0.04);
@@ -103,7 +103,7 @@ body {
   font-size: 11px !important;
 }
 
-/* --- Shared dashboard backdrop --- */
+
 @layer utilities {
   .grid-bg-dashboard {
     background-image: linear-gradient(rgba(79, 199, 155, 0.03) 1px, transparent 1px),
@@ -112,7 +112,7 @@ body {
   }
 }
 
-/* Verdigris chat app — pending-turn shimmer */
+
 .vg-shimmer {
   background-image: linear-gradient(90deg, var(--vg-surface-2) 0%, var(--vg-surface-3) 45%, var(--vg-surface-2) 90%);
   background-size: 200% 100%;
@@ -126,7 +126,7 @@ body {
   .vg-shimmer { animation: none; }
 }
 
-/* Verdigris chat app — voice waveform */
+
 .vg-wave {
   transform-origin: center;
   animation: vg-wave 0.9s ease-in-out infinite alternate;
@@ -139,8 +139,8 @@ body {
   .vg-wave { animation: none; }
 }
 
-/* Verdigris chat app — enter fade/slide for dashboard cards.
-   No forwards fill, so exit transitions (opacity/transform) still apply. */
+
+
 .vg-enter {
   animation: vg-enter 0.2s ease-out backwards;
 }

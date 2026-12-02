@@ -30,7 +30,7 @@ const { ProviderError } = require('../services/engineErrors');
 
 const KEY = 'gsk_test_SECRET';
 
-// Streamed WebM matches browser recordings that omit container duration.
+
 function recording(seconds, outputOptions) {
     const args = [
         '-nostdin', '-v', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=mono',
@@ -267,7 +267,7 @@ describe('managed allowance on every Groq attempt', () => {
         expect(reserve.mock.calls.map(([r]) => r.model)).toEqual([
             'openai/gpt-oss-20b', 'openai/gpt-oss-20b', 'openai/gpt-oss-20b', 'openai/gpt-oss-120b',
         ]);
-        // Three 5xx keep their estimates; the successful fallback is charged its usage.
+
         const estimate = reserve.mock.calls[0][0].promptChars;
         expect(ledgerDay().tokens).toBe(3 * (Math.ceil(estimate / 3) + 2048) + 15);
     });
@@ -337,7 +337,7 @@ describe('managed allowance on every Groq attempt', () => {
         await transcribeAudio(recording(12.5), 'a.webm', provider);
         const err = await generateMQL('show orders', 'Database: db', [], undefined, { provider }).catch((e) => e);
         expect(err.code).toBe('managed_allowance_exhausted');
-        expect(ledgerDay()).toMatchObject({ audioSeconds: 10, tokens: 0 }); // 3 s billed at the 10 s floor
+        expect(ledgerDay()).toMatchObject({ audioSeconds: 10, tokens: 0 });
     });
 
     test('an exhausted voice allowance skips both Whisper models', async () => {

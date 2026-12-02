@@ -40,7 +40,7 @@ describe('A2: ambiguityGate diagnostics and refinements', () => {
         ],
     };
 
-    // 1. Diagnostics reason codes
+
     describe('analyzeAmbiguity diagnostics reason', () => {
         test('reason is "write_intent" for write queries', () => {
             const { result, diagnostics } = analyzeAmbiguity('delete from orders where id=1', multiMetricSchema);
@@ -79,7 +79,7 @@ describe('A2: ambiguityGate diagnostics and refinements', () => {
         });
     });
 
-    // 2. Removal of temporal terms 'recent' and 'latest'
+
     describe('temporal terms exclusion', () => {
         test('DEFAULT_VAGUE_TERMS contains exact 15 non-temporal terms as a Set', () => {
             expect(DEFAULT_VAGUE_TERMS).toBeInstanceOf(Set);
@@ -114,7 +114,7 @@ describe('A2: ambiguityGate diagnostics and refinements', () => {
         });
     });
 
-    // 3. isMetricCandidate integration in extractNumericFields
+
     describe('isMetricCandidate in extractNumericFields', () => {
         test('excludes id-like and year-like numeric fields from candidate metrics', () => {
             const schemaWithIdAndYear = {
@@ -137,7 +137,7 @@ describe('A2: ambiguityGate diagnostics and refinements', () => {
         });
     });
 
-    // 4. Whole-token matching for compound names vs plain names
+
     describe('queryAlreadyNamesSpecificField binding rules', () => {
         const schemaWithPlainAndCompound = {
             collections: [
@@ -152,11 +152,11 @@ describe('A2: ambiguityGate diagnostics and refinements', () => {
         };
 
         test('plain name like "price" in query suppresses ambiguity via inline proximity or "by price"', () => {
-            // "top price items" has vague term "top" followed directly by leaf metric "price"
+
             const res = analyzeAmbiguity('top price items', schemaWithPlainAndCompound);
             expect(res.diagnostics.reason).toBe('explicit_binding');
 
-            // With "by price", it also suppresses
+
             const byRes = analyzeAmbiguity('top items by price', schemaWithPlainAndCompound);
             expect(byRes.diagnostics.reason).toBe('explicit_binding');
         });
@@ -167,7 +167,7 @@ describe('A2: ambiguityGate diagnostics and refinements', () => {
         });
     });
 
-    // 5. validateClarifications rejects values not in OFFERED options
+
     describe('validateClarifications with offered options', () => {
         const offeredQuestions = [
             {
@@ -191,7 +191,7 @@ describe('A2: ambiguityGate diagnostics and refinements', () => {
         });
 
         test('rejects schema field that was NOT among offered options', () => {
-            // "discount" is in multiMetricSchema, but NOT in offeredQuestions
+
             const res = validateClarifications(
                 [{ id: 'metric', value: 'discount' }],
                 multiMetricSchema,
@@ -247,7 +247,7 @@ describe('A2: ambiguityGate diagnostics and refinements', () => {
         });
     });
 
-    // 6. Enhanced binding heuristic (C2+BindFix)
+
     describe('enhanced binding heuristic (C2+BindFix)', () => {
         const mflixSchema = {
             collections: [
@@ -280,7 +280,7 @@ describe('A2: ambiguityGate diagnostics and refinements', () => {
         };
 
         test('handles "at least" without falsely matching vague term "least"', () => {
-            // "at least" is an idiomatic collocation, so "least" is stripped or resolved to null
+
             const res = analyzeAmbiguity('Show transactions with at least one item priced at 40.01.', suppliesSchema, { enableBindFix: true });
             expect(res.result).toBeNull();
             expect(res.diagnostics.reason === 'no_vague_term' || res.diagnostics.explicitBindingFound === true).toBe(true);

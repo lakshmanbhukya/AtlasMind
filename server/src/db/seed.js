@@ -8,9 +8,9 @@ require('dotenv').config();
 
 const { connectToDatabase, getDb, closeConnection } = require('./connection');
 
-// ---------------------------------------------------------------------------
-// Sample Sales Data Generator
-// ---------------------------------------------------------------------------
+
+
+
 const CUSTOMERS = [
     'Alice Chen', 'Bob Martinez', 'Charlie Kim', 'Diana Patel', 'Evan O\'Brien',
     'Fiona Li', 'George Tanaka', 'Hannah Wilson', 'Ivan Petrov', 'Julia Santos',
@@ -66,9 +66,9 @@ function generateSalesDocuments(count = 200) {
     return docs;
 }
 
-// ---------------------------------------------------------------------------
-// Few-Shot Examples (NL → MQL pairs)
-// ---------------------------------------------------------------------------
+
+
+
 const FEW_SHOT_EXAMPLES = [
     {
         natural_language: 'Show total revenue by region',
@@ -292,16 +292,16 @@ const FEW_SHOT_EXAMPLES = [
     },
 ];
 
-// ---------------------------------------------------------------------------
-// Main Seed Function
-// ---------------------------------------------------------------------------
+
+
+
 async function seed() {
     console.log('\n🌱 Starting database seed...\n');
 
     await connectToDatabase();
     const db = getDb();
 
-    // --- Seed sample_sales ---
+
     const salesCollection = db.collection('sample_sales');
     const existingSales = await salesCollection.estimatedDocumentCount();
 
@@ -314,7 +314,7 @@ async function seed() {
     await salesCollection.insertMany(salesDocs);
     console.log(`   ✅ Inserted ${salesDocs.length} documents into sample_sales`);
 
-    // Create indexes
+
     await salesCollection.createIndex({ customer: 1 });
     await salesCollection.createIndex({ region: 1 });
     await salesCollection.createIndex({ category: 1 });
@@ -322,7 +322,7 @@ async function seed() {
     await salesCollection.createIndex({ status: 1 });
     console.log('   ✅ Created indexes on sample_sales');
 
-    // --- Seed few_shot_examples ---
+
     const examplesCollection = db.collection('few_shot_examples');
     const existingExamples = await examplesCollection.estimatedDocumentCount();
 
@@ -334,14 +334,14 @@ async function seed() {
     await examplesCollection.insertMany(FEW_SHOT_EXAMPLES);
     console.log(`   ✅ Inserted ${FEW_SHOT_EXAMPLES.length} few-shot examples`);
 
-    // Create text index for fallback search
+
     await examplesCollection.createIndex(
         { natural_language: 'text', tags: 'text' },
         { name: 'text_search_index' }
     );
     console.log('   ✅ Created text index on few_shot_examples');
 
-    // --- Ensure dashboards and query_history collections exist ---
+
     const collections = await db.listCollections().toArray();
     const collectionNames = collections.map((c) => c.name);
 

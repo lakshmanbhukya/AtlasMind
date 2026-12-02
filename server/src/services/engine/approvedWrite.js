@@ -68,7 +68,7 @@ async function runApprovedWrite(params) {
 
     const { connectionId: tokenConnectionId, collection, pipeline, query, jti, scope } = decoded;
 
-    // Ownership verification
+
     if (tokenConnectionId !== connectionId) {
         throw new UnauthorizedTokenError('Access denied: token connectionId does not match current session');
     }
@@ -77,7 +77,7 @@ async function runApprovedWrite(params) {
         throw new ValidationError('Token missing unique identifier (jti)', 'invalid_token');
     }
 
-    // Get User DB (pooled connection); its name is the only database a write may target
+
     let userDb;
     try {
         userDb = await getUserDb(connectionId);
@@ -85,7 +85,7 @@ async function runApprovedWrite(params) {
         throw new ExecutionError(err.message || 'Failed to connect to user database');
     }
 
-    // Safe Execution verdict with the token's scope: only needs_approval (or a plain read) may run
+
     const verdict = classifyExecution({
         collection,
         pipeline,
@@ -99,7 +99,7 @@ async function runApprovedWrite(params) {
         );
     }
 
-    // Atomic single-use jti via unique index in central DB (spent only after the verdict passes)
+
     const centralDb = getDb();
     await ensureApprovalIndexes(centralDb);
     const approvalTokens = centralDb.collection('approval_tokens');
@@ -118,7 +118,7 @@ async function runApprovedWrite(params) {
         throw new ExecutionError(err.message);
     }
 
-    // Run mutating aggregation pipeline directly on database collection
+
     let results, executionTimeMs;
     try {
         const execRes = await executePipeline(

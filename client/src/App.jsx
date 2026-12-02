@@ -16,8 +16,8 @@ import {
   deleteQueryHistoryItem,
 } from './services/api';
 
-// Separate chunks: visitors never download the app, and signed-in users never
-// download the GSAP landing page.
+
+
 const AppShell = lazyWithReload(() => import('./components/app/AppShell'));
 const LandingPage = lazyWithReload(() => import('./components/landing/LandingPage'));
 

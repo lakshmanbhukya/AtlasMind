@@ -11,10 +11,10 @@ const router = express.Router();
 /** Largest upload the managed allowance accepts; personal keys keep multer's 25 MB limit. */
 const MANAGED_MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 
-// Note: requireAuth middleware is applied at index.js level.
-// req.connectionId is guaranteed to be set here.
 
-// Configure multer for audio file uploads
+
+
+
 const upload = multer({
     storage: multer.memoryStorage(),
     limits: { fileSize: 25 * 1024 * 1024 },
@@ -89,7 +89,7 @@ router.post('/', (req, res, next) => {
         }
         const { collections } = parsed;
 
-        // One payer for both Whisper and the text stage; 409 settings_changed before any Groq call.
+
         const provider = await resolveProvider({
             connectionId,
             sessionId: req.sessionId,
@@ -105,7 +105,7 @@ router.post('/', (req, res, next) => {
 
         forRequest(req).info({ sizeBytes: size, payer: provider.payer }, 'Transcribing audio');
 
-        // Step 1: Transcribe audio → text
+
         const transcription = await transcribeAudio(buffer, originalname, provider);
         const queryText = transcription.text?.trim();
 
@@ -120,7 +120,7 @@ router.post('/', (req, res, next) => {
 
         forRequest(req).debug({ model: model || 'default', chars: queryText.length }, 'Transcribed voice query');
 
-        // Step 2: Delegate to deep QueryExecutionEngine with source: 'voice'
+
         const outcome = await QueryExecutionEngine.executeNaturalLanguageQuery({
             connectionId,
             text: queryText,
@@ -131,7 +131,7 @@ router.post('/', (req, res, next) => {
             provider,
         });
 
-        // Step 3: Attach voice transcription metadata for client compatibility
+
         const voiceData = {
             ...outcome.data,
             transcript: queryText,

@@ -132,7 +132,7 @@ export default function ExecutionPathSection() {
   const [scenario, setScenario] = useState('read');
   const [stage, setStage] = useState(KEY_STAGE);
 
-  // Inspector fade on every stage or scenario change
+
   useGSAP(
     () => {
       const mm = gsap.matchMedia();

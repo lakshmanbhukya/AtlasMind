@@ -21,7 +21,7 @@ const NUMERIC_BSON_TYPES = new Set(['Decimal128', 'Int32', 'Long', 'Double']);
 function normalizeBson(value) {
     if (value === null || value === undefined) return value;
 
-    // Date instance
+
     if (value instanceof Date) return value.toISOString();
 
     if (value !== null && typeof value === 'object') {
@@ -39,7 +39,7 @@ function normalizeBson(value) {
             return value.map(normalizeBson);
         }
 
-        // Plain object — recurse into all entries
+
         const out = {};
         for (const [k, v] of Object.entries(value)) {
             out[k] = normalizeBson(v);
@@ -47,7 +47,7 @@ function normalizeBson(value) {
         return out;
     }
 
-    return value; // string, number, boolean, bigint, symbol
+    return value;
 }
 
 module.exports = { normalizeBson };

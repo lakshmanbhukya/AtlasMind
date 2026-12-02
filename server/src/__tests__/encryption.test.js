@@ -54,7 +54,7 @@ describe('B1: encryption', () => {
         expect(shop).toBe(encryption.connectionIdFor(uri, 'shop'));
         expect(shop).toHaveLength(64);
         expect(shop).not.toBe(encryption.connectionIdFor(uri, 'analytics'));
-        // Not the old URI-only ID, and the separator keeps (uri, db) pairs apart.
+
         expect(shop).not.toBe(encryption.hashString(uri));
         expect(encryption.connectionIdFor('mongodb://a/b', 'c')).not.toBe(encryption.connectionIdFor('mongodb://a/', 'bc'));
         expect(() => encryption.connectionIdFor(uri, '')).toThrow();
@@ -73,9 +73,9 @@ describe('B1: encryption', () => {
         const invalidKeys = [
             '',
             'too-short',
-            '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcde', // 63 chars
-            '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0', // 65 chars
-            '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdeg', // 'g' is not hex
+            '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcde',
+            '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0',
+            '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdeg',
         ];
 
         for (const key of invalidKeys) {
@@ -112,7 +112,7 @@ describe('B1: encryption', () => {
             const encrypted = encryption.encrypt(secret);
             expect(encrypted).toMatch(/^v2:[0-9a-f]{24}:[0-9a-f]{32}:[0-9a-f]+$/);
             expect(encryption.decrypt(encrypted)).toBe(secret);
-            expect(encryption.encrypt(secret)).not.toBe(encrypted); // fresh IV each time
+            expect(encryption.encrypt(secret)).not.toBe(encrypted);
         });
 
         test('a legacy CBC "iv:ct" value still decrypts', () => {

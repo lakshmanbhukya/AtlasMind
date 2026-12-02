@@ -61,7 +61,7 @@ describe('Dashboard Refresh & Scope Persistence Tests', () => {
 
         app = express();
         app.use(express.json());
-        // Middleware simulating requireAuth setting req.connectionId
+
         app.use((req, _res, next) => {
             req.connectionId = 'tenant-conn-123';
             next();
@@ -75,7 +75,7 @@ describe('Dashboard Refresh & Scope Persistence Tests', () => {
         const mockCollection = jest.fn().mockReturnValue({ aggregate: mockAggregate });
         const mockDb = { collection: mockCollection };
 
-        // Test the direct function logic
+
         const realQueryExecutor = jest.requireActual('../services/queryExecutor');
         const result = await realQueryExecutor.executePipeline(mockDb, 'orders', [{ $count: 'count' }]);
 

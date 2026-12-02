@@ -124,7 +124,7 @@ function signApprovalToken(write) {
  * @throws if the signature is invalid or the token expired
  */
 function verifyApprovalToken(token) {
-    // Approval tokens are always signed from an object, so the payload is one.
+
     return /** @type {Record<string, any>} */ (jwt.verify(token, secret()));
 }
 

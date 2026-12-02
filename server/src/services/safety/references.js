@@ -18,7 +18,7 @@ const { IDENTIFIER_RE, isProtectedDatabaseName, validateCollectionName } = requi
 function extractAndValidateCollectionReferences(stages, options = {}) {
     if (!Array.isArray(stages)) return { safe: true, referenced: [] };
     const referenced = [];
-    // requireTargetDatabase: an explicit db must equal targetDatabase; with no targetDatabase, any explicit db fails.
+
     const { targetDatabase, allowedDatabases, requireTargetDatabase = false } = options;
 
     for (let i = 0; i < stages.length; i++) {
@@ -27,7 +27,7 @@ function extractAndValidateCollectionReferences(stages, options = {}) {
             return { safe: false, reason: `Malformed stage at position ${i}: expected object` };
         }
 
-        // 1. $lookup
+
         if (stage.$lookup) {
             if (typeof stage.$lookup !== 'object' || stage.$lookup === null || Array.isArray(stage.$lookup)) {
                 return { safe: false, reason: 'Malformed $lookup stage: expected object specification', code: 'scope_violation' };
@@ -42,7 +42,7 @@ function extractAndValidateCollectionReferences(stages, options = {}) {
                     }
                     referenced.push(from);
                 } else if (typeof from === 'object' && !Array.isArray(from)) {
-                    // Document-form: { coll: string, [db: string] }
+
                     const keys = Object.keys(from);
                     const invalidKeys = keys.filter((k) => k !== 'coll' && k !== 'db');
                     if (invalidKeys.length > 0 || !from.coll || typeof from.coll !== 'string') {
@@ -54,9 +54,9 @@ function extractAndValidateCollectionReferences(stages, options = {}) {
                         };
                     }
 
-                    // Validate database separately first if present
+
                     if (from.db !== undefined) {
-                        // `database` marks a database-level violation: never fixable by widening the collection scope.
+
                         const database = String(from.db);
                         if (typeof from.db !== 'string' || !IDENTIFIER_RE.test(from.db)) {
                             return { safe: false, reason: `Invalid database name "${from.db}" in $lookup.from`, code: 'scope_violation', violatingCollections: [from.coll || 'unknown'], database };
@@ -86,7 +86,7 @@ function extractAndValidateCollectionReferences(stages, options = {}) {
                         }
                     }
 
-                    // Validate collection name
+
                     const collCheck = validateCollectionName(from.coll);
                     if (!collCheck.safe) {
                         return { safe: false, reason: collCheck.reason, code: 'scope_violation', violatingCollections: [from.coll] };
@@ -107,7 +107,7 @@ function extractAndValidateCollectionReferences(stages, options = {}) {
             }
         }
 
-        // 2. $unionWith
+
         if (stage.$unionWith) {
             if (typeof stage.$unionWith === 'string') {
                 const check = validateCollectionName(stage.$unionWith);
@@ -139,7 +139,7 @@ function extractAndValidateCollectionReferences(stages, options = {}) {
             }
         }
 
-        // 3. $graphLookup
+
         if (stage.$graphLookup) {
             if (typeof stage.$graphLookup !== 'object' || stage.$graphLookup === null || Array.isArray(stage.$graphLookup)) {
                 return { safe: false, reason: 'Malformed $graphLookup stage: expected object specification', code: 'malformed_graphLookup' };
@@ -154,7 +154,7 @@ function extractAndValidateCollectionReferences(stages, options = {}) {
             referenced.push(stage.$graphLookup.from);
         }
 
-        // 4. $facet
+
         if (stage.$facet) {
             if (typeof stage.$facet !== 'object' || stage.$facet === null || Array.isArray(stage.$facet)) {
                 return { safe: false, reason: 'Malformed $facet stage: expected object specification', code: 'malformed_facet' };

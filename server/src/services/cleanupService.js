@@ -3,7 +3,7 @@ const queryHistoryStore = require('../stores/queryHistoryStore');
 const log = require('../utils/logger').logger.child({ module: 'cleanup' });
 
 const DEFAULT_RETENTION_DAYS = 30;
-const DEFAULT_INTERVAL_MS = 24 * 60 * 60 * 1000; // 24 hours
+const DEFAULT_INTERVAL_MS = 24 * 60 * 60 * 1000;
 
 let cleanupTimer = null;
 
@@ -71,7 +71,7 @@ function startCleanupCron(options = {}) {
     const retentionDays = options.retentionDays || Number(process.env.PLAYGROUND_CHAT_RETENTION_DAYS || DEFAULT_RETENTION_DAYS);
     const runImmediately = options.runImmediately !== false;
 
-    // Clear existing timer if any
+
     if (cleanupTimer) {
         clearInterval(cleanupTimer);
         cleanupTimer = null;
@@ -79,19 +79,19 @@ function startCleanupCron(options = {}) {
 
     log.info({ intervalHours: Math.round(intervalMs / 3600000), retentionDays }, 'Started scheduled cleanup job');
 
-    // Run initial cleanup after a short delay (e.g. 5 seconds after server boot) to let server initialize
+
     if (runImmediately) {
         setTimeout(() => {
             cleanOldPlaygroundChats({ retentionDays });
         }, 5000);
     }
 
-    // Schedule recurring cleanup
+
     cleanupTimer = setInterval(() => {
         cleanOldPlaygroundChats({ retentionDays });
     }, intervalMs);
 
-    // Unref timer so it doesn't prevent Node process from gracefully shutting down
+
     if (cleanupTimer && typeof cleanupTimer.unref === 'function') {
         cleanupTimer.unref();
     }

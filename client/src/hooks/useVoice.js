@@ -31,7 +31,7 @@ export function useVoice({ onLimit } = {}) {
             if (recorder.state !== 'inactive') recorder.stop();
         }
         stopTracks(session.stream);
-        // Navigation can happen between a Send click and the recorder's stop event.
+
         session.resolve?.(null);
     }, []);
 

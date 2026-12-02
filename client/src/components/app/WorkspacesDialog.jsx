@@ -24,7 +24,7 @@ export default function WorkspacesDialog({
   onDeleteWorkspace,
 }) {
   const ref = useRef(null);
-  const [editing, setEditing] = useState(null); // null = list, 'new' or a workspace
+  const [editing, setEditing] = useState(null);
   const [name, setName] = useState('');
   const [cols, setCols] = useState([]);
   const [q, setQ] = useState('');

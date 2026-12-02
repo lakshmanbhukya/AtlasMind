@@ -52,9 +52,9 @@ function describeWrite(pipeline, sourceCollection) {
     };
 }
 
-// ---------------------------------------------------------------------------
-// Safe Execution verdict
-// ---------------------------------------------------------------------------
+
+
+
 
 const APPROVABLE_WRITE_STAGES = new Set(['$out', '$merge']);
 
@@ -181,7 +181,7 @@ function blockedVerdict(result, pipeline, options) {
  * @returns {ExecutionVerdict}
  */
 function classifyExecution({ collection, pipeline, scope = null, tenantDatabase = null } = {}) {
-    // 1. Target collection
+
     const collectionCheck = validateCollectionName(collection);
     if (!collectionCheck.safe) {
         return {
@@ -201,15 +201,15 @@ function classifyExecution({ collection, pipeline, scope = null, tenantDatabase 
         requireTargetDatabase: true,
     };
 
-    // 2. Whole-pipeline checks: shape, length, code-execution operators
+
     if (!Array.isArray(pipeline) || pipeline.length === 0 || pipeline.length > 20 || findHardDenyOperator(pipeline)) {
         return blockedVerdict(validatePipelineCore(pipeline, options), pipeline, options);
     }
 
-    // 3. Split off the one approvable write stage
+
     const write = splitFinalWrite(pipeline);
 
-    // 4. The read part gets the full read checks
+
     const readResult = checkReadPart(write ? write.readPart : pipeline, options);
     let scopeInsufficient = null;
     if (!readResult.safe) {
@@ -228,7 +228,7 @@ function classifyExecution({ collection, pipeline, scope = null, tenantDatabase 
     }
 
     if (write) {
-        // 5-6. The write stage itself: shape, mutating operators, whenMatched, target db and collection
+
         const target = parseWriteTarget(write.stage, write.spec);
         const writeTarget = { name: target.name, stageIndex: write.stageIndex };
         const blockWrite = (reason, code, extra = {}) => blockedVerdict(

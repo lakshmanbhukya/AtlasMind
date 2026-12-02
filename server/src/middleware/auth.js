@@ -15,8 +15,8 @@ function requireAuth(req, res, next) {
         req.connectionId = claims.connectionId;
         req.sessionId = claims.sid;
         req.sessionExpiresAt = claims.expiresAt;
-        // Tag this request's log lines with the tenant. `req.log` is absent
-        // when a router is mounted without pino-http (unit tests).
+
+
         if (req.log) req.log = req.log.child({ connectionId: req.connectionId });
         return next();
     } catch (err) {

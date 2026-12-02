@@ -43,7 +43,7 @@ jobs:
   build-and-test-client:
     needs: [changes]
     if: needs.changes.outputs.client == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: client

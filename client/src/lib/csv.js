@@ -1,25 +1,23 @@
 /**
  * CSV export helpers for query results (client-side, no server round trip).
  */
-import { flattenValue } from './turnFormat';
+import { flattenValue, resultColumns } from './turnFormat';
 
-function cellValue(val) {
-  if (val === null || val === undefined) return '';
-  return String(flattenValue(val));
+function escapeCell(value) {
+  const flat = flattenValue(value);
+  let text = String(flat ?? '');
+  if (typeof flat === 'string' && /^(?:\s*[=+\-@]|[\t\r\n])/.test(text)) {
+    text = `'${text}`;
+  }
+  return /[,"\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
-/** Convert an array of result rows to a CSV string (header row from the first row's keys). */
-function arrayToCsv(results) {
+/** Convert query results to spreadsheet-safe CSV. */
+export function arrayToCsv(results) {
   if (!results || results.length === 0) return '';
-  const headers = Object.keys(results[0]);
-  const escape = (val) => {
-    const s = cellValue(val);
-    return s.includes(',') || s.includes('"') || s.includes('\n')
-      ? `"${s.replace(/"/g, '""')}"`
-      : s;
-  };
-  const rows = results.map((row) => headers.map((h) => escape(row[h])).join(','));
-  return [headers.join(','), ...rows].join('\n');
+  const headers = resultColumns(results);
+  const rows = results.map((row) => headers.map((key) => row && Object.hasOwn(row, key) ? escapeCell(row[key]) : '').join(','));
+  return [headers.map(escapeCell).join(','), ...rows].join('\r\n');
 }
 
 /** Trigger a browser download of `results` as a CSV file. */

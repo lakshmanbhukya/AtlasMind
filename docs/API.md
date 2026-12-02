@@ -73,6 +73,8 @@ Returns the stored details (`connectionId`, `dbName`, `label`, `lastConnectedAt`
 ### GET `/api/auth/me`
 Validates the current session cookie and returns active connection metadata.
 
+HTTP 401 indicates a missing or invalid session. For a network error or a temporary server failure, the app offers to retry the session check.
+
 **Success Response (HTTP 200)**:
 ```json
 {
@@ -86,6 +88,8 @@ Validates the current session cookie and returns active connection metadata.
 
 ### POST `/api/auth/logout`
 Clears the `am_token` session cookie. When the cookie still verifies, the sign-in's personal Groq key (section 11) is revoked as well. A missing or expired cookie still returns 200.
+
+The app clears its connected workspace after the server confirms logout. If confirmation fails, the workspace stays open and the app offers to retry disconnecting.
 
 **Success Response (HTTP 200)**:
 ```json
@@ -274,6 +278,7 @@ Returned when a query is unambiguous or has been successfully clarified:
   "confidenceScore": 92,
   "safetyStatus": "read-only",
   "safetyBlocked": false,
+  "historySaved": true,
   "meta": {
     "resultCount": 2,
     "executionTimeMs": 24,
@@ -307,8 +312,11 @@ data: {"status":200,"body":{"success":true,"aiMessage":"...","pipeline":[...]}}
 - Errors raised before the stream starts (401 from `requireAuth`, 429 from the rate limiter, 403 `origin_not_allowed`) are ordinary JSON responses, not event streams. Check `Content-Type` before parsing.
 - A provider error (`settings_changed`, `managed_allowance_exhausted`, `provider_rate_limited`, …; section 10) has the same body whether it arrives as plain JSON, inside the `result` event, or from `POST /api/voice`.
 - If the client disconnects, the server stops writing; the query itself still runs to completion.
+- AtlasMind asks the user to retry after a network interruption because the first request may still run. The client automatically falls back to `POST /api/query` only for an HTTP 501 JSON response with `error.code: "streaming_unsupported"` sent before processing begins.
 
 ---
+
+Completed text and voice queries, including streamed text queries, return `historySaved`. A value of `false` means AtlasMind could not confirm the history save within its storage budget. The result is still available in the response.
 
 ## 4. Cryptographic Write Approval API
 
@@ -326,14 +334,18 @@ Safely executes an intercepted mutating query using the signed `approvalToken` i
 ```json
 {
   "success": true,
-  "naturalLanguage": "Delete inactive customers",
-  "action": "execute-approved-write",
-  "collection": "customers",
-  "acknowledged": true,
-  "deletedCount": 14,
-  "executionTimeMs": 18
+  "naturalLanguage": "Copy paid orders into orders_archive",
+  "collection": "orders",
+  "chartType": "table",
+  "results": [],
+  "safetyStatus": "write-executed",
+  "historySaved": true,
+  "executionTimeMs": 20,
+  "meta": { "resultCount": 0, "executionTimeMs": 20, "totalTimeMs": 60 }
 }
 ```
+
+For an approved write, `historySaved` reports the history save separately from query execution. A value of `false` can accompany a successfully executed write.
 
 Before executing, the server verifies the token signature and 10-minute expiry, checks that the token's `connectionId` matches the session, re-runs the safety guard with the token's scope (the pipeline must still be approvable; see E2), and only then records the token's `jti` so it can be used once.
 
@@ -361,7 +373,7 @@ Before executing, the server verifies the token signature and 10-minute expiry, 
 ## 5. Query History Management
 
 ### GET `/api/query/history`
-Returns the 20 most recent history items for the active connection, plus every pinned item (up to 50) even when it is older. Items are sorted newest first, and the newest is marked `active`.
+Returns sidebar metadata for the 20 most recent history items for the active connection, plus every pinned item (up to 50) even when it is older. Items are sorted newest first, and the newest is marked `active`. Load a saved answer from the detail endpoint when opening an entry.
 
 **Success Response (HTTP 200)**:
 ```json
@@ -376,13 +388,6 @@ Returns the 20 most recent history items for the active connection, plus every p
       "collection": "orders",
       "resultCount": 10,
       "chartType": "bar",
-      "pipeline": [{ "$group": { "_id": "$customerId", "total_sales": { "$sum": "$sales_amount" } } }],
-      "results": [{ "_id": "CUST-104", "total_sales": 84200 }],
-      "schemaContext": "orders: _id, customerId, sales_amount, …",
-      "explanation": "Aggregates orders grouped by customer…",
-      "executionTimeMs": 24,
-      "confidenceScore": 92,
-      "scope": ["orders"],
       "pinned": false,
       "active": true
     }
@@ -391,7 +396,15 @@ Returns the 20 most recent history items for the active connection, plus every p
 }
 ```
 
-`explanation`, `executionTimeMs`, `confidenceScore` and `scope` are `""`/`null` for items recorded before they were stored.
+### POST `/api/query/history/search`
+
+Send `{ "term": "revenue" }` to search saved history for the active connection. The term must contain 1 to 200 characters after trimming. Search matches a literal substring in the original question or the renamed title, ignoring case. Renames made before this feature overwrote the original question, so those entries match the saved title.
+
+Returns the same sidebar metadata as the recent-history endpoint, with up to 50 matches ordered newest first and `active: false` on each entry. Open the detail endpoint to load a saved answer. Search uses the general API rate limit and does not consume the LLM request budget.
+
+### GET `/api/query/history/:id`
+
+Returns `{ success: true, data: snapshot }` for a saved answer owned by the active connection. The snapshot includes the entry's metadata, pipeline, up to 100 saved result rows, explanation, execution time, confidence score, and scope. It retains `resultCount` from the original query and sets `snapshotTruncated` when fewer rows were saved. For older entries without a count, the endpoint uses the number of saved rows. Fields unavailable on older entries use empty values. Missing, invalid, and cross-connection IDs return `404 not_found`.
 
 ### PATCH `/api/query/history/:id`
 Renames and/or pins a saved query history item. Send at least one field.
@@ -433,7 +446,7 @@ Deletes a specific query history entry.
 Accepts `multipart/form-data` audio recordings and performs Whisper Large v3 Turbo transcription followed by the unified ambiguity and query pipeline. If the managed audio decoder is unavailable, the server returns 503 `audio_processing_unavailable`.
 
 **Form Fields**:
-- `audio`: Audio file blob (`audio/webm`, `audio/mp3`, `audio/wav`, `audio/m4a`).
+- `audio`: Audio file with its recorded MIME type and matching filename extension. Supported containers include WebM, MP4/M4A, Ogg, WAV, MP3, and FLAC.
 - `model` (optional): LLM model ID.
 - `bypassAmbiguity` (optional): `"true"` to bypass clarification.
 - `clarifications` (optional): JSON string of validated clarification answers.
@@ -451,10 +464,12 @@ If the transcribed speech is ambiguous, returns `{ success: true, needsClarifica
 ## 7. Schema Introspection API
 
 ### GET `/api/schema`
-Returns the cached minified schema profile for the current database connection.
+Returns `{ success: true, data: { database, collections, unavailableCollections, profiledAt } }` for the current connection. Each successful collection includes sampled fields and a document count. `unavailableCollections` names collections whose profiles could not be read. Successful collection profiles are cached for five minutes.
 
 ### GET `/api/schema/refresh`
-Invalidates the per-connection schema cache and executes a fresh sampling pass.
+Refreshes the collection catalog and resamples the schema. Concurrent requests for the same tenant share in-flight work and run at most eight collection probes in parallel per sampling configuration.
+
+Query profiling samples only the requested scope. If a collection in that scope is unavailable, the query returns `503 schema_unavailable` before query generation. If every explicitly selected collection is missing, the query returns `400 scope_empty`.
 
 ---
 
@@ -516,6 +531,8 @@ Pins a query and its chart visualization to the dashboard. Body: `{ query, pipel
 ### POST `/api/dashboard/:id/refresh`
 Re-runs the pinned MQL aggregation pipeline against the user's live database pool and stores refreshed results. The safety guard runs again on every refresh; a stored pipeline that fails it returns **422** and is not executed.
 
+The dashboard's per-pin **Refresh data** action uses this endpoint and displays `lastRefreshedAt` after a successful refresh. Shared links show the updated rows when opened again.
+
 ### DELETE `/api/dashboard/:id`
 Deletes a dashboard pin.
 
@@ -538,7 +555,7 @@ Revokes a pin's public link without deleting the pin. The old token stops resolv
 ```
 
 ### GET `/api/dashboard/shared/:token` *(Public Endpoint - No Auth Required)*
-Fetches a read-only, sanitized dashboard widget for public sharing, by its share token. Only pins explicitly shared via `POST /api/dashboard/:id/share` are reachable; a pin's ObjectId does not work here. Excludes internal credentials, connection URIs and the share token. A malformed or unknown token returns **404**.
+Fetches the widget name, chart type, and result rows. Anyone with a valid share token can view these fields. A malformed, unknown, or revoked token returns **404**. Responses use `Cache-Control: no-store` so a revoked link is checked on subsequent visits.
 
 **Success Response (HTTP 200)**:
 ```json
@@ -546,13 +563,11 @@ Fetches a read-only, sanitized dashboard widget for public sharing, by its share
   "success": true,
   "data": {
     "name": "Top Customers by Revenue",
-    "query": "Top 5 customers by revenue",
     "chartType": "bar",
     "results": [
       { "_id": "C1", "rev": 84200 },
       { "_id": "C2", "rev": 71500 }
-    ],
-    "lastRefreshedAt": "2026-10-07T14:30:00.000Z"
+    ]
   }
 }
 ```
@@ -577,6 +592,8 @@ Common Error Codes:
 - `validation_error` (400): Invalid parameters, unknown collection, or prompt-injection attempt in clarifications.
 - `workspace_not_found` (400): `workspaceId` does not name a workspace of the current connection.
 - `workspace_empty` (400): None of the workspace's collections exist in the database any more.
+- `scope_empty` (400): Every explicitly selected collection is missing.
+- `schema_unavailable` (503): At least one collection in the query scope could not be profiled.
 - `connection_not_found` (404): The session's stored connection no longer exists.
 - `expired_token` (401), `forbidden` (403), `token_already_used` (409): Write approval failures (see section 4).
 - `safety_violation` (422): Unsafe stage or operator (`$function`, `$where`, system collection, restricted stage). On `POST /api/query` and `/api/voice` the body also carries `safetyBlock` (see section 3, E2). An approvable write (a single final `$out`/`$merge`) is not a 422 there: it returns the approval response (E).

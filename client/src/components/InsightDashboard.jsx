@@ -3,9 +3,10 @@ import {
     BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
     LineChart, Line, PieChart, Pie, Cell, Legend, AreaChart, Area
 } from 'recharts';
-import { TrendingUp, Download, Share2, Link2Off, X } from 'lucide-react';
+import { TrendingUp, Download, Share2, Link2Off, RefreshCw, X } from 'lucide-react';
 import { downloadCsv } from '../lib/csv';
 import { shareDashboardPin, unshareDashboardPin } from '../services/api';
+import ResultTable from './ResultTable';
 
 
 const COLORS = ['#4FC79B', '#C98F5C', '#D4A961', '#A9B5AC', '#2A8467', '#DF6A57'];
@@ -27,14 +28,17 @@ const CustomTooltip = ({ active, payload, label }) => {
 };
 
 const ACTION_BUTTON = 'w-8 h-8 flex items-center justify-center rounded-md text-vg-text-3 hover:bg-vg-surface-2 hover:text-vg-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vg-accent';
+const refreshDateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 
-const InsightDashboard = ({ data, type = 'bar', title, pinId, shared = false, onRemove, hideActions = false }) => {
+const InsightDashboard = ({ data, type = 'bar', title, pinId, shared = false, onShareChange, onRemove, hideActions = false, lastRefreshedAt, refreshStatus, onRefreshData }) => {
     const [toastMsg, setToastMsg] = React.useState(null);
-    const [isShared, setIsShared] = React.useState(shared);
+    const [shareUrl, setShareUrl] = React.useState('');
+    const [sharePending, setSharePending] = React.useState(false);
+    const [shareError, setShareError] = React.useState('');
+    const toastTimer = React.useRef(null);
+    React.useEffect(() => () => clearTimeout(toastTimer.current), []);
 
     const hasData = Array.isArray(data) && data.length > 0;
-
-    if (!hasData && !onRemove) return null;
 
 
     const getChartKeys = (data) => {
@@ -45,46 +49,47 @@ const InsightDashboard = ({ data, type = 'bar', title, pinId, shared = false, on
         return { nameKey, valueKey };
     };
 
-    const { nameKey, valueKey } = getChartKeys(data);
+    const { nameKey, valueKey } = type === 'table' ? {} : getChartKeys(data);
 
     const showToast = (msg) => {
+        clearTimeout(toastTimer.current);
         setToastMsg(msg);
-        setTimeout(() => setToastMsg(null), 3000);
+        toastTimer.current = setTimeout(() => setToastMsg(null), 3000);
     };
 
     const handleShare = async () => {
-        if (!pinId) {
-            showToast('Cannot share: pin ID is missing');
-            return;
-        }
-        let shareToken;
+        setSharePending(true);
+        setShareError('');
         try {
-            ({ shareToken } = await shareDashboardPin(pinId));
-        } catch (err) {
-            if (import.meta.env.DEV) console.error('Failed to create share link', err);
-            showToast('Failed to create share link');
-            return;
-        }
-        setIsShared(true);
-        const url = `${window.location.origin}/shared/${shareToken}`;
-        try {
-            await navigator.clipboard.writeText(url);
-            showToast('Public link copied!');
-        } catch (err) {
-            if (import.meta.env.DEV) console.error('Failed to copy link', err);
-            showToast('Failed to copy link');
+            const { shareToken } = await shareDashboardPin(pinId);
+            const url = `${window.location.origin}/shared/${shareToken}`;
+            if (!shared) onShareChange(pinId, true);
+            setShareUrl(url);
+            try {
+                await navigator.clipboard.writeText(url);
+                showToast('Public link copied');
+            } catch {
+                setShareError('Couldn’t copy the link automatically. Select and copy it below.');
+            }
+        } catch {
+            setShareError('Couldn’t get the public link. Please try again.');
+        } finally {
+            setSharePending(false);
         }
     };
 
     const handleUnshare = async () => {
-        if (!pinId) return;
+        setSharePending(true);
+        setShareError('');
         try {
             await unshareDashboardPin(pinId);
-            setIsShared(false);
+            onShareChange(pinId, false);
+            setShareUrl('');
             showToast('Public link revoked');
-        } catch (err) {
-            if (import.meta.env.DEV) console.error('Failed to revoke share link', err);
-            showToast('Failed to revoke link');
+        } catch {
+            setShareError('Couldn’t revoke the public link. Please try again.');
+        } finally {
+            setSharePending(false);
         }
     };
 
@@ -93,8 +98,7 @@ const InsightDashboard = ({ data, type = 'bar', title, pinId, shared = false, on
         
         downloadCsv(data, `${(title || '').replace(/[^a-z0-9]/gi, '_').toLowerCase() || 'export'}.csv`);
 
-        setToastMsg('Data downloaded!');
-        setTimeout(() => setToastMsg(null), 3000);
+        showToast('Data downloaded!');
     };
 
     const renderChart = () => {
@@ -201,6 +205,7 @@ const InsightDashboard = ({ data, type = 'bar', title, pinId, shared = false, on
                             <button
                                 type="button"
                                 onClick={onRemove}
+                                disabled={sharePending || refreshStatus === 'pending'}
                                 aria-label={`Remove ${title || 'chart'} from dashboards`}
                                 title="Remove from dashboards"
                                 className="w-8 h-8 rounded-md flex items-center justify-center text-vg-text-3 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:bg-vg-red-wash hover:text-vg-red transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vg-accent"
@@ -208,18 +213,34 @@ const InsightDashboard = ({ data, type = 'bar', title, pinId, shared = false, on
                                 <X size={15} aria-hidden="true" />
                             </button>
                         )}
-                        <button 
-                            onClick={handleShare}
-                            aria-label={isShared ? 'Copy public link' : 'Share as public link'} className={ACTION_BUTTON}
-                            title={isShared ? 'Copy Public Link' : 'Share as Public Link'}
-                        >
-                            <Share2 size={16} className={isShared ? 'text-vg-accent' : undefined} />
-                        </button>
-                        {isShared && (
+                        {onRefreshData && (
                             <button
+                                type="button"
+                                onClick={onRefreshData}
+                                disabled={refreshStatus === 'pending'}
+                                aria-label={`Refresh data for ${title}`}
+                                title="Refresh data"
+                                className={ACTION_BUTTON}
+                            >
+                                <RefreshCw size={16} className={refreshStatus === 'pending' ? 'motion-safe:animate-spin' : undefined} aria-hidden="true" />
+                            </button>
+                        )}
+                        <button
+                            type="button"
+                            onClick={handleShare}
+                            disabled={sharePending || !pinId}
+                            aria-label={shared ? 'Copy public link' : 'Share as public link'} className={ACTION_BUTTON}
+                            title={shared ? 'Copy public link' : 'Share publicly with anyone who has the link'}
+                        >
+                            <Share2 size={16} className={shared ? 'text-vg-accent' : undefined} />
+                        </button>
+                        {shared && (
+                            <button
+                                type="button"
                                 onClick={handleUnshare}
+                                disabled={sharePending}
                                 aria-label="Stop sharing" className={ACTION_BUTTON}
-                                title="Stop Sharing"
+                                title="Revoke public link"
                             >
                                 <Link2Off size={16} />
                             </button>
@@ -235,14 +256,40 @@ const InsightDashboard = ({ data, type = 'bar', title, pinId, shared = false, on
                 )}
             </div>
 
+            {!hideActions && (
+                <div className="mb-3 space-y-1.5 text-[12px] text-vg-text-2">
+                    <p>{shared ? 'Anyone with the link can view this widget.' : 'Private widget'}</p>
+                    {onRefreshData && (
+                        <p aria-live="polite">
+                            {refreshStatus === 'pending' ? 'Refreshing data…' : lastRefreshedAt && (
+                                <>Last refreshed <time dateTime={lastRefreshedAt}>{refreshDateFormat.format(new Date(lastRefreshedAt))}</time></>
+                            )}
+                        </p>
+                    )}
+                    {refreshStatus === 'error' && <p role="alert">Couldn’t refresh the data. Try again.</p>}
+                    {shareError && <p role="alert">{shareError}</p>}
+                    {shared && shareUrl && (
+                        <input
+                            aria-label="Public link"
+                            readOnly
+                            value={shareUrl}
+                            onFocus={(event) => event.target.select()}
+                            className="w-full rounded-md border border-vg-line bg-vg-bg px-2 py-1 font-code text-vg-text"
+                        />
+                    )}
+                </div>
+            )}
+
             <div className="flex-1 w-full min-h-0">
-                {hasData ? (
+                {hasData && type === 'table' && <ResultTable results={data} className="max-h-full" />}
+                {hasData && type !== 'table' && (
                     <ResponsiveContainer width="100%" height="100%">
                         {renderChart()}
                     </ResponsiveContainer>
-                ) : (
+                )}
+                {!hasData && (
                     <p className="h-full flex items-center justify-center text-[13px] text-vg-text-3">
-                        No results to chart
+                        No results
                     </p>
                 )}
             </div>

@@ -4,8 +4,9 @@ Follow these steps to run AtlasMind locally.
 
 ## Prerequisites
 
-- Node.js 18+
+- Node.js 24, the version tested in CI
 - npm
+- FFmpeg on `PATH` for managed voice transcription and its server tests. The Docker image includes FFmpeg.
 - MongoDB Atlas account
 - Groq API key
 
@@ -20,9 +21,9 @@ cd AtlasMind
 
 ```bash
 cd server
-npm install
+npm ci
 cd ../client
-npm install
+npm ci
 ```
 
 ## 3. Configure Backend Environment

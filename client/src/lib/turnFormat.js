@@ -31,6 +31,15 @@ export function flattenValue(val) {
   return val;
 }
 
+/** Columns in first-seen order, including fields introduced by later rows. */
+export function resultColumns(rows) {
+  const columns = new Set();
+  for (const row of rows) {
+    for (const key of Object.keys(row ?? {})) columns.add(key);
+  }
+  return [...columns];
+}
+
 /** Label column + numeric columns of a result set (same rules as ChartRenderer). */
 export function resultShape(results) {
   if (!Array.isArray(results) || results.length === 0) return { labelKey: null, valueKeys: [], columns: [] };

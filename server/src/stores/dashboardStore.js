@@ -17,18 +17,12 @@ const log = require('../utils/logger').logger.child({ module: 'dashboardStore' }
 
 const COLLECTION = 'dashboards';
 
-/** Fields a public share link may expose: never connectionId. */
+/** Display fields for the public widget, including the legacy title fallback. */
 const PUBLIC_PROJECTION = {
-    _id: 1,
-    name: 1,
-    query: 1,
-    pipeline: 1,
-    collection: 1,
+    _id: 0,
+    name: { $ifNull: ['$name', '$query'] },
     results: 1,
     chartType: 1,
-    pinnedAt: 1,
-    lastRefreshedAt: 1,
-    scope: 1,
 };
 
 /** Share tokens are 24 random bytes, base64url-encoded (32 chars). */
@@ -138,14 +132,13 @@ async function share(connectionId, id) {
     const _id = toObjectId(id);
     if (!_id) return null;
 
-    const pins = pinsCollection();
-    const existing = await pins.findOne({ _id, connectionId }, { projection: { shareToken: 1 } });
-    if (!existing) return null;
-    if (existing.shareToken) return { shareToken: existing.shareToken };
-
     const shareToken = crypto.randomBytes(24).toString('base64url');
-    await pins.updateOne({ _id, connectionId }, { $set: { shareToken } });
-    return { shareToken };
+    const shared = await pinsCollection().findOneAndUpdate(
+        { _id, connectionId },
+        [{ $set: { shareToken: { $ifNull: ['$shareToken', shareToken] } } }],
+        { projection: { shareToken: 1, _id: 0 }, returnDocument: 'after' }
+    );
+    return shared ? { shareToken: shared.shareToken } : null;
 }
 
 /**

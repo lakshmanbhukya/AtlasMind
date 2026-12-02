@@ -66,6 +66,7 @@ function turnFields(body) {
         collection: body.collection || '',
         chartType: body.chartType || 'table',
         results: body.results || body.result || [],
+        ...(body.historySaved === false ? { historySaved: false } : {}),
         safetyStatus: blocked ? 'blocked' : (body.safetyStatus || (scopeInsufficient ? 'scope-insufficient' : 'read-only')),
         safetyBlock: body.safetyBlock || null,
         errorCode: body.error?.code || null,
@@ -230,11 +231,17 @@ export function historyToTurns(item, { now }) {
         collection: item.collection,
         chartType: item.chartType,
         results: item.results,
+        executionTimeMs: item.executionTimeMs,
+        confidenceScore: item.confidenceScore,
         scope: item.scope,
     });
     return [
         { ...userTurn(item.query, { id: `user-${item.id}`, timestamp }), historyId: item.id },
-        { id: `assistant-${item.id}`, role: 'assistant', timestamp, kind: 'answer', historyId: item.id, ...answer },
+        {
+            id: `assistant-${item.id}`, role: 'assistant', timestamp, kind: 'answer', historyId: item.id,
+            ...answer,
+            ...(item.snapshotTruncated ? { originalResultCount: item.resultCount } : {}),
+        },
     ];
 }
 

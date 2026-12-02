@@ -56,10 +56,11 @@ async function resolve({ userDb, connectionId, collections, workspaceId, dropMis
             dropped.push(name);
         }
         const kept = Array.from(new Set(collections.filter((c) => known.has(c))));
-
-
+        if (kept.length === 0) {
+            throw new ScopeError('None of the selected collections exist in the database any more', 'scope_empty');
+        }
         return {
-            collections: kept.length > 0 ? kept : all,
+            collections: kept,
             restricted: true,
             all,
             source: 'collections',

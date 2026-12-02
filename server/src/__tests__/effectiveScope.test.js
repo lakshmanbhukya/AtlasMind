@@ -82,6 +82,11 @@ describe('effectiveScope.resolve', () => {
         expect(scope).toMatchObject({ collections: ['orders'], restricted: true, dropped: ['ghost'] });
     });
 
+    test('an explicitly selected scope that no longer exists stays closed', async () => {
+        await expect(resolve({ userDb, connectionId: CONNECTION_ID, collections: ['ghost'], dropMissing: true }))
+            .rejects.toMatchObject({ code: 'scope_empty', statusCode: 400 });
+    });
+
     test('a workspace restricts the scope to its collections', async () => {
         mockGetWorkspaceById.mockResolvedValueOnce({ collections: ['orders', 'customers'] });
         const scope = await resolve({ userDb, connectionId: CONNECTION_ID, workspaceId: WORKSPACE_ID });

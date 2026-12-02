@@ -2,6 +2,7 @@
 
 const express = require('express');
 const request = require('supertest');
+const { ObjectId } = require('mongodb');
 
 
 const mockProvider = { payer: 'managed', client: {}, allowedModels: ['openai/gpt-oss-120b'], defaultModel: 'openai/gpt-oss-120b' };
@@ -36,12 +37,14 @@ jest.mock('../services/queryExecutionEngine', () => ({
 
 
 const mockHistoryUpdateOne = jest.fn();
+const mockHistoryFindOne = jest.fn();
 const mockCentralDb = {
     collection: jest.fn().mockReturnValue({
         find: jest.fn().mockReturnValue({
             sort: () => ({ limit: () => ({ project: () => ({ toArray: () => [] }) }) }),
         }),
         updateOne: (...args) => mockHistoryUpdateOne(...args),
+        findOne: (...args) => mockHistoryFindOne(...args),
     }),
 };
 jest.mock('../db/connection', () => ({
@@ -388,6 +391,37 @@ describe('Route Adapters Smoke Tests (POST /api/query and POST /api/voice)', () 
         });
     });
 
+    describe('POST /api/query/history/search', () => {
+        test('accepts a trimmed term and returns uncached history metadata', async () => {
+            const response = await request(app).post('/api/query/history/search').send({ term: ' orders ' }).expect(200);
+            expect(response.body).toEqual({ success: true, data: [], meta: { count: 0 } });
+            expect(response.headers['cache-control']).toBe('no-store');
+            expect(mockResolveProvider).not.toHaveBeenCalled();
+        });
+
+        test.each([{}, { term: '   ' }, { term: { $regex: '.*' } }, { term: 'a'.repeat(201) }])('rejects invalid search body %#', async (body) => {
+            await request(app).post('/api/query/history/search').send(body).expect(400);
+            expect(mockCentralDb.collection).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('GET /api/query/history/:id', () => {
+        const id = new ObjectId();
+
+        test('returns the saved answer for the current connection', async () => {
+            mockHistoryFindOne.mockResolvedValueOnce({ _id: id, naturalLanguage: 'Renamed', pinned: true, results: [{ total: 1 }] });
+            const response = await request(app).get(`/api/query/history/${id}`).expect(200);
+            expect(response.body.data).toMatchObject({ query: 'Renamed', pinned: true, results: [{ total: 1 }] });
+            expect(response.headers['cache-control']).toBe('no-store');
+            expect(mockHistoryFindOne).toHaveBeenCalledWith({ _id: id, connectionId: testConnectionId }, expect.any(Object));
+        });
+
+        test('returns 404 when the snapshot is missing or unavailable to the current connection', async () => {
+            mockHistoryFindOne.mockResolvedValueOnce(null);
+            await request(app).get(`/api/query/history/${id}`).expect(404);
+        });
+    });
+
     describe('PATCH /api/query/history/:id', () => {
         const historyId = '64b7f0000000000000000abc';
 
@@ -404,7 +438,7 @@ describe('Route Adapters Smoke Tests (POST /api/query and POST /api/voice)', () 
             expect(filter.connectionId).toBe(testConnectionId);
             expect(filter._id.toString()).toBe(historyId);
             expect(update.$set.pinned).toBe(true);
-            expect(update.$set.naturalLanguage).toBeUndefined();
+            expect(update.$set.name).toBeUndefined();
         });
 
         test('renames and unpins in one request', async () => {
@@ -416,7 +450,8 @@ describe('Route Adapters Smoke Tests (POST /api/query and POST /api/voice)', () 
 
             expect(res.status).toBe(200);
             const update = mockHistoryUpdateOne.mock.calls[0][1];
-            expect(update.$set).toMatchObject({ naturalLanguage: 'Revenue by region', pinned: false, pinnedAt: null });
+            expect(update.$set).toMatchObject({ name: 'Revenue by region', pinned: false, pinnedAt: null });
+            expect(update.$set.naturalLanguage).toBeUndefined();
         });
 
         test.each([

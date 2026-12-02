@@ -1,12 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import {
-  Plus, Search, LayoutDashboard, Database, Folder, ChevronDown, Settings, PanelLeft, X,
+  Plus, Search, MessageSquare, LayoutDashboard, Database, Folder, ChevronDown, Settings, PanelLeft, X, RefreshCw,
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { focusRing, LogoMark } from '../ui/vg/primitives';
 import { initials } from '../../lib/turnFormat';
+import { searchQueryHistory } from '../../services/api';
 import ChartTypeIcon from './ChartTypeIcon';
 import RowMenu from './RowMenu';
+import LoadProblem from './LoadProblem';
 
 function NavItem({ icon: Icon, label, active, onClick, ...props }) {
   return (
@@ -91,7 +94,7 @@ function HistoryRow({ item, active, onSelect, onRename, onTogglePin, onDelete })
     >
       <button
         type="button"
-        onClick={() => onSelect(item)}
+        onClick={() => onSelect(item.id)}
         aria-current={active ? 'true' : undefined}
         title={item.query}
         className={cn('h-full flex-1 min-w-0 pl-3 pr-9 rounded-lg text-left truncate', focusRing)}
@@ -124,6 +127,9 @@ export default function Sidebar({
   onOpenWorkspaces,
   history = [],
   historyLoading,
+  historyError,
+  historyActionError,
+  onRefreshHistory,
   activeHistoryId,
   onSelectHistory,
   onRenameHistory,
@@ -134,20 +140,32 @@ export default function Sidebar({
 }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [debouncedTerm, setDebouncedTerm] = useState('');
   const [pinnedOpen, setPinnedOpen] = useState(true);
   const [recentsOpen, setRecentsOpen] = useState(true);
+  const [avatarStatus, setAvatarStatus] = useState('loading');
   const searchRef = useRef(null);
 
   useEffect(() => {
     if (searchOpen) searchRef.current?.focus();
   }, [searchOpen]);
 
-  const filtered = useMemo(() => {
-    const s = query.trim().toLowerCase();
-    return s ? history.filter((h) => (h.query || '').toLowerCase().includes(s)) : history;
-  }, [history, query]);
-  const pinned = filtered.filter((h) => h.pinned);
-  const recents = filtered.filter((h) => !h.pinned);
+  const term = query.trim();
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedTerm(term), 250);
+    return () => clearTimeout(timer);
+  }, [term]);
+
+  const canSearch = Boolean(term) && term === debouncedTerm;
+  const search = useQuery({
+    queryKey: ['history-search', connectionMeta?.connectionId, canSearch ? debouncedTerm : ''],
+    queryFn: ({ signal }) => searchQueryHistory(debouncedTerm, signal),
+    enabled: canSearch,
+    staleTime: 0,
+    retry: false,
+  });
+  const pinned = history.filter((h) => h.pinned);
+  const recents = history.filter((h) => !h.pinned);
 
   const rowProps = {
     onSelect: onSelectHistory,
@@ -176,7 +194,7 @@ export default function Sidebar({
       </div>
 
       <div className="px-2 flex flex-col gap-0.5">
-        <NavItem icon={Plus} label="New query" active={activeView === 'chat' && !activeHistoryId} onClick={onNewQuery} />
+        <NavItem icon={Plus} label="New query" onClick={onNewQuery} />
         {searchOpen ? (
           <div className="h-10 px-3 rounded-lg bg-vg-surface flex items-center gap-3">
             <Search size={17} className="text-vg-text-3 shrink-0" aria-hidden="true" />
@@ -185,6 +203,7 @@ export default function Sidebar({
               id="history-search"
               ref={searchRef}
               value={query}
+              maxLength={200}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === 'Escape') {
@@ -210,12 +229,45 @@ export default function Sidebar({
         ) : (
           <NavItem icon={Search} label="Search" onClick={() => setSearchOpen(true)} />
         )}
+        <NavItem icon={MessageSquare} label="Chat" active={activeView === 'chat'} onClick={() => onViewChange('chat')} />
         <NavItem icon={LayoutDashboard} label="Dashboards" active={activeView === 'dashboard'} onClick={() => onViewChange('dashboard')} />
         <NavItem icon={Database} label="Schema explorer" active={activeView === 'schema'} onClick={() => onViewChange('schema')} />
         <NavItem icon={Folder} label="Workspaces" onClick={onOpenWorkspaces} aria-haspopup="dialog" />
       </div>
 
-      <div className="flex-1 min-h-0 overflow-y-auto pb-3">
+      {term ? (
+        <section className="flex-1 min-h-0 overflow-y-auto px-2 pb-3 pt-4" aria-label="Query search results">
+          {historyActionError && <LoadProblem message={historyActionError} />}
+          {(!canSearch || search.isFetching) && <p role="status" className="px-3 py-2 text-[13px] text-vg-text-3">Searching saved queries…</p>}
+          {canSearch && search.isError && <LoadProblem message="Couldn’t search saved queries." onRetry={search.refetch} retryLabel="Retry search" busy={search.isFetching} />}
+          {canSearch && search.isSuccess && (
+            search.data.length ? (
+              <ul className="flex flex-col gap-0.5">
+                {search.data.map((item) => (
+                  <HistoryRow key={item.id} item={item} active={item.id === activeHistoryId} {...rowProps} />
+                ))}
+              </ul>
+            ) : !search.isFetching && <p role="status" className="px-3 py-2 text-[13px] text-vg-text-3">No saved queries match.</p>
+          )}
+        </section>
+      ) : <div className="flex-1 min-h-0 overflow-y-auto pb-3">
+        <div className="mt-4 flex items-center justify-between px-3">
+          <span className="text-[12.5px] font-medium text-vg-text-2">Query history</span>
+          <button
+            type="button"
+            aria-label="Refresh history"
+            title="Refresh history"
+            onClick={onRefreshHistory}
+            disabled={historyLoading}
+            className={cn('rounded-md p-1.5 text-vg-text-3 hover:text-vg-text disabled:opacity-50', focusRing)}
+          >
+            <RefreshCw size={14} className={historyLoading ? 'animate-spin' : undefined} aria-hidden="true" />
+          </button>
+        </div>
+        <div className="px-3">
+          {historyError && <LoadProblem message={historyError} onRetry={onRefreshHistory} retryLabel="Retry history" busy={historyLoading} />}
+          {historyActionError && <LoadProblem message={historyActionError} />}
+        </div>
         {pinned.length > 0 && (
           <section className="mt-6 px-2" aria-label="Pinned queries">
             <SectionToggle label="Pinned" open={pinnedOpen} onToggle={() => setPinnedOpen((o) => !o)} controls="pinned-list" />
@@ -239,9 +291,9 @@ export default function Sidebar({
                     <span className="h-3 rounded bg-vg-surface vg-shimmer" style={{ width: `${w}%` }} />
                   </li>
                 ))}
-              {!historyLoading && recents.length === 0 && (
+              {!historyLoading && !historyError && recents.length === 0 && (
                 <li className="px-3 py-2 text-[13px] text-vg-text-3">
-                  {query ? 'No queries match.' : 'Questions you ask appear here.'}
+                  {pinned.length > 0 ? 'No recent queries.' : 'Questions you ask appear here.'}
                 </li>
               )}
               {recents.map((item) => (
@@ -250,11 +302,22 @@ export default function Sidebar({
             </ul>
           )}
         </section>
-      </div>
+      </div>}
 
       <div className="relative h-16 shrink-0 px-3 border-t border-vg-line-soft flex items-center gap-3">
-        <span aria-hidden="true" className="w-8 h-8 shrink-0 rounded-full bg-[var(--vg-avatar)] flex items-center justify-center text-[12px] font-semibold">
-          {initials(label)}
+        <span aria-hidden="true" className="relative w-8 h-8 shrink-0 overflow-hidden rounded-full bg-[var(--vg-avatar)] flex items-center justify-center text-[12px] font-semibold">
+          {avatarStatus !== 'loaded' && initials(label)}
+          {avatarStatus !== 'failed' && (
+            <img
+              src="https://open-bot-avatars-api.vercel.app/api/avatar"
+              alt=""
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              className={cn('absolute inset-0 h-full w-full object-cover', avatarStatus !== 'loaded' && 'invisible')}
+              onLoad={() => setAvatarStatus('loaded')}
+              onError={() => setAvatarStatus('failed')}
+            />
+          )}
         </span>
         <span className="flex-1 min-w-0 text-[14px] text-vg-text truncate" title={label}>{label}</span>
         <button

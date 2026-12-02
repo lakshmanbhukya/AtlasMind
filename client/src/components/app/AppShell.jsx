@@ -10,6 +10,7 @@ import ChatThread from './ChatThread';
 import SchemaView from './SchemaView';
 import SettingsDialog from './SettingsDialog';
 import WorkspacesDialog from './WorkspacesDialog';
+import LoadProblem from './LoadProblem';
 
 
 const DashboardPage = lazyWithReload(() => import('../../pages/DashboardPage'));
@@ -21,6 +22,8 @@ const DashboardPage = lazyWithReload(() => import('../../pages/DashboardPage'));
 export default function AppShell({
   connectionMeta,
   onLogout,
+  logoutPending,
+  logoutFailed,
   schemaState,
   activeView,
   onViewChange,
@@ -28,6 +31,9 @@ export default function AppShell({
   onNewQuery,
   history,
   historyLoading,
+  historyError,
+  historyActionError,
+  historyOpen,
   selectedHistoryItem,
   onSelectHistory,
   onRenameHistory,
@@ -36,8 +42,14 @@ export default function AppShell({
   onQuerySuccess,
   pins,
   pinsLoading,
+  pinsError,
+  pinActionError,
+  pinRefreshes,
+  onRefreshPin,
+  onRefreshPins,
   onPinAdded,
   onRemovePin,
+  onShareChange,
   scope,
   workspaceActions,
 }) {
@@ -64,8 +76,11 @@ export default function AppShell({
   };
 
   const { schema, isLoading: schemaLoading, isRefreshing, error: schemaError, refreshSchema } = schemaState;
-  const collectionCount = Array.isArray(schema?.collections) ? schema.collections.length : undefined;
+  const collectionCount = Array.isArray(schema?.collections)
+    ? schema.collections.length + (schema.unavailableCollections?.length || 0)
+    : undefined;
   const scopeWithDialog = { ...scope, collections: schema?.collections || [], onManageWorkspaces: () => setWorkspacesOpen(true) };
+  const showChat = activeView === 'chat' && !historyOpen?.loading;
 
   return (
     <div className="vg-app flex h-[100dvh] w-full bg-vg-bg text-vg-text font-ui antialiased overflow-hidden">
@@ -90,7 +105,10 @@ export default function AppShell({
             onOpenWorkspaces={afterNav(() => setWorkspacesOpen(true))}
             history={history}
             historyLoading={historyLoading}
-            activeHistoryId={activeView === 'chat' ? selectedHistoryItem?.id : null}
+            historyError={historyError}
+            historyActionError={historyActionError}
+            onRefreshHistory={onQuerySuccess}
+            activeHistoryId={activeView === 'chat' ? historyOpen?.id ?? selectedHistoryItem?.id : null}
             onSelectHistory={afterNav(onSelectHistory)}
             onRenameHistory={onRenameHistory}
             onTogglePin={onTogglePin}
@@ -106,23 +124,54 @@ export default function AppShell({
           dbName={connectionMeta?.dbName}
           collectionCount={collectionCount}
           onLogout={onLogout}
+          logoutPending={logoutPending}
           showSidebarToggle={!sidebarVisible}
           onToggleSidebar={toggleSidebar}
         />
+        {logoutFailed && (
+          <div className="mx-3 mb-2 flex items-center justify-between gap-3 rounded-lg border border-vg-line px-3 py-2 text-sm text-vg-text-2 sm:mx-5">
+            <p role="alert">Couldn’t confirm that you were disconnected.</p>
+            <button type="button" className="shrink-0 text-vg-accent underline" onClick={onLogout}>Retry disconnect</button>
+          </div>
+        )}
         {activeView === 'dashboard' ? (
           <ErrorBoundary label="Dashboard">
             <Suspense fallback={<div className="flex-1" aria-busy="true" />}>
-              <DashboardPage pins={pins} onRemovePin={onRemovePin} isLoading={pinsLoading} />
+              <DashboardPage
+                pins={pins}
+                onRemovePin={onRemovePin}
+                onShareChange={onShareChange}
+                isLoading={pinsLoading}
+                error={pinsError}
+                actionError={pinActionError}
+                pinRefreshes={pinRefreshes}
+                onRefreshPin={onRefreshPin}
+                onRefresh={onRefreshPins}
+              />
             </Suspense>
           </ErrorBoundary>
         ) : activeView === 'schema' ? (
           <ErrorBoundary label="Schema explorer">
             <SchemaView schema={schema} isLoading={schemaLoading} isRefreshing={isRefreshing} error={schemaError} onRefresh={refreshSchema} dbName={connectionMeta?.dbName} />
           </ErrorBoundary>
-        ) : (
-          <ErrorBoundary label="Chat">
+        ) : null}
+        {activeView === 'chat' && historyOpen && (
+          <div className="px-5">
+            {historyOpen.loading ? (
+              <p role="status" className="py-2 text-sm text-vg-text-2">Opening saved answer…</p>
+            ) : (
+              <LoadProblem
+                message={historyOpen.message}
+                onRetry={historyOpen.canRetry ? () => onSelectHistory(historyOpen.id) : undefined}
+                retryLabel="Retry saved answer"
+              />
+            )}
+          </div>
+        )}
+        <div className={showChat ? 'flex flex-1 min-h-0 flex-col' : 'hidden'}>
+          <ErrorBoundary label="Chat" key={chatKey}>
             <ChatThread
-              key={chatKey}
+              active={showChat}
               connectionMeta={connectionMeta}
               schema={schema}
               selectedHistoryItem={selectedHistoryItem}
@@ -132,7 +181,7 @@ export default function AppShell({
               onRequestKeyEntry={requestKeyEntry}
             />
           </ErrorBoundary>
-        )}
+        </div>
       </main>
 
       {settingsDialog && (

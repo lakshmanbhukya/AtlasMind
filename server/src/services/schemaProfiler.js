@@ -1,17 +1,18 @@
 // @ts-check
 const { isUserCollection } = require('../db/systemCollections');
+const log = require('../utils/logger').logger.child({ module: 'schemaProfiler' });
 
 
 const EMBED_SKIP_RE = /embed/i;
 
-
-
+// Calls without a connectionId never share catalog or probe state.
 const schemaCache = new Map();
-const CACHE_TTL_MS = 5 * 60 * 1000;
+const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
+const MAX_CONCURRENT_PROBES = 8;
 
-
-
-
+function canProfile(name) {
+    return isUserCollection(name) && !EMBED_SKIP_RE.test(name);
+}
 
 const ID_LIKE_LAST_SEG_RE   = /^_?id$|Id$|_id$|ID$/;
 const YEAR_LIKE_LAST_SEG_RE = /^year$|Year$|_year$/;
@@ -179,17 +180,83 @@ async function profileCollection(db, collectionName, { sampleSize = 5 } = {}) {
     };
 }
 
+async function collectionCatalog(state, db, forceRefresh, wanted) {
+    if (state.listing) return state.listing;
+    if (!forceRefresh && state.catalog?.expiresAt > Date.now() &&
+        (!wanted || [...wanted].every((name) => state.catalog.names.has(name)))) {
+        return state.catalog.names;
+    }
+
+    state.listing = (async () => {
+        const collections = await db.listCollections({}, { nameOnly: true }).toArray();
+        const names = new Set(collections.map((collection) => collection.name).filter(canProfile));
+        state.catalog = { names, expiresAt: Date.now() + CACHE_TTL_MS };
+        for (const name of state.profiles.keys()) {
+            if (!names.has(name)) state.profiles.delete(name);
+        }
+        return names;
+    })();
+    try {
+        return await state.listing;
+    } finally {
+        state.listing = null;
+    }
+}
+
+function getCollectionProfile(state, db, name, sampleSize, forceRefresh) {
+    if (state.pending.has(name)) return state.pending.get(name);
+    const cached = state.profiles.get(name);
+    if (!forceRefresh && cached?.expiresAt > Date.now()) return cached.profile;
+
+    const pending = new Promise((resolve) => {
+        const probe = async () => {
+            state.active += 1;
+            try {
+                const profile = await profileCollection(db, name, { sampleSize });
+                state.profiledAt = new Date().toISOString();
+                state.profiles.set(name, { profile, expiresAt: Date.now() + CACHE_TTL_MS });
+                resolve(profile);
+            } catch (error) {
+                state.profiles.delete(name);
+                log.warn({ err: error, collection: name }, 'Collection schema probe failed');
+                resolve(null);
+            } finally {
+                state.pending.delete(name);
+                state.active -= 1;
+                state.queue.shift()?.();
+            }
+        };
+        if (state.active < MAX_CONCURRENT_PROBES) probe();
+        else state.queue.push(probe);
+    });
+    state.pending.set(name, pending);
+    return pending;
+}
+
+async function buildProfile(state, db, wanted, sampleSize, forceRefresh) {
+    const catalog = await collectionCatalog(state, db, forceRefresh, wanted);
+    const names = wanted ? [...catalog].filter((name) => wanted.has(name)) : [...catalog];
+    const profiles = await Promise.all(names.map((name) => getCollectionProfile(state, db, name, sampleSize, forceRefresh)));
+    const unavailableCollections = names.filter((_name, index) => !profiles[index]);
+    if (wanted) unavailableCollections.push(...[...wanted].filter((name) => !catalog.has(name)));
+    return {
+        database: db.databaseName,
+        collections: profiles.filter(Boolean),
+        unavailableCollections,
+        profiledAt: state.profiledAt,
+    };
+}
+
 /**
- * Profile the entire database — all user-facing collections.
- * Results are cached for 5 minutes per tenant (options.connectionId); without
- * a connectionId the database is profiled fresh on every call.
+ * Profile the requested user-facing collections. Overlapping calls share probes
+ * and successful profiles are cached for 5 minutes per tenant.
  * Prefer services/tenantSchema.getSchema(connectionId) from routes.
  * @param {import('mongodb').Db} db
  * @param {object} [options]
  * @param {string} [options.connectionId] Tenant identity; required for caching
  * @param {boolean} [options.forceRefresh=false] Bypass the cache
  * @param {number} [options.sampleSize=5] Number of sample documents per collection
- * @param {string[]} [options.collections] Limit the result to these collections
+ * @param {string[]} [options.collections] Limit profiling to these collections
  * @param {Record<string, any>} [options.snapshot] `{ [databaseName]: schema }` returned instead of live profiling
  *        (supplied by an ExperimentConfig; see services/experiment.js)
  * @returns {Promise<Record<string, any>>}
@@ -198,62 +265,42 @@ async function profileSchema(db, options = {}) {
     if (!db || typeof db.listCollections !== 'function') {
         throw new TypeError('profileSchema requires a database handle');
     }
-    const actualOptions = options;
-
-    const sampleSize = actualOptions.sampleSize || 5;
-    const now = Date.now();
+    const { connectionId, forceRefresh, snapshot } = options;
+    const sampleSize = options.sampleSize || 5;
+    const wanted = Array.isArray(options.collections) ? new Set(options.collections.filter(canProfile)) : null;
     const dbName = db.databaseName;
 
-    if (actualOptions.snapshot) {
-        const snap = actualOptions.snapshot[dbName];
+    if (snapshot) {
+        const snap = snapshot[dbName];
         if (!snap) throw new Error(`no schema snapshot for ${dbName}`);
-        const want = actualOptions.collections ? new Set(actualOptions.collections) : null;
-        return want ? { ...snap, collections: snap.collections.filter((c) => want.has(c.name)) } : snap;
-    }
-
-    const cacheKey = actualOptions.connectionId
-        ? `${actualOptions.connectionId}:${dbName}:sz${sampleSize}`
-        : null;
-
-    let cachedOrFresh = null;
-
-    if (cacheKey && !actualOptions.forceRefresh && schemaCache.has(cacheKey)) {
-        const cached = schemaCache.get(cacheKey);
-        if (now - cached.timestamp < CACHE_TTL_MS) {
-            cachedOrFresh = cached;
-        }
-    }
-
-    if (!cachedOrFresh) {
-        const collections = await db.listCollections().toArray();
-
-        const userCollections = collections
-            .map((c) => c.name)
-            .filter((name) => isUserCollection(name) && !EMBED_SKIP_RE.test(name));
-
-        const profiles = await Promise.all(
-            userCollections.map((name) => profileCollection(db, name, { sampleSize }))
-        );
-
-        const schema = {
-            database: db.databaseName,
-            collections: profiles,
-            profiledAt: new Date().toISOString(),
-        };
-
-        cachedOrFresh = { schema, timestamp: now };
-        if (cacheKey) schemaCache.set(cacheKey, cachedOrFresh);
-    }
-
-    if (actualOptions.collections && Array.isArray(actualOptions.collections)) {
-        const reqSet = new Set(actualOptions.collections);
+        if (!Array.isArray(options.collections)) return snap;
+        const scope = new Set(options.collections);
         return {
-            ...cachedOrFresh.schema,
-            collections: (cachedOrFresh.schema.collections || []).filter((c) => reqSet.has(c.name)),
+            ...snap,
+            collections: snap.collections.filter((c) => scope.has(c.name)),
+            unavailableCollections: (snap.unavailableCollections || []).filter((name) => scope.has(name)),
         };
     }
 
-    return cachedOrFresh.schema;
+    const cacheKey = connectionId ? JSON.stringify([connectionId, dbName, sampleSize]) : null;
+    let state = cacheKey && schemaCache.get(cacheKey);
+    if (!state) {
+        state = {
+            database: dbName, catalog: null, listing: null, profiles: new Map(),
+            pending: new Map(), requests: new Map(), queue: [], active: 0, profiledAt: new Date().toISOString(),
+        };
+        if (cacheKey) schemaCache.set(cacheKey, state);
+    }
+
+    const requestKey = JSON.stringify([Boolean(forceRefresh), wanted && [...wanted].sort()]);
+    if (state.requests.has(requestKey)) return state.requests.get(requestKey);
+    const request = buildProfile(state, db, wanted, sampleSize, forceRefresh);
+    state.requests.set(requestKey, request);
+    try {
+        return await request;
+    } finally {
+        state.requests.delete(requestKey);
+    }
 }
 
 /**
@@ -396,8 +443,8 @@ async function getMinifiedSchema(db, options = {}) {
  */
 function invalidateSchemaCache(dbName) {
     if (dbName) {
-        for (const key of schemaCache.keys()) {
-            if (key === dbName || key.includes(`:${dbName}:`) || key.endsWith(`:${dbName}`)) {
+        for (const [key, state] of schemaCache) {
+            if (state.database === dbName) {
                 schemaCache.delete(key);
             }
         }

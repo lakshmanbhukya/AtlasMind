@@ -3,7 +3,67 @@
 const { isMetricCandidate, profileSchema, invalidateSchemaCache, formatFieldNamesOnly } = require('../services/schemaProfiler');
 
 describe('A1: schemaProfiler', () => {
+    describe('collection probe limits and partial results', () => {
+        const names = Array.from({ length: 24 }, (_, index) => `orders_${index}`);
+        let db;
+        let peak;
+        let failing;
 
+        beforeEach(() => {
+            invalidateSchemaCache();
+            let active = 0;
+            peak = 0;
+            failing = new Set();
+            db = {
+                databaseName: 'probe-test',
+                listCollections: jest.fn(() => ({ toArray: async () => names.map((name) => ({ name })) })),
+                collection: jest.fn((name) => ({
+                    estimatedDocumentCount: async () => 1,
+                    aggregate: () => ({ toArray: async () => {
+                        active += 1;
+                        peak = Math.max(peak, active);
+                        await new Promise(setImmediate);
+                        active -= 1;
+                        if (failing.has(name)) throw new Error('collection unavailable');
+                        return [{ amount: 1 }];
+                    } }),
+                })),
+            };
+        });
+
+        test('overlapping requests share probes and stay within eight active collections', async () => {
+            const options = { connectionId: 'tenant-a' };
+            const [full, scoped, concurrent] = await Promise.all([
+                profileSchema(db, options),
+                profileSchema(db, { ...options, collections: names.slice(0, 3) }),
+                profileSchema(db, options),
+            ]);
+            expect(db.listCollections).toHaveBeenCalledTimes(1);
+            expect(db.collection).toHaveBeenCalledTimes(names.length);
+            expect(peak).toBe(8);
+            expect(full.collections).toHaveLength(names.length);
+            expect(scoped.collections.map((collection) => collection.name)).toEqual(names.slice(0, 3));
+            expect(concurrent).toEqual(full);
+            await profileSchema(db, options);
+            expect(db.collection).toHaveBeenCalledTimes(names.length);
+        });
+
+        test('a cold scope probes only selected collections and retries a failed collection', async () => {
+            const [available, unavailable] = names;
+            failing.add(unavailable);
+            const options = { connectionId: 'tenant-a', collections: [available, unavailable] };
+            const partial = await profileSchema(db, options);
+            expect(db.collection.mock.calls).toEqual([[available], [unavailable]]);
+            expect(partial.collections.map((collection) => collection.name)).toEqual([available]);
+            expect(partial.unavailableCollections).toEqual([unavailable]);
+            failing.clear();
+            const recovered = await profileSchema(db, options);
+            expect(db.collection.mock.calls).toEqual([[available], [unavailable], [unavailable]]);
+            expect(recovered.unavailableCollections).toEqual([]);
+        });
+    });
+
+    // ── isMetricCandidate ────────────────────────────────────────────────────
     describe('isMetricCandidate', () => {
         test('accepts plain metric names', () => {
             expect(isMetricCandidate('revenue')).toBe(true);

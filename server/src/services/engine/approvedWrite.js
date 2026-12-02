@@ -136,8 +136,8 @@ async function runApprovedWrite(params) {
         throw new ExecutionError(err.message || 'Failed to apply approved write transaction');
     }
 
-
-    queryHistoryStore.record({
+    // Log transaction to central query history
+    const historySaved = await queryHistoryStore.record({
         connectionId,
         naturalLanguage: query,
         generatedPipeline: pipeline,
@@ -163,6 +163,7 @@ async function runApprovedWrite(params) {
             results,
             executionTimeMs,
             safetyStatus: 'write-executed',
+            historySaved,
             meta: {
                 resultCount: results.length,
                 executionTimeMs,

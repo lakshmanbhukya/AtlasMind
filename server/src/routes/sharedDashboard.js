@@ -21,6 +21,7 @@ function notFound(res) {
  * tokens are well-formed. The store projects display fields only.
  */
 router.get('/:token', async (req, res) => {
+    res.set('Cache-Control', 'no-store');
     try {
         if (!dashboardStore.SHARE_TOKEN_PATTERN.test(req.params.token)) return notFound(res);
 

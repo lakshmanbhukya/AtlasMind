@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { apiErrorMessage } from '../lib/apiError';
 import { readQueryStream } from '../lib/queryStream';
+import { recordingExtension } from '../lib/recordingFormat';
 
 export { apiErrorMessage };
 
@@ -19,10 +20,35 @@ const api = axios.create({
     },
 });
 
+const sessionLossListeners = new Set();
+// Late responses from a previous sign-in must not clear the current workspace.
+let sessionVersion = 0;
 
+export function onSessionLoss(listener) {
+    sessionLossListeners.add(listener);
+    return () => sessionLossListeners.delete(listener);
+}
+
+function reportSessionLoss(response, version) {
+    const code = response?.data?.error?.code;
+    if (version !== sessionVersion || response?.status !== 401 ||
+        (code !== 'session_expired' && code !== 'unauthenticated')) return;
+    sessionVersion += 1;
+    sessionLossListeners.forEach((listener) => listener());
+}
+
+api.interceptors.request.use((config) => {
+    config.sessionVersion = sessionVersion;
+    return config;
+}, undefined, { synchronous: true });
+
+// Response interceptor — log errors (dev only) but preserve the full response for callers
 api.interceptors.response.use(
     (response) => response,
     (error) => {
+        if (error.config?.url !== 'auth/me') {
+            reportSessionLoss(error.response, error.config?.sessionVersion);
+        }
         if (import.meta.env.DEV) console.error('[API Error]', apiErrorMessage(error));
 
 
@@ -63,34 +89,35 @@ const STREAM_TIMEOUT_MS = 120000;
  * gets 'scope' | 'schema' | 'ambiguity' | 'generating' | 'safety' | 'executing'.
  * Resolves with the same body sendQuery would, and rejects with the same axios-shaped
  * `{ response: { status, data } }` on a non-2xx result (see lib/queryStream.js).
- * If the request cannot be sent at all, it falls back to sendQuery.
+ * Only a pre-stream 501 streaming_unsupported response permits JSON fallback.
  * @param {object} payload - as sendQuery
  * @param {(stage: string) => void} [onProgress]
  * @returns {Promise<object>}
  */
 export async function streamQuery(payload, onProgress) {
+    const version = sessionVersion;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), STREAM_TIMEOUT_MS);
+    let res;
     try {
-        let res;
-        try {
-            res = await fetch(`${api.defaults.baseURL}query/stream`, {
-                method: 'POST',
-                credentials: 'include',
-                headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
-                body: JSON.stringify(payload),
-                signal: controller.signal,
-            });
-        } catch (err) {
-
-            if (controller.signal.aborted) throw new Error('The query timed out. Please try again.');
-            if (import.meta.env.DEV) console.warn('[API] query stream unavailable, falling back:', err?.message);
-            return await sendQuery(payload);
-        }
+        res = await fetch(`${api.defaults.baseURL}query/stream`, {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+            body: JSON.stringify(payload),
+            signal: controller.signal,
+        });
         return await readQueryStream(res, onProgress);
     } catch (err) {
-        if (controller.signal.aborted && !err?.response) throw new Error('The query timed out. Please try again.');
-        throw err;
+        reportSessionLoss(err?.response, version);
+        if (version === sessionVersion && res?.status === 501 &&
+            !res.headers.get('content-type')?.includes('text/event-stream') &&
+            err?.response?.data?.error?.code === 'streaming_unsupported') {
+            return sendQuery(payload);
+        }
+        if (err?.response) throw err;
+        if (controller.signal.aborted) throw new Error('The query timed out. It may have reached the server. Retry if you want to send it again.');
+        throw new Error('The connection was interrupted. The query may have reached the server. Retry if you want to send it again.');
     } finally {
         clearTimeout(timer);
     }
@@ -115,8 +142,10 @@ export async function approveWriteQuery(approvalToken) {
  * @returns {Promise<object>}
  */
 export async function sendVoice(audioBlob, model, scopeOptions = {}) {
+    const extension = recordingExtension(audioBlob.type);
+    if (!extension) throw new Error('Unsupported recording format.');
     const formData = new FormData();
-    formData.append('audio', audioBlob, 'recording.webm');
+    formData.append('audio', audioBlob, `recording.${extension}`);
     if (model) {
         formData.append('model', model);
     }
@@ -161,6 +190,17 @@ export async function fetchQueryHistory() {
     return data.data || [];
 }
 
+export async function searchQueryHistory(term, signal) {
+    const { data } = await api.post('query/history/search', { term }, { signal });
+    return data.data || [];
+}
+
+/** Load the saved answer when the sidebar entry is opened. */
+export async function fetchQueryHistorySnapshot(id, signal) {
+    const { data } = await api.get(`query/history/${encodeURIComponent(id)}`, { signal });
+    return data.data;
+}
+
 /**
  * Delete a specific query history item.
  * @param {string} id
@@ -202,6 +242,11 @@ export async function fetchDashboard() {
     return data;
 }
 
+export async function refreshDashboardPin(pinId) {
+    const { data } = await api.post(`dashboard/${encodeURIComponent(pinId)}/refresh`);
+    return data.data;
+}
+
 /**
  * @param {{ query, pipeline, collection, chartType, name? }} pin
  * @returns {Promise<object>}
@@ -234,9 +279,9 @@ export async function unshareDashboardPin(pinId) {
     await api.delete(`dashboard/${pinId}/share`);
 }
 
-/** @param {string} shareToken */
-export async function fetchSharedDashboardPin(shareToken) {
-    const { data } = await api.get(`dashboard/shared/${shareToken}`);
+/** @param {string} shareToken @param {AbortSignal} [signal] */
+export async function fetchSharedDashboardPin(shareToken, signal) {
+    const { data } = await api.get(`dashboard/shared/${encodeURIComponent(shareToken)}`, { signal });
     return data;
 }
 
@@ -331,12 +376,15 @@ export async function getSession() {
 }
 
 export async function logout() {
-    await api.post('auth/logout');
+    const { data } = await api.post('auth/logout');
+    if (data?.success !== true) throw new Error('Logout could not be confirmed.');
+    sessionVersion += 1;
 }
 
 /** @param {{ connectionString: string, dbName: string, label?: string }} payload */
 export async function connect(payload) {
     const { data } = await api.post('connections/connect', payload);
+    if (data?.success) sessionVersion += 1;
     return data;
 }
 

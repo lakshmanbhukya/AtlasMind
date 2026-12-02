@@ -1,4 +1,5 @@
-import { useState, useCallback, useEffect, Suspense } from 'react';
+import { useState, useCallback, useEffect, useRef, Suspense } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { lazyWithReload } from './lib/lazyWithReload';
 import { useAuth } from './hooks/useAuth';
 import { useSchema } from './hooks/useSchema';
@@ -6,8 +7,10 @@ import { useWorkspaces } from './hooks/useWorkspaces';
 import { LogoMark } from './components/ui/vg/primitives';
 import {
   fetchDashboard,
+  refreshDashboardPin,
   removeDashboardPin,
   fetchQueryHistory,
+  fetchQueryHistorySnapshot,
   renameQueryHistoryItem,
   setQueryHistoryPinned,
   deleteQueryHistoryItem,
@@ -41,9 +44,18 @@ function LoadingScreen({ message }) {
  *   4. isAuthenticated=false → LandingPage; on connect → refetch() → AppShell
  */
 export default function App() {
-  const { isAuthenticated, connectionMeta, initialLoading, logout, refetch } = useAuth();
+  const { isAuthenticated, connectionMeta, initialLoading, sessionCheckFailed, logout, logoutPending, logoutFailed, refetch } = useAuth();
   if (initialLoading) {
     return <LoadingScreen message="Checking your session…" />;
+  }
+
+  if (sessionCheckFailed) {
+    return (
+      <div className="flex h-[100dvh] flex-col items-center justify-center gap-4 bg-vg-bg px-4 text-center font-ui text-vg-text">
+        <p role="alert">Couldn’t check your session. Please try again.</p>
+        <button type="button" className="rounded-lg border border-vg-line px-4 py-2" onClick={refetch}>Retry</button>
+      </div>
+    );
   }
 
   if (!isAuthenticated) {
@@ -54,12 +66,14 @@ export default function App() {
     );
   }
 
-  return <ConnectedApp key={connectionMeta.connectionId} connectionMeta={connectionMeta} logout={logout} />;
+  return <ConnectedApp key={connectionMeta.connectionId} connectionMeta={connectionMeta} logout={logout} logoutPending={logoutPending} logoutFailed={logoutFailed} />;
 }
 
-function ConnectedApp({ connectionMeta, logout }) {
+function ConnectedApp({ connectionMeta, logout, logoutPending, logoutFailed }) {
   const { connectionId } = connectionMeta;
-  const { workspaces, createWorkspace, updateWorkspace, deleteWorkspace } = useWorkspaces(connectionId);
+  const queryClient = useQueryClient();
+  const { workspaces, isFetching: workspacesLoading, error: workspacesError, refetch: loadWorkspaces,
+    createWorkspace, updateWorkspace, deleteWorkspace } = useWorkspaces(connectionId);
   const schemaState = useSchema(connectionId);
 
   const [activeWorkspaceId, setActiveWorkspaceId] = useState(null);
@@ -79,101 +93,169 @@ function ConnectedApp({ connectionMeta, logout }) {
 
   const [chatKey, setChatKey] = useState(0);
   const [pins, setPins] = useState([]);
-  const [activeView, setActiveView] = useState('chat');
-  const [pinsLoading, setPinsLoading] = useState(false);
+  const [activeView, setActiveView] = useState('chat'); // 'chat' | 'dashboard' | 'schema'
+  const [pinsLoading, setPinsLoading] = useState(true);
+  const [pinsError, setPinsError] = useState(null);
+  const [pinActionError, setPinActionError] = useState(null);
+  const [pinRefreshes, setPinRefreshes] = useState({});
+  const pinsRequest = useRef(0);
   const [history, setHistory] = useState([]);
   const [historyLoading, setHistoryLoading] = useState(true);
+  const [historyError, setHistoryError] = useState(null);
+  const [historyActionError, setHistoryActionError] = useState(null);
+  const historyRequest = useRef(0);
   const [selectedHistoryItem, setSelectedHistoryItem] = useState(null);
+  const [historyOpen, setHistoryOpen] = useState(null);
+  const snapshotRequest = useRef(null);
 
   const loadPins = useCallback(async () => {
+    const request = ++pinsRequest.current;
     setPinsLoading(true);
     try {
       const data = await fetchDashboard();
+      if (request !== pinsRequest.current) return;
       setPins(data.data || []);
-    } catch (err) {
-      console.error('Failed to load pins:', err);
+      setPinsError(null);
+    } catch {
+      if (request === pinsRequest.current) setPinsError('Couldn’t load dashboards.');
     } finally {
-      setPinsLoading(false);
+      if (request === pinsRequest.current) setPinsLoading(false);
     }
   }, []);
 
   const loadHistory = useCallback(async () => {
+    const searches = { queryKey: ['history-search', connectionId] };
+    queryClient.cancelQueries(searches).then(() => queryClient.invalidateQueries(searches));
+    const request = ++historyRequest.current;
     setHistoryLoading(true);
     try {
       const hist = await fetchQueryHistory();
+      if (request !== historyRequest.current) return;
       setHistory(hist || []);
-    } catch (err) {
-      console.error('Failed to load history:', err);
+      setHistoryError(null);
+    } catch {
+      if (request === historyRequest.current) setHistoryError('Couldn’t load query history.');
     } finally {
-      setHistoryLoading(false);
+      if (request === historyRequest.current) setHistoryLoading(false);
     }
-  }, []);
+  }, [connectionId, queryClient]);
 
   useEffect(() => {
     loadPins();
     loadHistory();
+    return () => snapshotRequest.current?.controller.abort();
   }, [loadPins, loadHistory]);
 
   const handleRemovePin = useCallback(async (pinId) => {
+    setPinActionError(null);
     try {
       await removeDashboardPin(pinId);
       setPins((prev) => prev.filter((p) => (p._id || p.id) !== pinId));
-    } catch (err) {
-      console.error('Failed to remove pin:', err);
+      loadPins();
+    } catch {
+      setPinActionError('Couldn’t remove the dashboard pin. Try removing it again.');
     }
-  }, []);
+  }, [loadPins]);
+
+  const handleShareChange = useCallback((pinId, shared) => {
+    setPins((prev) => prev.map((pin) => (pin._id || pin.id) === pinId ? { ...pin, shared } : pin));
+    loadPins();
+  }, [loadPins]);
+
+  const handleRefreshPin = async (pinId) => {
+    setPinRefreshes((previous) => ({ ...previous, [pinId]: 'pending' }));
+    try {
+      const { results, lastRefreshedAt } = await refreshDashboardPin(pinId);
+      setPins((previous) => previous.map((pin) =>
+        (pin._id || pin.id) === pinId ? { ...pin, results, lastRefreshedAt } : pin));
+      setPinRefreshes((previous) => ({ ...previous, [pinId]: null }));
+      loadPins();
+    } catch {
+      setPinRefreshes((previous) => ({ ...previous, [pinId]: 'error' }));
+    }
+  };
 
   const handleNewQuery = useCallback(() => {
+    snapshotRequest.current?.controller.abort();
+    setHistoryOpen(null);
     setActiveView('chat');
     setSelectedHistoryItem(null);
     setChatKey((k) => k + 1);
   }, []);
 
-  const handleSelectHistory = useCallback((item) => {
+  const handleSelectHistory = useCallback(async (id) => {
     setActiveView('chat');
-    setSelectedHistoryItem(item);
-  }, []);
-
+    snapshotRequest.current?.controller.abort();
+    if (id === selectedHistoryItem?.id) {
+      setHistoryOpen(null);
+      return;
+    }
+    const controller = new AbortController();
+    snapshotRequest.current = { id, controller };
+    setHistoryOpen({ id, loading: true });
+    try {
+      const snapshot = await fetchQueryHistorySnapshot(id, controller.signal);
+      if (controller.signal.aborted) return;
+      if (snapshot?.id !== id) throw new Error('Invalid history snapshot');
+      setSelectedHistoryItem(snapshot);
+      setHistoryOpen(null);
+    } catch (error) {
+      if (controller.signal.aborted) return;
+      const missing = error.response?.status === 404;
+      setHistoryOpen({
+        id,
+        message: missing ? 'This saved answer is no longer available.' : 'Couldn’t open the saved answer.',
+        canRetry: !missing,
+      });
+      if (missing) loadHistory();
+    } finally {
+      if (snapshotRequest.current?.controller === controller) snapshotRequest.current = null;
+    }
+  }, [selectedHistoryItem?.id, loadHistory]);
 
   const handleRenameHistory = useCallback(async (id, name) => {
-    setHistory((prev) => prev.map((h) => (h.id === id ? { ...h, query: name } : h)));
+    setHistoryActionError(null);
     try {
       await renameQueryHistoryItem(id, name);
-    } catch (err) {
-      console.error('Failed to rename history item:', err);
+      setHistory((prev) => prev.map((h) => (h.id === id ? { ...h, query: name } : h)));
       loadHistory();
+    } catch {
+      setHistoryActionError('Couldn’t rename the saved query. Try renaming it again.');
     }
   }, [loadHistory]);
 
   const handleTogglePin = useCallback(async (id, pinned) => {
-    setHistory((prev) => prev.map((h) => (h.id === id ? { ...h, pinned } : h)));
+    setHistoryActionError(null);
     try {
       await setQueryHistoryPinned(id, pinned);
-    } catch (err) {
-      console.error('Failed to pin history item:', err);
+      setHistory((prev) => prev.map((h) => (h.id === id ? { ...h, pinned } : h)));
       loadHistory();
+    } catch {
+      setHistoryActionError(pinned ? 'Couldn’t pin the saved query.' : 'Couldn’t unpin the saved query.');
     }
   }, [loadHistory]);
 
   const handleDeleteHistory = useCallback(async (id) => {
-    setHistory((prev) => prev.filter((h) => h.id !== id));
-    if (selectedHistoryItem?.id === id) {
-      setSelectedHistoryItem(null);
-      setChatKey((k) => k + 1);
-    }
+    setHistoryActionError(null);
     try {
       await deleteQueryHistoryItem(id);
-    } catch (err) {
-      console.error('Failed to delete history item:', err);
+      setHistory((prev) => prev.filter((h) => h.id !== id));
+      if (snapshotRequest.current?.id === id) snapshotRequest.current.controller.abort();
+      setHistoryOpen((previous) => previous?.id === id ? null : previous);
+      setSelectedHistoryItem((previous) => previous?.id === id ? null : previous);
       loadHistory();
+    } catch {
+      setHistoryActionError('Couldn’t delete the saved query. Try deleting it again.');
     }
-  }, [selectedHistoryItem, loadHistory]);
+  }, [loadHistory]);
 
   return (
     <Suspense fallback={<LoadingScreen message="Loading your workspace…" />}>
       <AppShell
         connectionMeta={connectionMeta}
         onLogout={logout}
+        logoutPending={logoutPending}
+        logoutFailed={logoutFailed}
         schemaState={schemaState}
         activeView={activeView}
         onViewChange={setActiveView}
@@ -181,6 +263,9 @@ function ConnectedApp({ connectionMeta, logout }) {
         onNewQuery={handleNewQuery}
         history={history}
         historyLoading={historyLoading}
+        historyError={historyError}
+        historyActionError={historyActionError}
+        historyOpen={historyOpen}
         selectedHistoryItem={selectedHistoryItem}
         onSelectHistory={handleSelectHistory}
         onRenameHistory={handleRenameHistory}
@@ -189,8 +274,14 @@ function ConnectedApp({ connectionMeta, logout }) {
         onQuerySuccess={loadHistory}
         pins={pins}
         pinsLoading={pinsLoading}
+        pinsError={pinsError}
+        pinActionError={pinActionError}
+        pinRefreshes={pinRefreshes}
+        onRefreshPin={handleRefreshPin}
+        onRefreshPins={loadPins}
         onPinAdded={loadPins}
         onRemovePin={handleRemovePin}
+        onShareChange={handleShareChange}
         scope={{
           workspaces,
           activeWorkspaceId,
@@ -201,6 +292,9 @@ function ConnectedApp({ connectionMeta, logout }) {
           onSetCollections: setSelectedCollections,
         }}
         workspaceActions={{
+          workspacesLoading,
+          workspacesError,
+          onRefreshWorkspaces: loadWorkspaces,
           onCreateWorkspace: createWorkspace,
           onUpdateWorkspace: updateWorkspace,
           onDeleteWorkspace: deleteWorkspace,

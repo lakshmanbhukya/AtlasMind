@@ -1,5 +1,7 @@
 ﻿import { useState, useCallback, useEffect, useRef } from 'react';
 
+import { preferredRecordingType, recordingExtension } from '../lib/recordingFormat';
+
 export const MAX_RECORDING_SECONDS = 60;
 
 function stopTracks(stream) {
@@ -25,6 +27,7 @@ export function useVoice({ onLimit } = {}) {
         if (recorder) {
             recorder.onstop = null;
             recorder.ondataavailable = null;
+            recorder.onerror = null;
             if (recorder.state !== 'inactive') recorder.stop();
         }
         stopTracks(session.stream);
@@ -46,6 +49,10 @@ export function useVoice({ onLimit } = {}) {
 
     const startRecording = useCallback(async () => {
         if (active.current) return;
+        if (typeof MediaRecorder !== 'function' || !navigator.mediaDevices?.getUserMedia) {
+            setError('Voice recording is unavailable in this browser.');
+            return;
+        }
         const session = { stream: null, recorder: null, timer: null, resolve: null };
         active.current = session;
         setError(null);
@@ -56,11 +63,10 @@ export function useVoice({ onLimit } = {}) {
                 return;
             }
             session.stream = stream;
-            const recorder = new MediaRecorder(stream, {
-                mimeType: MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
-                    ? 'audio/webm;codecs=opus'
-                    : 'audio/webm',
-            });
+            const preferredType = preferredRecordingType(MediaRecorder);
+            const recorder = preferredType
+                ? new MediaRecorder(stream, { mimeType: preferredType })
+                : new MediaRecorder(stream);
             session.recorder = recorder;
             const chunks = [];
             recorder.ondataavailable = (event) => {
@@ -71,7 +77,18 @@ export function useVoice({ onLimit } = {}) {
                 clearTimeout(session.timer);
                 stopTracks(stream);
                 setIsRecording(false);
-                session.resolve?.(new Blob(chunks, { type: 'audio/webm' }));
+                const type = chunks.find((chunk) => chunk.type)?.type || recorder.mimeType || preferredType;
+                if (!chunks.length || !recordingExtension(type)) {
+                    setError(chunks.length ? 'This browser recorded an unsupported audio format.' : 'No audio was recorded. Please try again.');
+                    session.resolve?.(null);
+                    return;
+                }
+                session.resolve?.(new Blob(chunks, { type }));
+            };
+            recorder.onerror = () => {
+                discard();
+                setIsRecording(false);
+                setError('Recording stopped unexpectedly. Please try again.');
             };
             recorder.start();
             setIsRecording(true);

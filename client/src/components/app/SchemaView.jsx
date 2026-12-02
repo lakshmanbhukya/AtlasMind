@@ -17,6 +17,8 @@ export default function SchemaView({ schema, isLoading, isRefreshing, error, onR
   const [q, setQ] = useState('');
   const [open, setOpen] = useState({});
   const collections = useMemo(() => schema?.collections || [], [schema]);
+  const unavailable = schema?.unavailableCollections || [];
+  const collectionCount = collections.length + unavailable.length;
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
@@ -38,7 +40,7 @@ export default function SchemaView({ schema, isLoading, isRefreshing, error, onR
           </TurnButton>
         </div>
         <p className="mt-1 text-[13.5px] text-vg-text-3">
-          <span className="font-code text-vg-text-2">{dbName}</span>, {collections.length} {collections.length === 1 ? 'collection' : 'collections'}. Fields come from a sample of documents.
+          <span className="font-code text-vg-text-2">{dbName}</span>, {collectionCount} {collectionCount === 1 ? 'collection' : 'collections'}. Fields come from a sample of documents.
         </p>
 
         <label className="mt-5 h-10 px-3 rounded-lg bg-vg-surface border border-vg-line flex items-center gap-2 focus-within:border-vg-accent-deep">
@@ -54,6 +56,15 @@ export default function SchemaView({ schema, isLoading, isRefreshing, error, onR
           </p>
         )}
 
+        {unavailable.length > 0 && (
+          <p role="status" className="mt-4 flex items-start gap-2 text-[13.5px] text-vg-text-2">
+            <CircleAlert size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
+            <span className="min-w-0 break-words">
+              Couldn’t read fields for {unavailable.join(', ')}. Use Refresh schema to try again.
+            </span>
+          </p>
+        )}
+
         <ul className="mt-4 rounded-xl border border-vg-line bg-vg-surface divide-y divide-vg-line-soft overflow-hidden">
           {isLoading && collections.length === 0 &&
             [60, 45, 70].map((w) => (
@@ -61,7 +72,7 @@ export default function SchemaView({ schema, isLoading, isRefreshing, error, onR
                 <span className="h-3 rounded bg-vg-surface-2 vg-shimmer" style={{ width: `${w}%` }} />
               </li>
             ))}
-          {!isLoading && filtered.length === 0 && (
+          {!isLoading && !error && filtered.length === 0 && (q || unavailable.length === 0) && (
             <li className="px-4 py-6 text-center text-[13.5px] text-vg-text-3">{q ? 'Nothing matches the filter.' : 'No collections found.'}</li>
           )}
           {filtered.map((c) => {

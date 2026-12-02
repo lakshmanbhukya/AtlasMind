@@ -4,51 +4,13 @@ import { cn } from '../../lib/utils';
 import { focusRing } from '../ui/vg/primitives';
 import PipelineLines from '../ui/vg/PipelineLines';
 import { pipelineToText } from '../../lib/pipelineFormat';
-import { answerTitle, singleColumnTotal, formatNumber, pipelineFieldNames, resultShape, flattenValue } from '../../lib/turnFormat';
+import { answerTitle, singleColumnTotal, formatNumber, pipelineFieldNames } from '../../lib/turnFormat';
 import { downloadCsv } from '../../lib/csv';
+import ResultTable from '../ResultTable';
 import TurnChart from './TurnChart';
 import { TurnTitle, CopyButton, SurfaceCard, CardHeader, CodeAwareText } from './turnParts';
 
 const CHART_ICONS = { bar: ChartBarBig, line: ChartLine, area: ChartArea, pie: ChartPie, table: Table2 };
-
-function cellText(val) {
-  if (val === null || val === undefined) return '—';
-  if (typeof val === 'number') return formatNumber(val);
-  return String(flattenValue(val));
-}
-
-function ResultTable({ results }) {
-  const { columns } = resultShape(results);
-  return (
-    <div className="max-h-[360px] overflow-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-vg-accent" tabIndex={0} role="region" aria-label="Result rows">
-      <table className="w-full text-[13px] border-collapse">
-        <thead>
-          <tr>
-            {columns.map((c) => (
-              <th key={c} scope="col" className={cn('sticky top-0 bg-vg-surface font-medium text-[12px] text-vg-text-3 px-4 h-9 border-b border-vg-line-soft whitespace-nowrap', typeof results[0][c] === 'number' ? 'text-right' : 'text-left')}>
-                {c}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {results.map((row, i) => (
-            <tr key={i} className="border-b border-vg-line-soft last:border-0 hover:bg-vg-surface-2/60">
-              {columns.map((c) => {
-                const isNum = typeof row[c] === 'number';
-                return (
-                  <td key={c} className={cn('px-4 h-9 whitespace-nowrap', isNum ? 'font-code text-[12.5px] text-vg-text text-right' : 'text-vg-text-2')}>
-                    {cellText(row[c])}
-                  </td>
-                );
-              })}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
 
 function ViewSwitch({ value, onChange, idPrefix }) {
   const items = [
@@ -201,8 +163,12 @@ export default function AnswerTurn({ message, onPin }) {
           <SurfaceCard className="mt-3 px-4 py-3.5 flex items-start gap-3">
             <SearchX size={17} className="mt-0.5 shrink-0 text-vg-text-3" aria-hidden="true" />
             <div>
-              <p className="text-[14px] font-medium text-vg-text">{isWrite ? 'The write ran and returned no rows' : 'No matching documents'}</p>
-              {!isWrite && (
+              <p className="text-[14px] font-medium text-vg-text">
+                {message.originalResultCount !== undefined
+                  ? 'No saved result rows'
+                  : isWrite ? 'The write ran and returned no rows' : 'No matching documents'}
+              </p>
+              {!isWrite && message.originalResultCount === undefined && (
                 <p className="mt-1 text-[13.5px] leading-5 text-vg-text-2">
                   The pipeline ran without errors but matched 0 documents. Check the field names and filters in the pipeline below, or rephrase with exact field names.
                 </p>
@@ -210,6 +176,18 @@ export default function AnswerTurn({ message, onPin }) {
             </div>
           </SurfaceCard>
         )
+      )}
+
+      {message.originalResultCount !== undefined && (
+        <p className="mt-3 text-[13px] text-vg-text-2">
+          Saved snapshot shows {results.length.toLocaleString()} of {message.originalResultCount.toLocaleString()} original results.
+        </p>
+      )}
+
+      {message.historySaved === false && (
+        <p role="status" className="mt-3 text-[13px] text-vg-text-2">
+          AtlasMind couldn’t confirm the history save. This answer is still available in this chat.
+        </p>
       )}
 
       {explanation && (

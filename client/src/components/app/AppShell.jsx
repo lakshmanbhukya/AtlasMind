@@ -44,6 +44,8 @@ export default function AppShell({
   pinsLoading,
   pinsError,
   pinActionError,
+  pinRefreshes,
+  onRefreshPin,
   onRefreshPins,
   onPinAdded,
   onRemovePin,
@@ -142,6 +144,8 @@ export default function AppShell({
                 isLoading={pinsLoading}
                 error={pinsError}
                 actionError={pinActionError}
+                pinRefreshes={pinRefreshes}
+                onRefreshPin={onRefreshPin}
                 onRefresh={onRefreshPins}
               />
             </Suspense>

@@ -6,6 +6,7 @@ import { useWorkspaces } from './hooks/useWorkspaces';
 import { LogoMark } from './components/ui/vg/primitives';
 import {
   fetchDashboard,
+  refreshDashboardPin,
   removeDashboardPin,
   fetchQueryHistory,
   fetchQueryHistorySnapshot,
@@ -94,6 +95,7 @@ function ConnectedApp({ connectionMeta, logout, logoutPending, logoutFailed }) {
   const [pinsLoading, setPinsLoading] = useState(true);
   const [pinsError, setPinsError] = useState(null);
   const [pinActionError, setPinActionError] = useState(null);
+  const [pinRefreshes, setPinRefreshes] = useState({});
   const pinsRequest = useRef(0);
   const [history, setHistory] = useState([]);
   const [historyLoading, setHistoryLoading] = useState(true);
@@ -155,6 +157,19 @@ function ConnectedApp({ connectionMeta, logout, logoutPending, logoutFailed }) {
     setPins((prev) => prev.map((pin) => (pin._id || pin.id) === pinId ? { ...pin, shared } : pin));
     loadPins();
   }, [loadPins]);
+
+  const handleRefreshPin = async (pinId) => {
+    setPinRefreshes((previous) => ({ ...previous, [pinId]: 'pending' }));
+    try {
+      const { results, lastRefreshedAt } = await refreshDashboardPin(pinId);
+      setPins((previous) => previous.map((pin) =>
+        (pin._id || pin.id) === pinId ? { ...pin, results, lastRefreshedAt } : pin));
+      setPinRefreshes((previous) => ({ ...previous, [pinId]: null }));
+      loadPins();
+    } catch {
+      setPinRefreshes((previous) => ({ ...previous, [pinId]: 'error' }));
+    }
+  };
 
   const handleNewQuery = useCallback(() => {
     snapshotRequest.current?.controller.abort();
@@ -257,6 +272,8 @@ function ConnectedApp({ connectionMeta, logout, logoutPending, logoutFailed }) {
         pinsLoading={pinsLoading}
         pinsError={pinsError}
         pinActionError={pinActionError}
+        pinRefreshes={pinRefreshes}
+        onRefreshPin={handleRefreshPin}
         onRefreshPins={loadPins}
         onPinAdded={loadPins}
         onRemovePin={handleRemovePin}

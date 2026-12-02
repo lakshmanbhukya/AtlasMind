@@ -3,7 +3,7 @@ import {
     BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
     LineChart, Line, PieChart, Pie, Cell, Legend, AreaChart, Area
 } from 'recharts';
-import { TrendingUp, Download, Share2, Link2Off, X } from 'lucide-react';
+import { TrendingUp, Download, Share2, Link2Off, RefreshCw, X } from 'lucide-react';
 import { downloadCsv } from '../lib/csv';
 import { shareDashboardPin, unshareDashboardPin } from '../services/api';
 import ResultTable from './ResultTable';
@@ -28,8 +28,9 @@ const CustomTooltip = ({ active, payload, label }) => {
 };
 
 const ACTION_BUTTON = 'w-8 h-8 flex items-center justify-center rounded-md text-vg-text-3 hover:bg-vg-surface-2 hover:text-vg-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vg-accent';
+const refreshDateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 
-const InsightDashboard = ({ data, type = 'bar', title, pinId, shared = false, onShareChange, onRemove, hideActions = false }) => {
+const InsightDashboard = ({ data, type = 'bar', title, pinId, shared = false, onShareChange, onRemove, hideActions = false, lastRefreshedAt, refreshStatus, onRefreshData }) => {
     const [toastMsg, setToastMsg] = React.useState(null);
     const [shareUrl, setShareUrl] = React.useState('');
     const [sharePending, setSharePending] = React.useState(false);
@@ -204,12 +205,24 @@ const InsightDashboard = ({ data, type = 'bar', title, pinId, shared = false, on
                             <button
                                 type="button"
                                 onClick={onRemove}
-                                disabled={sharePending}
+                                disabled={sharePending || refreshStatus === 'pending'}
                                 aria-label={`Remove ${title || 'chart'} from dashboards`}
                                 title="Remove from dashboards"
                                 className="w-8 h-8 rounded-md flex items-center justify-center text-vg-text-3 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:bg-vg-red-wash hover:text-vg-red transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vg-accent"
                             >
                                 <X size={15} aria-hidden="true" />
+                            </button>
+                        )}
+                        {onRefreshData && (
+                            <button
+                                type="button"
+                                onClick={onRefreshData}
+                                disabled={refreshStatus === 'pending'}
+                                aria-label={`Refresh data for ${title}`}
+                                title="Refresh data"
+                                className={ACTION_BUTTON}
+                            >
+                                <RefreshCw size={16} className={refreshStatus === 'pending' ? 'motion-safe:animate-spin' : undefined} aria-hidden="true" />
                             </button>
                         )}
                         <button
@@ -246,6 +259,14 @@ const InsightDashboard = ({ data, type = 'bar', title, pinId, shared = false, on
             {!hideActions && (
                 <div className="mb-3 space-y-1.5 text-[12px] text-vg-text-2">
                     <p>{shared ? 'Anyone with the link can view this widget.' : 'Private widget'}</p>
+                    {onRefreshData && (
+                        <p aria-live="polite">
+                            {refreshStatus === 'pending' ? 'Refreshing data…' : lastRefreshedAt && (
+                                <>Last refreshed <time dateTime={lastRefreshedAt}>{refreshDateFormat.format(new Date(lastRefreshedAt))}</time></>
+                            )}
+                        </p>
+                    )}
+                    {refreshStatus === 'error' && <p role="alert">Couldn’t refresh the data. Try again.</p>}
                     {shareError && <p role="alert">{shareError}</p>}
                     {shared && shareUrl && (
                         <input

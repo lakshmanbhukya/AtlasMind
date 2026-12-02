@@ -11,7 +11,7 @@ const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Dashboards view: every chart pinned from an answer. */
-export default function DashboardPage({ pins = [], onRemovePin, onShareChange, isLoading, error, actionError, onRefresh }) {
+export default function DashboardPage({ pins = [], onRemovePin, onShareChange, isLoading, error, actionError, onRefresh, pinRefreshes, onRefreshPin }) {
   // Ids fading out; the pin is removed once the fade finishes.
   const [removing, setRemoving] = useState(() => new Set());
 
@@ -82,6 +82,9 @@ export default function DashboardPage({ pins = [], onRemovePin, onShareChange, i
                     title={pin.chartTitle || pin.queryText || pin.query || 'Untitled'}
                     pinId={id}
                     shared={Boolean(pin.shared)}
+                    lastRefreshedAt={pin.lastRefreshedAt}
+                    refreshStatus={pinRefreshes[id]}
+                    onRefreshData={() => onRefreshPin(id)}
                     onShareChange={onShareChange}
                     onRemove={() => removeWithFade(id)}
                   />

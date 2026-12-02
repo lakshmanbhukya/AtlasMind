@@ -675,6 +675,31 @@ test.describe('List recovery', () => {
     await expect(card).toBeVisible();
   });
 
+  test('a dashboard pin refreshes its data and keeps its prior rows on failure', async ({ page }) => {
+    await stubApi(page, []);
+    const refreshedAt = '2026-11-06T12:00:00.000Z';
+    let pin = { _id: 'regional-pin', query: 'Regional dashboard', chartType: 'table', results: [{ region: 'North' }], lastRefreshedAt: null as string | null };
+    let refreshes = 0;
+    await page.route('**/api/dashboard', (route) => route.fulfill({ json: { success: true, data: [pin] } }));
+    await page.route(`**/api/dashboard/${pin._id}/refresh`, async (route) => {
+      expect(route.request().method()).toBe('POST');
+      if (++refreshes === 1) return route.fulfill(failure);
+      pin = { ...pin, results: [{ region: 'South' }], lastRefreshedAt: refreshedAt };
+      return route.fulfill({ json: { success: true, data: pin } });
+    });
+
+    await openApp(page);
+    await page.getByRole('button', { name: 'Dashboards', exact: true }).click();
+    const refresh = page.getByRole('button', { name: 'Refresh data for Regional dashboard' });
+    await refresh.click();
+    await expect(page.getByRole('alert')).toHaveText('Couldn’t refresh the data. Try again.');
+    await expect(page.getByRole('cell', { name: 'North' })).toBeVisible();
+    await refresh.click();
+    await expect(page.getByRole('cell', { name: 'South' })).toBeVisible();
+    await expect(page.locator('time')).toHaveAttribute('datetime', refreshedAt);
+    expect(refreshes).toBe(2);
+  });
+
   test('workspaces surface list and delete failures while keeping saved workspaces visible', async ({ page }) => {
     await stubApi(page, []);
     const workspace = { id: 'sales', name: 'Sales', collections: ['sample_sales'] };

@@ -237,6 +237,11 @@ export async function fetchDashboard() {
     return data;
 }
 
+export async function refreshDashboardPin(pinId) {
+    const { data } = await api.post(`dashboard/${encodeURIComponent(pinId)}/refresh`);
+    return data.data;
+}
+
 /**
  * @param {{ query, pipeline, collection, chartType, name? }} pin
  * @returns {Promise<object>}

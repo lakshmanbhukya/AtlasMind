@@ -525,6 +525,8 @@ Pins a query and its chart visualization to the dashboard. Body: `{ query, pipel
 ### POST `/api/dashboard/:id/refresh`
 Re-runs the pinned MQL aggregation pipeline against the user's live database pool and stores refreshed results. The safety guard runs again on every refresh; a stored pipeline that fails it returns **422** and is not executed.
 
+The dashboard's per-pin **Refresh data** action uses this endpoint and displays `lastRefreshedAt` after a successful refresh. Shared links show the updated rows when opened again.
+
 ### DELETE `/api/dashboard/:id`
 Deletes a dashboard pin.
 

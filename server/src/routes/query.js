@@ -194,6 +194,29 @@ router.get('/history', async (req, res) => {
     }
 });
 
+/** POST /api/query/history/search — match saved questions or renamed titles. */
+router.post('/history/search', async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    const term = typeof req.body?.term === 'string' ? req.body.term.trim() : '';
+    if (!term || term.length > 200) {
+        return res.status(400).json({
+            success: false,
+            error: { code: 'validation_error', message: 'Provide a search term of 1 to 200 characters' },
+        });
+    }
+
+    try {
+        const items = await queryHistoryStore.search(req.connectionId, term);
+        return res.json({ success: true, data: items, meta: { count: items.length } });
+    } catch (error) {
+        forRequest(req).error({ err: error }, 'Query history search failed');
+        return res.status(500).json({
+            success: false,
+            error: { code: 'history_error', message: 'Could not search query history' },
+        });
+    }
+});
+
 /** GET /api/query/history/:id — saved answer snapshot for the active connection. */
 router.get('/history/:id', async (req, res) => {
     res.set('Cache-Control', 'no-store');

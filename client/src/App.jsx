@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect, useRef, Suspense } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { lazyWithReload } from './lib/lazyWithReload';
 import { useAuth } from './hooks/useAuth';
 import { useSchema } from './hooks/useSchema';
@@ -70,6 +71,7 @@ export default function App() {
 
 function ConnectedApp({ connectionMeta, logout, logoutPending, logoutFailed }) {
   const { connectionId } = connectionMeta;
+  const queryClient = useQueryClient();
   const { workspaces, isFetching: workspacesLoading, error: workspacesError, refetch: loadWorkspaces,
     createWorkspace, updateWorkspace, deleteWorkspace } = useWorkspaces(connectionId);
   const schemaState = useSchema(connectionId);
@@ -122,6 +124,8 @@ function ConnectedApp({ connectionMeta, logout, logoutPending, logoutFailed }) {
   }, []);
 
   const loadHistory = useCallback(async () => {
+    const searches = { queryKey: ['history-search', connectionId] };
+    queryClient.cancelQueries(searches).then(() => queryClient.invalidateQueries(searches));
     const request = ++historyRequest.current;
     setHistoryLoading(true);
     try {
@@ -134,7 +138,7 @@ function ConnectedApp({ connectionMeta, logout, logoutPending, logoutFailed }) {
     } finally {
       if (request === historyRequest.current) setHistoryLoading(false);
     }
-  }, []);
+  }, [connectionId, queryClient]);
 
   useEffect(() => {
     loadPins();

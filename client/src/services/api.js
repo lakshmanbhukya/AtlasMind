@@ -190,6 +190,11 @@ export async function fetchQueryHistory() {
     return data.data || [];
 }
 
+export async function searchQueryHistory(term, signal) {
+    const { data } = await api.post('query/history/search', { term }, { signal });
+    return data.data || [];
+}
+
 /** Load the saved answer when the sidebar entry is opened. */
 export async function fetchQueryHistorySnapshot(id, signal) {
     const { data } = await api.get(`query/history/${encodeURIComponent(id)}`, { signal });

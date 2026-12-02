@@ -391,6 +391,20 @@ describe('Route Adapters Smoke Tests (POST /api/query and POST /api/voice)', () 
         });
     });
 
+    describe('POST /api/query/history/search', () => {
+        test('accepts a trimmed term and returns uncached history metadata', async () => {
+            const response = await request(app).post('/api/query/history/search').send({ term: ' orders ' }).expect(200);
+            expect(response.body).toEqual({ success: true, data: [], meta: { count: 0 } });
+            expect(response.headers['cache-control']).toBe('no-store');
+            expect(mockResolveProvider).not.toHaveBeenCalled();
+        });
+
+        test.each([{}, { term: '   ' }, { term: { $regex: '.*' } }, { term: 'a'.repeat(201) }])('rejects invalid search body %#', async (body) => {
+            await request(app).post('/api/query/history/search').send(body).expect(400);
+            expect(mockCentralDb.collection).not.toHaveBeenCalled();
+        });
+    });
+
     describe('GET /api/query/history/:id', () => {
         const id = new ObjectId();
 
@@ -424,7 +438,7 @@ describe('Route Adapters Smoke Tests (POST /api/query and POST /api/voice)', () 
             expect(filter.connectionId).toBe(testConnectionId);
             expect(filter._id.toString()).toBe(historyId);
             expect(update.$set.pinned).toBe(true);
-            expect(update.$set.naturalLanguage).toBeUndefined();
+            expect(update.$set.name).toBeUndefined();
         });
 
         test('renames and unpins in one request', async () => {
@@ -436,7 +450,8 @@ describe('Route Adapters Smoke Tests (POST /api/query and POST /api/voice)', () 
 
             expect(res.status).toBe(200);
             const update = mockHistoryUpdateOne.mock.calls[0][1];
-            expect(update.$set).toMatchObject({ naturalLanguage: 'Revenue by region', pinned: false, pinnedAt: null });
+            expect(update.$set).toMatchObject({ name: 'Revenue by region', pinned: false, pinnedAt: null });
+            expect(update.$set.naturalLanguage).toBeUndefined();
         });
 
         test.each([

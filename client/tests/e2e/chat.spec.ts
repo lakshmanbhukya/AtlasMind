@@ -644,6 +644,36 @@ test.describe('List recovery', () => {
     await expect(row).toBeVisible();
   });
 
+  test('history search can retry and open an older saved answer', async ({ page }) => {
+    await stubApi(page, []);
+    const saved = {
+      ...fixture('history-snapshot').data,
+      id: 'older-answer',
+      query: 'Quarterly results',
+      results: [{ total: 3210 }],
+    };
+    const terms: string[] = [];
+    await page.route('**/api/query/history/search', (route) => {
+      terms.push(route.request().postDataJSON().term);
+      if (terms.length === 1) return route.fulfill(failure);
+      return route.fulfill({ json: { success: true, data: [saved] } });
+    });
+    await page.route(`**/api/query/history/${saved.id}`, (route) =>
+      route.fulfill({ json: { success: true, data: saved } }));
+
+    await openApp(page);
+    const older = page.getByRole('button', { name: saved.query, exact: true });
+    await expect(older).toHaveCount(0);
+    await page.getByRole('button', { name: 'Search', exact: true }).click();
+    await page.getByRole('textbox', { name: 'Search queries' }).fill('  quarterly  ');
+    await page.getByRole('button', { name: 'Retry search' }).click();
+    await older.click();
+    await expect(page.getByText(saved.query, { exact: true }).last()).toBeVisible();
+    expect(terms).toEqual(['quarterly', 'quarterly']);
+    await page.getByRole('button', { name: 'Close search' }).click();
+    await expect(older).toHaveCount(0);
+  });
+
   test('dashboards keep pins visible after failed refresh and removal', async ({ page }) => {
     await stubApi(page, []);
     const pin = { _id: 'pin', query: 'Regional dashboard', chartType: 'table', results: [{ region: 'North' }] };

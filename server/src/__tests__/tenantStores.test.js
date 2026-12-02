@@ -42,6 +42,7 @@ beforeEach(() => {
 describe.each([undefined, null, ''])('connectionId = %p', (missing) => {
     test.each([
         ['history listRecent', () => queryHistoryStore.listRecent(missing)],
+        ['history search', () => queryHistoryStore.search(missing, 'orders')],
         ['history getSnapshot', () => queryHistoryStore.getSnapshot(missing, new ObjectId().toString())],
         ['history rename', () => queryHistoryStore.rename(missing, new ObjectId().toString(), 'n')],
         ['history remove', () => queryHistoryStore.remove(missing, new ObjectId().toString())],
@@ -116,10 +117,29 @@ describe('queries are filtered by the caller', () => {
             ['b', 'Yesterday', false],
         ]);
         expect(coll.cursor.project).toHaveBeenCalledWith({
-            _id: 1, naturalLanguage: 1, timestamp: 1, collection: 1, resultCount: 1, chartType: 1, pinned: 1,
+            _id: 1, naturalLanguage: 1, name: 1, timestamp: 1, collection: 1, resultCount: 1, chartType: 1, pinned: 1,
         });
         expect(items[0]).not.toHaveProperty('pipeline');
         expect(items[0]).not.toHaveProperty('results');
+    });
+
+    test('history search matches a literal term against questions and titles before limiting results', async () => {
+        const id = new ObjectId();
+        coll.cursor.toArray.mockResolvedValueOnce([
+            { _id: id, naturalLanguage: 'Orders (Q4)', name: 'Year-end report', pinned: true },
+        ]);
+
+        const rows = await queryHistoryStore.search('tenant-a', '(Q4)');
+
+        const literal = { $regex: '\\(Q4\\)', $options: 'i' };
+        expect(coll.find).toHaveBeenCalledWith({
+            connectionId: 'tenant-a',
+            $or: [{ naturalLanguage: literal }, { name: literal }],
+        }, { timeoutMS: 2000 });
+        expect(coll.cursor.sort).toHaveBeenCalledWith({ timestamp: -1, _id: -1 });
+        expect(coll.cursor.limit).toHaveBeenCalledWith(50);
+        expect(rows).toEqual([expect.objectContaining({ id: id.toString(), query: 'Year-end report', pinned: true, active: false })]);
+        expect(rows[0]).not.toHaveProperty('results');
     });
 
     test('history snapshot is tenant-filtered and retains the original result count', async () => {

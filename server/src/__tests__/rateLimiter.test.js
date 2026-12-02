@@ -40,10 +40,11 @@ describe('llmLimiter', () => {
         expect((await ask(app, 'conn-c')).status).toBe(200);
     });
 
-    test('history reads (non-POST) are not counted', async () => {
+    test('history reads and searches are not counted', async () => {
         const app = buildApp();
         for (let i = 0; i < LLM_LIMIT; i++) await ask(app, 'conn-d');
         const res = await request(app).get('/api/query').set('x-test-connection', 'conn-d');
         expect(res.status).toBe(200);
+        await request(app).post('/api/query/history/search').set('x-test-connection', 'conn-d').expect(200);
     });
 });

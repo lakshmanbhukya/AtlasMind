@@ -44,8 +44,8 @@ const authLimiter = rateLimit({
 
 /**
  * Per-connection limiter for the routes that call the LLM (/api/query, /api/voice).
- * Mount it after requireAuth, which sets req.connectionId. Only POSTs count: the
- * history reads and edits under /api/query are cheap and must not use up the budget.
+ * Mount it after requireAuth, which sets req.connectionId. History operations
+ * are excluded from the query budget.
  */
 const LLM_WINDOW_MS = 5 * 60 * 1000;
 const LLM_LIMIT = 30;
@@ -55,7 +55,7 @@ const llmLimiter = rateLimit({
     limit: LLM_LIMIT,
     standardHeaders: true,
     legacyHeaders: false,
-    skip: (req) => req.method !== 'POST',
+    skip: (req) => req.method !== 'POST' || /^\/history\/search\/?$/i.test(req.path),
     // requireAuth always sets connectionId; the IP fallback (IPv6-subnet safe) only guards misuse.
     keyGenerator: (req) => (req.connectionId ? `conn:${req.connectionId}` : `ip:${ipKeyGenerator(req.ip)}`),
     message: {

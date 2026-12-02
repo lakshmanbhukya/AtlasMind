@@ -396,6 +396,12 @@ Returns sidebar metadata for the 20 most recent history items for the active con
 }
 ```
 
+### POST `/api/query/history/search`
+
+Send `{ "term": "revenue" }` to search saved history for the active connection. The term must contain 1 to 200 characters after trimming. Search matches a literal substring in the original question or the renamed title, ignoring case. Renames made before this feature overwrote the original question, so those entries match the saved title.
+
+Returns the same sidebar metadata as the recent-history endpoint, with up to 50 matches ordered newest first and `active: false` on each entry. Open the detail endpoint to load a saved answer. Search uses the general API rate limit and does not consume the LLM request budget.
+
 ### GET `/api/query/history/:id`
 
 Returns `{ success: true, data: snapshot }` for a saved answer owned by the active connection. The snapshot includes the entry's metadata, pipeline, up to 100 saved result rows, explanation, execution time, confidence score, and scope. It retains `resultCount` from the original query and sets `snapshotTruncated` when fewer rows were saved. For older entries without a count, the endpoint uses the number of saved rows. Fields unavailable on older entries use empty values. Missing, invalid, and cross-connection IDs return `404 not_found`.

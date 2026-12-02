@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import {
   Plus, Search, MessageSquare, LayoutDashboard, Database, Folder, ChevronDown, Settings, PanelLeft, X, RefreshCw,
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { focusRing, LogoMark } from '../ui/vg/primitives';
 import { initials } from '../../lib/turnFormat';
+import { searchQueryHistory } from '../../services/api';
 import ChartTypeIcon from './ChartTypeIcon';
 import RowMenu from './RowMenu';
 import LoadProblem from './LoadProblem';
@@ -138,6 +140,7 @@ export default function Sidebar({
 }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [debouncedTerm, setDebouncedTerm] = useState('');
   const [pinnedOpen, setPinnedOpen] = useState(true);
   const [recentsOpen, setRecentsOpen] = useState(true);
   const [avatarStatus, setAvatarStatus] = useState('loading');
@@ -147,12 +150,22 @@ export default function Sidebar({
     if (searchOpen) searchRef.current?.focus();
   }, [searchOpen]);
 
-  const filtered = useMemo(() => {
-    const s = query.trim().toLowerCase();
-    return s ? history.filter((h) => (h.query || '').toLowerCase().includes(s)) : history;
-  }, [history, query]);
-  const pinned = filtered.filter((h) => h.pinned);
-  const recents = filtered.filter((h) => !h.pinned);
+  const term = query.trim();
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedTerm(term), 250);
+    return () => clearTimeout(timer);
+  }, [term]);
+
+  const canSearch = Boolean(term) && term === debouncedTerm;
+  const search = useQuery({
+    queryKey: ['history-search', connectionMeta?.connectionId, canSearch ? debouncedTerm : ''],
+    queryFn: ({ signal }) => searchQueryHistory(debouncedTerm, signal),
+    enabled: canSearch,
+    staleTime: 0,
+    retry: false,
+  });
+  const pinned = history.filter((h) => h.pinned);
+  const recents = history.filter((h) => !h.pinned);
 
   const rowProps = {
     onSelect: onSelectHistory,
@@ -190,6 +203,7 @@ export default function Sidebar({
               id="history-search"
               ref={searchRef}
               value={query}
+              maxLength={200}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === 'Escape') {
@@ -221,7 +235,22 @@ export default function Sidebar({
         <NavItem icon={Folder} label="Workspaces" onClick={onOpenWorkspaces} aria-haspopup="dialog" />
       </div>
 
-      <div className="flex-1 min-h-0 overflow-y-auto pb-3">
+      {term ? (
+        <section className="flex-1 min-h-0 overflow-y-auto px-2 pb-3 pt-4" aria-label="Query search results">
+          {historyActionError && <LoadProblem message={historyActionError} />}
+          {(!canSearch || search.isFetching) && <p role="status" className="px-3 py-2 text-[13px] text-vg-text-3">Searching saved queries…</p>}
+          {canSearch && search.isError && <LoadProblem message="Couldn’t search saved queries." onRetry={search.refetch} retryLabel="Retry search" busy={search.isFetching} />}
+          {canSearch && search.isSuccess && (
+            search.data.length ? (
+              <ul className="flex flex-col gap-0.5">
+                {search.data.map((item) => (
+                  <HistoryRow key={item.id} item={item} active={item.id === activeHistoryId} {...rowProps} />
+                ))}
+              </ul>
+            ) : !search.isFetching && <p role="status" className="px-3 py-2 text-[13px] text-vg-text-3">No saved queries match.</p>
+          )}
+        </section>
+      ) : <div className="flex-1 min-h-0 overflow-y-auto pb-3">
         <div className="mt-4 flex items-center justify-between px-3">
           <span className="text-[12.5px] font-medium text-vg-text-2">Query history</span>
           <button
@@ -264,7 +293,7 @@ export default function Sidebar({
                 ))}
               {!historyLoading && !historyError && recents.length === 0 && (
                 <li className="px-3 py-2 text-[13px] text-vg-text-3">
-                  {query ? 'No queries match.' : pinned.length > 0 ? 'No recent queries.' : 'Questions you ask appear here.'}
+                  {pinned.length > 0 ? 'No recent queries.' : 'Questions you ask appear here.'}
                 </li>
               )}
               {recents.map((item) => (
@@ -273,7 +302,7 @@ export default function Sidebar({
             </ul>
           )}
         </section>
-      </div>
+      </div>}
 
       <div className="relative h-16 shrink-0 px-3 border-t border-vg-line-soft flex items-center gap-3">
         <span aria-hidden="true" className="relative w-8 h-8 shrink-0 overflow-hidden rounded-full bg-[var(--vg-avatar)] flex items-center justify-center text-[12px] font-semibold">

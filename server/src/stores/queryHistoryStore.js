@@ -17,6 +17,7 @@ const RESULT_SNAPSHOT_LIMIT = 100;
 const HISTORY_WRITE_TIMEOUT_MS = 2000;
 const DEFAULT_LIST_LIMIT = 20;
 const MAX_PINNED = 50;
+const SEARCH_LIMIT = 50;
 
 function historyCollection() {
     return connection.getDb().collection(COLLECTION);
@@ -79,6 +80,7 @@ async function record(entry) {
 const LIST_PROJECTION = {
     _id: 1,
     naturalLanguage: 1,
+    name: 1,
     timestamp: 1,
     collection: 1,
     resultCount: 1,
@@ -99,7 +101,7 @@ const SNAPSHOT_PROJECTION = {
 function historyMetadata(item, now) {
     return {
         id: item._id.toString(),
-        query: item.naturalLanguage,
+        query: item.name || item.naturalLanguage,
         time: item.timestamp ? relativeTimeLabel(item.timestamp, now) : '',
         timestamp: item.timestamp ? new Date(item.timestamp).toISOString() : null,
         collection: item.collection || '',
@@ -138,6 +140,19 @@ async function listRecent(connectionId, { limit = DEFAULT_LIST_LIMIT, now = Date
     }));
 }
 
+/** Find the newest matching saved entries without loading their snapshots. */
+async function search(connectionId, term) {
+    requireTenant(connectionId, 'searching query history');
+    const literal = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const match = { $regex: literal, $options: 'i' };
+    const rows = await historyCollection().find({
+        connectionId,
+        $or: [{ naturalLanguage: match }, { name: match }],
+    }, { timeoutMS: 2000 }).sort({ timestamp: -1, _id: -1 }).limit(SEARCH_LIMIT).project(LIST_PROJECTION).toArray();
+    const now = Date.now();
+    return rows.map((item) => ({ ...historyMetadata(item, now), active: false }));
+}
+
 /** Load a saved result only for its owner. Older entries may lack a result count. */
 async function getSnapshot(connectionId, id) {
     requireTenant(connectionId, 'reading a query history snapshot');
@@ -173,7 +188,7 @@ async function update(connectionId, id, changes = {}) {
 
     const $set = {};
     if (typeof changes.name === 'string') {
-        $set.naturalLanguage = changes.name;
+        $set.name = changes.name;
         $set.renamedAt = new Date();
     }
     if (typeof changes.pinned === 'boolean') {
@@ -225,6 +240,7 @@ async function ensureIndexes() {
 module.exports = {
     record,
     listRecent,
+    search,
     getSnapshot,
     rename,
     update,

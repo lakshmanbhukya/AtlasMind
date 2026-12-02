@@ -65,7 +65,7 @@ jobs:
   build-and-test-server:
     needs: [changes]
     if: needs.changes.outputs.server == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v4
     - name: Use Node.js

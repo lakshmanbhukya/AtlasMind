@@ -11,12 +11,12 @@ const { executeQueryUnderProtocol, validateSingleApiKey } = require('./run_fair_
 async function runBenchmarkComparison(options = {}) {
   console.log('=== FAIR BASELINE COMPARISON EVALUATION ===\n');
 
-  const apiKey = validateSingleApiKey();
+  if (!options.client) validateSingleApiKey();
   const targetModel = options.model || 'openai/gpt-oss-120b';
   const limit = options.limit || null; // e.g. 15 or null for all
 
   console.log(`Target Model: ${targetModel}`);
-  console.log(`Limit:        ${limit ? limit + ' queries' : 'Full 100-query e2e_subset'}`);
+  console.log(`Limit:        ${limit ? limit + ' queries' : 'Full selected sample'}`);
 
   // Load benchmark subset
   const subsetPath = options.subsetPath || path.resolve(__dirname, '../benchmark/e2e_subset.jsonl');
@@ -42,9 +42,25 @@ async function runBenchmarkComparison(options = {}) {
     C2: [],
   };
 
-  const resultsPath = path.resolve(__dirname, '../results/fair_comparison_records.jsonl');
+  const resultsPath = path.join(options.resultsDir || path.resolve(__dirname, '../results'), 'fair_comparison_records.jsonl');
   const outDir = path.dirname(resultsPath);
   if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
+  const completed = new Set();
+  if (options.resume && fs.existsSync(resultsPath)) {
+    for (const line of fs.readFileSync(resultsPath, 'utf8').split(/\r?\n/).filter(Boolean)) {
+      const record = JSON.parse(line);
+      const key = record.config + '/' + record.queryId;
+      if (record.model !== targetModel || !configs.includes(record.config) ||
+          !queries.some(q => q.id === record.queryId) || completed.has(key)) {
+        throw new Error('Incompatible checkpoint: ' + key);
+      }
+      completed.add(key);
+      resultsByConfig[record.config].push(record);
+    }
+  }
+  if (options.client) {
+    require('../../server/src/services/groqService').setGroqClient(options.client);
+  }
 
   for (const cfg of configs) {
     console.log(`\n======================================================`);
@@ -53,6 +69,7 @@ async function runBenchmarkComparison(options = {}) {
 
     for (let i = 0; i < queries.length; i++) {
       const item = queries[i];
+      if (completed.has(cfg + '/' + item.id)) continue;
       const intended = intentions[item.id] || null;
 
       console.log(`[${i + 1}/${queries.length}] (${cfg}) ${item.id} [${item.category}] [${item.dataset}]: "${item.text.slice(0, 45)}..."`);
@@ -64,6 +81,7 @@ async function runBenchmarkComparison(options = {}) {
           model: targetModel,
           intended,
           maxTurns: 1,
+          strictErrors: options.resume,
         });
 
         resultsByConfig[cfg].push(record);
@@ -72,6 +90,7 @@ async function runBenchmarkComparison(options = {}) {
         // Small pacing delay to respect Groq rate limits
         await new Promise((r) => setTimeout(r, 600));
       } catch (err) {
+        if (options.resume) throw err;
         console.error(`  ❌ Error evaluating ${item.id} on ${cfg}:`, err.message);
       }
     }
@@ -180,7 +199,7 @@ async function runBenchmarkComparison(options = {}) {
     },
   });
 
-  const outSummaryPath = path.resolve(__dirname, '../results/fair_comparison_summary.json');
+  const outSummaryPath = path.join(outDir, 'fair_comparison_summary.json');
   fs.writeFileSync(outSummaryPath, JSON.stringify(tableSummary, null, 2));
   console.log(`Saved summary to ${outSummaryPath}\n`);
 

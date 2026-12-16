@@ -112,7 +112,8 @@ function simulateClarificationResponse({
         answered: true,
         response: {
           id: qObj.id || 'metric',
-          value: matched.value,
+          // Model options can use aliases such as "revenue" instead of a field path.
+          value: intendedMetric,
           label: matched.label || matched.value,
         },
         bypass: false,
@@ -123,15 +124,11 @@ function simulateClarificationResponse({
     }
 
     // 2. Intended metric not in offered choices -> select 'Other' or '__other__'
-    const otherOption = options.find(
-      (opt) => opt.value === '__other__' || opt.value?.toLowerCase() === 'other' || opt.label?.toLowerCase().includes('other')
-    );
-    const otherVal = otherOption ? otherOption.value : '__other__';
     return {
       answered: true,
       response: {
         id: qObj.id || 'metric',
-        value: otherVal,
+        value: '__other__',
         customText: intendedMetric || intendedText,
       },
       bypass: false,
@@ -141,12 +138,13 @@ function simulateClarificationResponse({
     };
   }
 
-  // 3. Open-ended question (free text, common with LLM-initiated clarifications)
+  // 3. The server validates value against schema fields even for free-text questions.
+  // Keep the human-readable interpretation separate from the structured answer.
   return {
     answered: true,
     response: {
       id: qObj.id || 'clarification',
-      value: intendedText,
+      value: intendedMetric || intendedText,
       text: intendedText,
       customText: intendedText,
     },

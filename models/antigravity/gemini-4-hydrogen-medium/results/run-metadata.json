@@ -1,0 +1,16 @@
+{
+    "provider": "Antigravity CLI",
+    "model": "gemini-4-hydrogen-medium",
+    "cliVersion": "1.5.31",
+    "runtime": "v24.17.0",
+    "fingerprints": {
+        "eval2/benchmark/balanced_sample.jsonl": "239f1bd9b47f7561e859e3e0d2863a72f7ed2a0ae6c49b79da9d8ec1cc2749b0",
+        "models/run-agy.js": "13077f3151c8b9bbff6d84ead0650d11b29dcf133592de86fd6b0f116a7c6c9b",
+        "eval2/benchmark/hidden_intentions.json": "d746f57a1c5db2d8d0827a87c0c5acec71f5cce79e70443e506d592e0afe8b9a",
+        "eval2/schemas/schemas_snapshot.json": "8512a24a3ab9b6f7e447333366b6c4e8fd2cc9d5f591b54c1989d8a99c280d7d",
+        "eval2/runners/run_benchmark_comparison.js": "9ddabb86f5bac8de9ef9ef814d4c62e2c9e57a548c2a92078750b7e2ae5c2bf7",
+        "eval2/runners/run_fair_comparison.js": "1a6dfd69fa8554f4094bdaf28821e83bb16fb7ca62f8d469854051421a547028",
+        "eval2/runners/clarificationSimulator.js": "9585e0f8180d150befc37d6314fcc0e45d70f172e1dcd0c9b975c89d6108b34f",
+        "server/src/prompts/systemPrompt.js": "b9e8ff7cdec52af5ee0e309cd33cf0b80c892f015b91609d72d44236fe809bb8"
+    }
+}

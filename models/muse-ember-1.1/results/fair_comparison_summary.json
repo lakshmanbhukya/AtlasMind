@@ -1,0 +1,50 @@
+{
+  "C0a": {
+    "total": 25,
+    "correctCount": 24,
+    "correctnessPct": "96.0%",
+    "silentCount": 10,
+    "ambTotal": 10,
+    "silentPct": "100.0%",
+    "unnecCount": 0,
+    "clrTotal": 15,
+    "unnecPct": "0.0%",
+    "avgTurns": "0.00",
+    "unresolvedCount": 0,
+    "unresolvedPct": "0.0%",
+    "avgCalls": "1.00",
+    "avgTokens": 2052
+  },
+  "C0b": {
+    "total": 25,
+    "correctCount": 25,
+    "correctnessPct": "100.0%",
+    "silentCount": 10,
+    "ambTotal": 10,
+    "silentPct": "100.0%",
+    "unnecCount": 0,
+    "clrTotal": 15,
+    "unnecPct": "0.0%",
+    "avgTurns": "0.00",
+    "unresolvedCount": 0,
+    "unresolvedPct": "0.0%",
+    "avgCalls": "1.00",
+    "avgTokens": 2058
+  },
+  "C2": {
+    "total": 25,
+    "correctCount": 24,
+    "correctnessPct": "96.0%",
+    "silentCount": 4,
+    "ambTotal": 10,
+    "silentPct": "40.0%",
+    "unnecCount": 0,
+    "clrTotal": 15,
+    "unnecPct": "0.0%",
+    "avgTurns": "0.24",
+    "unresolvedCount": 1,
+    "unresolvedPct": "4.0%",
+    "avgCalls": "1.04",
+    "avgTokens": 2100
+  }
+}

@@ -45,7 +45,24 @@ function validateSingleApiKey(env = process.env) {
  * @param {number} [params.maxTurns=1] - Turn budget
  * @returns {Promise<object>} Standardized execution record
  */
-async function executeQueryUnderProtocol({ item, config, model, intended, maxTurns = 1 }) {
+async function executeQueryUnderProtocol({ item, config, model, intended, maxTurns = 1, strictErrors = false }) {
+  let clarificationTrace;
+  async function runQuery(params) {
+    const result = await processNaturalLanguageQuery(params);
+    if (params.clarifications?.length) {
+      clarificationTrace = {
+        field: params.clarifications[0].value === '__other__'
+          ? params.clarifications[0].customText : params.clarifications[0].value,
+        status: result.statusCode,
+        error: result.data?.error?.code || null,
+        needsClarification: Boolean(result.data?.needsClarification),
+      };
+    }
+    if (strictErrors && result.statusCode >= 500) {
+      throw new Error(result.data.error.message);
+    }
+    return result;
+  }
   const t0 = Date.now();
   const mockDb = {
     databaseName: item.dataset,
@@ -76,7 +93,7 @@ async function executeQueryUnderProtocol({ item, config, model, intended, maxTur
     // -------------------------------------------------------------------------
     // C0a: Zero-ARL (Clarification Disabled, Single Pass)
     // -------------------------------------------------------------------------
-    const res = await processNaturalLanguageQuery({
+    const res = await runQuery({
       text: item.text,
       query: item.text,
       connectionId: 'eval-session',
@@ -126,7 +143,7 @@ async function executeQueryUnderProtocol({ item, config, model, intended, maxTur
     // C0b: LLM-Only Baseline (Conversational Clarification + Fair Simulator)
     // -------------------------------------------------------------------------
     // Pass 1: Initial query with clarification mode allowed in LLM
-    const res1 = await processNaturalLanguageQuery({
+    const res1 = await runQuery({
       text: item.text,
       query: item.text,
       connectionId: 'eval-session',
@@ -188,7 +205,7 @@ async function executeQueryUnderProtocol({ item, config, model, intended, maxTur
           userFollowUp = `${item.text}\n\nClarification: ${simRes.clarificationText || simRes.response.value}`;
         }
 
-        const res2 = await processNaturalLanguageQuery({
+        const res2 = await runQuery({
           text: userFollowUp,
           query: userFollowUp,
           connectionId: 'eval-session',
@@ -252,7 +269,7 @@ async function executeQueryUnderProtocol({ item, config, model, intended, maxTur
     // C2: AtlasMind Dual-Tier System (Deterministic Gate + Allowlist + Fallback)
     // -------------------------------------------------------------------------
     // Pass 1: Evaluation through AtlasMind pipeline (Gate active)
-    const res1 = await processNaturalLanguageQuery({
+    const res1 = await runQuery({
       text: item.text,
       query: item.text,
       connectionId: 'eval-session',
@@ -303,7 +320,7 @@ async function executeQueryUnderProtocol({ item, config, model, intended, maxTur
         // Pass 2: Re-submit with validated clarification or bypass
         const pass2Clarifications = simRes.response ? [simRes.response] : null;
 
-        const res2 = await processNaturalLanguageQuery({
+        const res2 = await runQuery({
           text: item.text,
           query: item.text,
           connectionId: 'eval-session',
@@ -367,6 +384,7 @@ async function executeQueryUnderProtocol({ item, config, model, intended, maxTur
 
   return {
     queryId: item.id,
+    ...(clarificationTrace && { clarificationTrace }),
     config,
     model,
     dataset: item.dataset,

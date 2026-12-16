@@ -1,0 +1,134 @@
+{
+  "version": "camera-ready-few-shot-v1",
+  "sourceCounts": {
+    "benchmark/test_split.jsonl": 330,
+    "benchmark/independent_test_set.jsonl": 25,
+    "benchmark/e2e_subset.jsonl": 100,
+    "benchmark/balanced_sample.jsonl": 25,
+    "camera_ready/benchmark/queries.jsonl": 100
+  },
+  "uniqueQueries": 355,
+  "threshold": 0.6,
+  "matches": [
+    {
+      "id": "shot-supplies-weekday",
+      "nearest": [
+        {
+          "id": "shot-supplies-untagged-lines",
+          "text": "Count receipt line items whose tags array is empty.",
+          "similarity": 0.13333333333333333
+        },
+        {
+          "id": "analytics-0224",
+          "text": "Show transaction counts over time.",
+          "similarity": 0.08333333333333333
+        },
+        {
+          "id": "analytics-0230",
+          "text": "Count customers by membership status.",
+          "similarity": 0.08333333333333333
+        }
+      ]
+    },
+    {
+      "id": "shot-supplies-untagged-lines",
+      "nearest": [
+        {
+          "id": "supplies-0116",
+          "text": "Summarize purchases by item tag.",
+          "similarity": 0.2
+        },
+        {
+          "id": "supplies-0060",
+          "text": "Which item carries the greatest price tag?",
+          "similarity": 0.18181818181818182
+        },
+        {
+          "id": "shot-supplies-weekday",
+          "text": "Count receipts by UTC weekday, using Sunday as day one.",
+          "similarity": 0.13333333333333333
+        }
+      ]
+    },
+    {
+      "id": "shot-analytics-distinct-symbols",
+      "nearest": [
+        {
+          "id": "analytics-0232",
+          "text": "How many trades are recorded for each account?",
+          "similarity": 0.25
+        },
+        {
+          "id": "analytics-0131",
+          "text": "Find trades involving the ebay symbol.",
+          "similarity": 0.18181818181818182
+        },
+        {
+          "id": "mflix-0344",
+          "text": "Show the number of movies from each country.",
+          "similarity": 0.18181818181818182
+        }
+      ]
+    },
+    {
+      "id": "shot-analytics-bucket-days",
+      "nearest": [
+        {
+          "id": "analytics-0129",
+          "text": "Show transaction buckets associated with account 371138.",
+          "similarity": 0.13333333333333333
+        },
+        {
+          "id": "analytics-0133",
+          "text": "Find trades with a unit price above 14.",
+          "similarity": 0.13333333333333333
+        },
+        {
+          "id": "analytics-0140",
+          "text": "List transaction buckets ending on December 14, 2016.",
+          "similarity": 0.13333333333333333
+        }
+      ]
+    },
+    {
+      "id": "shot-mflix-coproductions",
+      "nearest": [
+        {
+          "id": "indep-0024",
+          "text": "List films with largest production budget.",
+          "similarity": 0.2
+        },
+        {
+          "id": "mflix-0322",
+          "text": "Show me the strongest films.",
+          "similarity": 0.1
+        },
+        {
+          "id": "mflix-0326",
+          "text": "Show the leading films overall.",
+          "similarity": 0.1
+        }
+      ]
+    },
+    {
+      "id": "shot-mflix-missing-poster",
+      "nearest": [
+        {
+          "id": "mflix-0343",
+          "text": "Count films by release year.",
+          "similarity": 0.25
+        },
+        {
+          "id": "mflix-0265",
+          "text": "List the 10 films with the most IMDb votes, ordered by vote count.",
+          "similarity": 0.18181818181818182
+        },
+        {
+          "id": "mflix-0299",
+          "text": "Which film has the highest Rotten Tomatoes fresh count?",
+          "similarity": 0.18181818181818182
+        }
+      ]
+    }
+  ]
+}

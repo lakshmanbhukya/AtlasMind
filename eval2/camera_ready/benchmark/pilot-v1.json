@@ -1,0 +1,48 @@
+[
+    {
+        "id": "pilot-v1-01",
+        "dataset": "sample_supplies",
+        "scope": ["sales"],
+        "text": "Which products were most successful in Denver on March 7 and 8, 2015 UTC?",
+        "humanAmbiguous": true,
+        "simulationIntent": {
+            "intendedMetric": "items[].quantity",
+            "intendedInterpretation": "Rank products by total units sold, highest first."
+        }
+    },
+    {
+        "id": "pilot-v1-02",
+        "dataset": "sample_mflix",
+        "scope": ["movies"],
+        "text": "For Canadian documentaries released since 2000, which titles made a lasting impression?",
+        "humanAmbiguous": true,
+        "simulationIntent": {
+            "intendedMetric": "num_mflix_comments",
+            "intendedInterpretation": "Rank the documentaries by the number of mflix comments, highest first."
+        }
+    },
+    {
+        "id": "pilot-v1-03",
+        "dataset": "sample_analytics",
+        "scope": ["transactions"],
+        "text": "Return five transaction buckets beginning in 2012, ranked by descending transaction_count.",
+        "humanAmbiguous": false,
+        "simulationIntent": null
+    },
+    {
+        "id": "pilot-v1-04",
+        "dataset": "sample_supplies",
+        "scope": ["sales"],
+        "text": "Return Denver phone purchases that contain at least one item tagged writing.",
+        "humanAmbiguous": false,
+        "simulationIntent": null
+    },
+    {
+        "id": "pilot-v1-05",
+        "dataset": "sample_mflix",
+        "scope": ["movies"],
+        "text": "List documentary titles from New Zealand with a nonempty poster URL.",
+        "humanAmbiguous": false,
+        "simulationIntent": null
+    }
+]

@@ -1,0 +1,28 @@
+{
+    "sales": [
+        {"storeLocation":"Denver","items":[{"name":"pen","quantity":5,"price":2},{"name":"pad","quantity":2,"price":8}]},
+        {"storeLocation":"Denver","items":[{"name":"pad","quantity":1,"price":8}]},
+        {"storeLocation":"Boston","items":[{"name":"pen","quantity":2,"price":2},{"name":"pad","quantity":6,"price":8}]},
+        {"storeLocation":"Boston","items":[{"name":"pen","quantity":3,"price":2}]},
+        {"storeLocation":"London","items":[{"name":"clip","quantity":7,"price":1},{"name":"file","quantity":2,"price":9}]},
+        {"storeLocation":"London","items":[{"name":"file","quantity":2,"price":9}]},
+        {"storeLocation":"Seattle","items":[{"name":"clip","quantity":2,"price":1},{"name":"file","quantity":8,"price":9}]},
+        {"storeLocation":"Seattle","items":[{"name":"clip","quantity":4,"price":1}]}
+    ],
+    "tasks": {
+        "A1":["lexical","Which product is best in Denver?","Find the product with the most units sold.","pen"],
+        "A2":["paraphrase","Which Denver product carried the store?","Find the product with the highest total revenue before discounts.","pad"],
+        "A3":["grain","How many purchases of pens were there in Boston?","Count receipts containing pens, once per receipt.","2"],
+        "A4":["clear","How many units of pads were sold in Boston?","Give the total number of pads sold.","6"],
+        "B1":["lexical","Which product is best in London?","Find the product with the highest total revenue before discounts.","file"],
+        "B2":["paraphrase","Which London product stole the show?","Find the product with the most units sold.","clip"],
+        "B3":["grain","How many purchases of clips were there in Seattle?","Count individual clips sold across all receipts.","6"],
+        "B4":["clear","How many receipts in Seattle include a file?","Count receipts containing files, once per receipt.","1"]
+    },
+    "sequences": [
+        [["C0b","A"],["C2","B"]],
+        [["C2","A"],["C0b","B"]],
+        [["C0b","B"],["C2","A"]],
+        [["C2","B"],["C0b","A"]]
+    ]
+}

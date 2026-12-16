@@ -1,0 +1,28 @@
+{
+    "base": "protocol-freeze-v1.json",
+    "previous": "groq-pacing-amendment-v2.json",
+    "scope": "Phase 17 continuation only. Disable the local 120B daily reservation stop, retain the rolling ledger, 195,000-token notice, and all provider limits.",
+    "modelConfig": {
+        "path": "eval2/models.json",
+        "sha256": "7267db3113a6d59d11ea30b0c047511fc0eabcf359dbdb41e479a389745ddaf0",
+        "values": {
+            "openai/gpt-oss-120b": {
+                "rpm": 10,
+                "notifyAtDailyTokens": 195000,
+                "maxTokens": 2048
+            },
+            "openai/gpt-oss-20b": {
+                "rpm": 10,
+                "tpd": 200000,
+                "dailyTokenStop": 200000,
+                "notifyAtDailyTokens": 195000,
+                "maxTokens": 2048
+            }
+        }
+    },
+    "phase17": {
+        "previousCheckpoint": "eval2/camera_ready/results/120b-c0b-provider-paced.sqlite",
+        "continuationCheckpoint": "eval2/camera_ready/results/120b-c0b-provider-quota.sqlite",
+        "firstOffset": 39
+    }
+}

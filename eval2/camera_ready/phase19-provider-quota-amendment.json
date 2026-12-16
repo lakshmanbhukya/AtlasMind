@@ -1,0 +1,9 @@
+{
+    "base": "protocol-freeze-v1.json",
+    "previous": "groq-pacing-amendment-v2.json",
+    "scope": "One Phase 19 C2 continuation for four pending IDs. Disable the local 20B daily reservation stop and retain the rolling usage ledger, 195,000-token notice, and all provider limits.",
+    "modelConfigSha256": "872f840490a67cb5c8e0f5feb74e3f4493e6584757ef06cddd05e5007d3d6e07",
+    "checkpoint": "20b-c2-provider-quota.sqlite",
+    "offset": 86,
+    "queryIds": ["supplies-0004", "supplies-0005", "supplies-0006", "supplies-0007"]
+}

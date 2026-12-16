@@ -1,0 +1,35 @@
+{
+    "amendedOn": "2026-12-15",
+    "base": "protocol-freeze-v1.json",
+    "scope": "Groq pacing and local daily usage notification. The generation and scoring protocol follows the Phase 15 freeze.",
+    "modelConfig": {
+        "path": "eval2/models.json",
+        "sha256": "49c8a99a7e0481e766cbc4bae3b257587abe95d464e505766a23cf5364392402",
+        "values": {
+            "openai/gpt-oss-120b": {
+                "rpm": 10,
+                "tpm": 8000,
+                "tpd": 200000,
+                "dailyTokenStop": 200000,
+                "notifyAtDailyTokens": 195000,
+                "maxTokens": 2048
+            },
+            "openai/gpt-oss-20b": {
+                "rpm": 10,
+                "tpm": 8000,
+                "tpd": 200000,
+                "dailyTokenStop": 200000,
+                "notifyAtDailyTokens": 195000,
+                "maxTokens": 2048
+            }
+        }
+    },
+    "changedFingerprints": {
+        "server/src/services/quotaLimiter.js": "c54adc4dad447afa285639308302ff421a78fd42deb5eaa8fbf81e3560cfd028"
+    },
+    "phase16": {
+        "originalCheckpoint": "120b-c0a.sqlite",
+        "continuationCheckpoint": "120b-c0a-paced.sqlite",
+        "firstOffset": 31
+    }
+}

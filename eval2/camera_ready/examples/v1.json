@@ -1,0 +1,75 @@
+{
+    "version": "camera-ready-few-shot-v1",
+    "examples": [
+        {
+            "id": "shot-supplies-weekday",
+            "dataset": "sample_supplies",
+            "collection": "sales",
+            "natural_language": "Count receipts by UTC weekday, using Sunday as day one.",
+            "mql_pipeline": [
+                { "$match": { "saleDate": { "$type": "date" } } },
+                { "$group": { "_id": { "$dayOfWeek": "$saleDate" }, "receipts": { "$sum": 1 } } },
+                { "$sort": { "_id": 1 } }
+            ]
+        },
+        {
+            "id": "shot-supplies-untagged-lines",
+            "dataset": "sample_supplies",
+            "collection": "sales",
+            "natural_language": "Count receipt line items whose tags array is empty.",
+            "chart_type": "table",
+            "mql_pipeline": [
+                { "$unwind": "$items" },
+                { "$match": { "items.tags": { "$size": 0 } } },
+                { "$count": "untaggedLines" }
+            ]
+        },
+        {
+            "id": "shot-analytics-distinct-symbols",
+            "dataset": "sample_analytics",
+            "collection": "transactions",
+            "natural_language": "For each account's trade bucket, report the number of distinct symbols it contains.",
+            "chart_type": "table",
+            "mql_pipeline": [
+                { "$project": { "account_id": 1, "distinctSymbols": { "$size": { "$setUnion": [{ "$ifNull": ["$transactions.symbol", []] }, []] } } } },
+                { "$sort": { "_id": 1 } }
+            ]
+        },
+        {
+            "id": "shot-analytics-bucket-days",
+            "dataset": "sample_analytics",
+            "collection": "transactions",
+            "natural_language": "Report elapsed whole 24-hour periods between the start and end of every dated trade bucket.",
+            "chart_type": "table",
+            "mql_pipeline": [
+                { "$match": { "bucket_start_date": { "$type": "date" }, "bucket_end_date": { "$type": "date" } } },
+                { "$project": { "elapsedDays": { "$floor": { "$divide": [{ "$subtract": ["$bucket_end_date", "$bucket_start_date"] }, 86400000] } } } },
+                { "$sort": { "_id": 1 } }
+            ]
+        },
+        {
+            "id": "shot-mflix-coproductions",
+            "dataset": "sample_mflix",
+            "collection": "movies",
+            "natural_language": "List film titles credited to three or more distinct production countries.",
+            "chart_type": "table",
+            "mql_pipeline": [
+                { "$match": { "type": "movie", "countries": { "$type": "array" } } },
+                { "$match": { "$expr": { "$gte": [{ "$size": { "$setUnion": ["$countries", []] } }, 3] } } },
+                { "$sort": { "title": 1, "_id": 1 } },
+                { "$project": { "_id": 0, "title": 1 } }
+            ]
+        },
+        {
+            "id": "shot-mflix-missing-poster",
+            "dataset": "sample_mflix",
+            "collection": "movies",
+            "natural_language": "Count film records where the poster field is absent.",
+            "chart_type": "table",
+            "mql_pipeline": [
+                { "$match": { "type": "movie", "poster": { "$exists": false } } },
+                { "$count": "filmsWithoutPosterField" }
+            ]
+        }
+    ]
+}

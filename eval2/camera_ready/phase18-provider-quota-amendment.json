@@ -1,0 +1,27 @@
+{
+    "base": "protocol-freeze-v1.json",
+    "previous": "phase17-provider-quota-amendment.json",
+    "scope": "Phase 18 only. Disable the local 120B daily reservation stop while retaining the rolling usage ledger, 195,000-token notice, and all provider limits.",
+    "modelConfig": {
+        "path": "eval2/models.json",
+        "sha256": "7267db3113a6d59d11ea30b0c047511fc0eabcf359dbdb41e479a389745ddaf0",
+        "values": {
+            "openai/gpt-oss-120b": {
+                "rpm": 10,
+                "notifyAtDailyTokens": 195000,
+                "maxTokens": 2048
+            },
+            "openai/gpt-oss-20b": {
+                "rpm": 10,
+                "tpd": 200000,
+                "dailyTokenStop": 200000,
+                "notifyAtDailyTokens": 195000,
+                "maxTokens": 2048
+            }
+        }
+    },
+    "phase18": {
+        "checkpoint": "eval2/camera_ready/results/120b-c2-provider-quota.sqlite",
+        "queryCount": 100
+    }
+}

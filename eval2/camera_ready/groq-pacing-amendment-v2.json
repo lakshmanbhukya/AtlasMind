@@ -1,0 +1,37 @@
+{
+    "amendedOn": "2026-12-15",
+    "base": "protocol-freeze-v1.json",
+    "previous": "groq-pacing-amendment-v1.json",
+    "scope": "Remove the local tokens-per-minute throttle. Groq provider limits still apply. Generation, scoring, RPM, and daily quota policies follow the previous amendment.",
+    "modelConfig": {
+        "path": "eval2/models.json",
+        "sha256": "1f14ad97bdc64018af1a9977dc48bf75771439d4fc60c939e286dffce1b718e1",
+        "values": {
+            "openai/gpt-oss-120b": {
+                "rpm": 10,
+                "tpd": 200000,
+                "dailyTokenStop": 200000,
+                "notifyAtDailyTokens": 195000,
+                "maxTokens": 2048
+            },
+            "openai/gpt-oss-20b": {
+                "rpm": 10,
+                "tpd": 200000,
+                "dailyTokenStop": 200000,
+                "notifyAtDailyTokens": 195000,
+                "maxTokens": 2048
+            }
+        }
+    },
+    "changedFingerprints": {
+        "server/src/services/quotaLimiter.js": "c54adc4dad447afa285639308302ff421a78fd42deb5eaa8fbf81e3560cfd028"
+    },
+    "phase16": {
+        "previousCheckpoints": [
+            "120b-c0a.sqlite",
+            "120b-c0a-paced.sqlite"
+        ],
+        "continuationCheckpoint": "120b-c0a-provider-paced.sqlite",
+        "firstOffset": 60
+    }
+}

@@ -1,33 +1,12 @@
-# AtlasMind Evaluation Progress & Artifact Package
+# Historical evaluation records
 
-Welcome to the **AtlasMind Evaluation Progress Package**. This folder centralizes all empirical artifacts, verified metrics, LaTeX tables, raw execution traces, and audit logs for the AtlasMind research paper.
+The [gate trace](data/gate_eval_results.jsonl), [timing measurements](data/gate_microbench.json) and [safety trace](data/safety_eval_results.jsonl) are distinct historical runs. Keep these files for comparisons with the [later results](../eval2/results/).
 
----
+The [manifest](../eval2/manifest.json), [300 end-to-end traces](../eval2/results/e2e_raw.jsonl), [primary summary](../eval2/results/summary.json), [sensitivity analysis](../eval2/results/summary_sensitivity_55.json) and [LaTeX tables](../eval2/results/tables/) now have one copy each.
 
-## 📁 Directory Structure
+The [metrics notes](METRICS_SUMMARY.md), [audit](AUDIT_AND_INTEGRITY.md) and [draft sections](PAPER_SECTIONS.md) describe earlier analyses. The 55-query figures below are a sensitivity analysis. The [accepted evidence](../docs/research/accepted-baseline.md) uses 38 annotator-labeled ambiguous queries in the 100-query run.
 
-```text
-evaluation_progress/
-├── README.md                 # This directory index and overview
-├── METRICS_SUMMARY.md        # Comprehensive report with all reconciled numbers & charts
-├── AUDIT_AND_INTEGRITY.md    # Automated integrity audit & server test suite logs
-├── PAPER_SECTIONS.md         # Publication-ready paper draft sections
-├── manifest.json             # Pinned cryptographic SHA-256 digests
-├── tables/                   # Publication-ready LaTeX tables
-│   ├── tab_gate_metrics.tex      # Table 1: Frozen Ambiguity Gate Performance (N=330)
-│   ├── tab_safety_matrix.tex     # Table 2: Safety Guard AST Defense Matrix (N=243)
-│   └── tab_e2e_comparison.tex    # Table 3: E2E Three-Way Generation Comparison (N=100)
-└── data/                     # Raw datasets, traces, and machine-readable summaries
-    ├── summary.json              # Aggregated metrics, bootstrap CIs, and McNemar test stats
-    ├── gate_microbench.json      # Microbenchmark latency data (10k iterations, 34.78 µs)
-    ├── e2e_raw.jsonl             # 300 complete LLM generation traces (C0a, C0b, C2)
-    ├── gate_eval_results.jsonl   # 330 frozen gate classification traces
-    └── safety_eval_results.jsonl # 243 AST safety guard and replay defense traces
-```
-
----
-
-## 📊 Headline Reconciled Metrics Quick Reference
+## 📊 Historical metrics
 
 | Dimension | Metric | Hardened Value | Methodological Note |
 |---|---|---|---|
@@ -51,13 +30,13 @@ evaluation_progress/
 
 ## 🛠️ Verification & Reproduction Commands
 
-To re-verify the evaluation suite or regenerate the LaTeX tables:
+Run from the repository root. Aggregation overwrites summaries and tables in eval2/results, so use a disposable copy for reproduction. The manifest uses LF line endings for the test split and schema snapshot. See the [line ending notes](../docs/research/artifact-audit.md).
 
 ```powershell
 # 1. Run the integrity audit (manifest hash check, no mocks/simulations, token check)
-node eval2/runners/verify_integrity.js
+python eval2/camera_ready/verification/verifyHistorical.py
 
-# 2. Run the server regression test suite (16 suites, 139 tests)
+# 2. Run the server regression test suite
 npm test --prefix server
 
 # 3. Regenerate the LaTeX tables and summary.json

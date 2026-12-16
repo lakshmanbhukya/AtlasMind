@@ -6,11 +6,6 @@ Guidelines for extending and maintaining AtlasMind.
 
 ```text
 AtlasMind/
-├── client/
-│   ├── src/components/
-│   ├── src/hooks/
-│   ├── src/pages/
-│   └── src/services/
 ├── server/
 │   ├── src/routes/
 │   ├── src/services/
@@ -32,15 +27,6 @@ npm run test:coverage
 npm run seed
 ```
 
-Frontend:
-
-```bash
-cd client
-npm run dev
-npm run lint
-npm run test:e2e
-```
-
 ## Testing Notes
 
 Backend tests cover core services and route integration paths, including:
@@ -57,10 +43,9 @@ Run test:coverage to inspect current coverage numbers for your branch.
 ## Code Workflow
 
 1. Create a feature branch.
-2. Keep API contracts aligned between server routes and client service wrappers.
-3. For route changes, update docs/API.md in the same PR.
-4. Validate protected route behavior with cookie session (auth/me and query flow).
-5. Run backend tests and client lint before opening PR.
+2. For route changes, update docs/API.md in the same PR.
+3. Validate protected route behavior with cookie session (auth/me and query flow).
+4. Run backend tests before opening PR.
 
 ## Architecture Conventions
 

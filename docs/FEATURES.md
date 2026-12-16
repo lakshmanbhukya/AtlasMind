@@ -1,5 +1,7 @@
 # Key Features and Usage
 
+This document describes the historical AtlasMind application, including its former web interface. The [research repository guide](../README.md) lists the current components.
+
 AtlasMind is a conversational analytics experience for MongoDB with session-based access, AI-assisted query generation, and built-in safety checks.
 
 ## Conversational Analytics

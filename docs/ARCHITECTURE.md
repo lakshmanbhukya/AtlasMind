@@ -1,5 +1,7 @@
 # AtlasMind Technical Architecture & Design
 
+This document describes the historical AtlasMind application, including its former web interface. The [research repository guide](../README.md) lists the current components.
+
 AtlasMind is an intelligent Natural Language to MongoDB Aggregation Pipeline (NL-to-MQL) execution platform. It transforms plain English and voice prompts into production-grade, read-only MongoDB aggregation pipelines with automated schema grounding, deterministic ambiguity detection, dynamic workspace scoping, AST safety enforcement, cryptographic Human-in-the-Loop (HITL) write verification, and isolated multi-tenant execution pools.
 
 ---

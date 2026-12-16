@@ -1,11 +1,4 @@
-# Deployment Guide (Netlify + Render)
-
-This guide deploys AtlasMind as:
-
-- Backend on Render
-- Frontend on Netlify
-
-## Backend on Render
+# Backend deployment on Render
 
 Create a Render Web Service with:
 
@@ -17,36 +10,11 @@ Set environment variables:
 
 - NODE_ENV=production
 - PORT=3001
-- `CORS_ALLOWED_ORIGINS=https://your-netlify-site.netlify.app`
+- `CORS_ALLOWED_ORIGINS=https://app.example.org`
 - MONGODB_URI=your_metadata_db_uri
 - GROQ_API_KEY=your_groq_api_key
 - JWT_SECRET=your_long_random_secret
 - ENCRYPTION_KEY=64_hex_chars
-
-## Frontend on Netlify
-
-Create a Netlify site with:
-
-- Base directory: client
-- Build command: npm run build
-- Publish directory: client/dist
-
-Set environment variable:
-
-- `VITE_SERVER_URL=https://your-render-service.onrender.com`
-
-The client already appends /api and trims trailing slash in runtime config.
-
-## SPA Routing
-
-Ensure client/netlify.toml contains a redirect to index.html:
-
-```toml
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-```
 
 ## Cookies and CORS Notes
 
@@ -63,16 +31,15 @@ CORS behavior in current server implementation:
 
 If you need multiple allowed origins, separate them with commas:
 
-- `CORS_ALLOWED_ORIGINS=https://your-netlify-site.netlify.app,https://preview--your-site.netlify.app`
+- `CORS_ALLOWED_ORIGINS=https://app.example.org,https://preview.example.org`
 
 For stricter production posture, restrict origin allow-list explicitly before go-live.
 
 ## Verification Checklist
 
 1. Render service starts and /api/health returns success.
-2. Netlify frontend loads and can call backend.
-3. Connect flow sets cookie and /api/auth/me returns success.
-4. Query, schema, voice, and dashboard routes work with authenticated session.
+2. Connect flow sets cookie and /api/auth/me returns success.
+3. Query, schema, voice, and dashboard routes work with authenticated session.
 
 ---
 

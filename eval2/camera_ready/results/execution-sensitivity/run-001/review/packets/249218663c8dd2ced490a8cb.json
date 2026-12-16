@@ -1,0 +1,260 @@
+{
+  "code": "249218663c8dd2ced490a8cb",
+  "question": "Show the 6 items with the smallest quantity.",
+  "target": {
+    "entity": "purchased_item",
+    "filters": [
+      {
+        "items.quantity": {
+          "$type": "number"
+        }
+      }
+    ],
+    "grain": [
+      "saleId",
+      "itemIndex"
+    ],
+    "metric": "items[].quantity",
+    "direction": "asc",
+    "requested": 6,
+    "countClass": "explicit",
+    "fields": [
+      "saleId",
+      "itemIndex",
+      "metricValue"
+    ],
+    "ties": "full cutoff without reuse"
+  },
+  "collection": "sales",
+  "schema": [
+    {
+      "name": "saleDate",
+      "type": "date"
+    },
+    {
+      "name": "items",
+      "type": "array"
+    },
+    {
+      "name": "items[].name",
+      "type": "string"
+    },
+    {
+      "name": "items[].tags",
+      "type": "array"
+    },
+    {
+      "name": "items[].price",
+      "type": "decimal"
+    },
+    {
+      "name": "items[].quantity",
+      "type": "number"
+    },
+    {
+      "name": "storeLocation",
+      "type": "string"
+    },
+    {
+      "name": "customer",
+      "type": "object"
+    },
+    {
+      "name": "customer.gender",
+      "type": "string"
+    },
+    {
+      "name": "customer.age",
+      "type": "number"
+    },
+    {
+      "name": "customer.email",
+      "type": "string"
+    },
+    {
+      "name": "customer.satisfaction",
+      "type": "number"
+    },
+    {
+      "name": "couponUsed",
+      "type": "boolean"
+    },
+    {
+      "name": "purchaseMethod",
+      "type": "string"
+    }
+  ],
+  "pipeline": [
+    {
+      "$unwind": "$items"
+    },
+    {
+      "$sort": {
+        "items.quantity": 1
+      }
+    },
+    {
+      "$limit": 6
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "storeLocation": 1,
+        "itemName": "$items.name",
+        "quantity": "$items.quantity",
+        "price": "$items.price",
+        "tags": "$items.tags"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": [
+        {
+          "storeLocation": "Denver",
+          "itemName": "printer paper",
+          "quantity": {
+            "$numberInt": "1"
+          },
+          "price": {
+            "$numberDecimal": "40.01"
+          },
+          "tags": [
+            "travel"
+          ]
+        },
+        {
+          "storeLocation": "Denver",
+          "itemName": "envelopes",
+          "quantity": {
+            "$numberInt": "1"
+          },
+          "price": {
+            "$numberDecimal": "1"
+          },
+          "tags": []
+        },
+        {
+          "storeLocation": "Seattle",
+          "itemName": "printer paper",
+          "quantity": {
+            "$numberInt": "1"
+          },
+          "price": {
+            "$numberDecimal": "40.01"
+          },
+          "tags": []
+        },
+        {
+          "storeLocation": "Austin",
+          "itemName": "camera",
+          "quantity": {
+            "$numberInt": "1"
+          },
+          "price": {
+            "$numberDecimal": "99"
+          },
+          "tags": []
+        },
+        {
+          "storeLocation": "Austin",
+          "itemName": "pens",
+          "quantity": {
+            "$numberInt": "1"
+          },
+          "price": {
+            "$numberDecimal": "2"
+          },
+          "tags": []
+        },
+        {
+          "storeLocation": "Denver",
+          "itemName": "binder",
+          "quantity": {
+            "$numberInt": "1"
+          },
+          "price": {
+            "$numberDecimal": "3"
+          },
+          "tags": []
+        }
+      ]
+    },
+    {
+      "fixture": "B",
+      "rows": [
+        {
+          "storeLocation": "Denver",
+          "itemName": "notepads",
+          "quantity": {
+            "$numberInt": "1"
+          },
+          "price": {
+            "$numberDecimal": "3"
+          },
+          "tags": [
+            "school"
+          ]
+        },
+        {
+          "storeLocation": "Denver",
+          "itemName": "pens",
+          "quantity": {
+            "$numberInt": "1"
+          },
+          "price": {
+            "$numberDecimal": "2"
+          },
+          "tags": [
+            "travel"
+          ]
+        },
+        {
+          "storeLocation": "Denver",
+          "itemName": "binder",
+          "quantity": {
+            "$numberInt": "1"
+          },
+          "price": {
+            "$numberDecimal": "150"
+          },
+          "tags": []
+        },
+        {
+          "storeLocation": "Boston",
+          "itemName": "clips",
+          "quantity": {
+            "$numberInt": "1"
+          },
+          "price": {
+            "$numberDecimal": "0.50"
+          },
+          "tags": []
+        },
+        {
+          "storeLocation": "Denver",
+          "itemName": "clips",
+          "quantity": {
+            "$numberInt": "1"
+          },
+          "price": {
+            "$numberDecimal": "0.25"
+          },
+          "tags": []
+        },
+        {
+          "storeLocation": "Denver",
+          "itemName": "printer paper",
+          "quantity": {
+            "$numberInt": "1"
+          },
+          "price": {
+            "$numberDecimal": "40.01"
+          },
+          "tags": []
+        }
+      ]
+    }
+  ]
+}

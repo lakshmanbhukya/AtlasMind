@@ -1,0 +1,12 @@
+✔ reconstruct all paired counts directly from the two fixture decisions (78.1771ms)
+✔ exact binomial enumeration and Wilson endpoints (1.8398ms)
+✔ bootstrap limits and prior cost reconciliation (3.3105ms)
+✔ human labels and indeterminate results stay separate (4.2765ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 871.8274

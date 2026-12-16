@@ -1,0 +1,2367 @@
+{
+  "controls": [
+    {
+      "fixture": "C",
+      "id": "supplies-0063",
+      "label": "cutoff includes ties beyond ten",
+      "pipeline": [
+        {
+          "$unwind": "$items"
+        },
+        {
+          "$match": {
+            "items.name": {
+              "$type": "string"
+            },
+            "items.quantity": {
+              "$type": "number"
+            },
+            "items.price": {
+              "$type": "number"
+            }
+          }
+        },
+        {
+          "$group": {
+            "_id": "$items.name",
+            "metricValue": {
+              "$sum": {
+                "$multiply": [
+                  "$items.price",
+                  "$items.quantity"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "$project": {
+            "_id": {
+              "$numberInt": "0"
+            },
+            "product": "$_id",
+            "metricValue": {
+              "$numberInt": "1"
+            }
+          }
+        },
+        {
+          "$sort": {
+            "metricValue": {
+              "$numberInt": "-1"
+            },
+            "product": {
+              "$numberInt": "1"
+            }
+          }
+        },
+        {
+          "$limit": {
+            "$numberInt": "11"
+          }
+        }
+      ],
+      "actual": [
+        {
+          "metricValue": {
+            "$numberDecimal": "544.60"
+          },
+          "product": "backpack"
+        },
+        {
+          "metricValue": {
+            "$numberDecimal": "160.60"
+          },
+          "product": "envelopes"
+        },
+        {
+          "metricValue": {
+            "$numberDecimal": "154"
+          },
+          "product": "sku9"
+        },
+        {
+          "metricValue": {
+            "$numberDecimal": "130"
+          },
+          "product": "sku8"
+        },
+        {
+          "metricValue": {
+            "$numberDecimal": "108"
+          },
+          "product": "sku7"
+        },
+        {
+          "metricValue": {
+            "$numberDecimal": "99"
+          },
+          "product": "camera"
+        },
+        {
+          "metricValue": {
+            "$numberDecimal": "88"
+          },
+          "product": "sku6"
+        },
+        {
+          "metricValue": {
+            "$numberDecimal": "80.02"
+          },
+          "product": "printer paper"
+        },
+        {
+          "metricValue": {
+            "$numberDecimal": "70"
+          },
+          "product": "sku5"
+        },
+        {
+          "metricValue": {
+            "$numberDecimal": "54"
+          },
+          "product": "sku0"
+        },
+        {
+          "metricValue": {
+            "$numberDecimal": "54"
+          },
+          "product": "sku4"
+        }
+      ],
+      "target": [
+        {
+          "metricValue": {
+            "$numberDecimal": "544.60"
+          },
+          "product": "backpack"
+        },
+        {
+          "metricValue": {
+            "$numberDecimal": "160.60"
+          },
+          "product": "envelopes"
+        },
+        {
+          "metricValue": {
+            "$numberDecimal": "154"
+          },
+          "product": "sku9"
+        },
+        {
+          "metricValue": {
+            "$numberDecimal": "130"
+          },
+          "product": "sku8"
+        },
+        {
+          "metricValue": {
+            "$numberDecimal": "108"
+          },
+          "product": "sku7"
+        },
+        {
+          "metricValue": {
+            "$numberDecimal": "99"
+          },
+          "product": "camera"
+        },
+        {
+          "metricValue": {
+            "$numberDecimal": "88"
+          },
+          "product": "sku6"
+        },
+        {
+          "metricValue": {
+            "$numberDecimal": "80.02"
+          },
+          "product": "printer paper"
+        },
+        {
+          "metricValue": {
+            "$numberDecimal": "70"
+          },
+          "product": "sku5"
+        },
+        {
+          "metricValue": {
+            "$numberDecimal": "54"
+          },
+          "product": "sku0"
+        }
+      ]
+    },
+    {
+      "fixture": "C",
+      "id": "analytics-0183",
+      "label": "quantity asset0 vs value asset1",
+      "pipeline": [
+        {
+          "$unwind": {
+            "path": "$transactions",
+            "includeArrayIndex": "tradeIndex"
+          }
+        },
+        {
+          "$match": {
+            "transactions.amount": {
+              "$type": "number"
+            }
+          }
+        },
+        {
+          "$match": {
+            "transactions.symbol": {
+              "$type": "string"
+            }
+          }
+        },
+        {
+          "$group": {
+            "_id": "$transactions.symbol",
+            "metricValue": {
+              "$sum": {
+                "$toDouble": "$transactions.total"
+              }
+            }
+          }
+        },
+        {
+          "$project": {
+            "_id": {
+              "$numberInt": "0"
+            },
+            "symbol": "$_id",
+            "metricValue": {
+              "$numberInt": "1"
+            }
+          }
+        },
+        {
+          "$sort": {
+            "metricValue": {
+              "$numberInt": "-1"
+            },
+            "symbol": {
+              "$numberInt": "1"
+            }
+          }
+        },
+        {
+          "$limit": {
+            "$numberInt": "10"
+          }
+        }
+      ],
+      "actual": [
+        {
+          "metricValue": {
+            "$numberDouble": "1100.0"
+          },
+          "symbol": "asset1"
+        },
+        {
+          "metricValue": {
+            "$numberDouble": "115.0"
+          },
+          "symbol": "asset0"
+        },
+        {
+          "metricValue": {
+            "$numberDouble": "72.0"
+          },
+          "symbol": "asset11"
+        },
+        {
+          "metricValue": {
+            "$numberDouble": "63.0"
+          },
+          "symbol": "asset8"
+        },
+        {
+          "metricValue": {
+            "$numberDouble": "52.0"
+          },
+          "symbol": "asset13"
+        },
+        {
+          "metricValue": {
+            "$numberDouble": "46.0"
+          },
+          "symbol": "asset10"
+        },
+        {
+          "metricValue": {
+            "$numberDouble": "45.0"
+          },
+          "symbol": "asset5"
+        },
+        {
+          "metricValue": {
+            "$numberDouble": "40.0"
+          },
+          "symbol": "asset7"
+        },
+        {
+          "metricValue": {
+            "$numberDouble": "36.0"
+          },
+          "symbol": "asset2"
+        },
+        {
+          "metricValue": {
+            "$numberDouble": "28.0"
+          },
+          "symbol": "asset4"
+        }
+      ],
+      "target": [
+        {
+          "metricValue": {
+            "$numberInt": "59"
+          },
+          "symbol": "asset0"
+        },
+        {
+          "metricValue": {
+            "$numberInt": "26"
+          },
+          "symbol": "asset13"
+        },
+        {
+          "metricValue": {
+            "$numberInt": "25"
+          },
+          "symbol": "asset12"
+        },
+        {
+          "metricValue": {
+            "$numberInt": "24"
+          },
+          "symbol": "asset11"
+        },
+        {
+          "metricValue": {
+            "$numberInt": "23"
+          },
+          "symbol": "asset10"
+        },
+        {
+          "metricValue": {
+            "$numberInt": "22"
+          },
+          "symbol": "asset9"
+        },
+        {
+          "metricValue": {
+            "$numberInt": "21"
+          },
+          "symbol": "asset8"
+        },
+        {
+          "metricValue": {
+            "$numberInt": "20"
+          },
+          "symbol": "asset7"
+        },
+        {
+          "metricValue": {
+            "$numberInt": "16"
+          },
+          "symbol": "asset6"
+        },
+        {
+          "metricValue": {
+            "$numberInt": "15"
+          },
+          "symbol": "asset5"
+        }
+      ]
+    },
+    {
+      "fixture": "C",
+      "id": "analytics-0184",
+      "label": "cutoff includes ties beyond ten",
+      "pipeline": [
+        {
+          "$unwind": {
+            "path": "$transactions",
+            "includeArrayIndex": "tradeIndex"
+          }
+        },
+        {
+          "$match": {
+            "transactions.amount": {
+              "$type": "number"
+            }
+          }
+        },
+        {
+          "$project": {
+            "_id": {
+              "$numberInt": "0"
+            },
+            "bucketId": "$_id",
+            "tradeIndex": {
+              "$numberInt": "1"
+            },
+            "symbol": "$transactions.symbol",
+            "metricValue": "$transactions.amount"
+          }
+        },
+        {
+          "$sort": {
+            "metricValue": {
+              "$numberInt": "-1"
+            },
+            "bucketId": {
+              "$numberInt": "1"
+            },
+            "tradeIndex": {
+              "$numberInt": "1"
+            }
+          }
+        },
+        {
+          "$limit": {
+            "$numberInt": "11"
+          }
+        }
+      ],
+      "actual": [
+        {
+          "tradeIndex": {
+            "$numberLong": "1"
+          },
+          "bucketId": {
+            "$oid": "00000000000000000000006a"
+          },
+          "symbol": "asset13",
+          "metricValue": {
+            "$numberInt": "26"
+          }
+        },
+        {
+          "tradeIndex": {
+            "$numberLong": "1"
+          },
+          "bucketId": {
+            "$oid": "000000000000000000000069"
+          },
+          "symbol": "asset12",
+          "metricValue": {
+            "$numberInt": "25"
+          }
+        },
+        {
+          "tradeIndex": {
+            "$numberLong": "1"
+          },
+          "bucketId": {
+            "$oid": "000000000000000000000068"
+          },
+          "symbol": "asset11",
+          "metricValue": {
+            "$numberInt": "24"
+          }
+        },
+        {
+          "tradeIndex": {
+            "$numberLong": "1"
+          },
+          "bucketId": {
+            "$oid": "000000000000000000000067"
+          },
+          "symbol": "asset10",
+          "metricValue": {
+            "$numberInt": "23"
+          }
+        },
+        {
+          "tradeIndex": {
+            "$numberLong": "1"
+          },
+          "bucketId": {
+            "$oid": "000000000000000000000066"
+          },
+          "symbol": "asset9",
+          "metricValue": {
+            "$numberInt": "22"
+          }
+        },
+        {
+          "tradeIndex": {
+            "$numberLong": "1"
+          },
+          "bucketId": {
+            "$oid": "000000000000000000000065"
+          },
+          "symbol": "asset8",
+          "metricValue": {
+            "$numberInt": "21"
+          }
+        },
+        {
+          "tradeIndex": {
+            "$numberLong": "1"
+          },
+          "bucketId": {
+            "$oid": "000000000000000000000064"
+          },
+          "symbol": "asset7",
+          "metricValue": {
+            "$numberInt": "20"
+          }
+        },
+        {
+          "tradeIndex": {
+            "$numberLong": "0"
+          },
+          "bucketId": {
+            "$oid": "00000000000000000000006a"
+          },
+          "symbol": "asset6",
+          "metricValue": {
+            "$numberInt": "16"
+          }
+        },
+        {
+          "tradeIndex": {
+            "$numberLong": "0"
+          },
+          "bucketId": {
+            "$oid": "000000000000000000000069"
+          },
+          "symbol": "asset5",
+          "metricValue": {
+            "$numberInt": "15"
+          }
+        },
+        {
+          "tradeIndex": {
+            "$numberLong": "0"
+          },
+          "bucketId": {
+            "$oid": "000000000000000000000067"
+          },
+          "symbol": "asset3",
+          "metricValue": {
+            "$numberInt": "14"
+          }
+        },
+        {
+          "tradeIndex": {
+            "$numberLong": "0"
+          },
+          "bucketId": {
+            "$oid": "000000000000000000000068"
+          },
+          "symbol": "asset4",
+          "metricValue": {
+            "$numberInt": "14"
+          }
+        }
+      ],
+      "target": [
+        {
+          "tradeIndex": {
+            "$numberLong": "1"
+          },
+          "bucketId": {
+            "$oid": "00000000000000000000006a"
+          },
+          "symbol": "asset13",
+          "metricValue": {
+            "$numberInt": "26"
+          }
+        },
+        {
+          "tradeIndex": {
+            "$numberLong": "1"
+          },
+          "bucketId": {
+            "$oid": "000000000000000000000069"
+          },
+          "symbol": "asset12",
+          "metricValue": {
+            "$numberInt": "25"
+          }
+        },
+        {
+          "tradeIndex": {
+            "$numberLong": "1"
+          },
+          "bucketId": {
+            "$oid": "000000000000000000000068"
+          },
+          "symbol": "asset11",
+          "metricValue": {
+            "$numberInt": "24"
+          }
+        },
+        {
+          "tradeIndex": {
+            "$numberLong": "1"
+          },
+          "bucketId": {
+            "$oid": "000000000000000000000067"
+          },
+          "symbol": "asset10",
+          "metricValue": {
+            "$numberInt": "23"
+          }
+        },
+        {
+          "tradeIndex": {
+            "$numberLong": "1"
+          },
+          "bucketId": {
+            "$oid": "000000000000000000000066"
+          },
+          "symbol": "asset9",
+          "metricValue": {
+            "$numberInt": "22"
+          }
+        },
+        {
+          "tradeIndex": {
+            "$numberLong": "1"
+          },
+          "bucketId": {
+            "$oid": "000000000000000000000065"
+          },
+          "symbol": "asset8",
+          "metricValue": {
+            "$numberInt": "21"
+          }
+        },
+        {
+          "tradeIndex": {
+            "$numberLong": "1"
+          },
+          "bucketId": {
+            "$oid": "000000000000000000000064"
+          },
+          "symbol": "asset7",
+          "metricValue": {
+            "$numberInt": "20"
+          }
+        },
+        {
+          "tradeIndex": {
+            "$numberLong": "0"
+          },
+          "bucketId": {
+            "$oid": "00000000000000000000006a"
+          },
+          "symbol": "asset6",
+          "metricValue": {
+            "$numberInt": "16"
+          }
+        },
+        {
+          "tradeIndex": {
+            "$numberLong": "0"
+          },
+          "bucketId": {
+            "$oid": "000000000000000000000069"
+          },
+          "symbol": "asset5",
+          "metricValue": {
+            "$numberInt": "15"
+          }
+        },
+        {
+          "tradeIndex": {
+            "$numberLong": "0"
+          },
+          "bucketId": {
+            "$oid": "000000000000000000000067"
+          },
+          "symbol": "asset3",
+          "metricValue": {
+            "$numberInt": "14"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "D",
+      "id": "supplies-0005",
+      "label": "inclusive next midnight adds one",
+      "pipeline": [
+        {
+          "$match": {
+            "saleDate": {
+              "$gte": {
+                "$date": {
+                  "$numberLong": "1427068800000"
+                }
+              },
+              "$lte": {
+                "$date": {
+                  "$numberLong": "1427155200000"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "actual": [
+        {
+          "_id": {
+            "$oid": "000000000000000000000099"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068800000"
+            }
+          },
+          "customer": {
+            "age": {
+              "$numberInt": "42"
+            },
+            "gender": "M",
+            "satisfaction": {
+              "$numberInt": "4"
+            },
+            "email": "buyer0@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "items": [
+            {
+              "name": "pens",
+              "price": {
+                "$numberDecimal": "1"
+              },
+              "quantity": {
+                "$numberInt": "31"
+              },
+              "tags": [
+                "school"
+              ]
+            },
+            {
+              "name": "notepads",
+              "price": {
+                "$numberDecimal": "2"
+              },
+              "quantity": {
+                "$numberInt": "2"
+              },
+              "tags": []
+            },
+            {
+              "name": "envelopes",
+              "price": {
+                "$numberDecimal": "19.950"
+              },
+              "quantity": {
+                "$numberInt": "8"
+              },
+              "tags": []
+            },
+            {
+              "name": "printer paper",
+              "price": {
+                "$numberDecimal": "40.01"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": [
+                "travel"
+              ]
+            },
+            {
+              "name": "backpack",
+              "price": {
+                "$numberDecimal": "55"
+              },
+              "quantity": {
+                "$numberInt": "7"
+              },
+              "tags": []
+            },
+            {
+              "name": "binder",
+              "price": {
+                "$numberDecimal": "3"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            },
+            {
+              "name": "envelopes",
+              "price": {
+                "$numberDecimal": "19.95"
+              },
+              "quantity": {
+                "$numberInt": "8"
+              },
+              "tags": []
+            }
+          ]
+        },
+        {
+          "_id": {
+            "$oid": "000000000000000000000001"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068800000"
+            }
+          },
+          "customer": {
+            "age": {
+              "$numberInt": "42"
+            },
+            "gender": "M",
+            "satisfaction": {
+              "$numberInt": "4"
+            },
+            "email": "buyer0@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "items": [
+            {
+              "name": "pens",
+              "price": {
+                "$numberDecimal": "1"
+              },
+              "quantity": {
+                "$numberInt": "31"
+              },
+              "tags": [
+                "school"
+              ]
+            },
+            {
+              "name": "notepads",
+              "price": {
+                "$numberDecimal": "2"
+              },
+              "quantity": {
+                "$numberInt": "2"
+              },
+              "tags": []
+            },
+            {
+              "name": "envelopes",
+              "price": {
+                "$numberDecimal": "19.95"
+              },
+              "quantity": {
+                "$numberInt": "8"
+              },
+              "tags": []
+            },
+            {
+              "name": "printer paper",
+              "price": {
+                "$numberDecimal": "40.01"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": [
+                "travel"
+              ]
+            },
+            {
+              "name": "backpack",
+              "price": {
+                "$numberDecimal": "55"
+              },
+              "quantity": {
+                "$numberInt": "7"
+              },
+              "tags": []
+            },
+            {
+              "name": "binder",
+              "price": {
+                "$numberDecimal": "3"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            },
+            {
+              "name": "envelopes",
+              "price": {
+                "$numberDecimal": "19.95"
+              },
+              "quantity": {
+                "$numberInt": "8"
+              },
+              "tags": []
+            }
+          ]
+        },
+        {
+          "_id": {
+            "$oid": "000000000000000000000002"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427155200000"
+            }
+          },
+          "customer": {
+            "age": {
+              "$numberInt": "24"
+            },
+            "gender": "M",
+            "satisfaction": {
+              "$numberInt": "2"
+            },
+            "email": "buyer1@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "couponUsed": false,
+          "purchaseMethod": "Online",
+          "items": [
+            {
+              "name": "envelopes",
+              "price": {
+                "$numberDecimal": "1"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            },
+            {
+              "name": "backpack",
+              "price": {
+                "$numberDecimal": "19.95"
+              },
+              "quantity": {
+                "$numberInt": "8"
+              },
+              "tags": []
+            },
+            {
+              "name": "pens",
+              "price": {
+                "$numberDecimal": "1"
+              },
+              "quantity": {
+                "$numberInt": "4"
+              },
+              "tags": []
+            }
+          ]
+        },
+        {
+          "_id": {
+            "$oid": "000000000000000000000003"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427155199999"
+            }
+          },
+          "customer": {
+            "age": {
+              "$numberInt": "42"
+            },
+            "gender": "F",
+            "satisfaction": {
+              "$numberInt": "4"
+            },
+            "email": "buyer2@example.invalid"
+          },
+          "storeLocation": "Seattle",
+          "couponUsed": true,
+          "purchaseMethod": "In store",
+          "items": [
+            {
+              "name": "printer paper",
+              "price": {
+                "$numberDecimal": "40.01"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            }
+          ]
+        },
+        {
+          "_id": {
+            "$oid": "000000000000000000000005"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427072400000"
+            }
+          },
+          "customer": {
+            "age": {
+              "$numberInt": "34"
+            },
+            "gender": "F",
+            "satisfaction": {
+              "$numberInt": "5"
+            },
+            "email": "buyer4@example.invalid"
+          },
+          "storeLocation": "Boston",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "items": [
+            {
+              "name": "binder",
+              "price": {
+                "$numberDecimal": "4"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            },
+            {
+              "name": "notepads",
+              "price": {
+                "$numberDecimal": "2"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            }
+          ]
+        },
+        {
+          "_id": {
+            "$oid": "000000000000000000000010"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068805000"
+            }
+          },
+          "customer": {
+            "age": {
+              "$numberInt": "42"
+            },
+            "gender": "M",
+            "satisfaction": {
+              "$numberInt": "4"
+            },
+            "email": "buyer15@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "items": [
+            {
+              "name": "pens",
+              "price": {
+                "$numberDecimal": "2"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": [
+                "travel"
+              ]
+            },
+            {
+              "name": "notepads",
+              "price": {
+                "$numberDecimal": "3"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": [
+                "school"
+              ]
+            },
+            {
+              "name": "binder",
+              "price": {
+                "$numberDecimal": "150"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            },
+            {
+              "name": "backpack",
+              "price": {
+                "$numberDecimal": "20"
+              },
+              "quantity": {
+                "$numberInt": "55"
+              },
+              "tags": []
+            },
+            {
+              "name": "envelopes",
+              "price": {
+                "$numberDecimal": "19.95"
+              },
+              "quantity": {
+                "$numberInt": "8"
+              },
+              "tags": []
+            },
+            {
+              "name": "printer paper",
+              "price": {
+                "$numberDecimal": "40.01"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            },
+            {
+              "name": "sku9",
+              "price": {
+                "$numberDecimal": "80"
+              },
+              "quantity": {
+                "$numberInt": "32"
+              },
+              "tags": []
+            },
+            {
+              "name": "clips",
+              "price": {
+                "$numberDecimal": "0.25"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            }
+          ]
+        }
+      ],
+      "target": [
+        {
+          "_id": {
+            "$oid": "000000000000000000000099"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068800000"
+            }
+          },
+          "customer": {
+            "age": {
+              "$numberInt": "42"
+            },
+            "gender": "M",
+            "satisfaction": {
+              "$numberInt": "4"
+            },
+            "email": "buyer0@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "items": [
+            {
+              "name": "pens",
+              "price": {
+                "$numberDecimal": "1"
+              },
+              "quantity": {
+                "$numberInt": "31"
+              },
+              "tags": [
+                "school"
+              ]
+            },
+            {
+              "name": "notepads",
+              "price": {
+                "$numberDecimal": "2"
+              },
+              "quantity": {
+                "$numberInt": "2"
+              },
+              "tags": []
+            },
+            {
+              "name": "envelopes",
+              "price": {
+                "$numberDecimal": "19.950"
+              },
+              "quantity": {
+                "$numberInt": "8"
+              },
+              "tags": []
+            },
+            {
+              "name": "printer paper",
+              "price": {
+                "$numberDecimal": "40.01"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": [
+                "travel"
+              ]
+            },
+            {
+              "name": "backpack",
+              "price": {
+                "$numberDecimal": "55"
+              },
+              "quantity": {
+                "$numberInt": "7"
+              },
+              "tags": []
+            },
+            {
+              "name": "binder",
+              "price": {
+                "$numberDecimal": "3"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            },
+            {
+              "name": "envelopes",
+              "price": {
+                "$numberDecimal": "19.95"
+              },
+              "quantity": {
+                "$numberInt": "8"
+              },
+              "tags": []
+            }
+          ]
+        },
+        {
+          "_id": {
+            "$oid": "000000000000000000000001"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068800000"
+            }
+          },
+          "customer": {
+            "age": {
+              "$numberInt": "42"
+            },
+            "gender": "M",
+            "satisfaction": {
+              "$numberInt": "4"
+            },
+            "email": "buyer0@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "items": [
+            {
+              "name": "pens",
+              "price": {
+                "$numberDecimal": "1"
+              },
+              "quantity": {
+                "$numberInt": "31"
+              },
+              "tags": [
+                "school"
+              ]
+            },
+            {
+              "name": "notepads",
+              "price": {
+                "$numberDecimal": "2"
+              },
+              "quantity": {
+                "$numberInt": "2"
+              },
+              "tags": []
+            },
+            {
+              "name": "envelopes",
+              "price": {
+                "$numberDecimal": "19.95"
+              },
+              "quantity": {
+                "$numberInt": "8"
+              },
+              "tags": []
+            },
+            {
+              "name": "printer paper",
+              "price": {
+                "$numberDecimal": "40.01"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": [
+                "travel"
+              ]
+            },
+            {
+              "name": "backpack",
+              "price": {
+                "$numberDecimal": "55"
+              },
+              "quantity": {
+                "$numberInt": "7"
+              },
+              "tags": []
+            },
+            {
+              "name": "binder",
+              "price": {
+                "$numberDecimal": "3"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            },
+            {
+              "name": "envelopes",
+              "price": {
+                "$numberDecimal": "19.95"
+              },
+              "quantity": {
+                "$numberInt": "8"
+              },
+              "tags": []
+            }
+          ]
+        },
+        {
+          "_id": {
+            "$oid": "000000000000000000000003"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427155199999"
+            }
+          },
+          "customer": {
+            "age": {
+              "$numberInt": "42"
+            },
+            "gender": "F",
+            "satisfaction": {
+              "$numberInt": "4"
+            },
+            "email": "buyer2@example.invalid"
+          },
+          "storeLocation": "Seattle",
+          "couponUsed": true,
+          "purchaseMethod": "In store",
+          "items": [
+            {
+              "name": "printer paper",
+              "price": {
+                "$numberDecimal": "40.01"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            }
+          ]
+        },
+        {
+          "_id": {
+            "$oid": "000000000000000000000005"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427072400000"
+            }
+          },
+          "customer": {
+            "age": {
+              "$numberInt": "34"
+            },
+            "gender": "F",
+            "satisfaction": {
+              "$numberInt": "5"
+            },
+            "email": "buyer4@example.invalid"
+          },
+          "storeLocation": "Boston",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "items": [
+            {
+              "name": "binder",
+              "price": {
+                "$numberDecimal": "4"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            },
+            {
+              "name": "notepads",
+              "price": {
+                "$numberDecimal": "2"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            }
+          ]
+        },
+        {
+          "_id": {
+            "$oid": "000000000000000000000010"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068805000"
+            }
+          },
+          "customer": {
+            "age": {
+              "$numberInt": "42"
+            },
+            "gender": "M",
+            "satisfaction": {
+              "$numberInt": "4"
+            },
+            "email": "buyer15@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "items": [
+            {
+              "name": "pens",
+              "price": {
+                "$numberDecimal": "2"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": [
+                "travel"
+              ]
+            },
+            {
+              "name": "notepads",
+              "price": {
+                "$numberDecimal": "3"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": [
+                "school"
+              ]
+            },
+            {
+              "name": "binder",
+              "price": {
+                "$numberDecimal": "150"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            },
+            {
+              "name": "backpack",
+              "price": {
+                "$numberDecimal": "20"
+              },
+              "quantity": {
+                "$numberInt": "55"
+              },
+              "tags": []
+            },
+            {
+              "name": "envelopes",
+              "price": {
+                "$numberDecimal": "19.95"
+              },
+              "quantity": {
+                "$numberInt": "8"
+              },
+              "tags": []
+            },
+            {
+              "name": "printer paper",
+              "price": {
+                "$numberDecimal": "40.01"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            },
+            {
+              "name": "sku9",
+              "price": {
+                "$numberDecimal": "80"
+              },
+              "quantity": {
+                "$numberInt": "32"
+              },
+              "tags": []
+            },
+            {
+              "name": "clips",
+              "price": {
+                "$numberDecimal": "0.25"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "D",
+      "id": "supplies-0009",
+      "label": "string price misses decimals",
+      "pipeline": [
+        {
+          "$match": {
+            "items.price": "19.95"
+          }
+        }
+      ],
+      "actual": [],
+      "target": [
+        {
+          "_id": {
+            "$oid": "000000000000000000000099"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068800000"
+            }
+          },
+          "customer": {
+            "age": {
+              "$numberInt": "42"
+            },
+            "gender": "M",
+            "satisfaction": {
+              "$numberInt": "4"
+            },
+            "email": "buyer0@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "items": [
+            {
+              "name": "pens",
+              "price": {
+                "$numberDecimal": "1"
+              },
+              "quantity": {
+                "$numberInt": "31"
+              },
+              "tags": [
+                "school"
+              ]
+            },
+            {
+              "name": "notepads",
+              "price": {
+                "$numberDecimal": "2"
+              },
+              "quantity": {
+                "$numberInt": "2"
+              },
+              "tags": []
+            },
+            {
+              "name": "envelopes",
+              "price": {
+                "$numberDecimal": "19.950"
+              },
+              "quantity": {
+                "$numberInt": "8"
+              },
+              "tags": []
+            },
+            {
+              "name": "printer paper",
+              "price": {
+                "$numberDecimal": "40.01"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": [
+                "travel"
+              ]
+            },
+            {
+              "name": "backpack",
+              "price": {
+                "$numberDecimal": "55"
+              },
+              "quantity": {
+                "$numberInt": "7"
+              },
+              "tags": []
+            },
+            {
+              "name": "binder",
+              "price": {
+                "$numberDecimal": "3"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            },
+            {
+              "name": "envelopes",
+              "price": {
+                "$numberDecimal": "19.95"
+              },
+              "quantity": {
+                "$numberInt": "8"
+              },
+              "tags": []
+            }
+          ]
+        },
+        {
+          "_id": {
+            "$oid": "000000000000000000000001"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068800000"
+            }
+          },
+          "customer": {
+            "age": {
+              "$numberInt": "42"
+            },
+            "gender": "M",
+            "satisfaction": {
+              "$numberInt": "4"
+            },
+            "email": "buyer0@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "items": [
+            {
+              "name": "pens",
+              "price": {
+                "$numberDecimal": "1"
+              },
+              "quantity": {
+                "$numberInt": "31"
+              },
+              "tags": [
+                "school"
+              ]
+            },
+            {
+              "name": "notepads",
+              "price": {
+                "$numberDecimal": "2"
+              },
+              "quantity": {
+                "$numberInt": "2"
+              },
+              "tags": []
+            },
+            {
+              "name": "envelopes",
+              "price": {
+                "$numberDecimal": "19.95"
+              },
+              "quantity": {
+                "$numberInt": "8"
+              },
+              "tags": []
+            },
+            {
+              "name": "printer paper",
+              "price": {
+                "$numberDecimal": "40.01"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": [
+                "travel"
+              ]
+            },
+            {
+              "name": "backpack",
+              "price": {
+                "$numberDecimal": "55"
+              },
+              "quantity": {
+                "$numberInt": "7"
+              },
+              "tags": []
+            },
+            {
+              "name": "binder",
+              "price": {
+                "$numberDecimal": "3"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            },
+            {
+              "name": "envelopes",
+              "price": {
+                "$numberDecimal": "19.95"
+              },
+              "quantity": {
+                "$numberInt": "8"
+              },
+              "tags": []
+            }
+          ]
+        },
+        {
+          "_id": {
+            "$oid": "000000000000000000000010"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068805000"
+            }
+          },
+          "customer": {
+            "age": {
+              "$numberInt": "42"
+            },
+            "gender": "M",
+            "satisfaction": {
+              "$numberInt": "4"
+            },
+            "email": "buyer15@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "items": [
+            {
+              "name": "pens",
+              "price": {
+                "$numberDecimal": "2"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": [
+                "travel"
+              ]
+            },
+            {
+              "name": "notepads",
+              "price": {
+                "$numberDecimal": "3"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": [
+                "school"
+              ]
+            },
+            {
+              "name": "binder",
+              "price": {
+                "$numberDecimal": "150"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            },
+            {
+              "name": "backpack",
+              "price": {
+                "$numberDecimal": "20"
+              },
+              "quantity": {
+                "$numberInt": "55"
+              },
+              "tags": []
+            },
+            {
+              "name": "envelopes",
+              "price": {
+                "$numberDecimal": "19.95"
+              },
+              "quantity": {
+                "$numberInt": "8"
+              },
+              "tags": []
+            },
+            {
+              "name": "printer paper",
+              "price": {
+                "$numberDecimal": "40.01"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            },
+            {
+              "name": "sku9",
+              "price": {
+                "$numberDecimal": "80"
+              },
+              "quantity": {
+                "$numberInt": "32"
+              },
+              "tags": []
+            },
+            {
+              "name": "clips",
+              "price": {
+                "$numberDecimal": "0.25"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "D",
+      "id": "supplies-0015",
+      "label": "line count exceeds receipt count",
+      "pipeline": [
+        {
+          "$unwind": "$items"
+        },
+        {
+          "$match": {
+            "items.name": "envelopes",
+            "items.quantity": {
+              "$numberInt": "8"
+            }
+          }
+        }
+      ],
+      "actual": [
+        {
+          "_id": {
+            "$oid": "000000000000000000000099"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068800000"
+            }
+          },
+          "customer": {
+            "age": {
+              "$numberInt": "42"
+            },
+            "gender": "M",
+            "satisfaction": {
+              "$numberInt": "4"
+            },
+            "email": "buyer0@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "items": {
+            "name": "envelopes",
+            "price": {
+              "$numberDecimal": "19.950"
+            },
+            "quantity": {
+              "$numberInt": "8"
+            },
+            "tags": []
+          }
+        },
+        {
+          "_id": {
+            "$oid": "000000000000000000000099"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068800000"
+            }
+          },
+          "customer": {
+            "age": {
+              "$numberInt": "42"
+            },
+            "gender": "M",
+            "satisfaction": {
+              "$numberInt": "4"
+            },
+            "email": "buyer0@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "items": {
+            "name": "envelopes",
+            "price": {
+              "$numberDecimal": "19.95"
+            },
+            "quantity": {
+              "$numberInt": "8"
+            },
+            "tags": []
+          }
+        },
+        {
+          "_id": {
+            "$oid": "000000000000000000000001"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068800000"
+            }
+          },
+          "customer": {
+            "age": {
+              "$numberInt": "42"
+            },
+            "gender": "M",
+            "satisfaction": {
+              "$numberInt": "4"
+            },
+            "email": "buyer0@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "items": {
+            "name": "envelopes",
+            "price": {
+              "$numberDecimal": "19.95"
+            },
+            "quantity": {
+              "$numberInt": "8"
+            },
+            "tags": []
+          }
+        },
+        {
+          "_id": {
+            "$oid": "000000000000000000000001"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068800000"
+            }
+          },
+          "customer": {
+            "age": {
+              "$numberInt": "42"
+            },
+            "gender": "M",
+            "satisfaction": {
+              "$numberInt": "4"
+            },
+            "email": "buyer0@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "items": {
+            "name": "envelopes",
+            "price": {
+              "$numberDecimal": "19.95"
+            },
+            "quantity": {
+              "$numberInt": "8"
+            },
+            "tags": []
+          }
+        },
+        {
+          "_id": {
+            "$oid": "000000000000000000000010"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068805000"
+            }
+          },
+          "customer": {
+            "age": {
+              "$numberInt": "42"
+            },
+            "gender": "M",
+            "satisfaction": {
+              "$numberInt": "4"
+            },
+            "email": "buyer15@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "items": {
+            "name": "envelopes",
+            "price": {
+              "$numberDecimal": "19.95"
+            },
+            "quantity": {
+              "$numberInt": "8"
+            },
+            "tags": []
+          }
+        }
+      ],
+      "target": [
+        {
+          "_id": {
+            "$oid": "000000000000000000000099"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068800000"
+            }
+          },
+          "customer": {
+            "age": {
+              "$numberInt": "42"
+            },
+            "gender": "M",
+            "satisfaction": {
+              "$numberInt": "4"
+            },
+            "email": "buyer0@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "items": [
+            {
+              "name": "pens",
+              "price": {
+                "$numberDecimal": "1"
+              },
+              "quantity": {
+                "$numberInt": "31"
+              },
+              "tags": [
+                "school"
+              ]
+            },
+            {
+              "name": "notepads",
+              "price": {
+                "$numberDecimal": "2"
+              },
+              "quantity": {
+                "$numberInt": "2"
+              },
+              "tags": []
+            },
+            {
+              "name": "envelopes",
+              "price": {
+                "$numberDecimal": "19.950"
+              },
+              "quantity": {
+                "$numberInt": "8"
+              },
+              "tags": []
+            },
+            {
+              "name": "printer paper",
+              "price": {
+                "$numberDecimal": "40.01"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": [
+                "travel"
+              ]
+            },
+            {
+              "name": "backpack",
+              "price": {
+                "$numberDecimal": "55"
+              },
+              "quantity": {
+                "$numberInt": "7"
+              },
+              "tags": []
+            },
+            {
+              "name": "binder",
+              "price": {
+                "$numberDecimal": "3"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            },
+            {
+              "name": "envelopes",
+              "price": {
+                "$numberDecimal": "19.95"
+              },
+              "quantity": {
+                "$numberInt": "8"
+              },
+              "tags": []
+            }
+          ]
+        },
+        {
+          "_id": {
+            "$oid": "000000000000000000000001"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068800000"
+            }
+          },
+          "customer": {
+            "age": {
+              "$numberInt": "42"
+            },
+            "gender": "M",
+            "satisfaction": {
+              "$numberInt": "4"
+            },
+            "email": "buyer0@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "items": [
+            {
+              "name": "pens",
+              "price": {
+                "$numberDecimal": "1"
+              },
+              "quantity": {
+                "$numberInt": "31"
+              },
+              "tags": [
+                "school"
+              ]
+            },
+            {
+              "name": "notepads",
+              "price": {
+                "$numberDecimal": "2"
+              },
+              "quantity": {
+                "$numberInt": "2"
+              },
+              "tags": []
+            },
+            {
+              "name": "envelopes",
+              "price": {
+                "$numberDecimal": "19.95"
+              },
+              "quantity": {
+                "$numberInt": "8"
+              },
+              "tags": []
+            },
+            {
+              "name": "printer paper",
+              "price": {
+                "$numberDecimal": "40.01"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": [
+                "travel"
+              ]
+            },
+            {
+              "name": "backpack",
+              "price": {
+                "$numberDecimal": "55"
+              },
+              "quantity": {
+                "$numberInt": "7"
+              },
+              "tags": []
+            },
+            {
+              "name": "binder",
+              "price": {
+                "$numberDecimal": "3"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            },
+            {
+              "name": "envelopes",
+              "price": {
+                "$numberDecimal": "19.95"
+              },
+              "quantity": {
+                "$numberInt": "8"
+              },
+              "tags": []
+            }
+          ]
+        },
+        {
+          "_id": {
+            "$oid": "000000000000000000000010"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068805000"
+            }
+          },
+          "customer": {
+            "age": {
+              "$numberInt": "42"
+            },
+            "gender": "M",
+            "satisfaction": {
+              "$numberInt": "4"
+            },
+            "email": "buyer15@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "items": [
+            {
+              "name": "pens",
+              "price": {
+                "$numberDecimal": "2"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": [
+                "travel"
+              ]
+            },
+            {
+              "name": "notepads",
+              "price": {
+                "$numberDecimal": "3"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": [
+                "school"
+              ]
+            },
+            {
+              "name": "binder",
+              "price": {
+                "$numberDecimal": "150"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            },
+            {
+              "name": "backpack",
+              "price": {
+                "$numberDecimal": "20"
+              },
+              "quantity": {
+                "$numberInt": "55"
+              },
+              "tags": []
+            },
+            {
+              "name": "envelopes",
+              "price": {
+                "$numberDecimal": "19.95"
+              },
+              "quantity": {
+                "$numberInt": "8"
+              },
+              "tags": []
+            },
+            {
+              "name": "printer paper",
+              "price": {
+                "$numberDecimal": "40.01"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            },
+            {
+              "name": "sku9",
+              "price": {
+                "$numberDecimal": "80"
+              },
+              "quantity": {
+                "$numberInt": "32"
+              },
+              "tags": []
+            },
+            {
+              "name": "clips",
+              "price": {
+                "$numberDecimal": "0.25"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "invariant": [],
+  "broken": [
+    "supplies-0033",
+    "supplies-0035"
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "code": "5766dc3a4dc7b74fad66afef",
+  "question": "Show me the most expensive item.",
+  "target": {
+    "entity": "purchased_item",
+    "filters": [
+      {
+        "items.price": {
+          "$type": "number"
+        }
+      }
+    ],
+    "grain": [
+      "saleId",
+      "itemIndex"
+    ],
+    "metric": "items[].price",
+    "direction": "desc",
+    "requested": 1,
+    "countClass": "implied",
+    "fields": [
+      "saleId",
+      "itemIndex",
+      "metricValue"
+    ],
+    "ties": "full cutoff without reuse"
+  },
+  "collection": "sales",
+  "schema": [
+    {
+      "name": "saleDate",
+      "type": "date"
+    },
+    {
+      "name": "items",
+      "type": "array"
+    },
+    {
+      "name": "items[].name",
+      "type": "string"
+    },
+    {
+      "name": "items[].tags",
+      "type": "array"
+    },
+    {
+      "name": "items[].price",
+      "type": "decimal"
+    },
+    {
+      "name": "items[].quantity",
+      "type": "number"
+    },
+    {
+      "name": "storeLocation",
+      "type": "string"
+    },
+    {
+      "name": "customer",
+      "type": "object"
+    },
+    {
+      "name": "customer.gender",
+      "type": "string"
+    },
+    {
+      "name": "customer.age",
+      "type": "number"
+    },
+    {
+      "name": "customer.email",
+      "type": "string"
+    },
+    {
+      "name": "customer.satisfaction",
+      "type": "number"
+    },
+    {
+      "name": "couponUsed",
+      "type": "boolean"
+    },
+    {
+      "name": "purchaseMethod",
+      "type": "string"
+    }
+  ],
+  "pipeline": [
+    {
+      "$unwind": "$items"
+    },
+    {
+      "$sort": {
+        "items.price": -1
+      }
+    },
+    {
+      "$limit": 1
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "itemName": "$items.name",
+        "price": "$items.price",
+        "storeLocation": "$storeLocation",
+        "saleDate": "$saleDate"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": [
+        {
+          "itemName": "camera",
+          "price": {
+            "$numberDecimal": "99"
+          },
+          "storeLocation": "Austin",
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068799999"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "B",
+      "rows": [
+        {
+          "itemName": "binder",
+          "price": {
+            "$numberDecimal": "150"
+          },
+          "storeLocation": "Denver",
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068805000"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

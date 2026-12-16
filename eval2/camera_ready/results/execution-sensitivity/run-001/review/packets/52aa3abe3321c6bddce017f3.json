@@ -1,0 +1,139 @@
+{
+  "code": "52aa3abe3321c6bddce017f3",
+  "question": "Which product is the most expensive?",
+  "target": {
+    "entity": "purchased_item",
+    "filters": [
+      {
+        "items.price": {
+          "$type": "number"
+        }
+      }
+    ],
+    "grain": [
+      "saleId",
+      "itemIndex"
+    ],
+    "metric": "items[].price",
+    "direction": "desc",
+    "requested": 1,
+    "countClass": "implied",
+    "fields": [
+      "saleId",
+      "itemIndex",
+      "metricValue"
+    ],
+    "ties": "full cutoff without reuse"
+  },
+  "collection": "sales",
+  "schema": [
+    {
+      "name": "saleDate",
+      "type": "date"
+    },
+    {
+      "name": "items",
+      "type": "array"
+    },
+    {
+      "name": "items[].name",
+      "type": "string"
+    },
+    {
+      "name": "items[].tags",
+      "type": "array"
+    },
+    {
+      "name": "items[].price",
+      "type": "decimal"
+    },
+    {
+      "name": "items[].quantity",
+      "type": "number"
+    },
+    {
+      "name": "storeLocation",
+      "type": "string"
+    },
+    {
+      "name": "customer",
+      "type": "object"
+    },
+    {
+      "name": "customer.gender",
+      "type": "string"
+    },
+    {
+      "name": "customer.age",
+      "type": "number"
+    },
+    {
+      "name": "customer.email",
+      "type": "string"
+    },
+    {
+      "name": "customer.satisfaction",
+      "type": "number"
+    },
+    {
+      "name": "couponUsed",
+      "type": "boolean"
+    },
+    {
+      "name": "purchaseMethod",
+      "type": "string"
+    }
+  ],
+  "pipeline": [
+    {
+      "$unwind": "$items"
+    },
+    {
+      "$group": {
+        "_id": "$items.name",
+        "maxPrice": {
+          "$max": "$items.price"
+        }
+      }
+    },
+    {
+      "$sort": {
+        "maxPrice": -1
+      }
+    },
+    {
+      "$limit": 1
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "product": "$_id",
+        "price": "$maxPrice"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": [
+        {
+          "product": "camera",
+          "price": {
+            "$numberDecimal": "99"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "B",
+      "rows": [
+        {
+          "product": "binder",
+          "price": {
+            "$numberDecimal": "150"
+          }
+        }
+      ]
+    }
+  ]
+}

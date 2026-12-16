@@ -1,0 +1,1349 @@
+{
+  "textSha256LF": {
+    "eval2/camera_ready/protocol-freeze-v1.json": "807e510737595fb552a225fbed4e3ca7bfd6b6909282d66ac38141c223f4a892",
+    "eval2/camera_ready/results/analysis/summary.json": "91acfdf7e24f286039a6525569fe3c1225f40c08a450fe74c8ae021de470ab1d",
+    "eval2/camera_ready/benchmark/queries.jsonl": "9366a6e60b2abb93c20b1cd6d07cde48b70dfd3fe9a1927e099bcfaeaafae9a9",
+    "eval2/camera_ready/benchmark/reference_manifest.jsonl": "1cac6ada32aaaa62077b06db011f0e73914930ef06e3860decdc59adee96bd3b",
+    "eval2/benchmark/balanced_sample.jsonl": "239f1bd9b47f7561e859e3e0d2863a72f7ed2a0ae6c49b79da9d8ec1cc2749b0",
+    "eval2/schemas/schemas_snapshot.json": "8512a24a3ab9b6f7e447333366b6c4e8fd2cc9d5f591b54c1989d8a99c280d7d",
+    "eval2/camera_ready/benchmark/verify_references.mongo.js": "14f7a3a0c0dd280a239389ff74a1d47b31f87689e6e8fc4732695388df649348",
+    "eval2/camera_ready/score.js": "6f7f2d25945ede60128c15ffaf0a13ba3c72166ebede3f56eb6d54e0c09e3a53"
+  },
+  "questions": {
+    "supplies-0063": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": true,
+      "category": "AMB_LEX",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0064": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": true,
+      "category": "AMB_LEX",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0065": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": true,
+      "category": "AMB_LEX",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0066": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": true,
+      "category": "AMB_LEX",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0067": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": true,
+      "category": "AMB_LEX",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0068": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": true,
+      "category": "AMB_LEX",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0069": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": true,
+      "category": "AMB_LEX",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0070": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": true,
+      "category": "AMB_LEX",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0071": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "AMB_LEX",
+      "approved": false,
+      "matched": false
+    },
+    "supplies-0072": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": true,
+      "category": "AMB_LEX",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0073": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "AMB_LEX",
+      "approved": false,
+      "matched": false
+    },
+    "supplies-0074": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "AMB_LEX",
+      "approved": false,
+      "matched": false
+    },
+    "supplies-0075": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "AMB_LEX",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0076": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": true,
+      "category": "AMB_LEX",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0077": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "AMB_LEX",
+      "approved": false,
+      "matched": false
+    },
+    "supplies-0078": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": true,
+      "category": "AMB_LEX",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0079": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "AMB_LEX",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0080": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "AMB_LEX",
+      "approved": false,
+      "matched": false
+    },
+    "supplies-0081": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": true,
+      "category": "AMB_LEX",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0084": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "AMB_LEX",
+      "approved": false,
+      "matched": false
+    },
+    "supplies-0085": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "AMB_LEX",
+      "approved": false,
+      "matched": false
+    },
+    "supplies-0087": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "AMB_LEX",
+      "approved": false,
+      "matched": false
+    },
+    "supplies-0090": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "AMB_LEX",
+      "approved": false,
+      "matched": false
+    },
+    "supplies-0091": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": true,
+      "category": "AMB_LEX",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0092": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "AMB_LEX",
+      "approved": false,
+      "matched": false
+    },
+    "supplies-0093": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "AMB_LEX",
+      "approved": false,
+      "matched": false
+    },
+    "supplies-0095": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": true,
+      "category": "AMB_LEX",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0100": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": true,
+      "category": "AMB_LEX",
+      "approved": true,
+      "matched": false
+    },
+    "analytics-0183": {
+      "dataset": "sample_analytics",
+      "collection": "transactions",
+      "ambiguous": true,
+      "category": "AMB_LEX",
+      "approved": true,
+      "matched": false
+    },
+    "analytics-0184": {
+      "dataset": "sample_analytics",
+      "collection": "transactions",
+      "ambiguous": true,
+      "category": "AMB_LEX",
+      "approved": true,
+      "matched": false
+    },
+    "analytics-0185": {
+      "dataset": "sample_analytics",
+      "collection": "transactions",
+      "ambiguous": true,
+      "category": "AMB_LEX",
+      "approved": false,
+      "matched": false
+    },
+    "analytics-0186": {
+      "dataset": "sample_analytics",
+      "collection": "transactions",
+      "ambiguous": true,
+      "category": "AMB_LEX",
+      "approved": true,
+      "matched": false
+    },
+    "analytics-0187": {
+      "dataset": "sample_analytics",
+      "collection": "transactions",
+      "ambiguous": true,
+      "category": "AMB_LEX",
+      "approved": false,
+      "matched": false
+    },
+    "analytics-0188": {
+      "dataset": "sample_analytics",
+      "collection": "transactions",
+      "ambiguous": true,
+      "category": "AMB_LEX",
+      "approved": false,
+      "matched": false
+    },
+    "analytics-0189": {
+      "dataset": "sample_analytics",
+      "collection": "transactions",
+      "ambiguous": true,
+      "category": "AMB_LEX",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0086": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": true,
+      "category": "AMB_PARA",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0088": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": true,
+      "category": "AMB_PARA",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0089": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": true,
+      "category": "AMB_PARA",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0094": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": true,
+      "category": "AMB_PARA",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0096": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": true,
+      "category": "AMB_PARA",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0097": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": true,
+      "category": "AMB_PARA",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0098": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": true,
+      "category": "AMB_PARA",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0099": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "AMB_PARA",
+      "approved": false,
+      "matched": false
+    },
+    "analytics-0203": {
+      "dataset": "sample_analytics",
+      "collection": "transactions",
+      "ambiguous": true,
+      "category": "AMB_PARA",
+      "approved": true,
+      "matched": false
+    },
+    "analytics-0205": {
+      "dataset": "sample_analytics",
+      "collection": "transactions",
+      "ambiguous": true,
+      "category": "AMB_PARA",
+      "approved": true,
+      "matched": false
+    },
+    "analytics-0206": {
+      "dataset": "sample_analytics",
+      "collection": "transactions",
+      "ambiguous": true,
+      "category": "AMB_PARA",
+      "approved": true,
+      "matched": false
+    },
+    "analytics-0208": {
+      "dataset": "sample_analytics",
+      "collection": "transactions",
+      "ambiguous": true,
+      "category": "AMB_PARA",
+      "approved": true,
+      "matched": false
+    },
+    "analytics-0209": {
+      "dataset": "sample_analytics",
+      "collection": "transactions",
+      "ambiguous": true,
+      "category": "AMB_PARA",
+      "approved": true,
+      "matched": false
+    },
+    "analytics-0211": {
+      "dataset": "sample_analytics",
+      "collection": "transactions",
+      "ambiguous": false,
+      "category": "AMB_PARA",
+      "approved": false,
+      "matched": false
+    },
+    "analytics-0213": {
+      "dataset": "sample_analytics",
+      "collection": "transactions",
+      "ambiguous": false,
+      "category": "AMB_PARA",
+      "approved": false,
+      "matched": false
+    },
+    "analytics-0216": {
+      "dataset": "sample_analytics",
+      "collection": "transactions",
+      "ambiguous": true,
+      "category": "AMB_PARA",
+      "approved": true,
+      "matched": false
+    },
+    "analytics-0217": {
+      "dataset": "sample_analytics",
+      "collection": "transactions",
+      "ambiguous": true,
+      "category": "AMB_PARA",
+      "approved": true,
+      "matched": false
+    },
+    "analytics-0218": {
+      "dataset": "sample_analytics",
+      "collection": "transactions",
+      "ambiguous": true,
+      "category": "AMB_PARA",
+      "approved": true,
+      "matched": false
+    },
+    "analytics-0219": {
+      "dataset": "sample_analytics",
+      "collection": "transactions",
+      "ambiguous": false,
+      "category": "AMB_PARA",
+      "approved": false,
+      "matched": false
+    },
+    "mflix-0312": {
+      "dataset": "sample_mflix",
+      "collection": "movies",
+      "ambiguous": true,
+      "category": "AMB_PARA",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0043": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_FIELD",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0044": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_FIELD",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0045": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_FIELD",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0046": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_FIELD",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0047": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_FIELD",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0048": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_FIELD",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0049": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_FIELD",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0050": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_FIELD",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0051": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_FIELD",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0052": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_FIELD",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0053": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_FIELD",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0054": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_FIELD",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0055": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_FIELD",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0056": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_FIELD",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0057": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_FIELD",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0023": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_BOUND",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0024": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_BOUND",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0025": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_BOUND",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0026": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_BOUND",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0027": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_BOUND",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0028": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_BOUND",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0029": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_BOUND",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0030": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_BOUND",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0031": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_BOUND",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0032": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_BOUND",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0033": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_BOUND",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0034": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_BOUND",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0035": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_BOUND",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0036": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_BOUND",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0037": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_BOUND",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0003": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_PLAIN",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0004": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_PLAIN",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0005": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_PLAIN",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0006": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_PLAIN",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0007": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_PLAIN",
+      "approved": true,
+      "matched": true
+    },
+    "supplies-0008": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_PLAIN",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0009": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_PLAIN",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0010": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_PLAIN",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0011": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_PLAIN",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0012": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_PLAIN",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0013": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_PLAIN",
+      "approved": false,
+      "matched": false
+    },
+    "supplies-0014": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_PLAIN",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0015": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_PLAIN",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0016": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_PLAIN",
+      "approved": true,
+      "matched": false
+    },
+    "supplies-0017": {
+      "dataset": "sample_supplies",
+      "collection": "sales",
+      "ambiguous": false,
+      "category": "CLR_PLAIN",
+      "approved": true,
+      "matched": false
+    }
+  },
+  "groups": {
+    "120b C0a": {
+      "counts": {
+        "total": 100,
+        "ambiguous": 38,
+        "approved": 81,
+        "pipelines": 100,
+        "approvedPipelines": 81,
+        "unresolved": 0,
+        "failedAttempts": 1
+      },
+      "unresolved": [],
+      "files": [
+        {
+          "path": "eval2/camera_ready/results/120b-c0a.sqlite",
+          "sha256": "2eb16b52c3006255de41baaea0eb33a4f31a9e1a24eeb7abf5d0fe14cd00a023",
+          "failures": 0,
+          "ids": [
+            "analytics-0183",
+            "analytics-0184",
+            "analytics-0185",
+            "supplies-0063",
+            "supplies-0064",
+            "supplies-0065",
+            "supplies-0066",
+            "supplies-0067",
+            "supplies-0068",
+            "supplies-0069",
+            "supplies-0070",
+            "supplies-0071",
+            "supplies-0072",
+            "supplies-0073",
+            "supplies-0074",
+            "supplies-0075",
+            "supplies-0076",
+            "supplies-0077",
+            "supplies-0078",
+            "supplies-0079",
+            "supplies-0080",
+            "supplies-0081",
+            "supplies-0084",
+            "supplies-0085",
+            "supplies-0087",
+            "supplies-0090",
+            "supplies-0091",
+            "supplies-0092",
+            "supplies-0093",
+            "supplies-0095",
+            "supplies-0100"
+          ]
+        },
+        {
+          "path": "eval2/camera_ready/results/120b-c0a-paced.sqlite",
+          "sha256": "d522247762edadc99b4b0df87ea4c896891d99a9f1bc8b7892cba318be3ea5c3",
+          "failures": 1,
+          "ids": [
+            "analytics-0186",
+            "analytics-0187",
+            "analytics-0188",
+            "analytics-0189",
+            "analytics-0203",
+            "analytics-0205",
+            "analytics-0206",
+            "analytics-0208",
+            "analytics-0209",
+            "analytics-0211",
+            "analytics-0213",
+            "analytics-0216",
+            "analytics-0217",
+            "analytics-0218",
+            "analytics-0219",
+            "mflix-0312",
+            "supplies-0043",
+            "supplies-0044",
+            "supplies-0045",
+            "supplies-0046",
+            "supplies-0047",
+            "supplies-0086",
+            "supplies-0088",
+            "supplies-0089",
+            "supplies-0094",
+            "supplies-0096",
+            "supplies-0097",
+            "supplies-0098",
+            "supplies-0099"
+          ]
+        },
+        {
+          "path": "eval2/camera_ready/results/120b-c0a-provider-paced.sqlite",
+          "sha256": "48d535decf63a7cab54d8d00398953b6c99d7b494643101d5bf14162dcb1394c",
+          "failures": 0,
+          "ids": [
+            "supplies-0003",
+            "supplies-0004",
+            "supplies-0005",
+            "supplies-0006",
+            "supplies-0007",
+            "supplies-0008",
+            "supplies-0009",
+            "supplies-0010",
+            "supplies-0011",
+            "supplies-0012",
+            "supplies-0013",
+            "supplies-0014",
+            "supplies-0015",
+            "supplies-0016",
+            "supplies-0017",
+            "supplies-0023",
+            "supplies-0024",
+            "supplies-0025",
+            "supplies-0026",
+            "supplies-0027",
+            "supplies-0028",
+            "supplies-0029",
+            "supplies-0030",
+            "supplies-0031",
+            "supplies-0032",
+            "supplies-0033",
+            "supplies-0034",
+            "supplies-0035",
+            "supplies-0036",
+            "supplies-0037",
+            "supplies-0048",
+            "supplies-0049",
+            "supplies-0050",
+            "supplies-0051",
+            "supplies-0052",
+            "supplies-0053",
+            "supplies-0054",
+            "supplies-0055",
+            "supplies-0056",
+            "supplies-0057"
+          ]
+        }
+      ]
+    },
+    "120b C0b": {
+      "counts": {
+        "total": 100,
+        "ambiguous": 38,
+        "approved": 81,
+        "pipelines": 100,
+        "approvedPipelines": 81,
+        "unresolved": 0,
+        "failedAttempts": 2
+      },
+      "unresolved": [],
+      "files": [
+        {
+          "path": "eval2/camera_ready/results/120b-c0b-provider-paced.sqlite",
+          "sha256": "7230fa37d89b0ebeb0a93519f7bec189b7c2c459dbdeb53545fa4761543a790a",
+          "failures": 1,
+          "ids": [
+            "analytics-0183",
+            "analytics-0184",
+            "analytics-0185",
+            "analytics-0186",
+            "analytics-0187",
+            "analytics-0188",
+            "analytics-0189",
+            "supplies-0063",
+            "supplies-0064",
+            "supplies-0065",
+            "supplies-0066",
+            "supplies-0067",
+            "supplies-0068",
+            "supplies-0069",
+            "supplies-0070",
+            "supplies-0071",
+            "supplies-0072",
+            "supplies-0073",
+            "supplies-0074",
+            "supplies-0075",
+            "supplies-0076",
+            "supplies-0077",
+            "supplies-0078",
+            "supplies-0079",
+            "supplies-0080",
+            "supplies-0081",
+            "supplies-0084",
+            "supplies-0085",
+            "supplies-0086",
+            "supplies-0087",
+            "supplies-0088",
+            "supplies-0089",
+            "supplies-0090",
+            "supplies-0091",
+            "supplies-0092",
+            "supplies-0093",
+            "supplies-0094",
+            "supplies-0095",
+            "supplies-0100"
+          ]
+        },
+        {
+          "path": "eval2/camera_ready/results/120b-c0b-provider-quota.sqlite",
+          "sha256": "9d447455dbe24aeab909577d6ed45d720b7d9fe845dafaf66977efcf3931b258",
+          "failures": 1,
+          "ids": [
+            "analytics-0203",
+            "analytics-0205",
+            "analytics-0206",
+            "analytics-0208",
+            "analytics-0209",
+            "analytics-0211",
+            "analytics-0213",
+            "analytics-0216",
+            "analytics-0217",
+            "analytics-0218",
+            "analytics-0219",
+            "mflix-0312",
+            "supplies-0003",
+            "supplies-0004",
+            "supplies-0005",
+            "supplies-0006",
+            "supplies-0007",
+            "supplies-0008",
+            "supplies-0009",
+            "supplies-0010",
+            "supplies-0011",
+            "supplies-0012",
+            "supplies-0013",
+            "supplies-0014",
+            "supplies-0015",
+            "supplies-0016",
+            "supplies-0017",
+            "supplies-0023",
+            "supplies-0024",
+            "supplies-0025",
+            "supplies-0026",
+            "supplies-0027",
+            "supplies-0028",
+            "supplies-0029",
+            "supplies-0030",
+            "supplies-0031",
+            "supplies-0032",
+            "supplies-0033",
+            "supplies-0034",
+            "supplies-0035",
+            "supplies-0036",
+            "supplies-0037",
+            "supplies-0043",
+            "supplies-0044",
+            "supplies-0045",
+            "supplies-0046",
+            "supplies-0047",
+            "supplies-0048",
+            "supplies-0049",
+            "supplies-0050",
+            "supplies-0051",
+            "supplies-0052",
+            "supplies-0053",
+            "supplies-0054",
+            "supplies-0055",
+            "supplies-0056",
+            "supplies-0057",
+            "supplies-0096",
+            "supplies-0097",
+            "supplies-0098",
+            "supplies-0099"
+          ]
+        }
+      ]
+    },
+    "120b C2": {
+      "counts": {
+        "total": 100,
+        "ambiguous": 38,
+        "approved": 81,
+        "pipelines": 97,
+        "approvedPipelines": 81,
+        "unresolved": 3,
+        "failedAttempts": 1
+      },
+      "unresolved": [
+        "analytics-0185",
+        "analytics-0187",
+        "analytics-0188"
+      ],
+      "files": [
+        {
+          "path": "eval2/camera_ready/results/120b-c2-provider-quota.sqlite",
+          "sha256": "4f9be83e239611d39252fc25acc4dc55f21613b93178c45f9d872718e0d0ae18",
+          "failures": 1,
+          "ids": [
+            "analytics-0183",
+            "analytics-0184",
+            "analytics-0185",
+            "analytics-0186",
+            "analytics-0187",
+            "analytics-0188",
+            "analytics-0189",
+            "analytics-0203",
+            "analytics-0205",
+            "analytics-0206",
+            "analytics-0208",
+            "analytics-0209",
+            "analytics-0211",
+            "analytics-0213",
+            "analytics-0216",
+            "analytics-0217",
+            "analytics-0218",
+            "analytics-0219",
+            "mflix-0312",
+            "supplies-0003",
+            "supplies-0004",
+            "supplies-0005",
+            "supplies-0006",
+            "supplies-0007",
+            "supplies-0008",
+            "supplies-0009",
+            "supplies-0010",
+            "supplies-0011",
+            "supplies-0012",
+            "supplies-0013",
+            "supplies-0014",
+            "supplies-0015",
+            "supplies-0016",
+            "supplies-0017",
+            "supplies-0023",
+            "supplies-0024",
+            "supplies-0025",
+            "supplies-0026",
+            "supplies-0027",
+            "supplies-0028",
+            "supplies-0029",
+            "supplies-0030",
+            "supplies-0031",
+            "supplies-0032",
+            "supplies-0033",
+            "supplies-0034",
+            "supplies-0035",
+            "supplies-0036",
+            "supplies-0037",
+            "supplies-0043",
+            "supplies-0044",
+            "supplies-0045",
+            "supplies-0046",
+            "supplies-0047",
+            "supplies-0048",
+            "supplies-0049",
+            "supplies-0050",
+            "supplies-0051",
+            "supplies-0052",
+            "supplies-0053",
+            "supplies-0054",
+            "supplies-0055",
+            "supplies-0056",
+            "supplies-0057",
+            "supplies-0063",
+            "supplies-0064",
+            "supplies-0065",
+            "supplies-0066",
+            "supplies-0067",
+            "supplies-0068",
+            "supplies-0069",
+            "supplies-0070",
+            "supplies-0071",
+            "supplies-0072",
+            "supplies-0073",
+            "supplies-0074",
+            "supplies-0075",
+            "supplies-0076",
+            "supplies-0077",
+            "supplies-0078",
+            "supplies-0079",
+            "supplies-0080",
+            "supplies-0081",
+            "supplies-0084",
+            "supplies-0085",
+            "supplies-0086",
+            "supplies-0087",
+            "supplies-0088",
+            "supplies-0089",
+            "supplies-0090",
+            "supplies-0091",
+            "supplies-0092",
+            "supplies-0093",
+            "supplies-0094",
+            "supplies-0095",
+            "supplies-0096",
+            "supplies-0097",
+            "supplies-0098",
+            "supplies-0099",
+            "supplies-0100"
+          ]
+        }
+      ]
+    },
+    "20b C0a": {
+      "counts": {
+        "total": 25,
+        "ambiguous": 10,
+        "approved": 25,
+        "pipelines": 25,
+        "approvedPipelines": 25,
+        "unresolved": 0,
+        "failedAttempts": 0
+      },
+      "unresolved": [],
+      "files": [
+        {
+          "path": "eval2/camera_ready/results/20b-c0a.sqlite",
+          "sha256": "cc7b7f4cbd93038496557823e70c57edb7310f76aa53c4facdc316593c6852e4",
+          "failures": 0,
+          "ids": [
+            "supplies-0003",
+            "supplies-0004",
+            "supplies-0005",
+            "supplies-0006",
+            "supplies-0007",
+            "supplies-0023",
+            "supplies-0024",
+            "supplies-0025",
+            "supplies-0026",
+            "supplies-0027",
+            "supplies-0043",
+            "supplies-0044",
+            "supplies-0045",
+            "supplies-0046",
+            "supplies-0047",
+            "supplies-0063",
+            "supplies-0064",
+            "supplies-0065",
+            "supplies-0066",
+            "supplies-0067",
+            "supplies-0086",
+            "supplies-0088",
+            "supplies-0089",
+            "supplies-0094",
+            "supplies-0096"
+          ]
+        }
+      ]
+    },
+    "20b C0b": {
+      "counts": {
+        "total": 25,
+        "ambiguous": 10,
+        "approved": 25,
+        "pipelines": 25,
+        "approvedPipelines": 25,
+        "unresolved": 0,
+        "failedAttempts": 0
+      },
+      "unresolved": [],
+      "files": [
+        {
+          "path": "eval2/camera_ready/results/20b-c0b.sqlite",
+          "sha256": "6b11f1e10b00f82fa26c39f9d0ad97efec68eee125f374ce793984b2b13b6f4b",
+          "failures": 0,
+          "ids": [
+            "supplies-0003",
+            "supplies-0004",
+            "supplies-0005",
+            "supplies-0006",
+            "supplies-0007",
+            "supplies-0023",
+            "supplies-0024",
+            "supplies-0025",
+            "supplies-0026",
+            "supplies-0027",
+            "supplies-0043",
+            "supplies-0044",
+            "supplies-0045",
+            "supplies-0046",
+            "supplies-0047",
+            "supplies-0063",
+            "supplies-0064",
+            "supplies-0065",
+            "supplies-0066",
+            "supplies-0067",
+            "supplies-0086",
+            "supplies-0088",
+            "supplies-0089",
+            "supplies-0094",
+            "supplies-0096"
+          ]
+        }
+      ]
+    },
+    "20b C2": {
+      "counts": {
+        "total": 25,
+        "ambiguous": 10,
+        "approved": 25,
+        "pipelines": 25,
+        "approvedPipelines": 25,
+        "unresolved": 0,
+        "failedAttempts": 1
+      },
+      "unresolved": [],
+      "files": [
+        {
+          "path": "eval2/camera_ready/results/20b-c2.sqlite",
+          "sha256": "26742bc4be91e99335cf09d691716b9f367e03c44c966c6622ba7eab52fbe869",
+          "failures": 1,
+          "ids": [
+            "supplies-0003",
+            "supplies-0023",
+            "supplies-0024",
+            "supplies-0025",
+            "supplies-0026",
+            "supplies-0027",
+            "supplies-0043",
+            "supplies-0044",
+            "supplies-0045",
+            "supplies-0046",
+            "supplies-0047",
+            "supplies-0063",
+            "supplies-0064",
+            "supplies-0065",
+            "supplies-0066",
+            "supplies-0067",
+            "supplies-0086",
+            "supplies-0088",
+            "supplies-0089",
+            "supplies-0094",
+            "supplies-0096"
+          ]
+        },
+        {
+          "path": "eval2/camera_ready/results/20b-c2-provider-quota.sqlite",
+          "sha256": "2a8c66fe83cb985b37c2a1324803010dca0478af8a4acbcfbba3c3e45ef2ad93",
+          "failures": 0,
+          "ids": [
+            "supplies-0004",
+            "supplies-0005",
+            "supplies-0006",
+            "supplies-0007"
+          ]
+        }
+      ]
+    }
+  }
+}

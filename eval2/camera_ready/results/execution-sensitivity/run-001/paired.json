@@ -1,0 +1,4533 @@
+{
+  "AB/S0/full": {
+    "120b C2-C0b": {
+      "delta": -0.037037037037037035,
+      "ci95": [
+        -0.12345679012345678,
+        0.037037037037037035
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0070",
+        "supplies-0095",
+        "supplies-0098",
+        "supplies-0008"
+      ],
+      "losses": [
+        "supplies-0065",
+        "supplies-0067",
+        "supplies-0068",
+        "supplies-0069",
+        "supplies-0072",
+        "supplies-0076",
+        "supplies-0015"
+      ],
+      "p": 0.548828125,
+      "familyCount": 22,
+      "equalFamily": -0.04978354978354979,
+      "possible": [
+        -0.6666666666666666,
+        0.49382716049382713
+      ],
+      "transitions": {
+        "disagreement to disagreement": 11,
+        "indeterminate to disagreement": 6,
+        "agreement to disagreement": 6,
+        "indeterminate to agreement": 3,
+        "agreement to agreement": 10,
+        "indeterminate to indeterminate": 42,
+        "disagreement to agreement": 1,
+        "disagreement to failure": 1,
+        "agreement to indeterminate": 1
+      },
+      "silentToAsked": {
+        "all": 22,
+        "eligible": 19,
+        "transitions": {
+          "disagreement to disagreement": 2,
+          "indeterminate to disagreement": 6,
+          "agreement to disagreement": 6,
+          "indeterminate to agreement": 2,
+          "agreement to agreement": 3
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": -0.1111111111111111,
+      "ci95": [
+        -0.20987654320987653,
+        -0.024691358024691357
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0070",
+        "supplies-0095",
+        "supplies-0008"
+      ],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065",
+        "supplies-0067",
+        "supplies-0068",
+        "supplies-0069",
+        "supplies-0072",
+        "supplies-0076",
+        "supplies-0081",
+        "supplies-0097",
+        "supplies-0010",
+        "supplies-0016",
+        "supplies-0017"
+      ],
+      "p": 0.03515625,
+      "familyCount": 22,
+      "equalFamily": -0.14935064935064934,
+      "possible": [
+        -0.7530864197530864,
+        0.41975308641975306
+      ],
+      "transitions": {
+        "agreement to disagreement": 9,
+        "indeterminate to disagreement": 10,
+        "indeterminate to agreement": 3,
+        "agreement to agreement": 11,
+        "disagreement to disagreement": 4,
+        "indeterminate to indeterminate": 39,
+        "failure to indeterminate": 1,
+        "failure to failure": 1,
+        "agreement to indeterminate": 3
+      },
+      "silentToAsked": {
+        "all": 28,
+        "eligible": 25,
+        "transitions": {
+          "agreement to disagreement": 9,
+          "indeterminate to disagreement": 10,
+          "indeterminate to agreement": 2,
+          "agreement to agreement": 3,
+          "disagreement to disagreement": 1
+        }
+      }
+    }
+  },
+  "AB/S0/matched": {
+    "120b C2-C0b": {
+      "delta": -0.08,
+      "ci95": [
+        -0.2,
+        0
+      ],
+      "n": 25,
+      "gains": [],
+      "losses": [
+        "supplies-0065",
+        "supplies-0067"
+      ],
+      "p": 0.5,
+      "familyCount": 11,
+      "equalFamily": -0.022727272727272728,
+      "possible": [
+        -0.76,
+        0.52
+      ],
+      "transitions": {
+        "disagreement to disagreement": 2,
+        "indeterminate to disagreement": 2,
+        "agreement to disagreement": 2,
+        "indeterminate to indeterminate": 15,
+        "agreement to agreement": 4
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "disagreement to disagreement": 1,
+          "indeterminate to disagreement": 2,
+          "agreement to disagreement": 2
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": -0.12,
+      "ci95": [
+        -0.28,
+        0
+      ],
+      "n": 25,
+      "gains": [],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065",
+        "supplies-0067"
+      ],
+      "p": 0.25,
+      "familyCount": 11,
+      "equalFamily": -0.03409090909090909,
+      "possible": [
+        -0.8,
+        0.48
+      ],
+      "transitions": {
+        "agreement to disagreement": 3,
+        "indeterminate to disagreement": 2,
+        "indeterminate to indeterminate": 15,
+        "agreement to agreement": 4,
+        "disagreement to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "agreement to disagreement": 3,
+          "indeterminate to disagreement": 2
+        }
+      }
+    },
+    "20b C2-C0b": {
+      "delta": -0.04,
+      "ci95": [
+        -0.2,
+        0.08
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0003"
+      ],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.06818181818181818,
+      "possible": [
+        -0.56,
+        0.36
+      ],
+      "transitions": {
+        "agreement to disagreement": 2,
+        "indeterminate to disagreement": 2,
+        "disagreement to disagreement": 6,
+        "disagreement to indeterminate": 1,
+        "indeterminate to indeterminate": 9,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 1,
+        "agreement to agreement": 3
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "agreement to disagreement": 2,
+          "indeterminate to disagreement": 2
+        }
+      }
+    },
+    "20b C2-C0a": {
+      "delta": -0.12,
+      "ci95": [
+        -0.32,
+        0.08
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0003",
+        "supplies-0007"
+      ],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065",
+        "supplies-0067",
+        "supplies-0088",
+        "supplies-0089"
+      ],
+      "p": 0.453125,
+      "familyCount": 11,
+      "equalFamily": 0.07954545454545454,
+      "possible": [
+        -0.68,
+        0.28
+      ],
+      "transitions": {
+        "agreement to disagreement": 5,
+        "indeterminate to disagreement": 3,
+        "indeterminate to indeterminate": 10,
+        "disagreement to disagreement": 2,
+        "failure to failure": 1,
+        "indeterminate to agreement": 1,
+        "agreement to agreement": 2,
+        "disagreement to agreement": 1
+      },
+      "silentToAsked": {
+        "all": 9,
+        "eligible": 9,
+        "transitions": {
+          "agreement to disagreement": 5,
+          "indeterminate to disagreement": 3,
+          "disagreement to disagreement": 1
+        }
+      }
+    },
+    "C0a 20b-120b": {
+      "delta": 0,
+      "ci95": [
+        -0.12,
+        0.12
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0006"
+      ],
+      "losses": [
+        "supplies-0096"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.03409090909090909,
+      "possible": [
+        -0.68,
+        0.56
+      ],
+      "transitions": {
+        "agreement to agreement": 6,
+        "indeterminate to indeterminate": 14,
+        "agreement to disagreement": 1,
+        "indeterminate to failure": 1,
+        "disagreement to disagreement": 1,
+        "indeterminate to agreement": 1,
+        "indeterminate to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 0,
+        "eligible": 0,
+        "transitions": {}
+      }
+    },
+    "C0b 20b-120b": {
+      "delta": -0.04,
+      "ci95": [
+        -0.24,
+        0.16
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0063",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [
+        "supplies-0067",
+        "supplies-0088",
+        "supplies-0089",
+        "supplies-0096"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.056818181818181816,
+      "possible": [
+        -0.72,
+        0.48
+      ],
+      "transitions": {
+        "disagreement to agreement": 1,
+        "indeterminate to indeterminate": 13,
+        "agreement to agreement": 2,
+        "agreement to disagreement": 4,
+        "indeterminate to disagreement": 2,
+        "disagreement to disagreement": 1,
+        "indeterminate to agreement": 2
+      },
+      "silentToAsked": {
+        "all": 6,
+        "eligible": 6,
+        "transitions": {
+          "agreement to disagreement": 4,
+          "indeterminate to disagreement": 2
+        }
+      }
+    },
+    "C2 20b-120b": {
+      "delta": 0,
+      "ci95": [
+        -0.2,
+        0.2
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0003",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [
+        "supplies-0088",
+        "supplies-0089",
+        "supplies-0096"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.14772727272727273,
+      "possible": [
+        -0.6,
+        0.4
+      ],
+      "transitions": {
+        "disagreement to disagreement": 6,
+        "indeterminate to disagreement": 1,
+        "agreement to disagreement": 3,
+        "indeterminate to indeterminate": 10,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 3,
+        "agreement to agreement": 1
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "indeterminate to disagreement": 1,
+          "agreement to disagreement": 3
+        }
+      }
+    }
+  },
+  "AB/S1/full": {
+    "120b C2-C0b": {
+      "delta": 0.1111111111111111,
+      "ci95": [
+        0.037037037037037035,
+        0.19753086419753085
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0063",
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0070",
+        "supplies-0095",
+        "analytics-0183",
+        "analytics-0186",
+        "analytics-0189",
+        "analytics-0216",
+        "supplies-0008"
+      ],
+      "losses": [
+        "supplies-0015"
+      ],
+      "p": 0.01171875,
+      "familyCount": 22,
+      "equalFamily": 0.07792207792207793,
+      "possible": [
+        -0.3950617283950617,
+        0.6049382716049383
+      ],
+      "transitions": {
+        "disagreement to agreement": 7,
+        "agreement to agreement": 21,
+        "indeterminate to agreement": 3,
+        "disagreement to indeterminate": 1,
+        "disagreement to disagreement": 9,
+        "indeterminate to indeterminate": 38,
+        "disagreement to failure": 1,
+        "agreement to indeterminate": 1
+      },
+      "silentToAsked": {
+        "all": 22,
+        "eligible": 19,
+        "transitions": {
+          "disagreement to agreement": 7,
+          "agreement to agreement": 9,
+          "indeterminate to agreement": 2,
+          "disagreement to indeterminate": 1
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": 0.09876543209876543,
+      "ci95": [
+        0.012345679012345678,
+        0.18518518518518517
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0070",
+        "supplies-0095",
+        "analytics-0183",
+        "analytics-0186",
+        "analytics-0189",
+        "analytics-0203",
+        "analytics-0206",
+        "analytics-0216",
+        "supplies-0008"
+      ],
+      "losses": [
+        "supplies-0010",
+        "supplies-0016",
+        "supplies-0017"
+      ],
+      "p": 0.057373046875,
+      "familyCount": 22,
+      "equalFamily": -0.0021645021645021567,
+      "possible": [
+        -0.35802469135802467,
+        0.5925925925925926
+      ],
+      "transitions": {
+        "agreement to agreement": 20,
+        "disagreement to agreement": 8,
+        "indeterminate to agreement": 3,
+        "disagreement to indeterminate": 3,
+        "disagreement to disagreement": 8,
+        "failure to indeterminate": 1,
+        "indeterminate to indeterminate": 33,
+        "indeterminate to disagreement": 1,
+        "failure to failure": 1,
+        "agreement to indeterminate": 3
+      },
+      "silentToAsked": {
+        "all": 28,
+        "eligible": 25,
+        "transitions": {
+          "agreement to agreement": 12,
+          "disagreement to agreement": 8,
+          "indeterminate to agreement": 2,
+          "disagreement to indeterminate": 3
+        }
+      }
+    }
+  },
+  "AB/S1/matched": {
+    "120b C2-C0b": {
+      "delta": 0.12,
+      "ci95": [
+        0,
+        0.24
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0063",
+        "supplies-0064",
+        "supplies-0066"
+      ],
+      "losses": [],
+      "p": 0.25,
+      "familyCount": 11,
+      "equalFamily": 0.10227272727272728,
+      "possible": [
+        -0.4,
+        0.64
+      ],
+      "transitions": {
+        "disagreement to agreement": 3,
+        "agreement to agreement": 6,
+        "disagreement to disagreement": 3,
+        "indeterminate to indeterminate": 13
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "disagreement to agreement": 3,
+          "agreement to agreement": 2
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": 0.08,
+      "ci95": [
+        0,
+        0.2
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066"
+      ],
+      "losses": [],
+      "p": 0.5,
+      "familyCount": 11,
+      "equalFamily": 0.09090909090909091,
+      "possible": [
+        -0.44,
+        0.6
+      ],
+      "transitions": {
+        "agreement to agreement": 7,
+        "disagreement to agreement": 2,
+        "disagreement to disagreement": 3,
+        "indeterminate to indeterminate": 13
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "agreement to agreement": 3,
+          "disagreement to agreement": 2
+        }
+      }
+    },
+    "20b C2-C0b": {
+      "delta": 0.08,
+      "ci95": [
+        -0.08,
+        0.24
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0003"
+      ],
+      "losses": [
+        "supplies-0094"
+      ],
+      "p": 0.625,
+      "familyCount": 11,
+      "equalFamily": 0.17045454545454544,
+      "possible": [
+        -0.32,
+        0.44
+      ],
+      "transitions": {
+        "agreement to agreement": 10,
+        "disagreement to agreement": 2,
+        "agreement to disagreement": 1,
+        "indeterminate to indeterminate": 8,
+        "indeterminate to failure": 1,
+        "disagreement to indeterminate": 1,
+        "indeterminate to agreement": 1,
+        "disagreement to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "agreement to agreement": 2,
+          "disagreement to agreement": 2
+        }
+      }
+    },
+    "20b C2-C0a": {
+      "delta": 0.2,
+      "ci95": [
+        0.04,
+        0.36
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0086",
+        "supplies-0003",
+        "supplies-0007"
+      ],
+      "losses": [],
+      "p": 0.0625,
+      "familyCount": 11,
+      "equalFamily": 0.23863636363636365,
+      "possible": [
+        -0.24,
+        0.56
+      ],
+      "transitions": {
+        "agreement to agreement": 8,
+        "disagreement to agreement": 4,
+        "indeterminate to disagreement": 1,
+        "indeterminate to indeterminate": 9,
+        "failure to failure": 1,
+        "indeterminate to agreement": 1,
+        "disagreement to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 9,
+        "eligible": 9,
+        "transitions": {
+          "agreement to agreement": 6,
+          "disagreement to agreement": 3
+        }
+      }
+    },
+    "C0a 20b-120b": {
+      "delta": 0.04,
+      "ci95": [
+        0,
+        0.12
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0006"
+      ],
+      "losses": [],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.045454545454545456,
+      "possible": [
+        -0.48,
+        0.48
+      ],
+      "transitions": {
+        "agreement to agreement": 7,
+        "disagreement to disagreement": 4,
+        "disagreement to indeterminate": 1,
+        "indeterminate to indeterminate": 10,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 1,
+        "indeterminate to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 0,
+        "eligible": 0,
+        "transitions": {}
+      }
+    },
+    "C0b 20b-120b": {
+      "delta": 0.2,
+      "ci95": [
+        0.04,
+        0.36
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0063",
+        "supplies-0086",
+        "supplies-0094",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [],
+      "p": 0.0625,
+      "familyCount": 11,
+      "equalFamily": 0.125,
+      "possible": [
+        -0.32,
+        0.6
+      ],
+      "transitions": {
+        "disagreement to agreement": 3,
+        "disagreement to disagreement": 3,
+        "agreement to agreement": 6,
+        "indeterminate to indeterminate": 10,
+        "indeterminate to disagreement": 1,
+        "indeterminate to agreement": 2
+      },
+      "silentToAsked": {
+        "all": 6,
+        "eligible": 6,
+        "transitions": {
+          "agreement to agreement": 4,
+          "disagreement to agreement": 2
+        }
+      }
+    },
+    "C2 20b-120b": {
+      "delta": 0.16,
+      "ci95": [
+        0.04,
+        0.32
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0086",
+        "supplies-0003",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [],
+      "p": 0.125,
+      "familyCount": 11,
+      "equalFamily": 0.19318181818181818,
+      "possible": [
+        -0.36,
+        0.52
+      ],
+      "transitions": {
+        "agreement to agreement": 9,
+        "disagreement to agreement": 1,
+        "disagreement to disagreement": 2,
+        "indeterminate to indeterminate": 9,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 3
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "disagreement to agreement": 1,
+          "agreement to agreement": 3
+        }
+      }
+    }
+  },
+  "AB/S2/full": {
+    "120b C2-C0b": {
+      "delta": -0.037037037037037035,
+      "ci95": [
+        -0.12345679012345678,
+        0.037037037037037035
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0070",
+        "supplies-0095",
+        "supplies-0098",
+        "supplies-0008"
+      ],
+      "losses": [
+        "supplies-0065",
+        "supplies-0067",
+        "supplies-0068",
+        "supplies-0069",
+        "supplies-0072",
+        "supplies-0076",
+        "supplies-0015"
+      ],
+      "p": 0.548828125,
+      "familyCount": 22,
+      "equalFamily": -0.04978354978354979,
+      "possible": [
+        -0.5061728395061729,
+        0.41975308641975306
+      ],
+      "transitions": {
+        "disagreement to disagreement": 23,
+        "agreement to disagreement": 6,
+        "disagreement to agreement": 2,
+        "agreement to agreement": 10,
+        "indeterminate to agreement": 2,
+        "indeterminate to indeterminate": 36,
+        "disagreement to failure": 1,
+        "agreement to indeterminate": 1
+      },
+      "silentToAsked": {
+        "all": 22,
+        "eligible": 19,
+        "transitions": {
+          "disagreement to disagreement": 8,
+          "agreement to disagreement": 6,
+          "disagreement to agreement": 1,
+          "agreement to agreement": 3,
+          "indeterminate to agreement": 1
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": -0.1111111111111111,
+      "ci95": [
+        -0.20987654320987653,
+        -0.024691358024691357
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0070",
+        "supplies-0095",
+        "supplies-0008"
+      ],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065",
+        "supplies-0067",
+        "supplies-0068",
+        "supplies-0069",
+        "supplies-0072",
+        "supplies-0076",
+        "supplies-0081",
+        "supplies-0097",
+        "supplies-0010",
+        "supplies-0016",
+        "supplies-0017"
+      ],
+      "p": 0.03515625,
+      "familyCount": 22,
+      "equalFamily": -0.14935064935064934,
+      "possible": [
+        -0.5679012345679012,
+        0.345679012345679
+      ],
+      "transitions": {
+        "agreement to disagreement": 9,
+        "disagreement to disagreement": 18,
+        "disagreement to agreement": 1,
+        "agreement to agreement": 11,
+        "indeterminate to agreement": 2,
+        "indeterminate to disagreement": 2,
+        "failure to indeterminate": 1,
+        "indeterminate to indeterminate": 33,
+        "failure to failure": 1,
+        "agreement to indeterminate": 3
+      },
+      "silentToAsked": {
+        "all": 28,
+        "eligible": 25,
+        "transitions": {
+          "agreement to disagreement": 9,
+          "disagreement to disagreement": 10,
+          "disagreement to agreement": 1,
+          "agreement to agreement": 3,
+          "indeterminate to agreement": 1,
+          "indeterminate to disagreement": 1
+        }
+      }
+    }
+  },
+  "AB/S2/matched": {
+    "120b C2-C0b": {
+      "delta": -0.08,
+      "ci95": [
+        -0.2,
+        0
+      ],
+      "n": 25,
+      "gains": [],
+      "losses": [
+        "supplies-0065",
+        "supplies-0067"
+      ],
+      "p": 0.5,
+      "familyCount": 11,
+      "equalFamily": -0.022727272727272728,
+      "possible": [
+        -0.6,
+        0.44
+      ],
+      "transitions": {
+        "disagreement to disagreement": 6,
+        "agreement to disagreement": 2,
+        "agreement to agreement": 4,
+        "indeterminate to indeterminate": 13
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "disagreement to disagreement": 3,
+          "agreement to disagreement": 2
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": -0.12,
+      "ci95": [
+        -0.28,
+        0
+      ],
+      "n": 25,
+      "gains": [],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065",
+        "supplies-0067"
+      ],
+      "p": 0.25,
+      "familyCount": 11,
+      "equalFamily": -0.03409090909090909,
+      "possible": [
+        -0.64,
+        0.4
+      ],
+      "transitions": {
+        "agreement to disagreement": 3,
+        "disagreement to disagreement": 5,
+        "agreement to agreement": 4,
+        "indeterminate to indeterminate": 13
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "agreement to disagreement": 3,
+          "disagreement to disagreement": 2
+        }
+      }
+    },
+    "20b C2-C0b": {
+      "delta": -0.04,
+      "ci95": [
+        -0.2,
+        0.08
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0003"
+      ],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.06818181818181818,
+      "possible": [
+        -0.44,
+        0.32
+      ],
+      "transitions": {
+        "agreement to disagreement": 2,
+        "disagreement to disagreement": 9,
+        "indeterminate to indeterminate": 8,
+        "indeterminate to failure": 1,
+        "disagreement to indeterminate": 1,
+        "indeterminate to agreement": 1,
+        "agreement to agreement": 3
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "agreement to disagreement": 2,
+          "disagreement to disagreement": 2
+        }
+      }
+    },
+    "20b C2-C0a": {
+      "delta": -0.12,
+      "ci95": [
+        -0.32,
+        0.08
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0003",
+        "supplies-0007"
+      ],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065",
+        "supplies-0067",
+        "supplies-0088",
+        "supplies-0089"
+      ],
+      "p": 0.453125,
+      "familyCount": 11,
+      "equalFamily": 0.07954545454545454,
+      "possible": [
+        -0.52,
+        0.24
+      ],
+      "transitions": {
+        "agreement to disagreement": 5,
+        "disagreement to disagreement": 6,
+        "indeterminate to indeterminate": 9,
+        "failure to failure": 1,
+        "indeterminate to agreement": 1,
+        "agreement to agreement": 2,
+        "disagreement to agreement": 1
+      },
+      "silentToAsked": {
+        "all": 9,
+        "eligible": 9,
+        "transitions": {
+          "agreement to disagreement": 5,
+          "disagreement to disagreement": 4
+        }
+      }
+    },
+    "C0a 20b-120b": {
+      "delta": 0,
+      "ci95": [
+        -0.12,
+        0.12
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0006"
+      ],
+      "losses": [
+        "supplies-0096"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.03409090909090909,
+      "possible": [
+        -0.52,
+        0.4
+      ],
+      "transitions": {
+        "agreement to agreement": 6,
+        "disagreement to disagreement": 5,
+        "agreement to disagreement": 1,
+        "indeterminate to indeterminate": 10,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 1,
+        "indeterminate to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 0,
+        "eligible": 0,
+        "transitions": {}
+      }
+    },
+    "C0b 20b-120b": {
+      "delta": -0.04,
+      "ci95": [
+        -0.24,
+        0.16
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0063",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [
+        "supplies-0067",
+        "supplies-0088",
+        "supplies-0089",
+        "supplies-0096"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.056818181818181816,
+      "possible": [
+        -0.56,
+        0.36
+      ],
+      "transitions": {
+        "disagreement to agreement": 1,
+        "disagreement to disagreement": 5,
+        "agreement to agreement": 2,
+        "agreement to disagreement": 4,
+        "indeterminate to indeterminate": 10,
+        "indeterminate to disagreement": 1,
+        "indeterminate to agreement": 2
+      },
+      "silentToAsked": {
+        "all": 6,
+        "eligible": 6,
+        "transitions": {
+          "agreement to disagreement": 4,
+          "disagreement to disagreement": 2
+        }
+      }
+    },
+    "C2 20b-120b": {
+      "delta": 0,
+      "ci95": [
+        -0.2,
+        0.2
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0003",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [
+        "supplies-0088",
+        "supplies-0089",
+        "supplies-0096"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.14772727272727273,
+      "possible": [
+        -0.52,
+        0.36
+      ],
+      "transitions": {
+        "disagreement to disagreement": 8,
+        "agreement to disagreement": 3,
+        "indeterminate to indeterminate": 9,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 3,
+        "agreement to agreement": 1
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "disagreement to disagreement": 1,
+          "agreement to disagreement": 3
+        }
+      }
+    }
+  },
+  "AB/S3/full": {
+    "120b C2-C0b": {
+      "delta": 0.1111111111111111,
+      "ci95": [
+        0.037037037037037035,
+        0.19753086419753085
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0063",
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0070",
+        "supplies-0095",
+        "analytics-0183",
+        "analytics-0186",
+        "analytics-0189",
+        "analytics-0216",
+        "supplies-0008"
+      ],
+      "losses": [
+        "supplies-0015"
+      ],
+      "p": 0.01171875,
+      "familyCount": 22,
+      "equalFamily": 0.07792207792207793,
+      "possible": [
+        -0.38271604938271603,
+        0.6049382716049383
+      ],
+      "transitions": {
+        "disagreement to agreement": 8,
+        "agreement to agreement": 21,
+        "indeterminate to agreement": 2,
+        "disagreement to indeterminate": 1,
+        "disagreement to disagreement": 9,
+        "indeterminate to indeterminate": 38,
+        "disagreement to failure": 1,
+        "agreement to indeterminate": 1
+      },
+      "silentToAsked": {
+        "all": 22,
+        "eligible": 19,
+        "transitions": {
+          "disagreement to agreement": 8,
+          "agreement to agreement": 9,
+          "indeterminate to agreement": 1,
+          "disagreement to indeterminate": 1
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": 0.09876543209876543,
+      "ci95": [
+        0.012345679012345678,
+        0.18518518518518517
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0070",
+        "supplies-0095",
+        "analytics-0183",
+        "analytics-0186",
+        "analytics-0189",
+        "analytics-0203",
+        "analytics-0206",
+        "analytics-0216",
+        "supplies-0008"
+      ],
+      "losses": [
+        "supplies-0010",
+        "supplies-0016",
+        "supplies-0017"
+      ],
+      "p": 0.057373046875,
+      "familyCount": 22,
+      "equalFamily": -0.0021645021645021567,
+      "possible": [
+        -0.35802469135802467,
+        0.5925925925925926
+      ],
+      "transitions": {
+        "agreement to agreement": 20,
+        "disagreement to agreement": 8,
+        "indeterminate to agreement": 3,
+        "disagreement to indeterminate": 3,
+        "disagreement to disagreement": 8,
+        "failure to indeterminate": 1,
+        "indeterminate to indeterminate": 33,
+        "indeterminate to disagreement": 1,
+        "failure to failure": 1,
+        "agreement to indeterminate": 3
+      },
+      "silentToAsked": {
+        "all": 28,
+        "eligible": 25,
+        "transitions": {
+          "agreement to agreement": 12,
+          "disagreement to agreement": 8,
+          "indeterminate to agreement": 2,
+          "disagreement to indeterminate": 3
+        }
+      }
+    }
+  },
+  "AB/S3/matched": {
+    "120b C2-C0b": {
+      "delta": 0.12,
+      "ci95": [
+        0,
+        0.24
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0063",
+        "supplies-0064",
+        "supplies-0066"
+      ],
+      "losses": [],
+      "p": 0.25,
+      "familyCount": 11,
+      "equalFamily": 0.10227272727272728,
+      "possible": [
+        -0.4,
+        0.64
+      ],
+      "transitions": {
+        "disagreement to agreement": 3,
+        "agreement to agreement": 6,
+        "disagreement to disagreement": 3,
+        "indeterminate to indeterminate": 13
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "disagreement to agreement": 3,
+          "agreement to agreement": 2
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": 0.08,
+      "ci95": [
+        0,
+        0.2
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066"
+      ],
+      "losses": [],
+      "p": 0.5,
+      "familyCount": 11,
+      "equalFamily": 0.09090909090909091,
+      "possible": [
+        -0.44,
+        0.6
+      ],
+      "transitions": {
+        "agreement to agreement": 7,
+        "disagreement to agreement": 2,
+        "disagreement to disagreement": 3,
+        "indeterminate to indeterminate": 13
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "agreement to agreement": 3,
+          "disagreement to agreement": 2
+        }
+      }
+    },
+    "20b C2-C0b": {
+      "delta": 0.08,
+      "ci95": [
+        -0.08,
+        0.24
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0003"
+      ],
+      "losses": [
+        "supplies-0094"
+      ],
+      "p": 0.625,
+      "familyCount": 11,
+      "equalFamily": 0.17045454545454544,
+      "possible": [
+        -0.32,
+        0.44
+      ],
+      "transitions": {
+        "agreement to agreement": 10,
+        "disagreement to agreement": 2,
+        "agreement to disagreement": 1,
+        "indeterminate to indeterminate": 8,
+        "indeterminate to failure": 1,
+        "disagreement to indeterminate": 1,
+        "indeterminate to agreement": 1,
+        "disagreement to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "agreement to agreement": 2,
+          "disagreement to agreement": 2
+        }
+      }
+    },
+    "20b C2-C0a": {
+      "delta": 0.2,
+      "ci95": [
+        0.04,
+        0.36
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0086",
+        "supplies-0003",
+        "supplies-0007"
+      ],
+      "losses": [],
+      "p": 0.0625,
+      "familyCount": 11,
+      "equalFamily": 0.23863636363636365,
+      "possible": [
+        -0.2,
+        0.56
+      ],
+      "transitions": {
+        "agreement to agreement": 8,
+        "disagreement to agreement": 4,
+        "disagreement to disagreement": 2,
+        "indeterminate to indeterminate": 9,
+        "failure to failure": 1,
+        "indeterminate to agreement": 1
+      },
+      "silentToAsked": {
+        "all": 9,
+        "eligible": 9,
+        "transitions": {
+          "agreement to agreement": 6,
+          "disagreement to agreement": 3
+        }
+      }
+    },
+    "C0a 20b-120b": {
+      "delta": 0.04,
+      "ci95": [
+        0,
+        0.12
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0006"
+      ],
+      "losses": [],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.045454545454545456,
+      "possible": [
+        -0.48,
+        0.44
+      ],
+      "transitions": {
+        "agreement to agreement": 7,
+        "disagreement to disagreement": 5,
+        "indeterminate to indeterminate": 10,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 1,
+        "indeterminate to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 0,
+        "eligible": 0,
+        "transitions": {}
+      }
+    },
+    "C0b 20b-120b": {
+      "delta": 0.2,
+      "ci95": [
+        0.04,
+        0.36
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0063",
+        "supplies-0086",
+        "supplies-0094",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [],
+      "p": 0.0625,
+      "familyCount": 11,
+      "equalFamily": 0.125,
+      "possible": [
+        -0.32,
+        0.6
+      ],
+      "transitions": {
+        "disagreement to agreement": 3,
+        "disagreement to disagreement": 3,
+        "agreement to agreement": 6,
+        "indeterminate to indeterminate": 10,
+        "indeterminate to disagreement": 1,
+        "indeterminate to agreement": 2
+      },
+      "silentToAsked": {
+        "all": 6,
+        "eligible": 6,
+        "transitions": {
+          "agreement to agreement": 4,
+          "disagreement to agreement": 2
+        }
+      }
+    },
+    "C2 20b-120b": {
+      "delta": 0.16,
+      "ci95": [
+        0.04,
+        0.32
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0086",
+        "supplies-0003",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [],
+      "p": 0.125,
+      "familyCount": 11,
+      "equalFamily": 0.19318181818181818,
+      "possible": [
+        -0.36,
+        0.52
+      ],
+      "transitions": {
+        "agreement to agreement": 9,
+        "disagreement to agreement": 1,
+        "disagreement to disagreement": 2,
+        "indeterminate to indeterminate": 9,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 3
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "disagreement to agreement": 1,
+          "agreement to agreement": 3
+        }
+      }
+    }
+  },
+  "CD/S0/full": {
+    "120b C2-C0b": {
+      "delta": -0.024691358024691357,
+      "ci95": [
+        -0.09876543209876543,
+        0.04938271604938271
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0070",
+        "supplies-0095",
+        "supplies-0098",
+        "supplies-0008"
+      ],
+      "losses": [
+        "supplies-0065",
+        "supplies-0067",
+        "supplies-0068",
+        "supplies-0069",
+        "supplies-0072",
+        "supplies-0076"
+      ],
+      "p": 0.75390625,
+      "familyCount": 22,
+      "equalFamily": -0.02705627705627706,
+      "possible": [
+        -0.654320987654321,
+        0.5061728395061729
+      ],
+      "transitions": {
+        "disagreement to disagreement": 11,
+        "indeterminate to disagreement": 6,
+        "agreement to disagreement": 6,
+        "indeterminate to agreement": 3,
+        "agreement to agreement": 10,
+        "indeterminate to indeterminate": 42,
+        "disagreement to agreement": 1,
+        "disagreement to failure": 1,
+        "disagreement to indeterminate": 1
+      },
+      "silentToAsked": {
+        "all": 22,
+        "eligible": 19,
+        "transitions": {
+          "disagreement to disagreement": 2,
+          "indeterminate to disagreement": 6,
+          "agreement to disagreement": 6,
+          "indeterminate to agreement": 2,
+          "agreement to agreement": 3
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": -0.1111111111111111,
+      "ci95": [
+        -0.20987654320987653,
+        -0.024691358024691357
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0070",
+        "supplies-0095",
+        "supplies-0008"
+      ],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065",
+        "supplies-0067",
+        "supplies-0068",
+        "supplies-0069",
+        "supplies-0072",
+        "supplies-0076",
+        "supplies-0081",
+        "supplies-0097",
+        "supplies-0010",
+        "supplies-0016",
+        "supplies-0017"
+      ],
+      "p": 0.03515625,
+      "familyCount": 22,
+      "equalFamily": -0.14935064935064934,
+      "possible": [
+        -0.7530864197530864,
+        0.41975308641975306
+      ],
+      "transitions": {
+        "agreement to disagreement": 9,
+        "indeterminate to disagreement": 10,
+        "indeterminate to agreement": 3,
+        "agreement to agreement": 11,
+        "disagreement to disagreement": 4,
+        "indeterminate to indeterminate": 39,
+        "failure to indeterminate": 1,
+        "failure to failure": 1,
+        "agreement to indeterminate": 3
+      },
+      "silentToAsked": {
+        "all": 28,
+        "eligible": 25,
+        "transitions": {
+          "agreement to disagreement": 9,
+          "indeterminate to disagreement": 10,
+          "indeterminate to agreement": 2,
+          "agreement to agreement": 3,
+          "disagreement to disagreement": 1
+        }
+      }
+    }
+  },
+  "CD/S0/matched": {
+    "120b C2-C0b": {
+      "delta": -0.08,
+      "ci95": [
+        -0.2,
+        0
+      ],
+      "n": 25,
+      "gains": [],
+      "losses": [
+        "supplies-0065",
+        "supplies-0067"
+      ],
+      "p": 0.5,
+      "familyCount": 11,
+      "equalFamily": -0.022727272727272728,
+      "possible": [
+        -0.76,
+        0.52
+      ],
+      "transitions": {
+        "disagreement to disagreement": 2,
+        "indeterminate to disagreement": 2,
+        "agreement to disagreement": 2,
+        "indeterminate to indeterminate": 15,
+        "agreement to agreement": 4
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "disagreement to disagreement": 1,
+          "indeterminate to disagreement": 2,
+          "agreement to disagreement": 2
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": -0.12,
+      "ci95": [
+        -0.28,
+        0
+      ],
+      "n": 25,
+      "gains": [],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065",
+        "supplies-0067"
+      ],
+      "p": 0.25,
+      "familyCount": 11,
+      "equalFamily": -0.03409090909090909,
+      "possible": [
+        -0.8,
+        0.48
+      ],
+      "transitions": {
+        "agreement to disagreement": 3,
+        "indeterminate to disagreement": 2,
+        "indeterminate to indeterminate": 15,
+        "agreement to agreement": 4,
+        "disagreement to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "agreement to disagreement": 3,
+          "indeterminate to disagreement": 2
+        }
+      }
+    },
+    "20b C2-C0b": {
+      "delta": -0.04,
+      "ci95": [
+        -0.2,
+        0.08
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0003"
+      ],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.06818181818181818,
+      "possible": [
+        -0.56,
+        0.36
+      ],
+      "transitions": {
+        "agreement to disagreement": 2,
+        "indeterminate to disagreement": 2,
+        "disagreement to disagreement": 6,
+        "disagreement to indeterminate": 1,
+        "indeterminate to indeterminate": 9,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 1,
+        "agreement to agreement": 3
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "agreement to disagreement": 2,
+          "indeterminate to disagreement": 2
+        }
+      }
+    },
+    "20b C2-C0a": {
+      "delta": -0.12,
+      "ci95": [
+        -0.32,
+        0.08
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0003",
+        "supplies-0007"
+      ],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065",
+        "supplies-0067",
+        "supplies-0088",
+        "supplies-0089"
+      ],
+      "p": 0.453125,
+      "familyCount": 11,
+      "equalFamily": 0.07954545454545454,
+      "possible": [
+        -0.68,
+        0.28
+      ],
+      "transitions": {
+        "agreement to disagreement": 5,
+        "indeterminate to disagreement": 3,
+        "indeterminate to indeterminate": 10,
+        "disagreement to disagreement": 2,
+        "failure to failure": 1,
+        "indeterminate to agreement": 1,
+        "agreement to agreement": 2,
+        "disagreement to agreement": 1
+      },
+      "silentToAsked": {
+        "all": 9,
+        "eligible": 9,
+        "transitions": {
+          "agreement to disagreement": 5,
+          "indeterminate to disagreement": 3,
+          "disagreement to disagreement": 1
+        }
+      }
+    },
+    "C0a 20b-120b": {
+      "delta": 0,
+      "ci95": [
+        -0.12,
+        0.12
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0006"
+      ],
+      "losses": [
+        "supplies-0096"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.03409090909090909,
+      "possible": [
+        -0.68,
+        0.56
+      ],
+      "transitions": {
+        "agreement to agreement": 6,
+        "indeterminate to indeterminate": 14,
+        "agreement to disagreement": 1,
+        "indeterminate to failure": 1,
+        "disagreement to disagreement": 1,
+        "indeterminate to agreement": 1,
+        "indeterminate to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 0,
+        "eligible": 0,
+        "transitions": {}
+      }
+    },
+    "C0b 20b-120b": {
+      "delta": -0.04,
+      "ci95": [
+        -0.24,
+        0.16
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0063",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [
+        "supplies-0067",
+        "supplies-0088",
+        "supplies-0089",
+        "supplies-0096"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.056818181818181816,
+      "possible": [
+        -0.72,
+        0.48
+      ],
+      "transitions": {
+        "disagreement to agreement": 1,
+        "indeterminate to indeterminate": 13,
+        "agreement to agreement": 2,
+        "agreement to disagreement": 4,
+        "indeterminate to disagreement": 2,
+        "disagreement to disagreement": 1,
+        "indeterminate to agreement": 2
+      },
+      "silentToAsked": {
+        "all": 6,
+        "eligible": 6,
+        "transitions": {
+          "agreement to disagreement": 4,
+          "indeterminate to disagreement": 2
+        }
+      }
+    },
+    "C2 20b-120b": {
+      "delta": 0,
+      "ci95": [
+        -0.2,
+        0.2
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0003",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [
+        "supplies-0088",
+        "supplies-0089",
+        "supplies-0096"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.14772727272727273,
+      "possible": [
+        -0.6,
+        0.4
+      ],
+      "transitions": {
+        "disagreement to disagreement": 6,
+        "indeterminate to disagreement": 1,
+        "agreement to disagreement": 3,
+        "indeterminate to indeterminate": 10,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 3,
+        "agreement to agreement": 1
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "indeterminate to disagreement": 1,
+          "agreement to disagreement": 3
+        }
+      }
+    }
+  },
+  "CD/S1/full": {
+    "120b C2-C0b": {
+      "delta": 0.12345679012345678,
+      "ci95": [
+        0.06172839506172839,
+        0.19753086419753085
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0063",
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0070",
+        "supplies-0095",
+        "analytics-0183",
+        "analytics-0186",
+        "analytics-0189",
+        "analytics-0216",
+        "supplies-0008"
+      ],
+      "losses": [],
+      "p": 0.001953125,
+      "familyCount": 22,
+      "equalFamily": 0.10064935064935066,
+      "possible": [
+        -0.38271604938271603,
+        0.6172839506172839
+      ],
+      "transitions": {
+        "disagreement to agreement": 7,
+        "agreement to agreement": 21,
+        "indeterminate to agreement": 3,
+        "disagreement to indeterminate": 2,
+        "disagreement to disagreement": 9,
+        "indeterminate to indeterminate": 38,
+        "disagreement to failure": 1
+      },
+      "silentToAsked": {
+        "all": 22,
+        "eligible": 19,
+        "transitions": {
+          "disagreement to agreement": 7,
+          "agreement to agreement": 9,
+          "indeterminate to agreement": 2,
+          "disagreement to indeterminate": 1
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": 0.09876543209876543,
+      "ci95": [
+        0.012345679012345678,
+        0.18518518518518517
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0070",
+        "supplies-0095",
+        "analytics-0183",
+        "analytics-0186",
+        "analytics-0189",
+        "analytics-0203",
+        "analytics-0206",
+        "analytics-0216",
+        "supplies-0008"
+      ],
+      "losses": [
+        "supplies-0010",
+        "supplies-0016",
+        "supplies-0017"
+      ],
+      "p": 0.057373046875,
+      "familyCount": 22,
+      "equalFamily": -0.0021645021645021567,
+      "possible": [
+        -0.35802469135802467,
+        0.5925925925925926
+      ],
+      "transitions": {
+        "agreement to agreement": 20,
+        "disagreement to agreement": 8,
+        "indeterminate to agreement": 3,
+        "disagreement to indeterminate": 3,
+        "disagreement to disagreement": 8,
+        "failure to indeterminate": 1,
+        "indeterminate to indeterminate": 33,
+        "indeterminate to disagreement": 1,
+        "failure to failure": 1,
+        "agreement to indeterminate": 3
+      },
+      "silentToAsked": {
+        "all": 28,
+        "eligible": 25,
+        "transitions": {
+          "agreement to agreement": 12,
+          "disagreement to agreement": 8,
+          "indeterminate to agreement": 2,
+          "disagreement to indeterminate": 3
+        }
+      }
+    }
+  },
+  "CD/S1/matched": {
+    "120b C2-C0b": {
+      "delta": 0.12,
+      "ci95": [
+        0,
+        0.24
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0063",
+        "supplies-0064",
+        "supplies-0066"
+      ],
+      "losses": [],
+      "p": 0.25,
+      "familyCount": 11,
+      "equalFamily": 0.10227272727272728,
+      "possible": [
+        -0.4,
+        0.64
+      ],
+      "transitions": {
+        "disagreement to agreement": 3,
+        "agreement to agreement": 6,
+        "disagreement to disagreement": 3,
+        "indeterminate to indeterminate": 13
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "disagreement to agreement": 3,
+          "agreement to agreement": 2
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": 0.08,
+      "ci95": [
+        0,
+        0.2
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066"
+      ],
+      "losses": [],
+      "p": 0.5,
+      "familyCount": 11,
+      "equalFamily": 0.09090909090909091,
+      "possible": [
+        -0.44,
+        0.6
+      ],
+      "transitions": {
+        "agreement to agreement": 7,
+        "disagreement to agreement": 2,
+        "disagreement to disagreement": 3,
+        "indeterminate to indeterminate": 13
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "agreement to agreement": 3,
+          "disagreement to agreement": 2
+        }
+      }
+    },
+    "20b C2-C0b": {
+      "delta": 0.08,
+      "ci95": [
+        -0.08,
+        0.24
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0003"
+      ],
+      "losses": [
+        "supplies-0094"
+      ],
+      "p": 0.625,
+      "familyCount": 11,
+      "equalFamily": 0.17045454545454544,
+      "possible": [
+        -0.32,
+        0.44
+      ],
+      "transitions": {
+        "agreement to agreement": 10,
+        "disagreement to agreement": 2,
+        "agreement to disagreement": 1,
+        "indeterminate to indeterminate": 8,
+        "indeterminate to failure": 1,
+        "disagreement to indeterminate": 1,
+        "indeterminate to agreement": 1,
+        "disagreement to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "agreement to agreement": 2,
+          "disagreement to agreement": 2
+        }
+      }
+    },
+    "20b C2-C0a": {
+      "delta": 0.2,
+      "ci95": [
+        0.04,
+        0.36
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0086",
+        "supplies-0003",
+        "supplies-0007"
+      ],
+      "losses": [],
+      "p": 0.0625,
+      "familyCount": 11,
+      "equalFamily": 0.23863636363636365,
+      "possible": [
+        -0.24,
+        0.56
+      ],
+      "transitions": {
+        "agreement to agreement": 8,
+        "disagreement to agreement": 4,
+        "indeterminate to disagreement": 1,
+        "indeterminate to indeterminate": 9,
+        "failure to failure": 1,
+        "indeterminate to agreement": 1,
+        "disagreement to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 9,
+        "eligible": 9,
+        "transitions": {
+          "agreement to agreement": 6,
+          "disagreement to agreement": 3
+        }
+      }
+    },
+    "C0a 20b-120b": {
+      "delta": 0.04,
+      "ci95": [
+        0,
+        0.12
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0006"
+      ],
+      "losses": [],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.045454545454545456,
+      "possible": [
+        -0.48,
+        0.48
+      ],
+      "transitions": {
+        "agreement to agreement": 7,
+        "disagreement to disagreement": 4,
+        "disagreement to indeterminate": 1,
+        "indeterminate to indeterminate": 10,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 1,
+        "indeterminate to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 0,
+        "eligible": 0,
+        "transitions": {}
+      }
+    },
+    "C0b 20b-120b": {
+      "delta": 0.2,
+      "ci95": [
+        0.04,
+        0.36
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0063",
+        "supplies-0086",
+        "supplies-0094",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [],
+      "p": 0.0625,
+      "familyCount": 11,
+      "equalFamily": 0.125,
+      "possible": [
+        -0.32,
+        0.6
+      ],
+      "transitions": {
+        "disagreement to agreement": 3,
+        "disagreement to disagreement": 3,
+        "agreement to agreement": 6,
+        "indeterminate to indeterminate": 10,
+        "indeterminate to disagreement": 1,
+        "indeterminate to agreement": 2
+      },
+      "silentToAsked": {
+        "all": 6,
+        "eligible": 6,
+        "transitions": {
+          "agreement to agreement": 4,
+          "disagreement to agreement": 2
+        }
+      }
+    },
+    "C2 20b-120b": {
+      "delta": 0.16,
+      "ci95": [
+        0.04,
+        0.32
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0086",
+        "supplies-0003",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [],
+      "p": 0.125,
+      "familyCount": 11,
+      "equalFamily": 0.19318181818181818,
+      "possible": [
+        -0.36,
+        0.52
+      ],
+      "transitions": {
+        "agreement to agreement": 9,
+        "disagreement to agreement": 1,
+        "disagreement to disagreement": 2,
+        "indeterminate to indeterminate": 9,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 3
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "disagreement to agreement": 1,
+          "agreement to agreement": 3
+        }
+      }
+    }
+  },
+  "CD/S2/full": {
+    "120b C2-C0b": {
+      "delta": -0.024691358024691357,
+      "ci95": [
+        -0.09876543209876543,
+        0.04938271604938271
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0070",
+        "supplies-0095",
+        "supplies-0098",
+        "supplies-0008"
+      ],
+      "losses": [
+        "supplies-0065",
+        "supplies-0067",
+        "supplies-0068",
+        "supplies-0069",
+        "supplies-0072",
+        "supplies-0076"
+      ],
+      "p": 0.75390625,
+      "familyCount": 22,
+      "equalFamily": -0.02705627705627706,
+      "possible": [
+        -0.49382716049382713,
+        0.43209876543209874
+      ],
+      "transitions": {
+        "disagreement to disagreement": 23,
+        "agreement to disagreement": 6,
+        "disagreement to agreement": 2,
+        "agreement to agreement": 10,
+        "indeterminate to agreement": 2,
+        "indeterminate to indeterminate": 36,
+        "disagreement to failure": 1,
+        "disagreement to indeterminate": 1
+      },
+      "silentToAsked": {
+        "all": 22,
+        "eligible": 19,
+        "transitions": {
+          "disagreement to disagreement": 8,
+          "agreement to disagreement": 6,
+          "disagreement to agreement": 1,
+          "agreement to agreement": 3,
+          "indeterminate to agreement": 1
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": -0.1111111111111111,
+      "ci95": [
+        -0.20987654320987653,
+        -0.024691358024691357
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0070",
+        "supplies-0095",
+        "supplies-0008"
+      ],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065",
+        "supplies-0067",
+        "supplies-0068",
+        "supplies-0069",
+        "supplies-0072",
+        "supplies-0076",
+        "supplies-0081",
+        "supplies-0097",
+        "supplies-0010",
+        "supplies-0016",
+        "supplies-0017"
+      ],
+      "p": 0.03515625,
+      "familyCount": 22,
+      "equalFamily": -0.14935064935064934,
+      "possible": [
+        -0.5679012345679012,
+        0.345679012345679
+      ],
+      "transitions": {
+        "agreement to disagreement": 9,
+        "disagreement to disagreement": 18,
+        "disagreement to agreement": 1,
+        "agreement to agreement": 11,
+        "indeterminate to agreement": 2,
+        "indeterminate to disagreement": 2,
+        "failure to indeterminate": 1,
+        "indeterminate to indeterminate": 33,
+        "failure to failure": 1,
+        "agreement to indeterminate": 3
+      },
+      "silentToAsked": {
+        "all": 28,
+        "eligible": 25,
+        "transitions": {
+          "agreement to disagreement": 9,
+          "disagreement to disagreement": 10,
+          "disagreement to agreement": 1,
+          "agreement to agreement": 3,
+          "indeterminate to agreement": 1,
+          "indeterminate to disagreement": 1
+        }
+      }
+    }
+  },
+  "CD/S2/matched": {
+    "120b C2-C0b": {
+      "delta": -0.08,
+      "ci95": [
+        -0.2,
+        0
+      ],
+      "n": 25,
+      "gains": [],
+      "losses": [
+        "supplies-0065",
+        "supplies-0067"
+      ],
+      "p": 0.5,
+      "familyCount": 11,
+      "equalFamily": -0.022727272727272728,
+      "possible": [
+        -0.6,
+        0.44
+      ],
+      "transitions": {
+        "disagreement to disagreement": 6,
+        "agreement to disagreement": 2,
+        "agreement to agreement": 4,
+        "indeterminate to indeterminate": 13
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "disagreement to disagreement": 3,
+          "agreement to disagreement": 2
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": -0.12,
+      "ci95": [
+        -0.28,
+        0
+      ],
+      "n": 25,
+      "gains": [],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065",
+        "supplies-0067"
+      ],
+      "p": 0.25,
+      "familyCount": 11,
+      "equalFamily": -0.03409090909090909,
+      "possible": [
+        -0.64,
+        0.4
+      ],
+      "transitions": {
+        "agreement to disagreement": 3,
+        "disagreement to disagreement": 5,
+        "agreement to agreement": 4,
+        "indeterminate to indeterminate": 13
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "agreement to disagreement": 3,
+          "disagreement to disagreement": 2
+        }
+      }
+    },
+    "20b C2-C0b": {
+      "delta": -0.04,
+      "ci95": [
+        -0.2,
+        0.08
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0003"
+      ],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.06818181818181818,
+      "possible": [
+        -0.44,
+        0.32
+      ],
+      "transitions": {
+        "agreement to disagreement": 2,
+        "disagreement to disagreement": 9,
+        "indeterminate to indeterminate": 8,
+        "indeterminate to failure": 1,
+        "disagreement to indeterminate": 1,
+        "indeterminate to agreement": 1,
+        "agreement to agreement": 3
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "agreement to disagreement": 2,
+          "disagreement to disagreement": 2
+        }
+      }
+    },
+    "20b C2-C0a": {
+      "delta": -0.12,
+      "ci95": [
+        -0.32,
+        0.08
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0003",
+        "supplies-0007"
+      ],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065",
+        "supplies-0067",
+        "supplies-0088",
+        "supplies-0089"
+      ],
+      "p": 0.453125,
+      "familyCount": 11,
+      "equalFamily": 0.07954545454545454,
+      "possible": [
+        -0.52,
+        0.24
+      ],
+      "transitions": {
+        "agreement to disagreement": 5,
+        "disagreement to disagreement": 6,
+        "indeterminate to indeterminate": 9,
+        "failure to failure": 1,
+        "indeterminate to agreement": 1,
+        "agreement to agreement": 2,
+        "disagreement to agreement": 1
+      },
+      "silentToAsked": {
+        "all": 9,
+        "eligible": 9,
+        "transitions": {
+          "agreement to disagreement": 5,
+          "disagreement to disagreement": 4
+        }
+      }
+    },
+    "C0a 20b-120b": {
+      "delta": 0,
+      "ci95": [
+        -0.12,
+        0.12
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0006"
+      ],
+      "losses": [
+        "supplies-0096"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.03409090909090909,
+      "possible": [
+        -0.52,
+        0.4
+      ],
+      "transitions": {
+        "agreement to agreement": 6,
+        "disagreement to disagreement": 5,
+        "agreement to disagreement": 1,
+        "indeterminate to indeterminate": 10,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 1,
+        "indeterminate to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 0,
+        "eligible": 0,
+        "transitions": {}
+      }
+    },
+    "C0b 20b-120b": {
+      "delta": -0.04,
+      "ci95": [
+        -0.24,
+        0.16
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0063",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [
+        "supplies-0067",
+        "supplies-0088",
+        "supplies-0089",
+        "supplies-0096"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.056818181818181816,
+      "possible": [
+        -0.56,
+        0.36
+      ],
+      "transitions": {
+        "disagreement to agreement": 1,
+        "disagreement to disagreement": 5,
+        "agreement to agreement": 2,
+        "agreement to disagreement": 4,
+        "indeterminate to indeterminate": 10,
+        "indeterminate to disagreement": 1,
+        "indeterminate to agreement": 2
+      },
+      "silentToAsked": {
+        "all": 6,
+        "eligible": 6,
+        "transitions": {
+          "agreement to disagreement": 4,
+          "disagreement to disagreement": 2
+        }
+      }
+    },
+    "C2 20b-120b": {
+      "delta": 0,
+      "ci95": [
+        -0.2,
+        0.2
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0003",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [
+        "supplies-0088",
+        "supplies-0089",
+        "supplies-0096"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.14772727272727273,
+      "possible": [
+        -0.52,
+        0.36
+      ],
+      "transitions": {
+        "disagreement to disagreement": 8,
+        "agreement to disagreement": 3,
+        "indeterminate to indeterminate": 9,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 3,
+        "agreement to agreement": 1
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "disagreement to disagreement": 1,
+          "agreement to disagreement": 3
+        }
+      }
+    }
+  },
+  "CD/S3/full": {
+    "120b C2-C0b": {
+      "delta": 0.12345679012345678,
+      "ci95": [
+        0.06172839506172839,
+        0.19753086419753085
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0063",
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0070",
+        "supplies-0095",
+        "analytics-0183",
+        "analytics-0186",
+        "analytics-0189",
+        "analytics-0216",
+        "supplies-0008"
+      ],
+      "losses": [],
+      "p": 0.001953125,
+      "familyCount": 22,
+      "equalFamily": 0.10064935064935066,
+      "possible": [
+        -0.37037037037037035,
+        0.6172839506172839
+      ],
+      "transitions": {
+        "disagreement to agreement": 8,
+        "agreement to agreement": 21,
+        "indeterminate to agreement": 2,
+        "disagreement to indeterminate": 2,
+        "disagreement to disagreement": 9,
+        "indeterminate to indeterminate": 38,
+        "disagreement to failure": 1
+      },
+      "silentToAsked": {
+        "all": 22,
+        "eligible": 19,
+        "transitions": {
+          "disagreement to agreement": 8,
+          "agreement to agreement": 9,
+          "indeterminate to agreement": 1,
+          "disagreement to indeterminate": 1
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": 0.09876543209876543,
+      "ci95": [
+        0.012345679012345678,
+        0.18518518518518517
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0070",
+        "supplies-0095",
+        "analytics-0183",
+        "analytics-0186",
+        "analytics-0189",
+        "analytics-0203",
+        "analytics-0206",
+        "analytics-0216",
+        "supplies-0008"
+      ],
+      "losses": [
+        "supplies-0010",
+        "supplies-0016",
+        "supplies-0017"
+      ],
+      "p": 0.057373046875,
+      "familyCount": 22,
+      "equalFamily": -0.0021645021645021567,
+      "possible": [
+        -0.35802469135802467,
+        0.5925925925925926
+      ],
+      "transitions": {
+        "agreement to agreement": 20,
+        "disagreement to agreement": 8,
+        "indeterminate to agreement": 3,
+        "disagreement to indeterminate": 3,
+        "disagreement to disagreement": 8,
+        "failure to indeterminate": 1,
+        "indeterminate to indeterminate": 33,
+        "indeterminate to disagreement": 1,
+        "failure to failure": 1,
+        "agreement to indeterminate": 3
+      },
+      "silentToAsked": {
+        "all": 28,
+        "eligible": 25,
+        "transitions": {
+          "agreement to agreement": 12,
+          "disagreement to agreement": 8,
+          "indeterminate to agreement": 2,
+          "disagreement to indeterminate": 3
+        }
+      }
+    }
+  },
+  "CD/S3/matched": {
+    "120b C2-C0b": {
+      "delta": 0.12,
+      "ci95": [
+        0,
+        0.24
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0063",
+        "supplies-0064",
+        "supplies-0066"
+      ],
+      "losses": [],
+      "p": 0.25,
+      "familyCount": 11,
+      "equalFamily": 0.10227272727272728,
+      "possible": [
+        -0.4,
+        0.64
+      ],
+      "transitions": {
+        "disagreement to agreement": 3,
+        "agreement to agreement": 6,
+        "disagreement to disagreement": 3,
+        "indeterminate to indeterminate": 13
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "disagreement to agreement": 3,
+          "agreement to agreement": 2
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": 0.08,
+      "ci95": [
+        0,
+        0.2
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066"
+      ],
+      "losses": [],
+      "p": 0.5,
+      "familyCount": 11,
+      "equalFamily": 0.09090909090909091,
+      "possible": [
+        -0.44,
+        0.6
+      ],
+      "transitions": {
+        "agreement to agreement": 7,
+        "disagreement to agreement": 2,
+        "disagreement to disagreement": 3,
+        "indeterminate to indeterminate": 13
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "agreement to agreement": 3,
+          "disagreement to agreement": 2
+        }
+      }
+    },
+    "20b C2-C0b": {
+      "delta": 0.08,
+      "ci95": [
+        -0.08,
+        0.24
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0003"
+      ],
+      "losses": [
+        "supplies-0094"
+      ],
+      "p": 0.625,
+      "familyCount": 11,
+      "equalFamily": 0.17045454545454544,
+      "possible": [
+        -0.32,
+        0.44
+      ],
+      "transitions": {
+        "agreement to agreement": 10,
+        "disagreement to agreement": 2,
+        "agreement to disagreement": 1,
+        "indeterminate to indeterminate": 8,
+        "indeterminate to failure": 1,
+        "disagreement to indeterminate": 1,
+        "indeterminate to agreement": 1,
+        "disagreement to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "agreement to agreement": 2,
+          "disagreement to agreement": 2
+        }
+      }
+    },
+    "20b C2-C0a": {
+      "delta": 0.2,
+      "ci95": [
+        0.04,
+        0.36
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0086",
+        "supplies-0003",
+        "supplies-0007"
+      ],
+      "losses": [],
+      "p": 0.0625,
+      "familyCount": 11,
+      "equalFamily": 0.23863636363636365,
+      "possible": [
+        -0.2,
+        0.56
+      ],
+      "transitions": {
+        "agreement to agreement": 8,
+        "disagreement to agreement": 4,
+        "disagreement to disagreement": 2,
+        "indeterminate to indeterminate": 9,
+        "failure to failure": 1,
+        "indeterminate to agreement": 1
+      },
+      "silentToAsked": {
+        "all": 9,
+        "eligible": 9,
+        "transitions": {
+          "agreement to agreement": 6,
+          "disagreement to agreement": 3
+        }
+      }
+    },
+    "C0a 20b-120b": {
+      "delta": 0.04,
+      "ci95": [
+        0,
+        0.12
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0006"
+      ],
+      "losses": [],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.045454545454545456,
+      "possible": [
+        -0.48,
+        0.44
+      ],
+      "transitions": {
+        "agreement to agreement": 7,
+        "disagreement to disagreement": 5,
+        "indeterminate to indeterminate": 10,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 1,
+        "indeterminate to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 0,
+        "eligible": 0,
+        "transitions": {}
+      }
+    },
+    "C0b 20b-120b": {
+      "delta": 0.2,
+      "ci95": [
+        0.04,
+        0.36
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0063",
+        "supplies-0086",
+        "supplies-0094",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [],
+      "p": 0.0625,
+      "familyCount": 11,
+      "equalFamily": 0.125,
+      "possible": [
+        -0.32,
+        0.6
+      ],
+      "transitions": {
+        "disagreement to agreement": 3,
+        "disagreement to disagreement": 3,
+        "agreement to agreement": 6,
+        "indeterminate to indeterminate": 10,
+        "indeterminate to disagreement": 1,
+        "indeterminate to agreement": 2
+      },
+      "silentToAsked": {
+        "all": 6,
+        "eligible": 6,
+        "transitions": {
+          "agreement to agreement": 4,
+          "disagreement to agreement": 2
+        }
+      }
+    },
+    "C2 20b-120b": {
+      "delta": 0.16,
+      "ci95": [
+        0.04,
+        0.32
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0086",
+        "supplies-0003",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [],
+      "p": 0.125,
+      "familyCount": 11,
+      "equalFamily": 0.19318181818181818,
+      "possible": [
+        -0.36,
+        0.52
+      ],
+      "transitions": {
+        "agreement to agreement": 9,
+        "disagreement to agreement": 1,
+        "disagreement to disagreement": 2,
+        "indeterminate to indeterminate": 9,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 3
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "disagreement to agreement": 1,
+          "agreement to agreement": 3
+        }
+      }
+    }
+  },
+  "ABCD/S0/full": {
+    "120b C2-C0b": {
+      "delta": -0.024691358024691357,
+      "ci95": [
+        -0.09876543209876543,
+        0.04938271604938271
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0070",
+        "supplies-0095",
+        "supplies-0098",
+        "supplies-0008"
+      ],
+      "losses": [
+        "supplies-0065",
+        "supplies-0067",
+        "supplies-0068",
+        "supplies-0069",
+        "supplies-0072",
+        "supplies-0076"
+      ],
+      "p": 0.75390625,
+      "familyCount": 22,
+      "equalFamily": -0.02705627705627706,
+      "possible": [
+        -0.654320987654321,
+        0.5061728395061729
+      ],
+      "transitions": {
+        "disagreement to disagreement": 11,
+        "indeterminate to disagreement": 6,
+        "agreement to disagreement": 6,
+        "indeterminate to agreement": 3,
+        "agreement to agreement": 10,
+        "indeterminate to indeterminate": 42,
+        "disagreement to agreement": 1,
+        "disagreement to failure": 1,
+        "disagreement to indeterminate": 1
+      },
+      "silentToAsked": {
+        "all": 22,
+        "eligible": 19,
+        "transitions": {
+          "disagreement to disagreement": 2,
+          "indeterminate to disagreement": 6,
+          "agreement to disagreement": 6,
+          "indeterminate to agreement": 2,
+          "agreement to agreement": 3
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": -0.1111111111111111,
+      "ci95": [
+        -0.20987654320987653,
+        -0.024691358024691357
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0070",
+        "supplies-0095",
+        "supplies-0008"
+      ],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065",
+        "supplies-0067",
+        "supplies-0068",
+        "supplies-0069",
+        "supplies-0072",
+        "supplies-0076",
+        "supplies-0081",
+        "supplies-0097",
+        "supplies-0010",
+        "supplies-0016",
+        "supplies-0017"
+      ],
+      "p": 0.03515625,
+      "familyCount": 22,
+      "equalFamily": -0.14935064935064934,
+      "possible": [
+        -0.7530864197530864,
+        0.41975308641975306
+      ],
+      "transitions": {
+        "agreement to disagreement": 9,
+        "indeterminate to disagreement": 10,
+        "indeterminate to agreement": 3,
+        "agreement to agreement": 11,
+        "disagreement to disagreement": 4,
+        "indeterminate to indeterminate": 39,
+        "failure to indeterminate": 1,
+        "failure to failure": 1,
+        "agreement to indeterminate": 3
+      },
+      "silentToAsked": {
+        "all": 28,
+        "eligible": 25,
+        "transitions": {
+          "agreement to disagreement": 9,
+          "indeterminate to disagreement": 10,
+          "indeterminate to agreement": 2,
+          "agreement to agreement": 3,
+          "disagreement to disagreement": 1
+        }
+      }
+    }
+  },
+  "ABCD/S0/matched": {
+    "120b C2-C0b": {
+      "delta": -0.08,
+      "ci95": [
+        -0.2,
+        0
+      ],
+      "n": 25,
+      "gains": [],
+      "losses": [
+        "supplies-0065",
+        "supplies-0067"
+      ],
+      "p": 0.5,
+      "familyCount": 11,
+      "equalFamily": -0.022727272727272728,
+      "possible": [
+        -0.76,
+        0.52
+      ],
+      "transitions": {
+        "disagreement to disagreement": 2,
+        "indeterminate to disagreement": 2,
+        "agreement to disagreement": 2,
+        "indeterminate to indeterminate": 15,
+        "agreement to agreement": 4
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "disagreement to disagreement": 1,
+          "indeterminate to disagreement": 2,
+          "agreement to disagreement": 2
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": -0.12,
+      "ci95": [
+        -0.28,
+        0
+      ],
+      "n": 25,
+      "gains": [],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065",
+        "supplies-0067"
+      ],
+      "p": 0.25,
+      "familyCount": 11,
+      "equalFamily": -0.03409090909090909,
+      "possible": [
+        -0.8,
+        0.48
+      ],
+      "transitions": {
+        "agreement to disagreement": 3,
+        "indeterminate to disagreement": 2,
+        "indeterminate to indeterminate": 15,
+        "agreement to agreement": 4,
+        "disagreement to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "agreement to disagreement": 3,
+          "indeterminate to disagreement": 2
+        }
+      }
+    },
+    "20b C2-C0b": {
+      "delta": -0.04,
+      "ci95": [
+        -0.2,
+        0.08
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0003"
+      ],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.06818181818181818,
+      "possible": [
+        -0.56,
+        0.36
+      ],
+      "transitions": {
+        "agreement to disagreement": 2,
+        "indeterminate to disagreement": 2,
+        "disagreement to disagreement": 6,
+        "disagreement to indeterminate": 1,
+        "indeterminate to indeterminate": 9,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 1,
+        "agreement to agreement": 3
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "agreement to disagreement": 2,
+          "indeterminate to disagreement": 2
+        }
+      }
+    },
+    "20b C2-C0a": {
+      "delta": -0.12,
+      "ci95": [
+        -0.32,
+        0.08
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0003",
+        "supplies-0007"
+      ],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065",
+        "supplies-0067",
+        "supplies-0088",
+        "supplies-0089"
+      ],
+      "p": 0.453125,
+      "familyCount": 11,
+      "equalFamily": 0.07954545454545454,
+      "possible": [
+        -0.68,
+        0.28
+      ],
+      "transitions": {
+        "agreement to disagreement": 5,
+        "indeterminate to disagreement": 3,
+        "indeterminate to indeterminate": 10,
+        "disagreement to disagreement": 2,
+        "failure to failure": 1,
+        "indeterminate to agreement": 1,
+        "agreement to agreement": 2,
+        "disagreement to agreement": 1
+      },
+      "silentToAsked": {
+        "all": 9,
+        "eligible": 9,
+        "transitions": {
+          "agreement to disagreement": 5,
+          "indeterminate to disagreement": 3,
+          "disagreement to disagreement": 1
+        }
+      }
+    },
+    "C0a 20b-120b": {
+      "delta": 0,
+      "ci95": [
+        -0.12,
+        0.12
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0006"
+      ],
+      "losses": [
+        "supplies-0096"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.03409090909090909,
+      "possible": [
+        -0.68,
+        0.56
+      ],
+      "transitions": {
+        "agreement to agreement": 6,
+        "indeterminate to indeterminate": 14,
+        "agreement to disagreement": 1,
+        "indeterminate to failure": 1,
+        "disagreement to disagreement": 1,
+        "indeterminate to agreement": 1,
+        "indeterminate to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 0,
+        "eligible": 0,
+        "transitions": {}
+      }
+    },
+    "C0b 20b-120b": {
+      "delta": -0.04,
+      "ci95": [
+        -0.24,
+        0.16
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0063",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [
+        "supplies-0067",
+        "supplies-0088",
+        "supplies-0089",
+        "supplies-0096"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.056818181818181816,
+      "possible": [
+        -0.72,
+        0.48
+      ],
+      "transitions": {
+        "disagreement to agreement": 1,
+        "indeterminate to indeterminate": 13,
+        "agreement to agreement": 2,
+        "agreement to disagreement": 4,
+        "indeterminate to disagreement": 2,
+        "disagreement to disagreement": 1,
+        "indeterminate to agreement": 2
+      },
+      "silentToAsked": {
+        "all": 6,
+        "eligible": 6,
+        "transitions": {
+          "agreement to disagreement": 4,
+          "indeterminate to disagreement": 2
+        }
+      }
+    },
+    "C2 20b-120b": {
+      "delta": 0,
+      "ci95": [
+        -0.2,
+        0.2
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0003",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [
+        "supplies-0088",
+        "supplies-0089",
+        "supplies-0096"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.14772727272727273,
+      "possible": [
+        -0.6,
+        0.4
+      ],
+      "transitions": {
+        "disagreement to disagreement": 6,
+        "indeterminate to disagreement": 1,
+        "agreement to disagreement": 3,
+        "indeterminate to indeterminate": 10,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 3,
+        "agreement to agreement": 1
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "indeterminate to disagreement": 1,
+          "agreement to disagreement": 3
+        }
+      }
+    }
+  },
+  "ABCD/S1/full": {
+    "120b C2-C0b": {
+      "delta": 0.12345679012345678,
+      "ci95": [
+        0.06172839506172839,
+        0.19753086419753085
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0063",
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0070",
+        "supplies-0095",
+        "analytics-0183",
+        "analytics-0186",
+        "analytics-0189",
+        "analytics-0216",
+        "supplies-0008"
+      ],
+      "losses": [],
+      "p": 0.001953125,
+      "familyCount": 22,
+      "equalFamily": 0.10064935064935066,
+      "possible": [
+        -0.38271604938271603,
+        0.6172839506172839
+      ],
+      "transitions": {
+        "disagreement to agreement": 7,
+        "agreement to agreement": 21,
+        "indeterminate to agreement": 3,
+        "disagreement to indeterminate": 2,
+        "disagreement to disagreement": 9,
+        "indeterminate to indeterminate": 38,
+        "disagreement to failure": 1
+      },
+      "silentToAsked": {
+        "all": 22,
+        "eligible": 19,
+        "transitions": {
+          "disagreement to agreement": 7,
+          "agreement to agreement": 9,
+          "indeterminate to agreement": 2,
+          "disagreement to indeterminate": 1
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": 0.09876543209876543,
+      "ci95": [
+        0.012345679012345678,
+        0.18518518518518517
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0070",
+        "supplies-0095",
+        "analytics-0183",
+        "analytics-0186",
+        "analytics-0189",
+        "analytics-0203",
+        "analytics-0206",
+        "analytics-0216",
+        "supplies-0008"
+      ],
+      "losses": [
+        "supplies-0010",
+        "supplies-0016",
+        "supplies-0017"
+      ],
+      "p": 0.057373046875,
+      "familyCount": 22,
+      "equalFamily": -0.0021645021645021567,
+      "possible": [
+        -0.35802469135802467,
+        0.5925925925925926
+      ],
+      "transitions": {
+        "agreement to agreement": 20,
+        "disagreement to agreement": 8,
+        "indeterminate to agreement": 3,
+        "disagreement to indeterminate": 3,
+        "disagreement to disagreement": 8,
+        "failure to indeterminate": 1,
+        "indeterminate to indeterminate": 33,
+        "indeterminate to disagreement": 1,
+        "failure to failure": 1,
+        "agreement to indeterminate": 3
+      },
+      "silentToAsked": {
+        "all": 28,
+        "eligible": 25,
+        "transitions": {
+          "agreement to agreement": 12,
+          "disagreement to agreement": 8,
+          "indeterminate to agreement": 2,
+          "disagreement to indeterminate": 3
+        }
+      }
+    }
+  },
+  "ABCD/S1/matched": {
+    "120b C2-C0b": {
+      "delta": 0.12,
+      "ci95": [
+        0,
+        0.24
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0063",
+        "supplies-0064",
+        "supplies-0066"
+      ],
+      "losses": [],
+      "p": 0.25,
+      "familyCount": 11,
+      "equalFamily": 0.10227272727272728,
+      "possible": [
+        -0.4,
+        0.64
+      ],
+      "transitions": {
+        "disagreement to agreement": 3,
+        "agreement to agreement": 6,
+        "disagreement to disagreement": 3,
+        "indeterminate to indeterminate": 13
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "disagreement to agreement": 3,
+          "agreement to agreement": 2
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": 0.08,
+      "ci95": [
+        0,
+        0.2
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066"
+      ],
+      "losses": [],
+      "p": 0.5,
+      "familyCount": 11,
+      "equalFamily": 0.09090909090909091,
+      "possible": [
+        -0.44,
+        0.6
+      ],
+      "transitions": {
+        "agreement to agreement": 7,
+        "disagreement to agreement": 2,
+        "disagreement to disagreement": 3,
+        "indeterminate to indeterminate": 13
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "agreement to agreement": 3,
+          "disagreement to agreement": 2
+        }
+      }
+    },
+    "20b C2-C0b": {
+      "delta": 0.08,
+      "ci95": [
+        -0.08,
+        0.24
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0003"
+      ],
+      "losses": [
+        "supplies-0094"
+      ],
+      "p": 0.625,
+      "familyCount": 11,
+      "equalFamily": 0.17045454545454544,
+      "possible": [
+        -0.32,
+        0.44
+      ],
+      "transitions": {
+        "agreement to agreement": 10,
+        "disagreement to agreement": 2,
+        "agreement to disagreement": 1,
+        "indeterminate to indeterminate": 8,
+        "indeterminate to failure": 1,
+        "disagreement to indeterminate": 1,
+        "indeterminate to agreement": 1,
+        "disagreement to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "agreement to agreement": 2,
+          "disagreement to agreement": 2
+        }
+      }
+    },
+    "20b C2-C0a": {
+      "delta": 0.2,
+      "ci95": [
+        0.04,
+        0.36
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0086",
+        "supplies-0003",
+        "supplies-0007"
+      ],
+      "losses": [],
+      "p": 0.0625,
+      "familyCount": 11,
+      "equalFamily": 0.23863636363636365,
+      "possible": [
+        -0.24,
+        0.56
+      ],
+      "transitions": {
+        "agreement to agreement": 8,
+        "disagreement to agreement": 4,
+        "indeterminate to disagreement": 1,
+        "indeterminate to indeterminate": 9,
+        "failure to failure": 1,
+        "indeterminate to agreement": 1,
+        "disagreement to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 9,
+        "eligible": 9,
+        "transitions": {
+          "agreement to agreement": 6,
+          "disagreement to agreement": 3
+        }
+      }
+    },
+    "C0a 20b-120b": {
+      "delta": 0.04,
+      "ci95": [
+        0,
+        0.12
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0006"
+      ],
+      "losses": [],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.045454545454545456,
+      "possible": [
+        -0.48,
+        0.48
+      ],
+      "transitions": {
+        "agreement to agreement": 7,
+        "disagreement to disagreement": 4,
+        "disagreement to indeterminate": 1,
+        "indeterminate to indeterminate": 10,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 1,
+        "indeterminate to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 0,
+        "eligible": 0,
+        "transitions": {}
+      }
+    },
+    "C0b 20b-120b": {
+      "delta": 0.2,
+      "ci95": [
+        0.04,
+        0.36
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0063",
+        "supplies-0086",
+        "supplies-0094",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [],
+      "p": 0.0625,
+      "familyCount": 11,
+      "equalFamily": 0.125,
+      "possible": [
+        -0.32,
+        0.6
+      ],
+      "transitions": {
+        "disagreement to agreement": 3,
+        "disagreement to disagreement": 3,
+        "agreement to agreement": 6,
+        "indeterminate to indeterminate": 10,
+        "indeterminate to disagreement": 1,
+        "indeterminate to agreement": 2
+      },
+      "silentToAsked": {
+        "all": 6,
+        "eligible": 6,
+        "transitions": {
+          "agreement to agreement": 4,
+          "disagreement to agreement": 2
+        }
+      }
+    },
+    "C2 20b-120b": {
+      "delta": 0.16,
+      "ci95": [
+        0.04,
+        0.32
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0086",
+        "supplies-0003",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [],
+      "p": 0.125,
+      "familyCount": 11,
+      "equalFamily": 0.19318181818181818,
+      "possible": [
+        -0.36,
+        0.52
+      ],
+      "transitions": {
+        "agreement to agreement": 9,
+        "disagreement to agreement": 1,
+        "disagreement to disagreement": 2,
+        "indeterminate to indeterminate": 9,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 3
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "disagreement to agreement": 1,
+          "agreement to agreement": 3
+        }
+      }
+    }
+  },
+  "ABCD/S2/full": {
+    "120b C2-C0b": {
+      "delta": -0.024691358024691357,
+      "ci95": [
+        -0.09876543209876543,
+        0.04938271604938271
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0070",
+        "supplies-0095",
+        "supplies-0098",
+        "supplies-0008"
+      ],
+      "losses": [
+        "supplies-0065",
+        "supplies-0067",
+        "supplies-0068",
+        "supplies-0069",
+        "supplies-0072",
+        "supplies-0076"
+      ],
+      "p": 0.75390625,
+      "familyCount": 22,
+      "equalFamily": -0.02705627705627706,
+      "possible": [
+        -0.49382716049382713,
+        0.43209876543209874
+      ],
+      "transitions": {
+        "disagreement to disagreement": 23,
+        "agreement to disagreement": 6,
+        "disagreement to agreement": 2,
+        "agreement to agreement": 10,
+        "indeterminate to agreement": 2,
+        "indeterminate to indeterminate": 36,
+        "disagreement to failure": 1,
+        "disagreement to indeterminate": 1
+      },
+      "silentToAsked": {
+        "all": 22,
+        "eligible": 19,
+        "transitions": {
+          "disagreement to disagreement": 8,
+          "agreement to disagreement": 6,
+          "disagreement to agreement": 1,
+          "agreement to agreement": 3,
+          "indeterminate to agreement": 1
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": -0.1111111111111111,
+      "ci95": [
+        -0.20987654320987653,
+        -0.024691358024691357
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0070",
+        "supplies-0095",
+        "supplies-0008"
+      ],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065",
+        "supplies-0067",
+        "supplies-0068",
+        "supplies-0069",
+        "supplies-0072",
+        "supplies-0076",
+        "supplies-0081",
+        "supplies-0097",
+        "supplies-0010",
+        "supplies-0016",
+        "supplies-0017"
+      ],
+      "p": 0.03515625,
+      "familyCount": 22,
+      "equalFamily": -0.14935064935064934,
+      "possible": [
+        -0.5679012345679012,
+        0.345679012345679
+      ],
+      "transitions": {
+        "agreement to disagreement": 9,
+        "disagreement to disagreement": 18,
+        "disagreement to agreement": 1,
+        "agreement to agreement": 11,
+        "indeterminate to agreement": 2,
+        "indeterminate to disagreement": 2,
+        "failure to indeterminate": 1,
+        "indeterminate to indeterminate": 33,
+        "failure to failure": 1,
+        "agreement to indeterminate": 3
+      },
+      "silentToAsked": {
+        "all": 28,
+        "eligible": 25,
+        "transitions": {
+          "agreement to disagreement": 9,
+          "disagreement to disagreement": 10,
+          "disagreement to agreement": 1,
+          "agreement to agreement": 3,
+          "indeterminate to agreement": 1,
+          "indeterminate to disagreement": 1
+        }
+      }
+    }
+  },
+  "ABCD/S2/matched": {
+    "120b C2-C0b": {
+      "delta": -0.08,
+      "ci95": [
+        -0.2,
+        0
+      ],
+      "n": 25,
+      "gains": [],
+      "losses": [
+        "supplies-0065",
+        "supplies-0067"
+      ],
+      "p": 0.5,
+      "familyCount": 11,
+      "equalFamily": -0.022727272727272728,
+      "possible": [
+        -0.6,
+        0.44
+      ],
+      "transitions": {
+        "disagreement to disagreement": 6,
+        "agreement to disagreement": 2,
+        "agreement to agreement": 4,
+        "indeterminate to indeterminate": 13
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "disagreement to disagreement": 3,
+          "agreement to disagreement": 2
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": -0.12,
+      "ci95": [
+        -0.28,
+        0
+      ],
+      "n": 25,
+      "gains": [],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065",
+        "supplies-0067"
+      ],
+      "p": 0.25,
+      "familyCount": 11,
+      "equalFamily": -0.03409090909090909,
+      "possible": [
+        -0.64,
+        0.4
+      ],
+      "transitions": {
+        "agreement to disagreement": 3,
+        "disagreement to disagreement": 5,
+        "agreement to agreement": 4,
+        "indeterminate to indeterminate": 13
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "agreement to disagreement": 3,
+          "disagreement to disagreement": 2
+        }
+      }
+    },
+    "20b C2-C0b": {
+      "delta": -0.04,
+      "ci95": [
+        -0.2,
+        0.08
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0003"
+      ],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.06818181818181818,
+      "possible": [
+        -0.44,
+        0.32
+      ],
+      "transitions": {
+        "agreement to disagreement": 2,
+        "disagreement to disagreement": 9,
+        "indeterminate to indeterminate": 8,
+        "indeterminate to failure": 1,
+        "disagreement to indeterminate": 1,
+        "indeterminate to agreement": 1,
+        "agreement to agreement": 3
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "agreement to disagreement": 2,
+          "disagreement to disagreement": 2
+        }
+      }
+    },
+    "20b C2-C0a": {
+      "delta": -0.12,
+      "ci95": [
+        -0.32,
+        0.08
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0003",
+        "supplies-0007"
+      ],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065",
+        "supplies-0067",
+        "supplies-0088",
+        "supplies-0089"
+      ],
+      "p": 0.453125,
+      "familyCount": 11,
+      "equalFamily": 0.07954545454545454,
+      "possible": [
+        -0.52,
+        0.24
+      ],
+      "transitions": {
+        "agreement to disagreement": 5,
+        "disagreement to disagreement": 6,
+        "indeterminate to indeterminate": 9,
+        "failure to failure": 1,
+        "indeterminate to agreement": 1,
+        "agreement to agreement": 2,
+        "disagreement to agreement": 1
+      },
+      "silentToAsked": {
+        "all": 9,
+        "eligible": 9,
+        "transitions": {
+          "agreement to disagreement": 5,
+          "disagreement to disagreement": 4
+        }
+      }
+    },
+    "C0a 20b-120b": {
+      "delta": 0,
+      "ci95": [
+        -0.12,
+        0.12
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0006"
+      ],
+      "losses": [
+        "supplies-0096"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.03409090909090909,
+      "possible": [
+        -0.52,
+        0.4
+      ],
+      "transitions": {
+        "agreement to agreement": 6,
+        "disagreement to disagreement": 5,
+        "agreement to disagreement": 1,
+        "indeterminate to indeterminate": 10,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 1,
+        "indeterminate to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 0,
+        "eligible": 0,
+        "transitions": {}
+      }
+    },
+    "C0b 20b-120b": {
+      "delta": -0.04,
+      "ci95": [
+        -0.24,
+        0.16
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0063",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [
+        "supplies-0067",
+        "supplies-0088",
+        "supplies-0089",
+        "supplies-0096"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.056818181818181816,
+      "possible": [
+        -0.56,
+        0.36
+      ],
+      "transitions": {
+        "disagreement to agreement": 1,
+        "disagreement to disagreement": 5,
+        "agreement to agreement": 2,
+        "agreement to disagreement": 4,
+        "indeterminate to indeterminate": 10,
+        "indeterminate to disagreement": 1,
+        "indeterminate to agreement": 2
+      },
+      "silentToAsked": {
+        "all": 6,
+        "eligible": 6,
+        "transitions": {
+          "agreement to disagreement": 4,
+          "disagreement to disagreement": 2
+        }
+      }
+    },
+    "C2 20b-120b": {
+      "delta": 0,
+      "ci95": [
+        -0.2,
+        0.2
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0003",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [
+        "supplies-0088",
+        "supplies-0089",
+        "supplies-0096"
+      ],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.14772727272727273,
+      "possible": [
+        -0.52,
+        0.36
+      ],
+      "transitions": {
+        "disagreement to disagreement": 8,
+        "agreement to disagreement": 3,
+        "indeterminate to indeterminate": 9,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 3,
+        "agreement to agreement": 1
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "disagreement to disagreement": 1,
+          "agreement to disagreement": 3
+        }
+      }
+    }
+  },
+  "ABCD/S3/full": {
+    "120b C2-C0b": {
+      "delta": 0.12345679012345678,
+      "ci95": [
+        0.06172839506172839,
+        0.19753086419753085
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0063",
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0070",
+        "supplies-0095",
+        "analytics-0183",
+        "analytics-0186",
+        "analytics-0189",
+        "analytics-0216",
+        "supplies-0008"
+      ],
+      "losses": [],
+      "p": 0.001953125,
+      "familyCount": 22,
+      "equalFamily": 0.10064935064935066,
+      "possible": [
+        -0.37037037037037035,
+        0.6172839506172839
+      ],
+      "transitions": {
+        "disagreement to agreement": 8,
+        "agreement to agreement": 21,
+        "indeterminate to agreement": 2,
+        "disagreement to indeterminate": 2,
+        "disagreement to disagreement": 9,
+        "indeterminate to indeterminate": 38,
+        "disagreement to failure": 1
+      },
+      "silentToAsked": {
+        "all": 22,
+        "eligible": 19,
+        "transitions": {
+          "disagreement to agreement": 8,
+          "agreement to agreement": 9,
+          "indeterminate to agreement": 1,
+          "disagreement to indeterminate": 1
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": 0.09876543209876543,
+      "ci95": [
+        0.012345679012345678,
+        0.18518518518518517
+      ],
+      "n": 81,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0070",
+        "supplies-0095",
+        "analytics-0183",
+        "analytics-0186",
+        "analytics-0189",
+        "analytics-0203",
+        "analytics-0206",
+        "analytics-0216",
+        "supplies-0008"
+      ],
+      "losses": [
+        "supplies-0010",
+        "supplies-0016",
+        "supplies-0017"
+      ],
+      "p": 0.057373046875,
+      "familyCount": 22,
+      "equalFamily": -0.0021645021645021567,
+      "possible": [
+        -0.35802469135802467,
+        0.5925925925925926
+      ],
+      "transitions": {
+        "agreement to agreement": 20,
+        "disagreement to agreement": 8,
+        "indeterminate to agreement": 3,
+        "disagreement to indeterminate": 3,
+        "disagreement to disagreement": 8,
+        "failure to indeterminate": 1,
+        "indeterminate to indeterminate": 33,
+        "indeterminate to disagreement": 1,
+        "failure to failure": 1,
+        "agreement to indeterminate": 3
+      },
+      "silentToAsked": {
+        "all": 28,
+        "eligible": 25,
+        "transitions": {
+          "agreement to agreement": 12,
+          "disagreement to agreement": 8,
+          "indeterminate to agreement": 2,
+          "disagreement to indeterminate": 3
+        }
+      }
+    }
+  },
+  "ABCD/S3/matched": {
+    "120b C2-C0b": {
+      "delta": 0.12,
+      "ci95": [
+        0,
+        0.24
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0063",
+        "supplies-0064",
+        "supplies-0066"
+      ],
+      "losses": [],
+      "p": 0.25,
+      "familyCount": 11,
+      "equalFamily": 0.10227272727272728,
+      "possible": [
+        -0.4,
+        0.64
+      ],
+      "transitions": {
+        "disagreement to agreement": 3,
+        "agreement to agreement": 6,
+        "disagreement to disagreement": 3,
+        "indeterminate to indeterminate": 13
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "disagreement to agreement": 3,
+          "agreement to agreement": 2
+        }
+      }
+    },
+    "120b C2-C0a": {
+      "delta": 0.08,
+      "ci95": [
+        0,
+        0.2
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066"
+      ],
+      "losses": [],
+      "p": 0.5,
+      "familyCount": 11,
+      "equalFamily": 0.09090909090909091,
+      "possible": [
+        -0.44,
+        0.6
+      ],
+      "transitions": {
+        "agreement to agreement": 7,
+        "disagreement to agreement": 2,
+        "disagreement to disagreement": 3,
+        "indeterminate to indeterminate": 13
+      },
+      "silentToAsked": {
+        "all": 5,
+        "eligible": 5,
+        "transitions": {
+          "agreement to agreement": 3,
+          "disagreement to agreement": 2
+        }
+      }
+    },
+    "20b C2-C0b": {
+      "delta": 0.08,
+      "ci95": [
+        -0.08,
+        0.24
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0003"
+      ],
+      "losses": [
+        "supplies-0094"
+      ],
+      "p": 0.625,
+      "familyCount": 11,
+      "equalFamily": 0.17045454545454544,
+      "possible": [
+        -0.32,
+        0.44
+      ],
+      "transitions": {
+        "agreement to agreement": 10,
+        "disagreement to agreement": 2,
+        "agreement to disagreement": 1,
+        "indeterminate to indeterminate": 8,
+        "indeterminate to failure": 1,
+        "disagreement to indeterminate": 1,
+        "indeterminate to agreement": 1,
+        "disagreement to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "agreement to agreement": 2,
+          "disagreement to agreement": 2
+        }
+      }
+    },
+    "20b C2-C0a": {
+      "delta": 0.2,
+      "ci95": [
+        0.04,
+        0.36
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0064",
+        "supplies-0066",
+        "supplies-0086",
+        "supplies-0003",
+        "supplies-0007"
+      ],
+      "losses": [],
+      "p": 0.0625,
+      "familyCount": 11,
+      "equalFamily": 0.23863636363636365,
+      "possible": [
+        -0.2,
+        0.56
+      ],
+      "transitions": {
+        "agreement to agreement": 8,
+        "disagreement to agreement": 4,
+        "disagreement to disagreement": 2,
+        "indeterminate to indeterminate": 9,
+        "failure to failure": 1,
+        "indeterminate to agreement": 1
+      },
+      "silentToAsked": {
+        "all": 9,
+        "eligible": 9,
+        "transitions": {
+          "agreement to agreement": 6,
+          "disagreement to agreement": 3
+        }
+      }
+    },
+    "C0a 20b-120b": {
+      "delta": 0.04,
+      "ci95": [
+        0,
+        0.12
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0006"
+      ],
+      "losses": [],
+      "p": 1,
+      "familyCount": 11,
+      "equalFamily": 0.045454545454545456,
+      "possible": [
+        -0.48,
+        0.44
+      ],
+      "transitions": {
+        "agreement to agreement": 7,
+        "disagreement to disagreement": 5,
+        "indeterminate to indeterminate": 10,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 1,
+        "indeterminate to disagreement": 1
+      },
+      "silentToAsked": {
+        "all": 0,
+        "eligible": 0,
+        "transitions": {}
+      }
+    },
+    "C0b 20b-120b": {
+      "delta": 0.2,
+      "ci95": [
+        0.04,
+        0.36
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0063",
+        "supplies-0086",
+        "supplies-0094",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [],
+      "p": 0.0625,
+      "familyCount": 11,
+      "equalFamily": 0.125,
+      "possible": [
+        -0.32,
+        0.6
+      ],
+      "transitions": {
+        "disagreement to agreement": 3,
+        "disagreement to disagreement": 3,
+        "agreement to agreement": 6,
+        "indeterminate to indeterminate": 10,
+        "indeterminate to disagreement": 1,
+        "indeterminate to agreement": 2
+      },
+      "silentToAsked": {
+        "all": 6,
+        "eligible": 6,
+        "transitions": {
+          "agreement to agreement": 4,
+          "disagreement to agreement": 2
+        }
+      }
+    },
+    "C2 20b-120b": {
+      "delta": 0.16,
+      "ci95": [
+        0.04,
+        0.32
+      ],
+      "n": 25,
+      "gains": [
+        "supplies-0086",
+        "supplies-0003",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [],
+      "p": 0.125,
+      "familyCount": 11,
+      "equalFamily": 0.19318181818181818,
+      "possible": [
+        -0.36,
+        0.52
+      ],
+      "transitions": {
+        "agreement to agreement": 9,
+        "disagreement to agreement": 1,
+        "disagreement to disagreement": 2,
+        "indeterminate to indeterminate": 9,
+        "indeterminate to failure": 1,
+        "indeterminate to agreement": 3
+      },
+      "silentToAsked": {
+        "all": 4,
+        "eligible": 4,
+        "transitions": {
+          "disagreement to agreement": 1,
+          "agreement to agreement": 3
+        }
+      }
+    }
+  },
+  "costs": {
+    "turns": {
+      "delta": 0.32,
+      "ci95": [
+        0.23,
+        0.42
+      ]
+    },
+    "tokens": {
+      "delta": -141.27,
+      "ci95": [
+        -272.7355,
+        -23.497750000000032
+      ]
+    },
+    "responses": {
+      "delta": -0.06,
+      "ci95": [
+        -0.12,
+        -0.01
+      ]
+    }
+  }
+}

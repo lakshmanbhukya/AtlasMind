@@ -1,0 +1,42 @@
+const test=require('node:test');
+const {assert,mongo}=require('./io.cjs');
+const {judge,lineage}=require('./score.cjs');
+const product={entity:'product',ordering:'ranked',identityFields:['product'],metric:'units_sold'};
+const a={product:'x',metricValue:2},b={product:'y',metricValue:2},c={product:'z',metricValue:1};
+const ref={expected:product,rows:[a],full:[a,b,c]};
+const score=(rows,view='S1',type='unspecified',r=ref,p=[])=>judge(r,{status:'executed',rows},p,type,view);
+test('only unspecified lists relax length and preserve cutoff and tail evidence',()=>{
+    for(const t of ['explicit','implied','unclear','exhaustive'])assert.equal(score([a,b],'S1',t).reason,'cardinality');
+    assert.equal(score([a,b],'S2').reason,'cardinality');
+    assert.equal(score([b,a]).status,'agreement');
+    assert.equal(score([c,a]).status,'disagreement');
+    assert.equal(score([]).reason,'cardinality');
+    assert.equal(score([b,b]).tail[0],'disagreement');
+    assert.equal(score([a,a],'S3','unspecified',{...ref,rows:[a,b]}).status,'disagreement');
+});
+test('lossless projections preserve parent and occurrence, never infer a lost index',()=>{
+    const e={entity:'purchased_item',ordering:'ranked',identityFields:['saleId','itemIndex'],metric:'items[].price'};
+    const r={expected:e,rows:[{saleId:1,itemIndex:0,metricValue:2}]};
+    const p=[{$unwind:{path:'$items',includeArrayIndex:'pos'}},{$project:{_id:0,parent:'$_id',pos:1,price:'$items.price'}}];
+    const check=(row,view='S2',stages=p)=>score([row],view,'implied',r,stages).status;
+    const row={parent:1,pos:0,price:2};
+    assert.equal(check(row),'agreement');
+    assert.equal(check(row,'S1'),'indeterminate');
+    assert.equal(check({...row,parent:2}),'disagreement');
+    assert.equal(check({parent:1,price:2}),'indeterminate');
+    assert.equal(check({price:3}),'disagreement');
+    assert.equal(check({...row,saleId:2}),'indeterminate');
+    assert.equal(lineage(e,p.concat({$group:{_id:'$parent'}})),null);
+});
+test('membership, typed values, empty results and failures',()=>{
+    const expected={entity:'purchase',identityFields:['_id'],ordering:'unordered'};
+    const r={expected,rows:[{_id:{a:1,b:2}}]};
+    const check=rows=>score(rows,'S3','exhaustive',r).status;
+    assert.equal(check([{_id:{b:2,a:1}}]),'agreement');
+    assert.equal(check([{_id:{b:2,a:'1'}}]),'disagreement');
+    assert.equal(score([],'S2','exhaustive',{expected,rows:[]}).status,'indeterminate');
+    assert.equal(judge(r,{status:'failed'},[],null,'S1').status,'failure');
+    assert.equal(judge(r,{status:'unresolved'},[],null,'S3').status,'unresolved');
+    const decimal={$numberDecimal:'2.00000000000000001'};
+    assert.equal(score([{...a,metricValue:decimal}]).status,'disagreement');
+});

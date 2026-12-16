@@ -1,0 +1,265 @@
+{
+  "code": "ce050b86b47fb64da35414b5",
+  "question": "Which items were most valuable?",
+  "target": {
+    "entity": "product",
+    "filters": [
+      {
+        "items.name": {
+          "$type": "string"
+        },
+        "items.quantity": {
+          "$type": "number"
+        },
+        "items.price": {
+          "$type": "number"
+        }
+      }
+    ],
+    "grain": "$items.name",
+    "metric": "gross_sales_revenue",
+    "direction": "desc",
+    "requested": null,
+    "countClass": "unspecified",
+    "fields": [
+      "product",
+      "metricValue"
+    ],
+    "ties": "full cutoff without reuse",
+    "interpretation": "Rank products by gross sales revenue (unit price × quantity), highest first."
+  },
+  "collection": "sales",
+  "schema": [
+    {
+      "name": "saleDate",
+      "type": "date"
+    },
+    {
+      "name": "items",
+      "type": "array"
+    },
+    {
+      "name": "items[].name",
+      "type": "string"
+    },
+    {
+      "name": "items[].tags",
+      "type": "array"
+    },
+    {
+      "name": "items[].price",
+      "type": "decimal"
+    },
+    {
+      "name": "items[].quantity",
+      "type": "number"
+    },
+    {
+      "name": "storeLocation",
+      "type": "string"
+    },
+    {
+      "name": "customer",
+      "type": "object"
+    },
+    {
+      "name": "customer.gender",
+      "type": "string"
+    },
+    {
+      "name": "customer.age",
+      "type": "number"
+    },
+    {
+      "name": "customer.email",
+      "type": "string"
+    },
+    {
+      "name": "customer.satisfaction",
+      "type": "number"
+    },
+    {
+      "name": "couponUsed",
+      "type": "boolean"
+    },
+    {
+      "name": "purchaseMethod",
+      "type": "string"
+    }
+  ],
+  "pipeline": [
+    {
+      "$unwind": "$items"
+    },
+    {
+      "$group": {
+        "_id": "$items.name",
+        "totalValue": {
+          "$sum": {
+            "$multiply": [
+              {
+                "$ifNull": [
+                  "$items.price",
+                  0
+                ]
+              },
+              {
+                "$ifNull": [
+                  "$items.quantity",
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$sort": {
+        "totalValue": -1
+      }
+    },
+    {
+      "$limit": 10
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "item": "$_id",
+        "totalValue": 1
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": [
+        {
+          "totalValue": {
+            "$numberDecimal": "544.60"
+          },
+          "item": "backpack"
+        },
+        {
+          "totalValue": {
+            "$numberDecimal": "160.60"
+          },
+          "item": "envelopes"
+        },
+        {
+          "totalValue": {
+            "$numberDecimal": "154"
+          },
+          "item": "sku9"
+        },
+        {
+          "totalValue": {
+            "$numberDecimal": "130"
+          },
+          "item": "sku8"
+        },
+        {
+          "totalValue": {
+            "$numberDecimal": "108"
+          },
+          "item": "sku7"
+        },
+        {
+          "totalValue": {
+            "$numberDecimal": "99"
+          },
+          "item": "camera"
+        },
+        {
+          "totalValue": {
+            "$numberDecimal": "88"
+          },
+          "item": "sku6"
+        },
+        {
+          "totalValue": {
+            "$numberDecimal": "80.02"
+          },
+          "item": "printer paper"
+        },
+        {
+          "totalValue": {
+            "$numberDecimal": "70"
+          },
+          "item": "sku5"
+        },
+        {
+          "totalValue": {
+            "$numberDecimal": "54"
+          },
+          "item": "sku4"
+        }
+      ]
+    },
+    {
+      "fixture": "B",
+      "rows": [
+        {
+          "totalValue": {
+            "$numberDecimal": "2714"
+          },
+          "item": "sku9"
+        },
+        {
+          "totalValue": {
+            "$numberDecimal": "1644.60"
+          },
+          "item": "backpack"
+        },
+        {
+          "totalValue": {
+            "$numberDecimal": "320.20"
+          },
+          "item": "envelopes"
+        },
+        {
+          "totalValue": {
+            "$numberDecimal": "157"
+          },
+          "item": "binder"
+        },
+        {
+          "totalValue": {
+            "$numberDecimal": "130"
+          },
+          "item": "sku8"
+        },
+        {
+          "totalValue": {
+            "$numberDecimal": "120.03"
+          },
+          "item": "printer paper"
+        },
+        {
+          "totalValue": {
+            "$numberDecimal": "108"
+          },
+          "item": "sku7"
+        },
+        {
+          "totalValue": {
+            "$numberDecimal": "99"
+          },
+          "item": "camera"
+        },
+        {
+          "totalValue": {
+            "$numberDecimal": "88"
+          },
+          "item": "sku6"
+        },
+        {
+          "totalValue": {
+            "$numberDecimal": "70"
+          },
+          "item": "sku5"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "code": "2d1165a3c8dc75d3ce8c6a13",
+  "question": "List transactions where the customer used a coupon and purchased online.",
+  "target": {
+    "entity": "purchase",
+    "filters": [
+      {
+        "couponUsed": true,
+        "purchaseMethod": "Online"
+      }
+    ],
+    "grain": [
+      "_id"
+    ],
+    "metric": null,
+    "direction": null,
+    "requested": null,
+    "countClass": "exhaustive",
+    "fields": [
+      "_id"
+    ],
+    "ties": "multiset"
+  },
+  "collection": "sales",
+  "schema": [
+    {
+      "name": "saleDate",
+      "type": "date"
+    },
+    {
+      "name": "items",
+      "type": "array"
+    },
+    {
+      "name": "items[].name",
+      "type": "string"
+    },
+    {
+      "name": "items[].tags",
+      "type": "array"
+    },
+    {
+      "name": "items[].price",
+      "type": "decimal"
+    },
+    {
+      "name": "items[].quantity",
+      "type": "number"
+    },
+    {
+      "name": "storeLocation",
+      "type": "string"
+    },
+    {
+      "name": "customer",
+      "type": "object"
+    },
+    {
+      "name": "customer.gender",
+      "type": "string"
+    },
+    {
+      "name": "customer.age",
+      "type": "number"
+    },
+    {
+      "name": "customer.email",
+      "type": "string"
+    },
+    {
+      "name": "customer.satisfaction",
+      "type": "number"
+    },
+    {
+      "name": "couponUsed",
+      "type": "boolean"
+    },
+    {
+      "name": "purchaseMethod",
+      "type": "string"
+    }
+  ],
+  "pipeline": [
+    {
+      "$match": {
+        "couponUsed": true,
+        "purchaseMethod": "Online"
+      }
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "saleDate": 1,
+        "storeLocation": 1,
+        "customerEmail": "$customer.email",
+        "couponUsed": 1,
+        "purchaseMethod": 1
+      }
+    },
+    {
+      "$limit": 100
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": [
+        {
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068800000"
+            }
+          },
+          "storeLocation": "Denver",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "customerEmail": "buyer0@example.invalid"
+        },
+        {
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427072400000"
+            }
+          },
+          "storeLocation": "Boston",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "customerEmail": "buyer4@example.invalid"
+        }
+      ]
+    },
+    {
+      "fixture": "B",
+      "rows": [
+        {
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068805000"
+            }
+          },
+          "storeLocation": "Denver",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "customerEmail": "buyer15@example.invalid"
+        },
+        {
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427072400000"
+            }
+          },
+          "storeLocation": "Boston",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "customerEmail": "buyer4@example.invalid"
+        },
+        {
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068800000"
+            }
+          },
+          "storeLocation": "Denver",
+          "couponUsed": true,
+          "purchaseMethod": "Online",
+          "customerEmail": "buyer0@example.invalid"
+        }
+      ]
+    }
+  ]
+}

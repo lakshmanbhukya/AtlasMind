@@ -1,0 +1,141 @@
+{
+  "code": "003d1c508e8632b3db12a56a",
+  "question": "Which item has the lowest listed price?",
+  "target": {
+    "entity": "purchased_item",
+    "filters": [
+      {
+        "items.price": {
+          "$type": "number"
+        }
+      }
+    ],
+    "grain": [
+      "saleId",
+      "itemIndex"
+    ],
+    "metric": "items[].price",
+    "direction": "asc",
+    "requested": 1,
+    "countClass": "implied",
+    "fields": [
+      "saleId",
+      "itemIndex",
+      "metricValue"
+    ],
+    "ties": "full cutoff without reuse"
+  },
+  "collection": "sales",
+  "schema": [
+    {
+      "name": "saleDate",
+      "type": "date"
+    },
+    {
+      "name": "items",
+      "type": "array"
+    },
+    {
+      "name": "items[].name",
+      "type": "string"
+    },
+    {
+      "name": "items[].tags",
+      "type": "array"
+    },
+    {
+      "name": "items[].price",
+      "type": "decimal"
+    },
+    {
+      "name": "items[].quantity",
+      "type": "number"
+    },
+    {
+      "name": "storeLocation",
+      "type": "string"
+    },
+    {
+      "name": "customer",
+      "type": "object"
+    },
+    {
+      "name": "customer.gender",
+      "type": "string"
+    },
+    {
+      "name": "customer.age",
+      "type": "number"
+    },
+    {
+      "name": "customer.email",
+      "type": "string"
+    },
+    {
+      "name": "customer.satisfaction",
+      "type": "number"
+    },
+    {
+      "name": "couponUsed",
+      "type": "boolean"
+    },
+    {
+      "name": "purchaseMethod",
+      "type": "string"
+    }
+  ],
+  "pipeline": [
+    {
+      "$unwind": "$items"
+    },
+    {
+      "$group": {
+        "_id": "$items.price",
+        "itemNames": {
+          "$addToSet": "$items.name"
+        }
+      }
+    },
+    {
+      "$sort": {
+        "_id": 1
+      }
+    },
+    {
+      "$limit": 1
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "lowestPrice": {
+          "$toString": "$_id"
+        },
+        "itemsWithLowestPrice": "$itemNames"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": [
+        {
+          "lowestPrice": "0.50",
+          "itemsWithLowestPrice": [
+            "clips"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "B",
+      "rows": [
+        {
+          "lowestPrice": "0.25",
+          "itemsWithLowestPrice": [
+            "clips"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+✔ reconstruct all paired counts directly from the two fixture decisions (44.0854ms)
+✔ exact binomial enumeration and Wilson endpoints (1.3923ms)
+✔ bootstrap limits and prior cost reconciliation (2.5919ms)
+✔ human labels and indeterminate results stay separate (4.0222ms)
+✔ membership preserves duplicates but ignores document key order (2.938ms)
+✔ typed BSON dates, IDs, exact decimals and large integers (3.2519ms)
+✔ ties allow reorder and boundary substitution without reuse (0.6253ms)
+✔ equivalent projection aliases, conflicts and empty matches (0.426ms)
+✔ wrong grain and missing occurrence identity (0.4873ms)
+✔ all actual reference self-comparisons and reversed distinct rankings (193.2487ms)
+✔ checkpoint reconciliation and deterministic comparison (786.8378ms)
+✔ live MongoDB equivalent rewrite and incorrect aggregation grain (4259.4904ms)
+✔ all keys and frozen statuses preserved (6.7507ms)
+✔ six losses have excess rows, one loses receipt identity (1.7139ms)
+✔ checked C2 disagreements separate prefix evidence from missing trade indices (0.4678ms)
+✔ direct counterexamples survive missing identities (0.3249ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5939.0325

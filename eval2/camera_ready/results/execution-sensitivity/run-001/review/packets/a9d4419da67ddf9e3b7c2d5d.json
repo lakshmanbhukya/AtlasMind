@@ -1,0 +1,116 @@
+{
+  "code": "a9d4419da67ddf9e3b7c2d5d",
+  "question": "Find purchases that include envelopes priced at 19.95.",
+  "target": {
+    "entity": "purchase",
+    "filters": [
+      {
+        "items": {
+          "$elemMatch": {
+            "name": "envelopes",
+            "price": {
+              "$numberDecimal": "19.95"
+            }
+          }
+        }
+      }
+    ],
+    "grain": [
+      "_id"
+    ],
+    "metric": null,
+    "direction": null,
+    "requested": null,
+    "countClass": "exhaustive",
+    "fields": [
+      "_id"
+    ],
+    "ties": "multiset"
+  },
+  "collection": "sales",
+  "schema": [
+    {
+      "name": "saleDate",
+      "type": "date"
+    },
+    {
+      "name": "items",
+      "type": "array"
+    },
+    {
+      "name": "items[].name",
+      "type": "string"
+    },
+    {
+      "name": "items[].tags",
+      "type": "array"
+    },
+    {
+      "name": "items[].price",
+      "type": "decimal"
+    },
+    {
+      "name": "items[].quantity",
+      "type": "number"
+    },
+    {
+      "name": "storeLocation",
+      "type": "string"
+    },
+    {
+      "name": "customer",
+      "type": "object"
+    },
+    {
+      "name": "customer.gender",
+      "type": "string"
+    },
+    {
+      "name": "customer.age",
+      "type": "number"
+    },
+    {
+      "name": "customer.email",
+      "type": "string"
+    },
+    {
+      "name": "customer.satisfaction",
+      "type": "number"
+    },
+    {
+      "name": "couponUsed",
+      "type": "boolean"
+    },
+    {
+      "name": "purchaseMethod",
+      "type": "string"
+    }
+  ],
+  "pipeline": [
+    {
+      "$match": {
+        "items": {
+          "$elemMatch": {
+            "name": "envelopes",
+            "price": {
+              "$numberDecimal": "19.95"
+            }
+          }
+        }
+      }
+    },
+    {
+      "$limit": 100
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": null
+    },
+    {
+      "fixture": "B",
+      "rows": null
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "code": "4779fd1c2c49d222a5d37bd0",
+  "question": "Show the 2 least expensive products.",
+  "target": {
+    "entity": "purchased_item",
+    "filters": [
+      {
+        "items.price": {
+          "$type": "number"
+        }
+      }
+    ],
+    "grain": [
+      "saleId",
+      "itemIndex"
+    ],
+    "metric": "items[].price",
+    "direction": "asc",
+    "requested": 2,
+    "countClass": "explicit",
+    "fields": [
+      "saleId",
+      "itemIndex",
+      "metricValue"
+    ],
+    "ties": "full cutoff without reuse"
+  },
+  "collection": "sales",
+  "schema": [
+    {
+      "name": "saleDate",
+      "type": "date"
+    },
+    {
+      "name": "items",
+      "type": "array"
+    },
+    {
+      "name": "items[].name",
+      "type": "string"
+    },
+    {
+      "name": "items[].tags",
+      "type": "array"
+    },
+    {
+      "name": "items[].price",
+      "type": "decimal"
+    },
+    {
+      "name": "items[].quantity",
+      "type": "number"
+    },
+    {
+      "name": "storeLocation",
+      "type": "string"
+    },
+    {
+      "name": "customer",
+      "type": "object"
+    },
+    {
+      "name": "customer.gender",
+      "type": "string"
+    },
+    {
+      "name": "customer.age",
+      "type": "number"
+    },
+    {
+      "name": "customer.email",
+      "type": "string"
+    },
+    {
+      "name": "customer.satisfaction",
+      "type": "number"
+    },
+    {
+      "name": "couponUsed",
+      "type": "boolean"
+    },
+    {
+      "name": "purchaseMethod",
+      "type": "string"
+    }
+  ],
+  "pipeline": [
+    {
+      "$unwind": "$items"
+    },
+    {
+      "$group": {
+        "_id": "$items.name",
+        "minPrice": {
+          "$min": "$items.price"
+        }
+      }
+    },
+    {
+      "$sort": {
+        "minPrice": 1
+      }
+    },
+    {
+      "$limit": 2
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "product": "$_id",
+        "price": "$minPrice"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": [
+        {
+          "product": "clips",
+          "price": {
+            "$numberDecimal": "0.50"
+          }
+        },
+        {
+          "product": "pens",
+          "price": {
+            "$numberDecimal": "1"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "B",
+      "rows": [
+        {
+          "product": "clips",
+          "price": {
+            "$numberDecimal": "0.25"
+          }
+        },
+        {
+          "product": "envelopes",
+          "price": {
+            "$numberDecimal": "1"
+          }
+        }
+      ]
+    }
+  ]
+}

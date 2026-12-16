@@ -1,0 +1,243 @@
+{
+  "code": "0342fc54c35e9aa11d3c4fc9",
+  "question": "Find transactions containing printer paper.",
+  "target": {
+    "entity": "purchase",
+    "filters": [
+      {
+        "items.name": "printer paper"
+      }
+    ],
+    "grain": [
+      "_id"
+    ],
+    "metric": null,
+    "direction": null,
+    "requested": null,
+    "countClass": "exhaustive",
+    "fields": [
+      "_id"
+    ],
+    "ties": "multiset"
+  },
+  "collection": "sales",
+  "schema": [
+    {
+      "name": "saleDate",
+      "type": "date"
+    },
+    {
+      "name": "items",
+      "type": "array"
+    },
+    {
+      "name": "items[].name",
+      "type": "string"
+    },
+    {
+      "name": "items[].tags",
+      "type": "array"
+    },
+    {
+      "name": "items[].price",
+      "type": "decimal"
+    },
+    {
+      "name": "items[].quantity",
+      "type": "number"
+    },
+    {
+      "name": "storeLocation",
+      "type": "string"
+    },
+    {
+      "name": "customer",
+      "type": "object"
+    },
+    {
+      "name": "customer.gender",
+      "type": "string"
+    },
+    {
+      "name": "customer.age",
+      "type": "number"
+    },
+    {
+      "name": "customer.email",
+      "type": "string"
+    },
+    {
+      "name": "customer.satisfaction",
+      "type": "number"
+    },
+    {
+      "name": "couponUsed",
+      "type": "boolean"
+    },
+    {
+      "name": "purchaseMethod",
+      "type": "string"
+    }
+  ],
+  "pipeline": [
+    {
+      "$match": {
+        "items.name": "printer paper"
+      }
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "saleDate": 1,
+        "storeLocation": 1,
+        "customer.email": 1,
+        "items": {
+          "$filter": {
+            "input": "$items",
+            "as": "item",
+            "cond": {
+              "$eq": [
+                "$$item.name",
+                "printer paper"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "$limit": 100
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": [
+        {
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068800000"
+            }
+          },
+          "customer": {
+            "email": "buyer0@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "items": [
+            {
+              "name": "printer paper",
+              "price": {
+                "$numberDecimal": "40.01"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": [
+                "travel"
+              ]
+            }
+          ]
+        },
+        {
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427155199999"
+            }
+          },
+          "customer": {
+            "email": "buyer2@example.invalid"
+          },
+          "storeLocation": "Seattle",
+          "items": [
+            {
+              "name": "printer paper",
+              "price": {
+                "$numberDecimal": "40.01"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "B",
+      "rows": [
+        {
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068805000"
+            }
+          },
+          "customer": {
+            "email": "buyer15@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "items": [
+            {
+              "name": "printer paper",
+              "price": {
+                "$numberDecimal": "40.01"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            }
+          ]
+        },
+        {
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427155199999"
+            }
+          },
+          "customer": {
+            "email": "buyer2@example.invalid"
+          },
+          "storeLocation": "Seattle",
+          "items": [
+            {
+              "name": "printer paper",
+              "price": {
+                "$numberDecimal": "40.01"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": []
+            }
+          ]
+        },
+        {
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068800000"
+            }
+          },
+          "customer": {
+            "email": "buyer0@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "items": [
+            {
+              "name": "printer paper",
+              "price": {
+                "$numberDecimal": "40.01"
+              },
+              "quantity": {
+                "$numberInt": "1"
+              },
+              "tags": [
+                "travel"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

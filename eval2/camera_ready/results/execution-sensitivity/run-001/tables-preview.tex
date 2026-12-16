@@ -1,0 +1,19 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\pagestyle{empty}
+\begin{document}
+\noindent AMB-MQL \hfill Phase 25B / Run 001\par
+\bigskip
+\noindent{\Large\bfseries Execution agreement under four scoring rules}\par
+\medskip
+\noindent On the original fixtures, strict agreement was 14/81 for C2 and 17/81 for C0b. Only the prefix rules reverse the sign of the difference. All sensitivity analyses are post hoc.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\input{tables.tex}
+\end{center}
+\noindent\small
+\textbf{Reading the table.} Each count covers the same 81 approved questions for GPT-OSS 120B. A question must agree on every fixture in the indicated set. C0a is descriptive. Changes are C2 minus C0b in percentage points. Intervals use 10,000 paired bootstrap draws. Two-sided exact McNemar tests are exploratory and unadjusted.\par\medskip
+\noindent\textbf{Rules.} S0 uses strict cardinality and the original mappings. S1 accepts a matching prefix only for rankings with no requested count. S2 permits verified identity paths. S3 combines both changes. Revised rules also retain visible contradictions when other evidence is missing. Prefix matches establish no claim about extra rows.\par\medskip
+\noindent\textbf{Limits.} The matched 25 questions overlap the full cohort. Nineteen additional questions lack approved references. Missing identifiers limit interpretation, and independent reviewer labels are pending.
+\end{document}

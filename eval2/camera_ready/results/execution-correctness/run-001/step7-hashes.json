@@ -1,0 +1,11 @@
+{
+  "../metrics.cjs": "9f7b33b04995b2649aefd25d4b4e49bbd27588c17b032c1bc22432591dbd8402",
+  "../paired.cjs": "59e806054b2cca2f9b416d630a3901ae000cacd1091c1ceb02899e6d3f21871f",
+  "../report.cjs": "d9093ac75a573e4cc2c1ed08638d8450d3890e322a3e32afe7aa44dc70209672",
+  "../analysis.test.cjs": "c15178915d528980dbd4122748bec153facffa04e3df9e7ae9b8a02fd234164f",
+  "questions.jsonl": "69ec6cf25500e162ceb4b453040eff75b592927b448436e43ff02017ebcfdb92",
+  "metrics.json": "b329dc31a727d10ecc67594b32daa5b7b7c119ed71b4ca2e19d49131b5c7f408",
+  "paired.json": "e241fdaa7270071fe4184f0188abbf2e798046137a8de8582ed26e4f6fba6c91",
+  "analysis.md": "066eeee0ba2356e8600bd75ce40bb0c6e895f2fd1ee46fa9786cb78c5830007c",
+  "analysis-tests.txt": "f1be38881a061920a19bddee608499a07b1da74613e7ccc65a7713ff138e8c56"
+}

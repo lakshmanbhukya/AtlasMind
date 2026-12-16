@@ -1,0 +1,241 @@
+{
+  "code": "16f25123a3b227e4d0566804",
+  "question": "Return the 5 items with the lowest quantity purchased.",
+  "target": {
+    "entity": "purchased_item",
+    "filters": [
+      {
+        "items.quantity": {
+          "$type": "number"
+        }
+      }
+    ],
+    "grain": [
+      "saleId",
+      "itemIndex"
+    ],
+    "metric": "items[].quantity",
+    "direction": "asc",
+    "requested": 5,
+    "countClass": "explicit",
+    "fields": [
+      "saleId",
+      "itemIndex",
+      "metricValue"
+    ],
+    "ties": "full cutoff without reuse"
+  },
+  "collection": "sales",
+  "schema": [
+    {
+      "name": "saleDate",
+      "type": "date"
+    },
+    {
+      "name": "items",
+      "type": "array"
+    },
+    {
+      "name": "items[].name",
+      "type": "string"
+    },
+    {
+      "name": "items[].tags",
+      "type": "array"
+    },
+    {
+      "name": "items[].price",
+      "type": "decimal"
+    },
+    {
+      "name": "items[].quantity",
+      "type": "number"
+    },
+    {
+      "name": "storeLocation",
+      "type": "string"
+    },
+    {
+      "name": "customer",
+      "type": "object"
+    },
+    {
+      "name": "customer.gender",
+      "type": "string"
+    },
+    {
+      "name": "customer.age",
+      "type": "number"
+    },
+    {
+      "name": "customer.email",
+      "type": "string"
+    },
+    {
+      "name": "customer.satisfaction",
+      "type": "number"
+    },
+    {
+      "name": "couponUsed",
+      "type": "boolean"
+    },
+    {
+      "name": "purchaseMethod",
+      "type": "string"
+    }
+  ],
+  "pipeline": [
+    {
+      "$unwind": "$items"
+    },
+    {
+      "$sort": {
+        "items.quantity": 1
+      }
+    },
+    {
+      "$limit": 5
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "itemName": "$items.name",
+        "quantity": "$items.quantity",
+        "storeLocation": "$storeLocation",
+        "saleDate": "$saleDate"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": [
+        {
+          "itemName": "printer paper",
+          "quantity": {
+            "$numberInt": "1"
+          },
+          "storeLocation": "Denver",
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068800000"
+            }
+          }
+        },
+        {
+          "itemName": "binder",
+          "quantity": {
+            "$numberInt": "1"
+          },
+          "storeLocation": "Denver",
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068800000"
+            }
+          }
+        },
+        {
+          "itemName": "pens",
+          "quantity": {
+            "$numberInt": "1"
+          },
+          "storeLocation": "Austin",
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068799999"
+            }
+          }
+        },
+        {
+          "itemName": "printer paper",
+          "quantity": {
+            "$numberInt": "1"
+          },
+          "storeLocation": "Seattle",
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427155199999"
+            }
+          }
+        },
+        {
+          "itemName": "envelopes",
+          "quantity": {
+            "$numberInt": "1"
+          },
+          "storeLocation": "Denver",
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427155200000"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "B",
+      "rows": [
+        {
+          "itemName": "pens",
+          "quantity": {
+            "$numberInt": "1"
+          },
+          "storeLocation": "Denver",
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068805000"
+            }
+          }
+        },
+        {
+          "itemName": "notepads",
+          "quantity": {
+            "$numberInt": "1"
+          },
+          "storeLocation": "Denver",
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068805000"
+            }
+          }
+        },
+        {
+          "itemName": "clips",
+          "quantity": {
+            "$numberInt": "1"
+          },
+          "storeLocation": "Denver",
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068805000"
+            }
+          }
+        },
+        {
+          "itemName": "printer paper",
+          "quantity": {
+            "$numberInt": "1"
+          },
+          "storeLocation": "Denver",
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068805000"
+            }
+          }
+        },
+        {
+          "itemName": "binder",
+          "quantity": {
+            "$numberInt": "1"
+          },
+          "storeLocation": "Denver",
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068805000"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

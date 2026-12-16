@@ -1,0 +1,195 @@
+{
+  "summary": {
+    "120b C0a": {
+      "indeterminate": {
+        "asset value vs quantity": 6,
+        "trade value vs quantity": 4,
+        "revenue vs units": 5,
+        "revenue alias": 1,
+        "server error": 1,
+        "grouped extremum vs occurrence": 4,
+        "item identity unavailable": 20,
+        "receipt identity omitted": 6,
+        "literal decimal wrapper": 1,
+        "product sum vs item": 4,
+        "grouped products vs item list": 1,
+        "scalar vs item": 1
+      },
+      "excluded": {
+        "no reference": 19
+      },
+      "agreement": {
+        "agreement": 23
+      },
+      "disagreement": {
+        "asset value vs quantity": 1,
+        "trade value vs quantity": 1,
+        "literal date wrapper": 1,
+        "literal decimal wrapper": 1
+      }
+    },
+    "120b C0b": {
+      "indeterminate": {
+        "asset value vs quantity": 5,
+        "revenue vs units": 5,
+        "revenue alias": 1,
+        "trade value vs quantity": 1,
+        "film score and identity": 1,
+        "receipt identity omitted": 8,
+        "product sum vs item": 4,
+        "item identity unavailable": 19,
+        "grouped products vs item list": 2,
+        "grouped extremum vs occurrence": 5
+      },
+      "disagreement": {
+        "trade value vs quantity": 2,
+        "price path": 1,
+        "default length only on observed prefix": 5,
+        "trade length and identity": 2,
+        "literal date wrapper": 1,
+        "literal decimal wrapper": 2
+      },
+      "excluded": {
+        "no reference": 19
+      },
+      "agreement": {
+        "agreement": 17
+      }
+    },
+    "120b C2": {
+      "disagreement": {
+        "default length only on observed prefix": 17,
+        "trade length and identity": 3,
+        "trade value vs quantity": 1,
+        "literal date wrapper": 1,
+        "literal decimal wrapper": 1
+      },
+      "excluded": {
+        "no approved reply or reference": 3,
+        "no reference": 16
+      },
+      "indeterminate": {
+        "asset value vs quantity": 1,
+        "trade value vs quantity": 1,
+        "film score and identity": 1,
+        "receipt identity omitted": 8,
+        "literal decimal wrapper": 1,
+        "product sum vs item": 4,
+        "item identity unavailable": 17,
+        "grouped products vs item list": 2,
+        "grouped extremum vs occurrence": 7,
+        "revenue vs units": 2
+      },
+      "agreement": {
+        "agreement": 14
+      }
+    },
+    "20b C0a": {
+      "indeterminate": {
+        "receipt identity omitted": 1,
+        "product sum vs item": 2,
+        "item identity unavailable": 6,
+        "grouped extremum vs occurrence": 1,
+        "server error": 1,
+        "revenue vs units": 4
+      },
+      "agreement": {
+        "agreement": 7
+      },
+      "disagreement": {
+        "literal date wrapper": 1,
+        "singular item filter": 1,
+        "default length only on observed prefix": 1
+      }
+    },
+    "20b C0b": {
+      "indeterminate": {
+        "receipt identity omitted": 1,
+        "product sum vs item": 2,
+        "item identity unavailable": 5,
+        "price path": 1,
+        "grouped extremum vs occurrence": 2,
+        "revenue vs units": 2
+      },
+      "agreement": {
+        "agreement": 5
+      },
+      "disagreement": {
+        "literal date wrapper": 1,
+        "default length only on observed prefix": 6
+      }
+    },
+    "20b C2": {
+      "agreement": {
+        "agreement": 4
+      },
+      "indeterminate": {
+        "product sum vs item": 2,
+        "item identity unavailable": 7,
+        "server error": 1,
+        "revenue vs units": 1
+      },
+      "disagreement": {
+        "default length only on observed prefix": 9,
+        "literal date wrapper": 1
+      }
+    }
+  },
+  "discordant": [
+    {
+      "id": "supplies-0008",
+      "before": "receipt identity omitted",
+      "after": "agreement"
+    },
+    {
+      "id": "supplies-0015",
+      "before": "agreement",
+      "after": "receipt identity omitted"
+    },
+    {
+      "id": "supplies-0065",
+      "before": "agreement",
+      "after": "default length only on observed prefix"
+    },
+    {
+      "id": "supplies-0067",
+      "before": "agreement",
+      "after": "default length only on observed prefix"
+    },
+    {
+      "id": "supplies-0068",
+      "before": "agreement",
+      "after": "default length only on observed prefix"
+    },
+    {
+      "id": "supplies-0069",
+      "before": "agreement",
+      "after": "default length only on observed prefix"
+    },
+    {
+      "id": "supplies-0070",
+      "before": "revenue vs units",
+      "after": "agreement"
+    },
+    {
+      "id": "supplies-0072",
+      "before": "agreement",
+      "after": "default length only on observed prefix"
+    },
+    {
+      "id": "supplies-0076",
+      "before": "agreement",
+      "after": "default length only on observed prefix"
+    },
+    {
+      "id": "supplies-0095",
+      "before": "revenue alias",
+      "after": "agreement"
+    },
+    {
+      "id": "supplies-0098",
+      "before": "default length only on observed prefix",
+      "after": "agreement"
+    }
+  ]
+}

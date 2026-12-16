@@ -1,0 +1,131 @@
+{
+  "code": "b1274b5cb293d03bba7f36f5",
+  "question": "Find the minimum-priced item.",
+  "target": {
+    "entity": "purchased_item",
+    "filters": [
+      {
+        "items.price": {
+          "$type": "number"
+        }
+      }
+    ],
+    "grain": [
+      "saleId",
+      "itemIndex"
+    ],
+    "metric": "items[].price",
+    "direction": "asc",
+    "requested": 1,
+    "countClass": "implied",
+    "fields": [
+      "saleId",
+      "itemIndex",
+      "metricValue"
+    ],
+    "ties": "full cutoff without reuse"
+  },
+  "collection": "sales",
+  "schema": [
+    {
+      "name": "saleDate",
+      "type": "date"
+    },
+    {
+      "name": "items",
+      "type": "array"
+    },
+    {
+      "name": "items[].name",
+      "type": "string"
+    },
+    {
+      "name": "items[].tags",
+      "type": "array"
+    },
+    {
+      "name": "items[].price",
+      "type": "decimal"
+    },
+    {
+      "name": "items[].quantity",
+      "type": "number"
+    },
+    {
+      "name": "storeLocation",
+      "type": "string"
+    },
+    {
+      "name": "customer",
+      "type": "object"
+    },
+    {
+      "name": "customer.gender",
+      "type": "string"
+    },
+    {
+      "name": "customer.age",
+      "type": "number"
+    },
+    {
+      "name": "customer.email",
+      "type": "string"
+    },
+    {
+      "name": "customer.satisfaction",
+      "type": "number"
+    },
+    {
+      "name": "couponUsed",
+      "type": "boolean"
+    },
+    {
+      "name": "purchaseMethod",
+      "type": "string"
+    }
+  ],
+  "pipeline": [
+    {
+      "$unwind": "$items"
+    },
+    {
+      "$group": {
+        "_id": null,
+        "minPrice": {
+          "$min": "$items.price"
+        }
+      }
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "minimumPrice": "$minPrice"
+      }
+    },
+    {
+      "$limit": 1000
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": [
+        {
+          "minimumPrice": {
+            "$numberDecimal": "0.50"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "B",
+      "rows": [
+        {
+          "minimumPrice": {
+            "$numberDecimal": "0.25"
+          }
+        }
+      ]
+    }
+  ]
+}

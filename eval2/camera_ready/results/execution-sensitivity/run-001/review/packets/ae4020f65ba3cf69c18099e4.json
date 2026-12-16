@@ -1,0 +1,351 @@
+{
+  "code": "ae4020f65ba3cf69c18099e4",
+  "question": "Which items have the highest sales?",
+  "target": {
+    "entity": "product",
+    "filters": [
+      {
+        "items.name": {
+          "$type": "string"
+        },
+        "items.quantity": {
+          "$type": "number"
+        },
+        "items.price": {
+          "$type": "number"
+        }
+      }
+    ],
+    "grain": "$items.name",
+    "metric": "gross_sales_revenue",
+    "direction": "desc",
+    "requested": null,
+    "countClass": "unspecified",
+    "fields": [
+      "product",
+      "metricValue"
+    ],
+    "ties": "full cutoff without reuse",
+    "interpretation": "Rank products by gross sales revenue (unit price × quantity), highest first."
+  },
+  "collection": "sales",
+  "schema": [
+    {
+      "name": "saleDate",
+      "type": "date"
+    },
+    {
+      "name": "items",
+      "type": "array"
+    },
+    {
+      "name": "items[].name",
+      "type": "string"
+    },
+    {
+      "name": "items[].tags",
+      "type": "array"
+    },
+    {
+      "name": "items[].price",
+      "type": "decimal"
+    },
+    {
+      "name": "items[].quantity",
+      "type": "number"
+    },
+    {
+      "name": "storeLocation",
+      "type": "string"
+    },
+    {
+      "name": "customer",
+      "type": "object"
+    },
+    {
+      "name": "customer.gender",
+      "type": "string"
+    },
+    {
+      "name": "customer.age",
+      "type": "number"
+    },
+    {
+      "name": "customer.email",
+      "type": "string"
+    },
+    {
+      "name": "customer.satisfaction",
+      "type": "number"
+    },
+    {
+      "name": "couponUsed",
+      "type": "boolean"
+    },
+    {
+      "name": "purchaseMethod",
+      "type": "string"
+    }
+  ],
+  "pipeline": [
+    {
+      "$unwind": "$items"
+    },
+    {
+      "$group": {
+        "_id": "$items.name",
+        "totalRevenue": {
+          "$sum": {
+            "$multiply": [
+              "$items.price",
+              "$items.quantity"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$sort": {
+        "totalRevenue": -1
+      }
+    },
+    {
+      "$limit": 20
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "item": "$_id",
+        "totalRevenue": 1
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": [
+        {
+          "totalRevenue": {
+            "$numberDecimal": "544.60"
+          },
+          "item": "backpack"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "160.60"
+          },
+          "item": "envelopes"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "154"
+          },
+          "item": "sku9"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "130"
+          },
+          "item": "sku8"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "108"
+          },
+          "item": "sku7"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "99"
+          },
+          "item": "camera"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "88"
+          },
+          "item": "sku6"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "80.02"
+          },
+          "item": "printer paper"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "70"
+          },
+          "item": "sku5"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "54"
+          },
+          "item": "sku4"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "40"
+          },
+          "item": "sku3"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "37"
+          },
+          "item": "pens"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "28"
+          },
+          "item": "sku2"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "18"
+          },
+          "item": "sku1"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "10"
+          },
+          "item": "sku0"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "7"
+          },
+          "item": "binder"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "6"
+          },
+          "item": "notepads"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "5.00"
+          },
+          "item": "clips"
+        }
+      ]
+    },
+    {
+      "fixture": "B",
+      "rows": [
+        {
+          "totalRevenue": {
+            "$numberDecimal": "2714"
+          },
+          "item": "sku9"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "1644.60"
+          },
+          "item": "backpack"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "320.20"
+          },
+          "item": "envelopes"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "157"
+          },
+          "item": "binder"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "130"
+          },
+          "item": "sku8"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "120.03"
+          },
+          "item": "printer paper"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "108"
+          },
+          "item": "sku7"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "99"
+          },
+          "item": "camera"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "88"
+          },
+          "item": "sku6"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "70"
+          },
+          "item": "sku5"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "54"
+          },
+          "item": "sku4"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "40"
+          },
+          "item": "sku3"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "39"
+          },
+          "item": "pens"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "28"
+          },
+          "item": "sku2"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "18"
+          },
+          "item": "sku1"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "10"
+          },
+          "item": "sku0"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "9"
+          },
+          "item": "notepads"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "5.25"
+          },
+          "item": "clips"
+        }
+      ]
+    }
+  ]
+}

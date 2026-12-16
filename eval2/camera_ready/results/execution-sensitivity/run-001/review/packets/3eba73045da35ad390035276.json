@@ -1,0 +1,319 @@
+{
+  "code": "3eba73045da35ad390035276",
+  "question": "Which items delivered the strongest results?",
+  "target": {
+    "entity": "product",
+    "filters": [
+      {
+        "items.name": {
+          "$type": "string"
+        },
+        "items.quantity": {
+          "$type": "number"
+        },
+        "items.price": {
+          "$type": "number"
+        }
+      }
+    ],
+    "grain": "$items.name",
+    "metric": "gross_sales_revenue",
+    "direction": "desc",
+    "requested": null,
+    "countClass": "unspecified",
+    "fields": [
+      "product",
+      "metricValue"
+    ],
+    "ties": "full cutoff without reuse",
+    "interpretation": "Rank products by gross sales revenue (unit price × quantity), highest first."
+  },
+  "collection": "sales",
+  "schema": [
+    {
+      "name": "saleDate",
+      "type": "date"
+    },
+    {
+      "name": "items",
+      "type": "array"
+    },
+    {
+      "name": "items[].name",
+      "type": "string"
+    },
+    {
+      "name": "items[].tags",
+      "type": "array"
+    },
+    {
+      "name": "items[].price",
+      "type": "decimal"
+    },
+    {
+      "name": "items[].quantity",
+      "type": "number"
+    },
+    {
+      "name": "storeLocation",
+      "type": "string"
+    },
+    {
+      "name": "customer",
+      "type": "object"
+    },
+    {
+      "name": "customer.gender",
+      "type": "string"
+    },
+    {
+      "name": "customer.age",
+      "type": "number"
+    },
+    {
+      "name": "customer.email",
+      "type": "string"
+    },
+    {
+      "name": "customer.satisfaction",
+      "type": "number"
+    },
+    {
+      "name": "couponUsed",
+      "type": "boolean"
+    },
+    {
+      "name": "purchaseMethod",
+      "type": "string"
+    }
+  ],
+  "pipeline": [
+    {
+      "$unwind": "$items"
+    },
+    {
+      "$group": {
+        "_id": "$items.name",
+        "totalRevenue": {
+          "$sum": {
+            "$multiply": [
+              "$items.price",
+              "$items.quantity"
+            ]
+          }
+        },
+        "totalUnitsSold": {
+          "$sum": "$items.quantity"
+        }
+      }
+    },
+    {
+      "$sort": {
+        "totalRevenue": -1
+      }
+    },
+    {
+      "$limit": 10
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "item": "$_id",
+        "totalRevenue": 1,
+        "totalUnitsSold": 1
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": [
+        {
+          "totalRevenue": {
+            "$numberDecimal": "544.60"
+          },
+          "totalUnitsSold": {
+            "$numberInt": "15"
+          },
+          "item": "backpack"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "160.60"
+          },
+          "totalUnitsSold": {
+            "$numberInt": "9"
+          },
+          "item": "envelopes"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "154"
+          },
+          "totalUnitsSold": {
+            "$numberInt": "11"
+          },
+          "item": "sku9"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "130"
+          },
+          "totalUnitsSold": {
+            "$numberInt": "10"
+          },
+          "item": "sku8"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "108"
+          },
+          "totalUnitsSold": {
+            "$numberInt": "9"
+          },
+          "item": "sku7"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "99"
+          },
+          "totalUnitsSold": {
+            "$numberInt": "1"
+          },
+          "item": "camera"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "88"
+          },
+          "totalUnitsSold": {
+            "$numberInt": "8"
+          },
+          "item": "sku6"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "80.02"
+          },
+          "totalUnitsSold": {
+            "$numberInt": "2"
+          },
+          "item": "printer paper"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "70"
+          },
+          "totalUnitsSold": {
+            "$numberInt": "7"
+          },
+          "item": "sku5"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "54"
+          },
+          "totalUnitsSold": {
+            "$numberInt": "6"
+          },
+          "item": "sku4"
+        }
+      ]
+    },
+    {
+      "fixture": "B",
+      "rows": [
+        {
+          "totalRevenue": {
+            "$numberDecimal": "2714"
+          },
+          "totalUnitsSold": {
+            "$numberInt": "43"
+          },
+          "item": "sku9"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "1644.60"
+          },
+          "totalUnitsSold": {
+            "$numberInt": "70"
+          },
+          "item": "backpack"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "320.20"
+          },
+          "totalUnitsSold": {
+            "$numberInt": "17"
+          },
+          "item": "envelopes"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "157"
+          },
+          "totalUnitsSold": {
+            "$numberInt": "3"
+          },
+          "item": "binder"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "130"
+          },
+          "totalUnitsSold": {
+            "$numberInt": "10"
+          },
+          "item": "sku8"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "120.03"
+          },
+          "totalUnitsSold": {
+            "$numberInt": "3"
+          },
+          "item": "printer paper"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "108"
+          },
+          "totalUnitsSold": {
+            "$numberInt": "9"
+          },
+          "item": "sku7"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "99"
+          },
+          "totalUnitsSold": {
+            "$numberInt": "1"
+          },
+          "item": "camera"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "88"
+          },
+          "totalUnitsSold": {
+            "$numberInt": "8"
+          },
+          "item": "sku6"
+        },
+        {
+          "totalRevenue": {
+            "$numberDecimal": "70"
+          },
+          "totalUnitsSold": {
+            "$numberInt": "7"
+          },
+          "item": "sku5"
+        }
+      ]
+    }
+  ]
+}

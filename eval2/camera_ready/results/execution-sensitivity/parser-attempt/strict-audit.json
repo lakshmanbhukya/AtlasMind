@@ -1,0 +1,211 @@
+{
+  "passed": false,
+  "expected": {
+    "primary": 300,
+    "secondary": 75,
+    "batches": 12,
+    "keys": 750,
+    "executed": 734,
+    "failed": 10,
+    "unresolved": 6,
+    "pairs": {
+      "both": 10,
+      "gains": 4,
+      "losses": 7,
+      "neither": 60
+    },
+    "counts": {
+      "full 120b C0a": {
+        "generated": null,
+        "executed": null,
+        "eligible": null,
+        "eligibleExecuted": null,
+        "agreement": 23,
+        "disagreement": 54,
+        "indeterminate": null
+      },
+      "full 120b C0b": {
+        "generated": null,
+        "executed": null,
+        "eligible": null,
+        "eligibleExecuted": null,
+        "agreement": 17,
+        "disagreement": 51,
+        "indeterminate": null
+      },
+      "full 120b C2": {
+        "generated": null,
+        "executed": null,
+        "eligible": null,
+        "eligibleExecuted": null,
+        "agreement": 1,
+        "disagreement": 0,
+        "indeterminate": null
+      },
+      "matched 120b C0a": {
+        "generated": null,
+        "executed": null,
+        "eligible": null,
+        "eligibleExecuted": null,
+        "agreement": 7,
+        "disagreement": 17,
+        "indeterminate": null
+      },
+      "matched 20b C0a": {
+        "generated": null,
+        "executed": null,
+        "eligible": null,
+        "eligibleExecuted": null,
+        "agreement": 7,
+        "disagreement": 15,
+        "indeterminate": null
+      },
+      "matched 120b C0b": {
+        "generated": null,
+        "executed": null,
+        "eligible": null,
+        "eligibleExecuted": null,
+        "agreement": 6,
+        "disagreement": 17,
+        "indeterminate": null
+      },
+      "matched 20b C0b": {
+        "generated": null,
+        "executed": null,
+        "eligible": null,
+        "eligibleExecuted": null,
+        "agreement": 5,
+        "disagreement": 13,
+        "indeterminate": null
+      },
+      "matched 120b C2": {
+        "generated": null,
+        "executed": null,
+        "eligible": null,
+        "eligibleExecuted": null,
+        "agreement": 4,
+        "disagreement": 15,
+        "indeterminate": null
+      },
+      "matched 20b C2": {
+        "generated": null,
+        "executed": null,
+        "eligible": null,
+        "eligibleExecuted": null,
+        "agreement": 4,
+        "disagreement": 11,
+        "indeterminate": null
+      }
+    }
+  },
+  "observed": {
+    "primary": 300,
+    "secondary": 75,
+    "batches": 12,
+    "keys": 750,
+    "executed": 734,
+    "failed": 10,
+    "unresolved": 6,
+    "pairs": {
+      "both": 10,
+      "gains": 4,
+      "losses": 7,
+      "neither": 60
+    },
+    "counts": {
+      "full 120b C0a": {
+        "total": 100,
+        "generated": 100,
+        "executed": 98,
+        "eligible": 81,
+        "eligibleExecuted": 79,
+        "agreement": 23,
+        "disagreement": 4,
+        "indeterminate": 54
+      },
+      "matched 120b C0a": {
+        "total": 25,
+        "generated": 25,
+        "executed": 25,
+        "eligible": 25,
+        "eligibleExecuted": 25,
+        "agreement": 7,
+        "disagreement": 1,
+        "indeterminate": 17
+      },
+      "full 120b C0b": {
+        "total": 100,
+        "generated": 100,
+        "executed": 100,
+        "eligible": 81,
+        "eligibleExecuted": 81,
+        "agreement": 17,
+        "disagreement": 13,
+        "indeterminate": 51
+      },
+      "matched 120b C0b": {
+        "total": 25,
+        "generated": 25,
+        "executed": 25,
+        "eligible": 25,
+        "eligibleExecuted": 25,
+        "agreement": 6,
+        "disagreement": 2,
+        "indeterminate": 17
+      },
+      "full 120b C2": {
+        "total": 100,
+        "generated": 97,
+        "executed": 96,
+        "eligible": 81,
+        "eligibleExecuted": 80,
+        "agreement": 14,
+        "disagreement": 23,
+        "indeterminate": 44
+      },
+      "matched 120b C2": {
+        "total": 25,
+        "generated": 25,
+        "executed": 25,
+        "eligible": 25,
+        "eligibleExecuted": 25,
+        "agreement": 4,
+        "disagreement": 6,
+        "indeterminate": 15
+      },
+      "matched 20b C0a": {
+        "total": 25,
+        "generated": 25,
+        "executed": 24,
+        "eligible": 25,
+        "eligibleExecuted": 24,
+        "agreement": 7,
+        "disagreement": 3,
+        "indeterminate": 15
+      },
+      "matched 20b C0b": {
+        "total": 25,
+        "generated": 25,
+        "executed": 25,
+        "eligible": 25,
+        "eligibleExecuted": 25,
+        "agreement": 5,
+        "disagreement": 7,
+        "indeterminate": 13
+      },
+      "matched 20b C2": {
+        "total": 25,
+        "generated": 25,
+        "executed": 24,
+        "eligible": 25,
+        "eligibleExecuted": 24,
+        "agreement": 4,
+        "disagreement": 10,
+        "indeterminate": 11
+      }
+    }
+  },
+  "sourceDifferences": [],
+  "decisionDifferences": [],
+  "inventoryHash": "7ac1a8c2a13e7da2ad4d2b7063987a524b661addf07c4d02ee66702abf4a7842"
+}

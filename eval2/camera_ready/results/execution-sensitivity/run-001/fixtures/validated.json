@@ -1,0 +1,8 @@
+{
+  "hashes": {
+    "../isolated.cjs": "fbfffe5bdc02c3dff00a2aeb3f2254fcb8f0f5af39d0e767c5786c44667aff9d",
+    "../replay.cjs": "87efe3541c0645f2aba1c5f68cc70eab48882ba22d2cbc2bb5c6a20087dc1121",
+    "fixtures/references.jsonl": "ef905d48ec13e9a1d57e3812d1045970bd78a1fcd134b3ab748b9a2ca70846ae",
+    "fixtures/controls.json": "8616028ae5022b15eb41ee36f2b6fdb6b5bfd364cb897f83e71a98f81bbce5da"
+  }
+}

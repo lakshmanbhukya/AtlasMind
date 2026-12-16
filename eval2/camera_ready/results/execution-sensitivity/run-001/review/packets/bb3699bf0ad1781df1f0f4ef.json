@@ -1,0 +1,348 @@
+{
+  "code": "bb3699bf0ad1781df1f0f4ef",
+  "question": "Show the biggest sellers overall.",
+  "target": {
+    "entity": "product",
+    "filters": [
+      {
+        "items.name": {
+          "$type": "string"
+        },
+        "items.quantity": {
+          "$type": "number"
+        }
+      }
+    ],
+    "grain": "$items.name",
+    "metric": "units_sold",
+    "direction": "desc",
+    "requested": null,
+    "countClass": "unspecified",
+    "fields": [
+      "product",
+      "metricValue"
+    ],
+    "ties": "full cutoff without reuse",
+    "interpretation": "Rank products by total units sold, highest first."
+  },
+  "collection": "sales",
+  "schema": [
+    {
+      "name": "saleDate",
+      "type": "date"
+    },
+    {
+      "name": "items",
+      "type": "array"
+    },
+    {
+      "name": "items[].name",
+      "type": "string"
+    },
+    {
+      "name": "items[].tags",
+      "type": "array"
+    },
+    {
+      "name": "items[].price",
+      "type": "decimal"
+    },
+    {
+      "name": "items[].quantity",
+      "type": "number"
+    },
+    {
+      "name": "storeLocation",
+      "type": "string"
+    },
+    {
+      "name": "customer",
+      "type": "object"
+    },
+    {
+      "name": "customer.gender",
+      "type": "string"
+    },
+    {
+      "name": "customer.age",
+      "type": "number"
+    },
+    {
+      "name": "customer.email",
+      "type": "string"
+    },
+    {
+      "name": "customer.satisfaction",
+      "type": "number"
+    },
+    {
+      "name": "couponUsed",
+      "type": "boolean"
+    },
+    {
+      "name": "purchaseMethod",
+      "type": "string"
+    }
+  ],
+  "pipeline": [
+    {
+      "$unwind": "$items"
+    },
+    {
+      "$group": {
+        "_id": "$items.name",
+        "totalUnits": {
+          "$sum": {
+            "$ifNull": [
+              "$items.quantity",
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$sort": {
+        "totalUnits": -1
+      }
+    },
+    {
+      "$limit": 20
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "product": "$_id",
+        "totalUnits": 1
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": [
+        {
+          "totalUnits": {
+            "$numberInt": "36"
+          },
+          "product": "pens"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "15"
+          },
+          "product": "backpack"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "11"
+          },
+          "product": "sku9"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "10"
+          },
+          "product": "clips"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "10"
+          },
+          "product": "sku8"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "9"
+          },
+          "product": "sku7"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "9"
+          },
+          "product": "envelopes"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "8"
+          },
+          "product": "sku6"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "7"
+          },
+          "product": "sku5"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "6"
+          },
+          "product": "sku4"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "5"
+          },
+          "product": "sku3"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "4"
+          },
+          "product": "sku2"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "3"
+          },
+          "product": "notepads"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "3"
+          },
+          "product": "sku1"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "2"
+          },
+          "product": "sku0"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "2"
+          },
+          "product": "binder"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "2"
+          },
+          "product": "printer paper"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "1"
+          },
+          "product": "camera"
+        }
+      ]
+    },
+    {
+      "fixture": "B",
+      "rows": [
+        {
+          "totalUnits": {
+            "$numberInt": "70"
+          },
+          "product": "backpack"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "43"
+          },
+          "product": "sku9"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "37"
+          },
+          "product": "pens"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "17"
+          },
+          "product": "envelopes"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "11"
+          },
+          "product": "clips"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "10"
+          },
+          "product": "sku8"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "9"
+          },
+          "product": "sku7"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "8"
+          },
+          "product": "sku6"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "7"
+          },
+          "product": "sku5"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "6"
+          },
+          "product": "sku4"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "5"
+          },
+          "product": "sku3"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "4"
+          },
+          "product": "sku2"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "4"
+          },
+          "product": "notepads"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "3"
+          },
+          "product": "binder"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "3"
+          },
+          "product": "printer paper"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "3"
+          },
+          "product": "sku1"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "2"
+          },
+          "product": "sku0"
+        },
+        {
+          "totalUnits": {
+            "$numberInt": "1"
+          },
+          "product": "camera"
+        }
+      ]
+    }
+  ]
+}

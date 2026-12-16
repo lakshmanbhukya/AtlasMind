@@ -1,0 +1,189 @@
+{
+  "code": "831912b8e17b6fca69282a30",
+  "question": "Return the 5 items with the lowest quantity purchased.",
+  "target": {
+    "entity": "purchased_item",
+    "filters": [
+      {
+        "items.quantity": {
+          "$type": "number"
+        }
+      }
+    ],
+    "grain": [
+      "saleId",
+      "itemIndex"
+    ],
+    "metric": "items[].quantity",
+    "direction": "asc",
+    "requested": 5,
+    "countClass": "explicit",
+    "fields": [
+      "saleId",
+      "itemIndex",
+      "metricValue"
+    ],
+    "ties": "full cutoff without reuse"
+  },
+  "collection": "sales",
+  "schema": [
+    {
+      "name": "saleDate",
+      "type": "date"
+    },
+    {
+      "name": "items",
+      "type": "array"
+    },
+    {
+      "name": "items[].name",
+      "type": "string"
+    },
+    {
+      "name": "items[].tags",
+      "type": "array"
+    },
+    {
+      "name": "items[].price",
+      "type": "decimal"
+    },
+    {
+      "name": "items[].quantity",
+      "type": "number"
+    },
+    {
+      "name": "storeLocation",
+      "type": "string"
+    },
+    {
+      "name": "customer",
+      "type": "object"
+    },
+    {
+      "name": "customer.gender",
+      "type": "string"
+    },
+    {
+      "name": "customer.age",
+      "type": "number"
+    },
+    {
+      "name": "customer.email",
+      "type": "string"
+    },
+    {
+      "name": "customer.satisfaction",
+      "type": "number"
+    },
+    {
+      "name": "couponUsed",
+      "type": "boolean"
+    },
+    {
+      "name": "purchaseMethod",
+      "type": "string"
+    }
+  ],
+  "pipeline": [
+    {
+      "$unwind": "$items"
+    },
+    {
+      "$sort": {
+        "items.quantity": 1
+      }
+    },
+    {
+      "$limit": 5
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "itemName": {
+          "$ifNull": [
+            "$items.name",
+            "Unknown"
+          ]
+        },
+        "quantity": {
+          "$ifNull": [
+            "$items.quantity",
+            0
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": [
+        {
+          "itemName": "printer paper",
+          "quantity": {
+            "$numberInt": "1"
+          }
+        },
+        {
+          "itemName": "binder",
+          "quantity": {
+            "$numberInt": "1"
+          }
+        },
+        {
+          "itemName": "pens",
+          "quantity": {
+            "$numberInt": "1"
+          }
+        },
+        {
+          "itemName": "printer paper",
+          "quantity": {
+            "$numberInt": "1"
+          }
+        },
+        {
+          "itemName": "envelopes",
+          "quantity": {
+            "$numberInt": "1"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "B",
+      "rows": [
+        {
+          "itemName": "pens",
+          "quantity": {
+            "$numberInt": "1"
+          }
+        },
+        {
+          "itemName": "notepads",
+          "quantity": {
+            "$numberInt": "1"
+          }
+        },
+        {
+          "itemName": "clips",
+          "quantity": {
+            "$numberInt": "1"
+          }
+        },
+        {
+          "itemName": "printer paper",
+          "quantity": {
+            "$numberInt": "1"
+          }
+        },
+        {
+          "itemName": "binder",
+          "quantity": {
+            "$numberInt": "1"
+          }
+        }
+      ]
+    }
+  ]
+}

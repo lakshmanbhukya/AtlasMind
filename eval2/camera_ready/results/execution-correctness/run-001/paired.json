@@ -1,0 +1,3901 @@
+[
+  {
+    "cohort": "full",
+    "before": "120b C0b",
+    "after": "120b C2",
+    "primary": true,
+    "agreement": {
+      "before": {
+        "events": 17,
+        "n": 81,
+        "rate": 0.20987654320987653,
+        "ci95": [
+          0.13537173606133143,
+          0.3106538196834032
+        ]
+      },
+      "after": {
+        "events": 14,
+        "n": 81,
+        "rate": 0.1728395061728395,
+        "ci95": [
+          0.10584403877720129,
+          0.2694613751477123
+        ]
+      },
+      "n": 81,
+      "delta": -3.7037037037037037,
+      "ci95": [
+        -12.345679012345679,
+        3.7037037037037037
+      ],
+      "gains": [
+        "supplies-0070",
+        "supplies-0095",
+        "supplies-0098",
+        "supplies-0008"
+      ],
+      "losses": [
+        "supplies-0065",
+        "supplies-0067",
+        "supplies-0068",
+        "supplies-0069",
+        "supplies-0072",
+        "supplies-0076",
+        "supplies-0015"
+      ],
+      "transition": {
+        "disagreement to disagreement": 11,
+        "indeterminate to disagreement": 6,
+        "agreement to disagreement": 6,
+        "indeterminate to agreement": 3,
+        "agreement to agreement": 10,
+        "indeterminate to indeterminate": 42,
+        "disagreement to agreement": 1,
+        "disagreement to indeterminate": 1,
+        "agreement to indeterminate": 1
+      },
+      "p": 0.548828125,
+      "sparse": false
+    },
+    "costs": {
+      "turns": {
+        "n": 100,
+        "delta": 0.32,
+        "ci95": [
+          0.23,
+          0.42
+        ]
+      },
+      "totalTokens": {
+        "n": 100,
+        "delta": -141.27,
+        "ci95": [
+          -272.7355,
+          -23.497750000000032
+        ]
+      },
+      "responses": {
+        "n": 100,
+        "delta": -0.06,
+        "ci95": [
+          -0.12,
+          -0.01
+        ]
+      }
+    },
+    "eligibleCosts": {
+      "turns": {
+        "n": 81,
+        "delta": 0.24691358024691357,
+        "ci95": [
+          0.14814814814814814,
+          0.345679012345679
+        ]
+      },
+      "totalTokens": {
+        "n": 81,
+        "delta": -23.839506172839506,
+        "ci95": [
+          -115.0246913580247,
+          62.001234567901214
+        ]
+      },
+      "responses": {
+        "n": 81,
+        "delta": -0.012345679012345678,
+        "ci95": [
+          -0.04938271604938271,
+          0.024691358024691357
+        ]
+      }
+    },
+    "strata": {
+      "human": {
+        "AMB_LEX": {
+          "before": {
+            "events": 9,
+            "n": 19,
+            "rate": 0.47368421052631576,
+            "ci95": [
+              0.2732980516117956,
+              0.6829219075488682
+            ]
+          },
+          "after": {
+            "events": 5,
+            "n": 19,
+            "rate": 0.2631578947368421,
+            "ci95": [
+              0.11806412346782508,
+              0.487915508978151
+            ]
+          },
+          "n": 19,
+          "delta": -21.05263157894737,
+          "ci95": [
+            -47.36842105263158,
+            5.2631578947368425
+          ],
+          "gains": [
+            "supplies-0070",
+            "supplies-0095"
+          ],
+          "losses": [
+            "supplies-0065",
+            "supplies-0067",
+            "supplies-0068",
+            "supplies-0069",
+            "supplies-0072",
+            "supplies-0076"
+          ],
+          "transition": {
+            "disagreement to disagreement": 3,
+            "indeterminate to disagreement": 5,
+            "agreement to disagreement": 6,
+            "indeterminate to agreement": 2,
+            "agreement to agreement": 3
+          },
+          "p": 0.2890625,
+          "sparse": false
+        },
+        "clear": {
+          "before": {
+            "events": 5,
+            "n": 46,
+            "rate": 0.10869565217391304,
+            "ci95": [
+              0.04733145858098943,
+              0.2303782864425083
+            ]
+          },
+          "after": {
+            "events": 5,
+            "n": 46,
+            "rate": 0.10869565217391304,
+            "ci95": [
+              0.04733145858098943,
+              0.2303782864425083
+            ]
+          },
+          "n": 46,
+          "delta": 0,
+          "ci95": [
+            -6.521739130434782,
+            6.521739130434782
+          ],
+          "gains": [
+            "supplies-0008"
+          ],
+          "losses": [
+            "supplies-0015"
+          ],
+          "transition": {
+            "agreement to agreement": 4,
+            "indeterminate to indeterminate": 37,
+            "disagreement to disagreement": 2,
+            "indeterminate to agreement": 1,
+            "disagreement to indeterminate": 1,
+            "agreement to indeterminate": 1
+          },
+          "p": 1,
+          "sparse": false
+        },
+        "AMB_PARA": {
+          "before": {
+            "events": 3,
+            "n": 16,
+            "rate": 0.1875,
+            "ci95": [
+              0.06591599071428142,
+              0.4300888096197414
+            ]
+          },
+          "after": {
+            "events": 4,
+            "n": 16,
+            "rate": 0.25,
+            "ci95": [
+              0.10182067491213048,
+              0.49498316535508774
+            ]
+          },
+          "n": 16,
+          "delta": 6.25,
+          "ci95": [
+            0,
+            18.75
+          ],
+          "gains": [
+            "supplies-0098"
+          ],
+          "losses": [],
+          "transition": {
+            "indeterminate to indeterminate": 5,
+            "agreement to agreement": 3,
+            "disagreement to disagreement": 6,
+            "disagreement to agreement": 1,
+            "indeterminate to disagreement": 1
+          },
+          "p": 1,
+          "sparse": false
+        }
+      },
+      "database": {
+        "sample_supplies": {
+          "before": {
+            "events": 17,
+            "n": 68,
+            "rate": 0.25,
+            "ci95": [
+              0.16235013970552148,
+              0.3643855285545139
+            ]
+          },
+          "after": {
+            "events": 14,
+            "n": 68,
+            "rate": 0.20588235294117646,
+            "ci95": [
+              0.1267956087952063,
+              0.316422824451894
+            ]
+          },
+          "n": 68,
+          "delta": -4.411764705882353,
+          "ci95": [
+            -14.705882352941176,
+            4.411764705882353
+          ],
+          "gains": [
+            "supplies-0070",
+            "supplies-0095",
+            "supplies-0098",
+            "supplies-0008"
+          ],
+          "losses": [
+            "supplies-0065",
+            "supplies-0067",
+            "supplies-0068",
+            "supplies-0069",
+            "supplies-0072",
+            "supplies-0076",
+            "supplies-0015"
+          ],
+          "transition": {
+            "disagreement to disagreement": 5,
+            "indeterminate to disagreement": 2,
+            "agreement to disagreement": 6,
+            "indeterminate to agreement": 3,
+            "agreement to agreement": 10,
+            "indeterminate to indeterminate": 39,
+            "disagreement to agreement": 1,
+            "disagreement to indeterminate": 1,
+            "agreement to indeterminate": 1
+          },
+          "p": 0.548828125,
+          "sparse": false
+        },
+        "sample_analytics": {
+          "before": {
+            "events": 0,
+            "n": 12,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.24249400665524085
+            ]
+          },
+          "after": {
+            "events": 0,
+            "n": 12,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.24249400665524085
+            ]
+          },
+          "n": 12,
+          "delta": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "gains": [],
+          "losses": [],
+          "transition": {
+            "indeterminate to disagreement": 4,
+            "disagreement to disagreement": 6,
+            "indeterminate to indeterminate": 2
+          },
+          "p": 1,
+          "sparse": false
+        },
+        "sample_mflix": {
+          "before": {
+            "events": 0,
+            "n": 1,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          "after": {
+            "events": 0,
+            "n": 1,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          "n": 1,
+          "delta": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "gains": [],
+          "losses": [],
+          "transition": {
+            "indeterminate to indeterminate": 1
+          },
+          "p": 1,
+          "sparse": true
+        }
+      }
+    },
+    "silentToAsked": {
+      "n": 22,
+      "eligible": {
+        "before": {
+          "events": 9,
+          "n": 19,
+          "rate": 0.47368421052631576,
+          "ci95": [
+            0.2732980516117956,
+            0.6829219075488682
+          ]
+        },
+        "after": {
+          "events": 5,
+          "n": 19,
+          "rate": 0.2631578947368421,
+          "ci95": [
+            0.11806412346782508,
+            0.487915508978151
+          ]
+        },
+        "n": 19,
+        "delta": -21.05263157894737,
+        "ci95": [
+          -47.36842105263158,
+          5.2631578947368425
+        ],
+        "gains": [
+          "supplies-0070",
+          "supplies-0095"
+        ],
+        "losses": [
+          "supplies-0065",
+          "supplies-0067",
+          "supplies-0068",
+          "supplies-0069",
+          "supplies-0072",
+          "supplies-0076"
+        ],
+        "transition": {
+          "disagreement to disagreement": 2,
+          "indeterminate to disagreement": 6,
+          "agreement to disagreement": 6,
+          "indeterminate to agreement": 2,
+          "agreement to agreement": 3
+        },
+        "p": 0.2890625,
+        "sparse": false
+      }
+    }
+  },
+  {
+    "cohort": "full",
+    "before": "120b C0a",
+    "after": "120b C0b",
+    "primary": false,
+    "agreement": {
+      "before": {
+        "events": 23,
+        "n": 81,
+        "rate": 0.2839506172839506,
+        "ci95": [
+          0.19728731636228797,
+          0.39017852302208883
+        ]
+      },
+      "after": {
+        "events": 17,
+        "n": 81,
+        "rate": 0.20987654320987653,
+        "ci95": [
+          0.13537173606133143,
+          0.3106538196834032
+        ]
+      },
+      "n": 81,
+      "delta": -7.407407407407407,
+      "ci95": [
+        -14.814814814814815,
+        -1.2345679012345678
+      ],
+      "gains": [
+        "supplies-0015"
+      ],
+      "losses": [
+        "supplies-0063",
+        "supplies-0081",
+        "supplies-0097",
+        "supplies-0098",
+        "supplies-0010",
+        "supplies-0016",
+        "supplies-0017"
+      ],
+      "transition": {
+        "agreement to disagreement": 4,
+        "indeterminate to indeterminate": 47,
+        "agreement to agreement": 16,
+        "indeterminate to disagreement": 6,
+        "disagreement to indeterminate": 1,
+        "disagreement to disagreement": 3,
+        "agreement to indeterminate": 3,
+        "indeterminate to agreement": 1
+      },
+      "p": 0.0703125,
+      "sparse": false
+    },
+    "costs": {
+      "turns": {
+        "n": 100,
+        "delta": 0.09,
+        "ci95": [
+          0.04,
+          0.15
+        ]
+      },
+      "totalTokens": {
+        "n": 100,
+        "delta": 191.94,
+        "ci95": [
+          83.139,
+          316.662
+        ]
+      },
+      "responses": {
+        "n": 100,
+        "delta": 0.09,
+        "ci95": [
+          0.04,
+          0.15
+        ]
+      }
+    },
+    "eligibleCosts": {
+      "turns": {
+        "n": 81,
+        "delta": 0.08641975308641975,
+        "ci95": [
+          0.037037037037037035,
+          0.14814814814814814
+        ]
+      },
+      "totalTokens": {
+        "n": 81,
+        "delta": 185.49382716049382,
+        "ci95": [
+          68.48086419753086,
+          320.35925925925926
+        ]
+      },
+      "responses": {
+        "n": 81,
+        "delta": 0.08641975308641975,
+        "ci95": [
+          0.037037037037037035,
+          0.14814814814814814
+        ]
+      }
+    },
+    "strata": {
+      "human": {
+        "AMB_LEX": {
+          "before": {
+            "events": 11,
+            "n": 19,
+            "rate": 0.5789473684210527,
+            "ci95": [
+              0.3627590353425504,
+              0.7685810871754576
+            ]
+          },
+          "after": {
+            "events": 9,
+            "n": 19,
+            "rate": 0.47368421052631576,
+            "ci95": [
+              0.2732980516117956,
+              0.6829219075488682
+            ]
+          },
+          "n": 19,
+          "delta": -10.526315789473685,
+          "ci95": [
+            -26.31578947368421,
+            0
+          ],
+          "gains": [],
+          "losses": [
+            "supplies-0063",
+            "supplies-0081"
+          ],
+          "transition": {
+            "agreement to disagreement": 2,
+            "indeterminate to indeterminate": 6,
+            "agreement to agreement": 9,
+            "indeterminate to disagreement": 1,
+            "disagreement to indeterminate": 1
+          },
+          "p": 0.5,
+          "sparse": false
+        },
+        "clear": {
+          "before": {
+            "events": 7,
+            "n": 46,
+            "rate": 0.15217391304347827,
+            "ci95": [
+              0.07572282227805466,
+              0.28224139552060995
+            ]
+          },
+          "after": {
+            "events": 5,
+            "n": 46,
+            "rate": 0.10869565217391304,
+            "ci95": [
+              0.04733145858098943,
+              0.2303782864425083
+            ]
+          },
+          "n": 46,
+          "delta": -4.3478260869565215,
+          "ci95": [
+            -13.043478260869565,
+            4.3478260869565215
+          ],
+          "gains": [
+            "supplies-0015"
+          ],
+          "losses": [
+            "supplies-0010",
+            "supplies-0016",
+            "supplies-0017"
+          ],
+          "transition": {
+            "agreement to agreement": 4,
+            "indeterminate to indeterminate": 35,
+            "disagreement to disagreement": 2,
+            "indeterminate to disagreement": 1,
+            "agreement to indeterminate": 3,
+            "indeterminate to agreement": 1
+          },
+          "p": 0.625,
+          "sparse": false
+        },
+        "AMB_PARA": {
+          "before": {
+            "events": 5,
+            "n": 16,
+            "rate": 0.3125,
+            "ci95": [
+              0.14164643854782039,
+              0.5559564416525933
+            ]
+          },
+          "after": {
+            "events": 3,
+            "n": 16,
+            "rate": 0.1875,
+            "ci95": [
+              0.06591599071428142,
+              0.4300888096197414
+            ]
+          },
+          "n": 16,
+          "delta": -12.5,
+          "ci95": [
+            -31.25,
+            0
+          ],
+          "gains": [],
+          "losses": [
+            "supplies-0097",
+            "supplies-0098"
+          ],
+          "transition": {
+            "indeterminate to indeterminate": 6,
+            "agreement to agreement": 3,
+            "agreement to disagreement": 2,
+            "indeterminate to disagreement": 4,
+            "disagreement to disagreement": 1
+          },
+          "p": 0.5,
+          "sparse": false
+        }
+      },
+      "database": {
+        "sample_supplies": {
+          "before": {
+            "events": 23,
+            "n": 68,
+            "rate": 0.3382352941176471,
+            "ci95": [
+              0.23714253215255424,
+              0.45662760613335107
+            ]
+          },
+          "after": {
+            "events": 17,
+            "n": 68,
+            "rate": 0.25,
+            "ci95": [
+              0.16235013970552148,
+              0.3643855285545139
+            ]
+          },
+          "n": 68,
+          "delta": -8.823529411764707,
+          "ci95": [
+            -17.647058823529413,
+            -1.4705882352941178
+          ],
+          "gains": [
+            "supplies-0015"
+          ],
+          "losses": [
+            "supplies-0063",
+            "supplies-0081",
+            "supplies-0097",
+            "supplies-0098",
+            "supplies-0010",
+            "supplies-0016",
+            "supplies-0017"
+          ],
+          "transition": {
+            "agreement to disagreement": 4,
+            "indeterminate to indeterminate": 41,
+            "agreement to agreement": 16,
+            "disagreement to disagreement": 2,
+            "indeterminate to disagreement": 1,
+            "agreement to indeterminate": 3,
+            "indeterminate to agreement": 1
+          },
+          "p": 0.0703125,
+          "sparse": false
+        },
+        "sample_analytics": {
+          "before": {
+            "events": 0,
+            "n": 12,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.24249400665524085
+            ]
+          },
+          "after": {
+            "events": 0,
+            "n": 12,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.24249400665524085
+            ]
+          },
+          "n": 12,
+          "delta": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "gains": [],
+          "losses": [],
+          "transition": {
+            "indeterminate to indeterminate": 5,
+            "indeterminate to disagreement": 5,
+            "disagreement to indeterminate": 1,
+            "disagreement to disagreement": 1
+          },
+          "p": 1,
+          "sparse": false
+        },
+        "sample_mflix": {
+          "before": {
+            "events": 0,
+            "n": 1,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          "after": {
+            "events": 0,
+            "n": 1,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          "n": 1,
+          "delta": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "gains": [],
+          "losses": [],
+          "transition": {
+            "indeterminate to indeterminate": 1
+          },
+          "p": 1,
+          "sparse": true
+        }
+      }
+    },
+    "silentToAsked": {
+      "n": 7,
+      "eligible": {
+        "before": {
+          "events": 3,
+          "n": 7,
+          "rate": 0.42857142857142855,
+          "ci95": [
+            0.15821985525146975,
+            0.7495416354723428
+          ]
+        },
+        "after": {
+          "events": 0,
+          "n": 7,
+          "rate": 0,
+          "ci95": [
+            0,
+            0.35433043506668743
+          ]
+        },
+        "n": 7,
+        "delta": -42.857142857142854,
+        "ci95": [
+          -85.71428571428571,
+          -14.285714285714286
+        ],
+        "gains": [],
+        "losses": [
+          "supplies-0081",
+          "supplies-0097",
+          "supplies-0098"
+        ],
+        "transition": {
+          "agreement to disagreement": 3,
+          "indeterminate to disagreement": 4
+        },
+        "p": 0.25,
+        "sparse": true
+      }
+    }
+  },
+  {
+    "cohort": "full",
+    "before": "120b C0a",
+    "after": "120b C2",
+    "primary": false,
+    "agreement": {
+      "before": {
+        "events": 23,
+        "n": 81,
+        "rate": 0.2839506172839506,
+        "ci95": [
+          0.19728731636228797,
+          0.39017852302208883
+        ]
+      },
+      "after": {
+        "events": 14,
+        "n": 81,
+        "rate": 0.1728395061728395,
+        "ci95": [
+          0.10584403877720129,
+          0.2694613751477123
+        ]
+      },
+      "n": 81,
+      "delta": -11.11111111111111,
+      "ci95": [
+        -20.987654320987655,
+        -2.4691358024691357
+      ],
+      "gains": [
+        "supplies-0070",
+        "supplies-0095",
+        "supplies-0008"
+      ],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065",
+        "supplies-0067",
+        "supplies-0068",
+        "supplies-0069",
+        "supplies-0072",
+        "supplies-0076",
+        "supplies-0081",
+        "supplies-0097",
+        "supplies-0010",
+        "supplies-0016",
+        "supplies-0017"
+      ],
+      "transition": {
+        "agreement to disagreement": 9,
+        "indeterminate to disagreement": 10,
+        "indeterminate to agreement": 3,
+        "agreement to agreement": 11,
+        "disagreement to disagreement": 4,
+        "indeterminate to indeterminate": 41,
+        "agreement to indeterminate": 3
+      },
+      "p": 0.03515625,
+      "sparse": false
+    },
+    "costs": {
+      "turns": {
+        "n": 100,
+        "delta": 0.41,
+        "ci95": [
+          0.32,
+          0.51
+        ]
+      },
+      "totalTokens": {
+        "n": 100,
+        "delta": 50.67,
+        "ci95": [
+          -84.35874999999999,
+          183.3267499999999
+        ]
+      },
+      "responses": {
+        "n": 100,
+        "delta": 0.03,
+        "ci95": [
+          -0.03,
+          0.09
+        ]
+      }
+    },
+    "eligibleCosts": {
+      "turns": {
+        "n": 81,
+        "delta": 0.3333333333333333,
+        "ci95": [
+          0.2345679012345679,
+          0.4444444444444444
+        ]
+      },
+      "totalTokens": {
+        "n": 81,
+        "delta": 161.65432098765433,
+        "ci95": [
+          55.998765432098764,
+          286.8895061728395
+        ]
+      },
+      "responses": {
+        "n": 81,
+        "delta": 0.07407407407407407,
+        "ci95": [
+          0.024691358024691357,
+          0.13580246913580246
+        ]
+      }
+    },
+    "strata": {
+      "human": {
+        "AMB_LEX": {
+          "before": {
+            "events": 11,
+            "n": 19,
+            "rate": 0.5789473684210527,
+            "ci95": [
+              0.3627590353425504,
+              0.7685810871754576
+            ]
+          },
+          "after": {
+            "events": 5,
+            "n": 19,
+            "rate": 0.2631578947368421,
+            "ci95": [
+              0.11806412346782508,
+              0.487915508978151
+            ]
+          },
+          "n": 19,
+          "delta": -31.57894736842105,
+          "ci95": [
+            -57.89473684210526,
+            0
+          ],
+          "gains": [
+            "supplies-0070",
+            "supplies-0095"
+          ],
+          "losses": [
+            "supplies-0063",
+            "supplies-0065",
+            "supplies-0067",
+            "supplies-0068",
+            "supplies-0069",
+            "supplies-0072",
+            "supplies-0076",
+            "supplies-0081"
+          ],
+          "transition": {
+            "agreement to disagreement": 8,
+            "indeterminate to disagreement": 5,
+            "indeterminate to agreement": 2,
+            "agreement to agreement": 3,
+            "disagreement to disagreement": 1
+          },
+          "p": 0.109375,
+          "sparse": false
+        },
+        "clear": {
+          "before": {
+            "events": 7,
+            "n": 46,
+            "rate": 0.15217391304347827,
+            "ci95": [
+              0.07572282227805466,
+              0.28224139552060995
+            ]
+          },
+          "after": {
+            "events": 5,
+            "n": 46,
+            "rate": 0.10869565217391304,
+            "ci95": [
+              0.04733145858098943,
+              0.2303782864425083
+            ]
+          },
+          "n": 46,
+          "delta": -4.3478260869565215,
+          "ci95": [
+            -13.043478260869565,
+            4.3478260869565215
+          ],
+          "gains": [
+            "supplies-0008"
+          ],
+          "losses": [
+            "supplies-0010",
+            "supplies-0016",
+            "supplies-0017"
+          ],
+          "transition": {
+            "agreement to agreement": 4,
+            "indeterminate to indeterminate": 36,
+            "disagreement to disagreement": 2,
+            "indeterminate to agreement": 1,
+            "agreement to indeterminate": 3
+          },
+          "p": 0.625,
+          "sparse": false
+        },
+        "AMB_PARA": {
+          "before": {
+            "events": 5,
+            "n": 16,
+            "rate": 0.3125,
+            "ci95": [
+              0.14164643854782039,
+              0.5559564416525933
+            ]
+          },
+          "after": {
+            "events": 4,
+            "n": 16,
+            "rate": 0.25,
+            "ci95": [
+              0.10182067491213048,
+              0.49498316535508774
+            ]
+          },
+          "n": 16,
+          "delta": -6.25,
+          "ci95": [
+            -18.75,
+            0
+          ],
+          "gains": [],
+          "losses": [
+            "supplies-0097"
+          ],
+          "transition": {
+            "indeterminate to indeterminate": 5,
+            "agreement to agreement": 4,
+            "agreement to disagreement": 1,
+            "indeterminate to disagreement": 5,
+            "disagreement to disagreement": 1
+          },
+          "p": 1,
+          "sparse": false
+        }
+      },
+      "database": {
+        "sample_supplies": {
+          "before": {
+            "events": 23,
+            "n": 68,
+            "rate": 0.3382352941176471,
+            "ci95": [
+              0.23714253215255424,
+              0.45662760613335107
+            ]
+          },
+          "after": {
+            "events": 14,
+            "n": 68,
+            "rate": 0.20588235294117646,
+            "ci95": [
+              0.1267956087952063,
+              0.316422824451894
+            ]
+          },
+          "n": 68,
+          "delta": -13.235294117647058,
+          "ci95": [
+            -23.529411764705884,
+            -2.9411764705882355
+          ],
+          "gains": [
+            "supplies-0070",
+            "supplies-0095",
+            "supplies-0008"
+          ],
+          "losses": [
+            "supplies-0063",
+            "supplies-0065",
+            "supplies-0067",
+            "supplies-0068",
+            "supplies-0069",
+            "supplies-0072",
+            "supplies-0076",
+            "supplies-0081",
+            "supplies-0097",
+            "supplies-0010",
+            "supplies-0016",
+            "supplies-0017"
+          ],
+          "transition": {
+            "agreement to disagreement": 9,
+            "indeterminate to disagreement": 2,
+            "indeterminate to agreement": 3,
+            "agreement to agreement": 11,
+            "indeterminate to indeterminate": 38,
+            "disagreement to disagreement": 2,
+            "agreement to indeterminate": 3
+          },
+          "p": 0.03515625,
+          "sparse": false
+        },
+        "sample_analytics": {
+          "before": {
+            "events": 0,
+            "n": 12,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.24249400665524085
+            ]
+          },
+          "after": {
+            "events": 0,
+            "n": 12,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.24249400665524085
+            ]
+          },
+          "n": 12,
+          "delta": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "gains": [],
+          "losses": [],
+          "transition": {
+            "indeterminate to disagreement": 8,
+            "disagreement to disagreement": 2,
+            "indeterminate to indeterminate": 2
+          },
+          "p": 1,
+          "sparse": false
+        },
+        "sample_mflix": {
+          "before": {
+            "events": 0,
+            "n": 1,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          "after": {
+            "events": 0,
+            "n": 1,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          "n": 1,
+          "delta": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "gains": [],
+          "losses": [],
+          "transition": {
+            "indeterminate to indeterminate": 1
+          },
+          "p": 1,
+          "sparse": true
+        }
+      }
+    },
+    "silentToAsked": {
+      "n": 28,
+      "eligible": {
+        "before": {
+          "events": 12,
+          "n": 25,
+          "rate": 0.48,
+          "ci95": [
+            0.30031285954112974,
+            0.6650148304964322
+          ]
+        },
+        "after": {
+          "events": 5,
+          "n": 25,
+          "rate": 0.2,
+          "ci95": [
+            0.08860584686802572,
+            0.3913095036954033
+          ]
+        },
+        "n": 25,
+        "delta": -28,
+        "ci95": [
+          -52,
+          -4
+        ],
+        "gains": [
+          "supplies-0070",
+          "supplies-0095"
+        ],
+        "losses": [
+          "supplies-0063",
+          "supplies-0065",
+          "supplies-0067",
+          "supplies-0068",
+          "supplies-0069",
+          "supplies-0072",
+          "supplies-0076",
+          "supplies-0081",
+          "supplies-0097"
+        ],
+        "transition": {
+          "agreement to disagreement": 9,
+          "indeterminate to disagreement": 10,
+          "indeterminate to agreement": 2,
+          "agreement to agreement": 3,
+          "disagreement to disagreement": 1
+        },
+        "p": 0.0654296875,
+        "sparse": false
+      }
+    }
+  },
+  {
+    "cohort": "matched",
+    "before": "120b C0b",
+    "after": "120b C2",
+    "primary": false,
+    "agreement": {
+      "before": {
+        "events": 6,
+        "n": 25,
+        "rate": 0.24,
+        "ci95": [
+          0.11496313693401444,
+          0.4342968335542908
+        ]
+      },
+      "after": {
+        "events": 4,
+        "n": 25,
+        "rate": 0.16,
+        "ci95": [
+          0.0640345145667644,
+          0.3465362160717886
+        ]
+      },
+      "n": 25,
+      "delta": -8,
+      "ci95": [
+        -20,
+        0
+      ],
+      "gains": [],
+      "losses": [
+        "supplies-0065",
+        "supplies-0067"
+      ],
+      "transition": {
+        "disagreement to disagreement": 2,
+        "indeterminate to disagreement": 2,
+        "agreement to disagreement": 2,
+        "indeterminate to indeterminate": 15,
+        "agreement to agreement": 4
+      },
+      "p": 0.5,
+      "sparse": false
+    },
+    "costs": {
+      "turns": {
+        "n": 25,
+        "delta": 0.2,
+        "ci95": [
+          0.08,
+          0.36
+        ]
+      },
+      "totalTokens": {
+        "n": 25,
+        "delta": -1.52,
+        "ci95": [
+          -34.681,
+          32.36
+        ]
+      },
+      "responses": {
+        "n": 25,
+        "delta": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "eligibleCosts": {
+      "turns": {
+        "n": 25,
+        "delta": 0.2,
+        "ci95": [
+          0.08,
+          0.36
+        ]
+      },
+      "totalTokens": {
+        "n": 25,
+        "delta": -1.52,
+        "ci95": [
+          -34.681,
+          32.36
+        ]
+      },
+      "responses": {
+        "n": 25,
+        "delta": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "strata": {
+      "human": {
+        "AMB_LEX": {
+          "before": {
+            "events": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci95": [
+              0.11762077423264783,
+              0.769275718723987
+            ]
+          },
+          "after": {
+            "events": 0,
+            "n": 5,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.43448246478317476
+            ]
+          },
+          "n": 5,
+          "delta": -40,
+          "ci95": [
+            -80,
+            0
+          ],
+          "gains": [],
+          "losses": [
+            "supplies-0065",
+            "supplies-0067"
+          ],
+          "transition": {
+            "disagreement to disagreement": 1,
+            "indeterminate to disagreement": 2,
+            "agreement to disagreement": 2
+          },
+          "p": 0.5,
+          "sparse": true
+        },
+        "AMB_PARA": {
+          "before": {
+            "events": 3,
+            "n": 5,
+            "rate": 0.6,
+            "ci95": [
+              0.2307242812760128,
+              0.882379225767352
+            ]
+          },
+          "after": {
+            "events": 3,
+            "n": 5,
+            "rate": 0.6,
+            "ci95": [
+              0.2307242812760128,
+              0.882379225767352
+            ]
+          },
+          "n": 5,
+          "delta": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "gains": [],
+          "losses": [],
+          "transition": {
+            "indeterminate to indeterminate": 2,
+            "agreement to agreement": 3
+          },
+          "p": 1,
+          "sparse": true
+        },
+        "clear": {
+          "before": {
+            "events": 1,
+            "n": 15,
+            "rate": 0.06666666666666667,
+            "ci95": [
+              0.011866895493268553,
+              0.2981652987378003
+            ]
+          },
+          "after": {
+            "events": 1,
+            "n": 15,
+            "rate": 0.06666666666666667,
+            "ci95": [
+              0.011866895493268553,
+              0.2981652987378003
+            ]
+          },
+          "n": 15,
+          "delta": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "gains": [],
+          "losses": [],
+          "transition": {
+            "indeterminate to indeterminate": 13,
+            "agreement to agreement": 1,
+            "disagreement to disagreement": 1
+          },
+          "p": 1,
+          "sparse": false
+        }
+      },
+      "database": {
+        "sample_supplies": {
+          "before": {
+            "events": 6,
+            "n": 25,
+            "rate": 0.24,
+            "ci95": [
+              0.11496313693401444,
+              0.4342968335542908
+            ]
+          },
+          "after": {
+            "events": 4,
+            "n": 25,
+            "rate": 0.16,
+            "ci95": [
+              0.0640345145667644,
+              0.3465362160717886
+            ]
+          },
+          "n": 25,
+          "delta": -8,
+          "ci95": [
+            -20,
+            0
+          ],
+          "gains": [],
+          "losses": [
+            "supplies-0065",
+            "supplies-0067"
+          ],
+          "transition": {
+            "disagreement to disagreement": 2,
+            "indeterminate to disagreement": 2,
+            "agreement to disagreement": 2,
+            "indeterminate to indeterminate": 15,
+            "agreement to agreement": 4
+          },
+          "p": 0.5,
+          "sparse": false
+        }
+      }
+    },
+    "silentToAsked": {
+      "n": 5,
+      "eligible": {
+        "before": {
+          "events": 2,
+          "n": 5,
+          "rate": 0.4,
+          "ci95": [
+            0.11762077423264783,
+            0.769275718723987
+          ]
+        },
+        "after": {
+          "events": 0,
+          "n": 5,
+          "rate": 0,
+          "ci95": [
+            0,
+            0.43448246478317476
+          ]
+        },
+        "n": 5,
+        "delta": -40,
+        "ci95": [
+          -80,
+          0
+        ],
+        "gains": [],
+        "losses": [
+          "supplies-0065",
+          "supplies-0067"
+        ],
+        "transition": {
+          "disagreement to disagreement": 1,
+          "indeterminate to disagreement": 2,
+          "agreement to disagreement": 2
+        },
+        "p": 0.5,
+        "sparse": true
+      }
+    }
+  },
+  {
+    "cohort": "matched",
+    "before": "120b C0a",
+    "after": "120b C0b",
+    "primary": false,
+    "agreement": {
+      "before": {
+        "events": 7,
+        "n": 25,
+        "rate": 0.28,
+        "ci95": [
+          0.14283853850956563,
+          0.47576605190361576
+        ]
+      },
+      "after": {
+        "events": 6,
+        "n": 25,
+        "rate": 0.24,
+        "ci95": [
+          0.11496313693401444,
+          0.4342968335542908
+        ]
+      },
+      "n": 25,
+      "delta": -4,
+      "ci95": [
+        -12,
+        0
+      ],
+      "gains": [],
+      "losses": [
+        "supplies-0063"
+      ],
+      "transition": {
+        "agreement to disagreement": 1,
+        "indeterminate to indeterminate": 17,
+        "agreement to agreement": 6,
+        "disagreement to disagreement": 1
+      },
+      "p": 1,
+      "sparse": false
+    },
+    "costs": {
+      "turns": {
+        "n": 25,
+        "delta": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "totalTokens": {
+        "n": 25,
+        "delta": -3.16,
+        "ci95": [
+          -38.92,
+          34.8
+        ]
+      },
+      "responses": {
+        "n": 25,
+        "delta": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "eligibleCosts": {
+      "turns": {
+        "n": 25,
+        "delta": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "totalTokens": {
+        "n": 25,
+        "delta": -3.16,
+        "ci95": [
+          -38.92,
+          34.8
+        ]
+      },
+      "responses": {
+        "n": 25,
+        "delta": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "strata": {
+      "human": {
+        "AMB_LEX": {
+          "before": {
+            "events": 3,
+            "n": 5,
+            "rate": 0.6,
+            "ci95": [
+              0.2307242812760128,
+              0.882379225767352
+            ]
+          },
+          "after": {
+            "events": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci95": [
+              0.11762077423264783,
+              0.769275718723987
+            ]
+          },
+          "n": 5,
+          "delta": -20,
+          "ci95": [
+            -60,
+            0
+          ],
+          "gains": [],
+          "losses": [
+            "supplies-0063"
+          ],
+          "transition": {
+            "agreement to disagreement": 1,
+            "indeterminate to indeterminate": 2,
+            "agreement to agreement": 2
+          },
+          "p": 1,
+          "sparse": true
+        },
+        "AMB_PARA": {
+          "before": {
+            "events": 3,
+            "n": 5,
+            "rate": 0.6,
+            "ci95": [
+              0.2307242812760128,
+              0.882379225767352
+            ]
+          },
+          "after": {
+            "events": 3,
+            "n": 5,
+            "rate": 0.6,
+            "ci95": [
+              0.2307242812760128,
+              0.882379225767352
+            ]
+          },
+          "n": 5,
+          "delta": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "gains": [],
+          "losses": [],
+          "transition": {
+            "indeterminate to indeterminate": 2,
+            "agreement to agreement": 3
+          },
+          "p": 1,
+          "sparse": true
+        },
+        "clear": {
+          "before": {
+            "events": 1,
+            "n": 15,
+            "rate": 0.06666666666666667,
+            "ci95": [
+              0.011866895493268553,
+              0.2981652987378003
+            ]
+          },
+          "after": {
+            "events": 1,
+            "n": 15,
+            "rate": 0.06666666666666667,
+            "ci95": [
+              0.011866895493268553,
+              0.2981652987378003
+            ]
+          },
+          "n": 15,
+          "delta": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "gains": [],
+          "losses": [],
+          "transition": {
+            "indeterminate to indeterminate": 13,
+            "agreement to agreement": 1,
+            "disagreement to disagreement": 1
+          },
+          "p": 1,
+          "sparse": false
+        }
+      },
+      "database": {
+        "sample_supplies": {
+          "before": {
+            "events": 7,
+            "n": 25,
+            "rate": 0.28,
+            "ci95": [
+              0.14283853850956563,
+              0.47576605190361576
+            ]
+          },
+          "after": {
+            "events": 6,
+            "n": 25,
+            "rate": 0.24,
+            "ci95": [
+              0.11496313693401444,
+              0.4342968335542908
+            ]
+          },
+          "n": 25,
+          "delta": -4,
+          "ci95": [
+            -12,
+            0
+          ],
+          "gains": [],
+          "losses": [
+            "supplies-0063"
+          ],
+          "transition": {
+            "agreement to disagreement": 1,
+            "indeterminate to indeterminate": 17,
+            "agreement to agreement": 6,
+            "disagreement to disagreement": 1
+          },
+          "p": 1,
+          "sparse": false
+        }
+      }
+    },
+    "silentToAsked": {
+      "n": 0,
+      "eligible": null
+    }
+  },
+  {
+    "cohort": "matched",
+    "before": "120b C0a",
+    "after": "120b C2",
+    "primary": false,
+    "agreement": {
+      "before": {
+        "events": 7,
+        "n": 25,
+        "rate": 0.28,
+        "ci95": [
+          0.14283853850956563,
+          0.47576605190361576
+        ]
+      },
+      "after": {
+        "events": 4,
+        "n": 25,
+        "rate": 0.16,
+        "ci95": [
+          0.0640345145667644,
+          0.3465362160717886
+        ]
+      },
+      "n": 25,
+      "delta": -12,
+      "ci95": [
+        -28,
+        0
+      ],
+      "gains": [],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065",
+        "supplies-0067"
+      ],
+      "transition": {
+        "agreement to disagreement": 3,
+        "indeterminate to disagreement": 2,
+        "indeterminate to indeterminate": 15,
+        "agreement to agreement": 4,
+        "disagreement to disagreement": 1
+      },
+      "p": 0.25,
+      "sparse": false
+    },
+    "costs": {
+      "turns": {
+        "n": 25,
+        "delta": 0.2,
+        "ci95": [
+          0.08,
+          0.36
+        ]
+      },
+      "totalTokens": {
+        "n": 25,
+        "delta": -4.68,
+        "ci95": [
+          -45.641,
+          36.40199999999997
+        ]
+      },
+      "responses": {
+        "n": 25,
+        "delta": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "eligibleCosts": {
+      "turns": {
+        "n": 25,
+        "delta": 0.2,
+        "ci95": [
+          0.08,
+          0.36
+        ]
+      },
+      "totalTokens": {
+        "n": 25,
+        "delta": -4.68,
+        "ci95": [
+          -45.641,
+          36.40199999999997
+        ]
+      },
+      "responses": {
+        "n": 25,
+        "delta": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "strata": {
+      "human": {
+        "AMB_LEX": {
+          "before": {
+            "events": 3,
+            "n": 5,
+            "rate": 0.6,
+            "ci95": [
+              0.2307242812760128,
+              0.882379225767352
+            ]
+          },
+          "after": {
+            "events": 0,
+            "n": 5,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.43448246478317476
+            ]
+          },
+          "n": 5,
+          "delta": -60,
+          "ci95": [
+            -100,
+            -20
+          ],
+          "gains": [],
+          "losses": [
+            "supplies-0063",
+            "supplies-0065",
+            "supplies-0067"
+          ],
+          "transition": {
+            "agreement to disagreement": 3,
+            "indeterminate to disagreement": 2
+          },
+          "p": 0.25,
+          "sparse": true
+        },
+        "AMB_PARA": {
+          "before": {
+            "events": 3,
+            "n": 5,
+            "rate": 0.6,
+            "ci95": [
+              0.2307242812760128,
+              0.882379225767352
+            ]
+          },
+          "after": {
+            "events": 3,
+            "n": 5,
+            "rate": 0.6,
+            "ci95": [
+              0.2307242812760128,
+              0.882379225767352
+            ]
+          },
+          "n": 5,
+          "delta": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "gains": [],
+          "losses": [],
+          "transition": {
+            "indeterminate to indeterminate": 2,
+            "agreement to agreement": 3
+          },
+          "p": 1,
+          "sparse": true
+        },
+        "clear": {
+          "before": {
+            "events": 1,
+            "n": 15,
+            "rate": 0.06666666666666667,
+            "ci95": [
+              0.011866895493268553,
+              0.2981652987378003
+            ]
+          },
+          "after": {
+            "events": 1,
+            "n": 15,
+            "rate": 0.06666666666666667,
+            "ci95": [
+              0.011866895493268553,
+              0.2981652987378003
+            ]
+          },
+          "n": 15,
+          "delta": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "gains": [],
+          "losses": [],
+          "transition": {
+            "indeterminate to indeterminate": 13,
+            "agreement to agreement": 1,
+            "disagreement to disagreement": 1
+          },
+          "p": 1,
+          "sparse": false
+        }
+      },
+      "database": {
+        "sample_supplies": {
+          "before": {
+            "events": 7,
+            "n": 25,
+            "rate": 0.28,
+            "ci95": [
+              0.14283853850956563,
+              0.47576605190361576
+            ]
+          },
+          "after": {
+            "events": 4,
+            "n": 25,
+            "rate": 0.16,
+            "ci95": [
+              0.0640345145667644,
+              0.3465362160717886
+            ]
+          },
+          "n": 25,
+          "delta": -12,
+          "ci95": [
+            -28,
+            0
+          ],
+          "gains": [],
+          "losses": [
+            "supplies-0063",
+            "supplies-0065",
+            "supplies-0067"
+          ],
+          "transition": {
+            "agreement to disagreement": 3,
+            "indeterminate to disagreement": 2,
+            "indeterminate to indeterminate": 15,
+            "agreement to agreement": 4,
+            "disagreement to disagreement": 1
+          },
+          "p": 0.25,
+          "sparse": false
+        }
+      }
+    },
+    "silentToAsked": {
+      "n": 5,
+      "eligible": {
+        "before": {
+          "events": 3,
+          "n": 5,
+          "rate": 0.6,
+          "ci95": [
+            0.2307242812760128,
+            0.882379225767352
+          ]
+        },
+        "after": {
+          "events": 0,
+          "n": 5,
+          "rate": 0,
+          "ci95": [
+            0,
+            0.43448246478317476
+          ]
+        },
+        "n": 5,
+        "delta": -60,
+        "ci95": [
+          -100,
+          -20
+        ],
+        "gains": [],
+        "losses": [
+          "supplies-0063",
+          "supplies-0065",
+          "supplies-0067"
+        ],
+        "transition": {
+          "agreement to disagreement": 3,
+          "indeterminate to disagreement": 2
+        },
+        "p": 0.25,
+        "sparse": true
+      }
+    }
+  },
+  {
+    "cohort": "matched",
+    "before": "20b C0b",
+    "after": "20b C2",
+    "primary": false,
+    "agreement": {
+      "before": {
+        "events": 5,
+        "n": 25,
+        "rate": 0.2,
+        "ci95": [
+          0.08860584686802572,
+          0.3913095036954033
+        ]
+      },
+      "after": {
+        "events": 4,
+        "n": 25,
+        "rate": 0.16,
+        "ci95": [
+          0.0640345145667644,
+          0.3465362160717886
+        ]
+      },
+      "n": 25,
+      "delta": -4,
+      "ci95": [
+        -20,
+        8
+      ],
+      "gains": [
+        "supplies-0003"
+      ],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065"
+      ],
+      "transition": {
+        "agreement to disagreement": 2,
+        "indeterminate to disagreement": 2,
+        "disagreement to disagreement": 6,
+        "disagreement to indeterminate": 1,
+        "indeterminate to indeterminate": 10,
+        "indeterminate to agreement": 1,
+        "agreement to agreement": 3
+      },
+      "p": 1,
+      "sparse": false
+    },
+    "costs": {
+      "turns": {
+        "n": 25,
+        "delta": 0.12,
+        "ci95": [
+          -0.04,
+          0.28
+        ]
+      },
+      "totalTokens": {
+        "n": 25,
+        "delta": -213.84,
+        "ci95": [
+          -498.125,
+          -1.9950000000000727
+        ]
+      },
+      "responses": {
+        "n": 25,
+        "delta": -0.08,
+        "ci95": [
+          -0.2,
+          0
+        ]
+      }
+    },
+    "eligibleCosts": {
+      "turns": {
+        "n": 25,
+        "delta": 0.12,
+        "ci95": [
+          -0.04,
+          0.28
+        ]
+      },
+      "totalTokens": {
+        "n": 25,
+        "delta": -213.84,
+        "ci95": [
+          -498.125,
+          -1.9950000000000727
+        ]
+      },
+      "responses": {
+        "n": 25,
+        "delta": -0.08,
+        "ci95": [
+          -0.2,
+          0
+        ]
+      }
+    },
+    "strata": {
+      "human": {
+        "AMB_LEX": {
+          "before": {
+            "events": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci95": [
+              0.11762077423264783,
+              0.769275718723987
+            ]
+          },
+          "after": {
+            "events": 0,
+            "n": 5,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.43448246478317476
+            ]
+          },
+          "n": 5,
+          "delta": -40,
+          "ci95": [
+            -80,
+            0
+          ],
+          "gains": [],
+          "losses": [
+            "supplies-0063",
+            "supplies-0065"
+          ],
+          "transition": {
+            "agreement to disagreement": 2,
+            "indeterminate to disagreement": 2,
+            "disagreement to disagreement": 1
+          },
+          "p": 0.5,
+          "sparse": true
+        },
+        "AMB_PARA": {
+          "before": {
+            "events": 0,
+            "n": 5,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.43448246478317476
+            ]
+          },
+          "after": {
+            "events": 0,
+            "n": 5,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.43448246478317476
+            ]
+          },
+          "n": 5,
+          "delta": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "gains": [],
+          "losses": [],
+          "transition": {
+            "disagreement to disagreement": 4,
+            "disagreement to indeterminate": 1
+          },
+          "p": 1,
+          "sparse": true
+        },
+        "clear": {
+          "before": {
+            "events": 3,
+            "n": 15,
+            "rate": 0.2,
+            "ci95": [
+              0.07047549346981563,
+              0.45185448715169363
+            ]
+          },
+          "after": {
+            "events": 4,
+            "n": 15,
+            "rate": 0.26666666666666666,
+            "ci95": [
+              0.10897453325692374,
+              0.5195043405598057
+            ]
+          },
+          "n": 15,
+          "delta": 6.666666666666667,
+          "ci95": [
+            0,
+            20
+          ],
+          "gains": [
+            "supplies-0003"
+          ],
+          "losses": [],
+          "transition": {
+            "indeterminate to indeterminate": 10,
+            "indeterminate to agreement": 1,
+            "agreement to agreement": 3,
+            "disagreement to disagreement": 1
+          },
+          "p": 1,
+          "sparse": false
+        }
+      },
+      "database": {
+        "sample_supplies": {
+          "before": {
+            "events": 5,
+            "n": 25,
+            "rate": 0.2,
+            "ci95": [
+              0.08860584686802572,
+              0.3913095036954033
+            ]
+          },
+          "after": {
+            "events": 4,
+            "n": 25,
+            "rate": 0.16,
+            "ci95": [
+              0.0640345145667644,
+              0.3465362160717886
+            ]
+          },
+          "n": 25,
+          "delta": -4,
+          "ci95": [
+            -20,
+            8
+          ],
+          "gains": [
+            "supplies-0003"
+          ],
+          "losses": [
+            "supplies-0063",
+            "supplies-0065"
+          ],
+          "transition": {
+            "agreement to disagreement": 2,
+            "indeterminate to disagreement": 2,
+            "disagreement to disagreement": 6,
+            "disagreement to indeterminate": 1,
+            "indeterminate to indeterminate": 10,
+            "indeterminate to agreement": 1,
+            "agreement to agreement": 3
+          },
+          "p": 1,
+          "sparse": false
+        }
+      }
+    },
+    "silentToAsked": {
+      "n": 4,
+      "eligible": {
+        "before": {
+          "events": 2,
+          "n": 4,
+          "rate": 0.5,
+          "ci95": [
+            0.15003898915214947,
+            0.8499610108478506
+          ]
+        },
+        "after": {
+          "events": 0,
+          "n": 4,
+          "rate": 0,
+          "ci95": [
+            0,
+            0.4898908364545973
+          ]
+        },
+        "n": 4,
+        "delta": -50,
+        "ci95": [
+          -100,
+          0
+        ],
+        "gains": [],
+        "losses": [
+          "supplies-0063",
+          "supplies-0065"
+        ],
+        "transition": {
+          "agreement to disagreement": 2,
+          "indeterminate to disagreement": 2
+        },
+        "p": 0.5,
+        "sparse": true
+      }
+    }
+  },
+  {
+    "cohort": "matched",
+    "before": "20b C0a",
+    "after": "20b C0b",
+    "primary": false,
+    "agreement": {
+      "before": {
+        "events": 7,
+        "n": 25,
+        "rate": 0.28,
+        "ci95": [
+          0.14283853850956563,
+          0.47576605190361576
+        ]
+      },
+      "after": {
+        "events": 5,
+        "n": 25,
+        "rate": 0.2,
+        "ci95": [
+          0.08860584686802572,
+          0.3913095036954033
+        ]
+      },
+      "n": 25,
+      "delta": -8,
+      "ci95": [
+        -24,
+        8
+      ],
+      "gains": [
+        "supplies-0007"
+      ],
+      "losses": [
+        "supplies-0067",
+        "supplies-0088",
+        "supplies-0089"
+      ],
+      "transition": {
+        "agreement to agreement": 4,
+        "indeterminate to indeterminate": 13,
+        "agreement to disagreement": 3,
+        "indeterminate to disagreement": 2,
+        "disagreement to disagreement": 2,
+        "disagreement to agreement": 1
+      },
+      "p": 0.625,
+      "sparse": false
+    },
+    "costs": {
+      "turns": {
+        "n": 25,
+        "delta": 0.24,
+        "ci95": [
+          0.08,
+          0.4
+        ]
+      },
+      "totalTokens": {
+        "n": 25,
+        "delta": 527.92,
+        "ci95": [
+          239.599,
+          862.9249999999998
+        ]
+      },
+      "responses": {
+        "n": 25,
+        "delta": 0.24,
+        "ci95": [
+          0.08,
+          0.4
+        ]
+      }
+    },
+    "eligibleCosts": {
+      "turns": {
+        "n": 25,
+        "delta": 0.24,
+        "ci95": [
+          0.08,
+          0.4
+        ]
+      },
+      "totalTokens": {
+        "n": 25,
+        "delta": 527.92,
+        "ci95": [
+          239.599,
+          862.9249999999998
+        ]
+      },
+      "responses": {
+        "n": 25,
+        "delta": 0.24,
+        "ci95": [
+          0.08,
+          0.4
+        ]
+      }
+    },
+    "strata": {
+      "human": {
+        "AMB_LEX": {
+          "before": {
+            "events": 3,
+            "n": 5,
+            "rate": 0.6,
+            "ci95": [
+              0.2307242812760128,
+              0.882379225767352
+            ]
+          },
+          "after": {
+            "events": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci95": [
+              0.11762077423264783,
+              0.769275718723987
+            ]
+          },
+          "n": 5,
+          "delta": -20,
+          "ci95": [
+            -60,
+            0
+          ],
+          "gains": [],
+          "losses": [
+            "supplies-0067"
+          ],
+          "transition": {
+            "agreement to agreement": 2,
+            "indeterminate to indeterminate": 2,
+            "agreement to disagreement": 1
+          },
+          "p": 1,
+          "sparse": true
+        },
+        "AMB_PARA": {
+          "before": {
+            "events": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci95": [
+              0.11762077423264783,
+              0.769275718723987
+            ]
+          },
+          "after": {
+            "events": 0,
+            "n": 5,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.43448246478317476
+            ]
+          },
+          "n": 5,
+          "delta": -40,
+          "ci95": [
+            -80,
+            0
+          ],
+          "gains": [],
+          "losses": [
+            "supplies-0088",
+            "supplies-0089"
+          ],
+          "transition": {
+            "indeterminate to disagreement": 2,
+            "agreement to disagreement": 2,
+            "disagreement to disagreement": 1
+          },
+          "p": 0.5,
+          "sparse": true
+        },
+        "clear": {
+          "before": {
+            "events": 2,
+            "n": 15,
+            "rate": 0.13333333333333333,
+            "ci95": [
+              0.03736125910306537,
+              0.37881982832322364
+            ]
+          },
+          "after": {
+            "events": 3,
+            "n": 15,
+            "rate": 0.2,
+            "ci95": [
+              0.07047549346981563,
+              0.45185448715169363
+            ]
+          },
+          "n": 15,
+          "delta": 6.666666666666667,
+          "ci95": [
+            0,
+            20
+          ],
+          "gains": [
+            "supplies-0007"
+          ],
+          "losses": [],
+          "transition": {
+            "indeterminate to indeterminate": 11,
+            "agreement to agreement": 2,
+            "disagreement to disagreement": 1,
+            "disagreement to agreement": 1
+          },
+          "p": 1,
+          "sparse": false
+        }
+      },
+      "database": {
+        "sample_supplies": {
+          "before": {
+            "events": 7,
+            "n": 25,
+            "rate": 0.28,
+            "ci95": [
+              0.14283853850956563,
+              0.47576605190361576
+            ]
+          },
+          "after": {
+            "events": 5,
+            "n": 25,
+            "rate": 0.2,
+            "ci95": [
+              0.08860584686802572,
+              0.3913095036954033
+            ]
+          },
+          "n": 25,
+          "delta": -8,
+          "ci95": [
+            -24,
+            8
+          ],
+          "gains": [
+            "supplies-0007"
+          ],
+          "losses": [
+            "supplies-0067",
+            "supplies-0088",
+            "supplies-0089"
+          ],
+          "transition": {
+            "agreement to agreement": 4,
+            "indeterminate to indeterminate": 13,
+            "agreement to disagreement": 3,
+            "indeterminate to disagreement": 2,
+            "disagreement to disagreement": 2,
+            "disagreement to agreement": 1
+          },
+          "p": 0.625,
+          "sparse": false
+        }
+      }
+    },
+    "silentToAsked": {
+      "n": 6,
+      "eligible": {
+        "before": {
+          "events": 3,
+          "n": 6,
+          "rate": 0.5,
+          "ci95": [
+            0.18761630648265054,
+            0.8123836935173494
+          ]
+        },
+        "after": {
+          "events": 0,
+          "n": 6,
+          "rate": 0,
+          "ci95": [
+            0,
+            0.3903342879021653
+          ]
+        },
+        "n": 6,
+        "delta": -50,
+        "ci95": [
+          -83.33333333333333,
+          -16.666666666666668
+        ],
+        "gains": [],
+        "losses": [
+          "supplies-0067",
+          "supplies-0088",
+          "supplies-0089"
+        ],
+        "transition": {
+          "agreement to disagreement": 3,
+          "indeterminate to disagreement": 2,
+          "disagreement to disagreement": 1
+        },
+        "p": 0.25,
+        "sparse": true
+      }
+    }
+  },
+  {
+    "cohort": "matched",
+    "before": "20b C0a",
+    "after": "20b C2",
+    "primary": false,
+    "agreement": {
+      "before": {
+        "events": 7,
+        "n": 25,
+        "rate": 0.28,
+        "ci95": [
+          0.14283853850956563,
+          0.47576605190361576
+        ]
+      },
+      "after": {
+        "events": 4,
+        "n": 25,
+        "rate": 0.16,
+        "ci95": [
+          0.0640345145667644,
+          0.3465362160717886
+        ]
+      },
+      "n": 25,
+      "delta": -12,
+      "ci95": [
+        -32,
+        8
+      ],
+      "gains": [
+        "supplies-0003",
+        "supplies-0007"
+      ],
+      "losses": [
+        "supplies-0063",
+        "supplies-0065",
+        "supplies-0067",
+        "supplies-0088",
+        "supplies-0089"
+      ],
+      "transition": {
+        "agreement to disagreement": 5,
+        "indeterminate to disagreement": 3,
+        "indeterminate to indeterminate": 11,
+        "disagreement to disagreement": 2,
+        "indeterminate to agreement": 1,
+        "agreement to agreement": 2,
+        "disagreement to agreement": 1
+      },
+      "p": 0.453125,
+      "sparse": false
+    },
+    "costs": {
+      "turns": {
+        "n": 25,
+        "delta": 0.36,
+        "ci95": [
+          0.2,
+          0.56
+        ]
+      },
+      "totalTokens": {
+        "n": 25,
+        "delta": 314.08,
+        "ci95": [
+          72.989,
+          599.1339999999998
+        ]
+      },
+      "responses": {
+        "n": 25,
+        "delta": 0.16,
+        "ci95": [
+          0.04,
+          0.32
+        ]
+      }
+    },
+    "eligibleCosts": {
+      "turns": {
+        "n": 25,
+        "delta": 0.36,
+        "ci95": [
+          0.2,
+          0.56
+        ]
+      },
+      "totalTokens": {
+        "n": 25,
+        "delta": 314.08,
+        "ci95": [
+          72.989,
+          599.1339999999998
+        ]
+      },
+      "responses": {
+        "n": 25,
+        "delta": 0.16,
+        "ci95": [
+          0.04,
+          0.32
+        ]
+      }
+    },
+    "strata": {
+      "human": {
+        "AMB_LEX": {
+          "before": {
+            "events": 3,
+            "n": 5,
+            "rate": 0.6,
+            "ci95": [
+              0.2307242812760128,
+              0.882379225767352
+            ]
+          },
+          "after": {
+            "events": 0,
+            "n": 5,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.43448246478317476
+            ]
+          },
+          "n": 5,
+          "delta": -60,
+          "ci95": [
+            -100,
+            -20
+          ],
+          "gains": [],
+          "losses": [
+            "supplies-0063",
+            "supplies-0065",
+            "supplies-0067"
+          ],
+          "transition": {
+            "agreement to disagreement": 3,
+            "indeterminate to disagreement": 2
+          },
+          "p": 0.25,
+          "sparse": true
+        },
+        "AMB_PARA": {
+          "before": {
+            "events": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci95": [
+              0.11762077423264783,
+              0.769275718723987
+            ]
+          },
+          "after": {
+            "events": 0,
+            "n": 5,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.43448246478317476
+            ]
+          },
+          "n": 5,
+          "delta": -40,
+          "ci95": [
+            -80,
+            0
+          ],
+          "gains": [],
+          "losses": [
+            "supplies-0088",
+            "supplies-0089"
+          ],
+          "transition": {
+            "indeterminate to disagreement": 1,
+            "agreement to disagreement": 2,
+            "indeterminate to indeterminate": 1,
+            "disagreement to disagreement": 1
+          },
+          "p": 0.5,
+          "sparse": true
+        },
+        "clear": {
+          "before": {
+            "events": 2,
+            "n": 15,
+            "rate": 0.13333333333333333,
+            "ci95": [
+              0.03736125910306537,
+              0.37881982832322364
+            ]
+          },
+          "after": {
+            "events": 4,
+            "n": 15,
+            "rate": 0.26666666666666666,
+            "ci95": [
+              0.10897453325692374,
+              0.5195043405598057
+            ]
+          },
+          "n": 15,
+          "delta": 13.333333333333334,
+          "ci95": [
+            0,
+            33.333333333333336
+          ],
+          "gains": [
+            "supplies-0003",
+            "supplies-0007"
+          ],
+          "losses": [],
+          "transition": {
+            "indeterminate to indeterminate": 10,
+            "indeterminate to agreement": 1,
+            "agreement to agreement": 2,
+            "disagreement to disagreement": 1,
+            "disagreement to agreement": 1
+          },
+          "p": 0.5,
+          "sparse": false
+        }
+      },
+      "database": {
+        "sample_supplies": {
+          "before": {
+            "events": 7,
+            "n": 25,
+            "rate": 0.28,
+            "ci95": [
+              0.14283853850956563,
+              0.47576605190361576
+            ]
+          },
+          "after": {
+            "events": 4,
+            "n": 25,
+            "rate": 0.16,
+            "ci95": [
+              0.0640345145667644,
+              0.3465362160717886
+            ]
+          },
+          "n": 25,
+          "delta": -12,
+          "ci95": [
+            -32,
+            8
+          ],
+          "gains": [
+            "supplies-0003",
+            "supplies-0007"
+          ],
+          "losses": [
+            "supplies-0063",
+            "supplies-0065",
+            "supplies-0067",
+            "supplies-0088",
+            "supplies-0089"
+          ],
+          "transition": {
+            "agreement to disagreement": 5,
+            "indeterminate to disagreement": 3,
+            "indeterminate to indeterminate": 11,
+            "disagreement to disagreement": 2,
+            "indeterminate to agreement": 1,
+            "agreement to agreement": 2,
+            "disagreement to agreement": 1
+          },
+          "p": 0.453125,
+          "sparse": false
+        }
+      }
+    },
+    "silentToAsked": {
+      "n": 9,
+      "eligible": {
+        "before": {
+          "events": 5,
+          "n": 9,
+          "rate": 0.5555555555555556,
+          "ci95": [
+            0.26665129349549305,
+            0.8112214789023355
+          ]
+        },
+        "after": {
+          "events": 0,
+          "n": 9,
+          "rate": 0,
+          "ci95": [
+            0,
+            0.2991450484195441
+          ]
+        },
+        "n": 9,
+        "delta": -55.55555555555556,
+        "ci95": [
+          -88.88888888888889,
+          -22.22222222222222
+        ],
+        "gains": [],
+        "losses": [
+          "supplies-0063",
+          "supplies-0065",
+          "supplies-0067",
+          "supplies-0088",
+          "supplies-0089"
+        ],
+        "transition": {
+          "agreement to disagreement": 5,
+          "indeterminate to disagreement": 3,
+          "disagreement to disagreement": 1
+        },
+        "p": 0.0625,
+        "sparse": true
+      }
+    }
+  },
+  {
+    "cohort": "matched",
+    "before": "120b C0a",
+    "after": "20b C0a",
+    "primary": false,
+    "agreement": {
+      "before": {
+        "events": 7,
+        "n": 25,
+        "rate": 0.28,
+        "ci95": [
+          0.14283853850956563,
+          0.47576605190361576
+        ]
+      },
+      "after": {
+        "events": 7,
+        "n": 25,
+        "rate": 0.28,
+        "ci95": [
+          0.14283853850956563,
+          0.47576605190361576
+        ]
+      },
+      "n": 25,
+      "delta": 0,
+      "ci95": [
+        -12,
+        12
+      ],
+      "gains": [
+        "supplies-0006"
+      ],
+      "losses": [
+        "supplies-0096"
+      ],
+      "transition": {
+        "agreement to agreement": 6,
+        "indeterminate to indeterminate": 15,
+        "agreement to disagreement": 1,
+        "disagreement to disagreement": 1,
+        "indeterminate to agreement": 1,
+        "indeterminate to disagreement": 1
+      },
+      "p": 1,
+      "sparse": false
+    },
+    "costs": {
+      "turns": {
+        "n": 25,
+        "delta": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "totalTokens": {
+        "n": 25,
+        "delta": 110.68,
+        "ci95": [
+          37.279,
+          197.88099999999997
+        ]
+      },
+      "responses": {
+        "n": 25,
+        "delta": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "eligibleCosts": {
+      "turns": {
+        "n": 25,
+        "delta": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "totalTokens": {
+        "n": 25,
+        "delta": 110.68,
+        "ci95": [
+          37.279,
+          197.88099999999997
+        ]
+      },
+      "responses": {
+        "n": 25,
+        "delta": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "strata": {
+      "human": {
+        "AMB_LEX": {
+          "before": {
+            "events": 3,
+            "n": 5,
+            "rate": 0.6,
+            "ci95": [
+              0.2307242812760128,
+              0.882379225767352
+            ]
+          },
+          "after": {
+            "events": 3,
+            "n": 5,
+            "rate": 0.6,
+            "ci95": [
+              0.2307242812760128,
+              0.882379225767352
+            ]
+          },
+          "n": 5,
+          "delta": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "gains": [],
+          "losses": [],
+          "transition": {
+            "agreement to agreement": 3,
+            "indeterminate to indeterminate": 2
+          },
+          "p": 1,
+          "sparse": true
+        },
+        "AMB_PARA": {
+          "before": {
+            "events": 3,
+            "n": 5,
+            "rate": 0.6,
+            "ci95": [
+              0.2307242812760128,
+              0.882379225767352
+            ]
+          },
+          "after": {
+            "events": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci95": [
+              0.11762077423264783,
+              0.769275718723987
+            ]
+          },
+          "n": 5,
+          "delta": -20,
+          "ci95": [
+            -60,
+            0
+          ],
+          "gains": [],
+          "losses": [
+            "supplies-0096"
+          ],
+          "transition": {
+            "indeterminate to indeterminate": 2,
+            "agreement to agreement": 2,
+            "agreement to disagreement": 1
+          },
+          "p": 1,
+          "sparse": true
+        },
+        "clear": {
+          "before": {
+            "events": 1,
+            "n": 15,
+            "rate": 0.06666666666666667,
+            "ci95": [
+              0.011866895493268553,
+              0.2981652987378003
+            ]
+          },
+          "after": {
+            "events": 2,
+            "n": 15,
+            "rate": 0.13333333333333333,
+            "ci95": [
+              0.03736125910306537,
+              0.37881982832322364
+            ]
+          },
+          "n": 15,
+          "delta": 6.666666666666667,
+          "ci95": [
+            0,
+            20
+          ],
+          "gains": [
+            "supplies-0006"
+          ],
+          "losses": [],
+          "transition": {
+            "indeterminate to indeterminate": 11,
+            "agreement to agreement": 1,
+            "disagreement to disagreement": 1,
+            "indeterminate to agreement": 1,
+            "indeterminate to disagreement": 1
+          },
+          "p": 1,
+          "sparse": false
+        }
+      },
+      "database": {
+        "sample_supplies": {
+          "before": {
+            "events": 7,
+            "n": 25,
+            "rate": 0.28,
+            "ci95": [
+              0.14283853850956563,
+              0.47576605190361576
+            ]
+          },
+          "after": {
+            "events": 7,
+            "n": 25,
+            "rate": 0.28,
+            "ci95": [
+              0.14283853850956563,
+              0.47576605190361576
+            ]
+          },
+          "n": 25,
+          "delta": 0,
+          "ci95": [
+            -12,
+            12
+          ],
+          "gains": [
+            "supplies-0006"
+          ],
+          "losses": [
+            "supplies-0096"
+          ],
+          "transition": {
+            "agreement to agreement": 6,
+            "indeterminate to indeterminate": 15,
+            "agreement to disagreement": 1,
+            "disagreement to disagreement": 1,
+            "indeterminate to agreement": 1,
+            "indeterminate to disagreement": 1
+          },
+          "p": 1,
+          "sparse": false
+        }
+      }
+    },
+    "silentToAsked": {
+      "n": 0,
+      "eligible": null
+    }
+  },
+  {
+    "cohort": "matched",
+    "before": "120b C0b",
+    "after": "20b C0b",
+    "primary": false,
+    "agreement": {
+      "before": {
+        "events": 6,
+        "n": 25,
+        "rate": 0.24,
+        "ci95": [
+          0.11496313693401444,
+          0.4342968335542908
+        ]
+      },
+      "after": {
+        "events": 5,
+        "n": 25,
+        "rate": 0.2,
+        "ci95": [
+          0.08860584686802572,
+          0.3913095036954033
+        ]
+      },
+      "n": 25,
+      "delta": -4,
+      "ci95": [
+        -24,
+        16
+      ],
+      "gains": [
+        "supplies-0063",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [
+        "supplies-0067",
+        "supplies-0088",
+        "supplies-0089",
+        "supplies-0096"
+      ],
+      "transition": {
+        "disagreement to agreement": 1,
+        "indeterminate to indeterminate": 13,
+        "agreement to agreement": 2,
+        "agreement to disagreement": 4,
+        "indeterminate to disagreement": 2,
+        "disagreement to disagreement": 1,
+        "indeterminate to agreement": 2
+      },
+      "p": 1,
+      "sparse": false
+    },
+    "costs": {
+      "turns": {
+        "n": 25,
+        "delta": 0.24,
+        "ci95": [
+          0.08,
+          0.4
+        ]
+      },
+      "totalTokens": {
+        "n": 25,
+        "delta": 641.76,
+        "ci95": [
+          306.38,
+          1029.7299999999998
+        ]
+      },
+      "responses": {
+        "n": 25,
+        "delta": 0.24,
+        "ci95": [
+          0.08,
+          0.4
+        ]
+      }
+    },
+    "eligibleCosts": {
+      "turns": {
+        "n": 25,
+        "delta": 0.24,
+        "ci95": [
+          0.08,
+          0.4
+        ]
+      },
+      "totalTokens": {
+        "n": 25,
+        "delta": 641.76,
+        "ci95": [
+          306.38,
+          1029.7299999999998
+        ]
+      },
+      "responses": {
+        "n": 25,
+        "delta": 0.24,
+        "ci95": [
+          0.08,
+          0.4
+        ]
+      }
+    },
+    "strata": {
+      "human": {
+        "AMB_LEX": {
+          "before": {
+            "events": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci95": [
+              0.11762077423264783,
+              0.769275718723987
+            ]
+          },
+          "after": {
+            "events": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci95": [
+              0.11762077423264783,
+              0.769275718723987
+            ]
+          },
+          "n": 5,
+          "delta": 0,
+          "ci95": [
+            -60,
+            60
+          ],
+          "gains": [
+            "supplies-0063"
+          ],
+          "losses": [
+            "supplies-0067"
+          ],
+          "transition": {
+            "disagreement to agreement": 1,
+            "indeterminate to indeterminate": 2,
+            "agreement to agreement": 1,
+            "agreement to disagreement": 1
+          },
+          "p": 1,
+          "sparse": true
+        },
+        "AMB_PARA": {
+          "before": {
+            "events": 3,
+            "n": 5,
+            "rate": 0.6,
+            "ci95": [
+              0.2307242812760128,
+              0.882379225767352
+            ]
+          },
+          "after": {
+            "events": 0,
+            "n": 5,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.43448246478317476
+            ]
+          },
+          "n": 5,
+          "delta": -60,
+          "ci95": [
+            -100,
+            -20
+          ],
+          "gains": [],
+          "losses": [
+            "supplies-0088",
+            "supplies-0089",
+            "supplies-0096"
+          ],
+          "transition": {
+            "indeterminate to disagreement": 2,
+            "agreement to disagreement": 3
+          },
+          "p": 0.25,
+          "sparse": true
+        },
+        "clear": {
+          "before": {
+            "events": 1,
+            "n": 15,
+            "rate": 0.06666666666666667,
+            "ci95": [
+              0.011866895493268553,
+              0.2981652987378003
+            ]
+          },
+          "after": {
+            "events": 3,
+            "n": 15,
+            "rate": 0.2,
+            "ci95": [
+              0.07047549346981563,
+              0.45185448715169363
+            ]
+          },
+          "n": 15,
+          "delta": 13.333333333333334,
+          "ci95": [
+            0,
+            33.333333333333336
+          ],
+          "gains": [
+            "supplies-0006",
+            "supplies-0007"
+          ],
+          "losses": [],
+          "transition": {
+            "indeterminate to indeterminate": 11,
+            "agreement to agreement": 1,
+            "disagreement to disagreement": 1,
+            "indeterminate to agreement": 2
+          },
+          "p": 0.5,
+          "sparse": false
+        }
+      },
+      "database": {
+        "sample_supplies": {
+          "before": {
+            "events": 6,
+            "n": 25,
+            "rate": 0.24,
+            "ci95": [
+              0.11496313693401444,
+              0.4342968335542908
+            ]
+          },
+          "after": {
+            "events": 5,
+            "n": 25,
+            "rate": 0.2,
+            "ci95": [
+              0.08860584686802572,
+              0.3913095036954033
+            ]
+          },
+          "n": 25,
+          "delta": -4,
+          "ci95": [
+            -24,
+            16
+          ],
+          "gains": [
+            "supplies-0063",
+            "supplies-0006",
+            "supplies-0007"
+          ],
+          "losses": [
+            "supplies-0067",
+            "supplies-0088",
+            "supplies-0089",
+            "supplies-0096"
+          ],
+          "transition": {
+            "disagreement to agreement": 1,
+            "indeterminate to indeterminate": 13,
+            "agreement to agreement": 2,
+            "agreement to disagreement": 4,
+            "indeterminate to disagreement": 2,
+            "disagreement to disagreement": 1,
+            "indeterminate to agreement": 2
+          },
+          "p": 1,
+          "sparse": false
+        }
+      }
+    },
+    "silentToAsked": {
+      "n": 6,
+      "eligible": {
+        "before": {
+          "events": 4,
+          "n": 6,
+          "rate": 0.6666666666666666,
+          "ci95": [
+            0.299993315138392,
+            0.9032285888942195
+          ]
+        },
+        "after": {
+          "events": 0,
+          "n": 6,
+          "rate": 0,
+          "ci95": [
+            0,
+            0.3903342879021653
+          ]
+        },
+        "n": 6,
+        "delta": -66.66666666666667,
+        "ci95": [
+          -100,
+          -33.333333333333336
+        ],
+        "gains": [],
+        "losses": [
+          "supplies-0067",
+          "supplies-0088",
+          "supplies-0089",
+          "supplies-0096"
+        ],
+        "transition": {
+          "agreement to disagreement": 4,
+          "indeterminate to disagreement": 2
+        },
+        "p": 0.125,
+        "sparse": true
+      }
+    }
+  },
+  {
+    "cohort": "matched",
+    "before": "120b C2",
+    "after": "20b C2",
+    "primary": false,
+    "agreement": {
+      "before": {
+        "events": 4,
+        "n": 25,
+        "rate": 0.16,
+        "ci95": [
+          0.0640345145667644,
+          0.3465362160717886
+        ]
+      },
+      "after": {
+        "events": 4,
+        "n": 25,
+        "rate": 0.16,
+        "ci95": [
+          0.0640345145667644,
+          0.3465362160717886
+        ]
+      },
+      "n": 25,
+      "delta": 0,
+      "ci95": [
+        -20,
+        20
+      ],
+      "gains": [
+        "supplies-0003",
+        "supplies-0006",
+        "supplies-0007"
+      ],
+      "losses": [
+        "supplies-0088",
+        "supplies-0089",
+        "supplies-0096"
+      ],
+      "transition": {
+        "disagreement to disagreement": 6,
+        "indeterminate to disagreement": 1,
+        "agreement to disagreement": 3,
+        "indeterminate to indeterminate": 11,
+        "indeterminate to agreement": 3,
+        "agreement to agreement": 1
+      },
+      "p": 1,
+      "sparse": false
+    },
+    "costs": {
+      "turns": {
+        "n": 25,
+        "delta": 0.16,
+        "ci95": [
+          0.04,
+          0.32
+        ]
+      },
+      "totalTokens": {
+        "n": 25,
+        "delta": 429.44,
+        "ci95": [
+          131.679,
+          779.0419999999999
+        ]
+      },
+      "responses": {
+        "n": 25,
+        "delta": 0.16,
+        "ci95": [
+          0.04,
+          0.32
+        ]
+      }
+    },
+    "eligibleCosts": {
+      "turns": {
+        "n": 25,
+        "delta": 0.16,
+        "ci95": [
+          0.04,
+          0.32
+        ]
+      },
+      "totalTokens": {
+        "n": 25,
+        "delta": 429.44,
+        "ci95": [
+          131.679,
+          779.0419999999999
+        ]
+      },
+      "responses": {
+        "n": 25,
+        "delta": 0.16,
+        "ci95": [
+          0.04,
+          0.32
+        ]
+      }
+    },
+    "strata": {
+      "human": {
+        "AMB_LEX": {
+          "before": {
+            "events": 0,
+            "n": 5,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.43448246478317476
+            ]
+          },
+          "after": {
+            "events": 0,
+            "n": 5,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.43448246478317476
+            ]
+          },
+          "n": 5,
+          "delta": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "gains": [],
+          "losses": [],
+          "transition": {
+            "disagreement to disagreement": 5
+          },
+          "p": 1,
+          "sparse": true
+        },
+        "AMB_PARA": {
+          "before": {
+            "events": 3,
+            "n": 5,
+            "rate": 0.6,
+            "ci95": [
+              0.2307242812760128,
+              0.882379225767352
+            ]
+          },
+          "after": {
+            "events": 0,
+            "n": 5,
+            "rate": 0,
+            "ci95": [
+              0,
+              0.43448246478317476
+            ]
+          },
+          "n": 5,
+          "delta": -60,
+          "ci95": [
+            -100,
+            -20
+          ],
+          "gains": [],
+          "losses": [
+            "supplies-0088",
+            "supplies-0089",
+            "supplies-0096"
+          ],
+          "transition": {
+            "indeterminate to disagreement": 1,
+            "agreement to disagreement": 3,
+            "indeterminate to indeterminate": 1
+          },
+          "p": 0.25,
+          "sparse": true
+        },
+        "clear": {
+          "before": {
+            "events": 1,
+            "n": 15,
+            "rate": 0.06666666666666667,
+            "ci95": [
+              0.011866895493268553,
+              0.2981652987378003
+            ]
+          },
+          "after": {
+            "events": 4,
+            "n": 15,
+            "rate": 0.26666666666666666,
+            "ci95": [
+              0.10897453325692374,
+              0.5195043405598057
+            ]
+          },
+          "n": 15,
+          "delta": 20,
+          "ci95": [
+            0,
+            40
+          ],
+          "gains": [
+            "supplies-0003",
+            "supplies-0006",
+            "supplies-0007"
+          ],
+          "losses": [],
+          "transition": {
+            "indeterminate to indeterminate": 10,
+            "indeterminate to agreement": 3,
+            "agreement to agreement": 1,
+            "disagreement to disagreement": 1
+          },
+          "p": 0.25,
+          "sparse": false
+        }
+      },
+      "database": {
+        "sample_supplies": {
+          "before": {
+            "events": 4,
+            "n": 25,
+            "rate": 0.16,
+            "ci95": [
+              0.0640345145667644,
+              0.3465362160717886
+            ]
+          },
+          "after": {
+            "events": 4,
+            "n": 25,
+            "rate": 0.16,
+            "ci95": [
+              0.0640345145667644,
+              0.3465362160717886
+            ]
+          },
+          "n": 25,
+          "delta": 0,
+          "ci95": [
+            -20,
+            20
+          ],
+          "gains": [
+            "supplies-0003",
+            "supplies-0006",
+            "supplies-0007"
+          ],
+          "losses": [
+            "supplies-0088",
+            "supplies-0089",
+            "supplies-0096"
+          ],
+          "transition": {
+            "disagreement to disagreement": 6,
+            "indeterminate to disagreement": 1,
+            "agreement to disagreement": 3,
+            "indeterminate to indeterminate": 11,
+            "indeterminate to agreement": 3,
+            "agreement to agreement": 1
+          },
+          "p": 1,
+          "sparse": false
+        }
+      }
+    },
+    "silentToAsked": {
+      "n": 4,
+      "eligible": {
+        "before": {
+          "events": 3,
+          "n": 4,
+          "rate": 0.75,
+          "ci95": [
+            0.30064184258240184,
+            0.9544127391902995
+          ]
+        },
+        "after": {
+          "events": 0,
+          "n": 4,
+          "rate": 0,
+          "ci95": [
+            0,
+            0.4898908364545973
+          ]
+        },
+        "n": 4,
+        "delta": -75,
+        "ci95": [
+          -100,
+          -25
+        ],
+        "gains": [],
+        "losses": [
+          "supplies-0088",
+          "supplies-0089",
+          "supplies-0096"
+        ],
+        "transition": {
+          "indeterminate to disagreement": 1,
+          "agreement to disagreement": 3
+        },
+        "p": 0.25,
+        "sparse": true
+      }
+    }
+  }
+]

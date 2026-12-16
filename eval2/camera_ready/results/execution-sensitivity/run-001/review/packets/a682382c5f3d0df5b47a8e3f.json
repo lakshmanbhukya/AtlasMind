@@ -1,0 +1,174 @@
+{
+  "code": "a682382c5f3d0df5b47a8e3f",
+  "question": "Find transactions made in Denver where the customer satisfaction rating is 4.",
+  "target": {
+    "entity": "purchase",
+    "filters": [
+      {
+        "storeLocation": "Denver",
+        "customer.satisfaction": 4
+      }
+    ],
+    "grain": [
+      "_id"
+    ],
+    "metric": null,
+    "direction": null,
+    "requested": null,
+    "countClass": "exhaustive",
+    "fields": [
+      "_id"
+    ],
+    "ties": "multiset"
+  },
+  "collection": "sales",
+  "schema": [
+    {
+      "name": "saleDate",
+      "type": "date"
+    },
+    {
+      "name": "items",
+      "type": "array"
+    },
+    {
+      "name": "items[].name",
+      "type": "string"
+    },
+    {
+      "name": "items[].tags",
+      "type": "array"
+    },
+    {
+      "name": "items[].price",
+      "type": "decimal"
+    },
+    {
+      "name": "items[].quantity",
+      "type": "number"
+    },
+    {
+      "name": "storeLocation",
+      "type": "string"
+    },
+    {
+      "name": "customer",
+      "type": "object"
+    },
+    {
+      "name": "customer.gender",
+      "type": "string"
+    },
+    {
+      "name": "customer.age",
+      "type": "number"
+    },
+    {
+      "name": "customer.email",
+      "type": "string"
+    },
+    {
+      "name": "customer.satisfaction",
+      "type": "number"
+    },
+    {
+      "name": "couponUsed",
+      "type": "boolean"
+    },
+    {
+      "name": "purchaseMethod",
+      "type": "string"
+    }
+  ],
+  "pipeline": [
+    {
+      "$match": {
+        "storeLocation": "Denver",
+        "customer.satisfaction": 4
+      }
+    },
+    {
+      "$project": {
+        "_id": 1,
+        "saleDate": 1,
+        "storeLocation": 1,
+        "customer.email": 1,
+        "customer.satisfaction": 1,
+        "couponUsed": 1,
+        "purchaseMethod": 1
+      }
+    },
+    {
+      "$limit": 1000
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": [
+        {
+          "_id": {
+            "$oid": "000000000000000000000001"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068800000"
+            }
+          },
+          "customer": {
+            "satisfaction": {
+              "$numberInt": "4"
+            },
+            "email": "buyer0@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "couponUsed": true,
+          "purchaseMethod": "Online"
+        }
+      ]
+    },
+    {
+      "fixture": "B",
+      "rows": [
+        {
+          "_id": {
+            "$oid": "000000000000000000000010"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068805000"
+            }
+          },
+          "customer": {
+            "satisfaction": {
+              "$numberInt": "4"
+            },
+            "email": "buyer15@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "couponUsed": true,
+          "purchaseMethod": "Online"
+        },
+        {
+          "_id": {
+            "$oid": "000000000000000000000001"
+          },
+          "saleDate": {
+            "$date": {
+              "$numberLong": "1427068800000"
+            }
+          },
+          "customer": {
+            "satisfaction": {
+              "$numberInt": "4"
+            },
+            "email": "buyer0@example.invalid"
+          },
+          "storeLocation": "Denver",
+          "couponUsed": true,
+          "purchaseMethod": "Online"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "code": "f5fdfa5753ada28bf7c281be",
+  "question": "Show purchases made on March 23, 2015.",
+  "target": {
+    "entity": "purchase",
+    "filters": [
+      {
+        "saleDate": {
+          "$gte": {
+            "$date": "2015-03-23T00:00:00.000Z"
+          },
+          "$lt": {
+            "$date": "2015-03-24T00:00:00.000Z"
+          }
+        }
+      }
+    ],
+    "grain": [
+      "_id"
+    ],
+    "metric": null,
+    "direction": null,
+    "requested": null,
+    "countClass": "exhaustive",
+    "fields": [
+      "_id"
+    ],
+    "ties": "multiset"
+  },
+  "collection": "sales",
+  "schema": [
+    {
+      "name": "saleDate",
+      "type": "date"
+    },
+    {
+      "name": "items",
+      "type": "array"
+    },
+    {
+      "name": "items[].name",
+      "type": "string"
+    },
+    {
+      "name": "items[].tags",
+      "type": "array"
+    },
+    {
+      "name": "items[].price",
+      "type": "decimal"
+    },
+    {
+      "name": "items[].quantity",
+      "type": "number"
+    },
+    {
+      "name": "storeLocation",
+      "type": "string"
+    },
+    {
+      "name": "customer",
+      "type": "object"
+    },
+    {
+      "name": "customer.gender",
+      "type": "string"
+    },
+    {
+      "name": "customer.age",
+      "type": "number"
+    },
+    {
+      "name": "customer.email",
+      "type": "string"
+    },
+    {
+      "name": "customer.satisfaction",
+      "type": "number"
+    },
+    {
+      "name": "couponUsed",
+      "type": "boolean"
+    },
+    {
+      "name": "purchaseMethod",
+      "type": "string"
+    }
+  ],
+  "pipeline": [
+    {
+      "$match": {
+        "saleDate": {
+          "$gte": {
+            "$date": "2015-03-23T00:00:00.000Z"
+          },
+          "$lt": {
+            "$date": "2015-03-24T00:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "$limit": 1000
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": []
+    },
+    {
+      "fixture": "B",
+      "rows": []
+    }
+  ]
+}

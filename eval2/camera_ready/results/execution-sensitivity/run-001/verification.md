@@ -1,0 +1,10 @@
+# Verification · 15 December 2026
+
+The frozen 120B comparison reproduced 14/81 for C2 and 17/81 for C0b. [Commands](reproduce.md) · [Checksums](sha256.json) · [Tables](tables-preview.pdf)
+
+- Audit and comparator matched all 750 original decisions. C/D supplied 162 nonempty approved reads, six passing controls and 750 candidate keys with 734 reads, ten server errors and six unresolved attempts. No strict A/B success was lost under the revised views.
+- The 6,000 fixture decisions reduce to 4,500 unique question rows across four views and three fixture combinations. Python checked precedence, coverage, 1,125 transition rows, 108 group totals and 108 paired contrasts including discordant ID sets and exact probabilities. Overlapping subsets remain separate. The bootstrap is recomputed in Node only.
+- All eight local tests passed. The grain control deliberately removes occurrence provenance. Its separate key check abstains, which the original test expectation overlooked. The paired verifier now distinguishes condition C0b from model names explicitly. These test corrections did not change any scores.
+- The initial freeze covers the protocol, scoring code, targets, alias policy, rubric, fixture inputs and source inventory. Replay code and validation have separate digests. Reporting, packet and diagnostic code are hashed at handoff. The extra wording-family and tighter contradiction bounds in sensitivity.json were added after seeing the tables. They never change the frozen decisions.
+- All 243 packets have pipelines. Packet hashes and the separate key were checked. Reviewer labels and adjudication are pending. There is no reviewer agreement estimate.
+- Tectonic needed access to the TeX bundle and issued a Fontconfig warning. The PDF rendered as one page in Poppler with readable headers, complete intervals and no clipped rows. This does not check the venue layout. The 25A verifier checked the 71 accepted archive entries and originals and ten generation checkpoints. Portal equivalence is outside that check.

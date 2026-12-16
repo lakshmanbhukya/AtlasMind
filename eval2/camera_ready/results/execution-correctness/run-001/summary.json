@@ -1,0 +1,237 @@
+{
+  "run": "run-001",
+  "questionOutcomes": 375,
+  "fixtureKeys": 750,
+  "groups": [
+    {
+      "cohort": "full",
+      "group": "120b C0a",
+      "eligible": 81,
+      "agreement": 23,
+      "disagreement": 4,
+      "indeterminate": 54
+    },
+    {
+      "cohort": "full",
+      "group": "120b C0b",
+      "eligible": 81,
+      "agreement": 17,
+      "disagreement": 13,
+      "indeterminate": 51
+    },
+    {
+      "cohort": "full",
+      "group": "120b C2",
+      "eligible": 81,
+      "agreement": 14,
+      "disagreement": 23,
+      "indeterminate": 44
+    },
+    {
+      "cohort": "matched",
+      "group": "120b C0a",
+      "eligible": 25,
+      "agreement": 7,
+      "disagreement": 1,
+      "indeterminate": 17
+    },
+    {
+      "cohort": "matched",
+      "group": "20b C0a",
+      "eligible": 25,
+      "agreement": 7,
+      "disagreement": 3,
+      "indeterminate": 15
+    },
+    {
+      "cohort": "matched",
+      "group": "120b C0b",
+      "eligible": 25,
+      "agreement": 6,
+      "disagreement": 2,
+      "indeterminate": 17
+    },
+    {
+      "cohort": "matched",
+      "group": "20b C0b",
+      "eligible": 25,
+      "agreement": 5,
+      "disagreement": 7,
+      "indeterminate": 13
+    },
+    {
+      "cohort": "matched",
+      "group": "120b C2",
+      "eligible": 25,
+      "agreement": 4,
+      "disagreement": 6,
+      "indeterminate": 15
+    },
+    {
+      "cohort": "matched",
+      "group": "20b C2",
+      "eligible": 25,
+      "agreement": 4,
+      "disagreement": 10,
+      "indeterminate": 11
+    }
+  ],
+  "contrasts": [
+    {
+      "cohort": "full",
+      "first": "120b C0b",
+      "second": "120b C2",
+      "points": -3.7037037037037037,
+      "ci95": [
+        -12.345679012345679,
+        3.7037037037037037
+      ],
+      "gain": 4,
+      "loss": 7,
+      "p": 0.548828125
+    },
+    {
+      "cohort": "full",
+      "first": "120b C0a",
+      "second": "120b C0b",
+      "points": -7.407407407407407,
+      "ci95": [
+        -14.814814814814815,
+        -1.2345679012345678
+      ],
+      "gain": 1,
+      "loss": 7,
+      "p": 0.0703125
+    },
+    {
+      "cohort": "full",
+      "first": "120b C0a",
+      "second": "120b C2",
+      "points": -11.11111111111111,
+      "ci95": [
+        -20.987654320987655,
+        -2.4691358024691357
+      ],
+      "gain": 3,
+      "loss": 12,
+      "p": 0.03515625
+    },
+    {
+      "cohort": "matched",
+      "first": "120b C0b",
+      "second": "120b C2",
+      "points": -8.0,
+      "ci95": [
+        -20,
+        0
+      ],
+      "gain": 0,
+      "loss": 2,
+      "p": 0.5
+    },
+    {
+      "cohort": "matched",
+      "first": "120b C0a",
+      "second": "120b C0b",
+      "points": -4.0,
+      "ci95": [
+        -12,
+        0
+      ],
+      "gain": 0,
+      "loss": 1,
+      "p": 1
+    },
+    {
+      "cohort": "matched",
+      "first": "120b C0a",
+      "second": "120b C2",
+      "points": -12.0,
+      "ci95": [
+        -28,
+        0
+      ],
+      "gain": 0,
+      "loss": 3,
+      "p": 0.25
+    },
+    {
+      "cohort": "matched",
+      "first": "20b C0b",
+      "second": "20b C2",
+      "points": -4.0,
+      "ci95": [
+        -20,
+        8
+      ],
+      "gain": 1,
+      "loss": 2,
+      "p": 1
+    },
+    {
+      "cohort": "matched",
+      "first": "20b C0a",
+      "second": "20b C0b",
+      "points": -8.0,
+      "ci95": [
+        -24,
+        8
+      ],
+      "gain": 1,
+      "loss": 3,
+      "p": 0.625
+    },
+    {
+      "cohort": "matched",
+      "first": "20b C0a",
+      "second": "20b C2",
+      "points": -12.0,
+      "ci95": [
+        -32,
+        8
+      ],
+      "gain": 2,
+      "loss": 5,
+      "p": 0.453125
+    },
+    {
+      "cohort": "matched",
+      "first": "120b C0a",
+      "second": "20b C0a",
+      "points": 0.0,
+      "ci95": [
+        -12,
+        12
+      ],
+      "gain": 1,
+      "loss": 1,
+      "p": 1
+    },
+    {
+      "cohort": "matched",
+      "first": "120b C0b",
+      "second": "20b C0b",
+      "points": -4.0,
+      "ci95": [
+        -24,
+        16
+      ],
+      "gain": 3,
+      "loss": 4,
+      "p": 1
+    },
+    {
+      "cohort": "matched",
+      "first": "120b C2",
+      "second": "20b C2",
+      "points": 0.0,
+      "ci95": [
+        -20,
+        20
+      ],
+      "gain": 3,
+      "loss": 3,
+      "p": 1
+    }
+  ]
+}

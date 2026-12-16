@@ -1,0 +1,260 @@
+{
+  "code": "f25ec4aec986a8ad44931e9e",
+  "question": "Find the films with the strongest overall reception.",
+  "target": {
+    "entity": "film",
+    "filters": [
+      {
+        "type": "movie",
+        "imdb.rating": {
+          "$type": "number"
+        }
+      }
+    ],
+    "grain": [
+      "movieId"
+    ],
+    "metric": "imdb.rating",
+    "direction": "desc",
+    "requested": null,
+    "countClass": "unspecified",
+    "fields": [
+      "movieId",
+      "metricValue"
+    ],
+    "ties": "full cutoff without reuse",
+    "interpretation": "Rank films by IMDb rating, highest first."
+  },
+  "collection": "movies",
+  "schema": [
+    {
+      "name": "title",
+      "type": "string"
+    },
+    {
+      "name": "year",
+      "type": "number"
+    },
+    {
+      "name": "runtime",
+      "type": "number"
+    },
+    {
+      "name": "cast",
+      "type": "array"
+    },
+    {
+      "name": "num_mflix_comments",
+      "type": "number"
+    },
+    {
+      "name": "poster",
+      "type": "string"
+    },
+    {
+      "name": "plot",
+      "type": "string"
+    },
+    {
+      "name": "fullplot",
+      "type": "string"
+    },
+    {
+      "name": "lastupdated",
+      "type": "string"
+    },
+    {
+      "name": "type",
+      "type": "string"
+    },
+    {
+      "name": "directors",
+      "type": "array"
+    },
+    {
+      "name": "rated",
+      "type": "string"
+    },
+    {
+      "name": "awards",
+      "type": "object"
+    },
+    {
+      "name": "awards.wins",
+      "type": "number"
+    },
+    {
+      "name": "awards.nominations",
+      "type": "number"
+    },
+    {
+      "name": "awards.text",
+      "type": "string"
+    },
+    {
+      "name": "imdb",
+      "type": "object"
+    },
+    {
+      "name": "imdb.rating",
+      "type": "number"
+    },
+    {
+      "name": "imdb.votes",
+      "type": "number"
+    },
+    {
+      "name": "imdb.id",
+      "type": "number"
+    },
+    {
+      "name": "countries",
+      "type": "array"
+    },
+    {
+      "name": "genres",
+      "type": "array"
+    },
+    {
+      "name": "metacritic",
+      "type": "number"
+    },
+    {
+      "name": "tomatoes",
+      "type": "object"
+    },
+    {
+      "name": "tomatoes.viewer",
+      "type": "object"
+    },
+    {
+      "name": "tomatoes.viewer.rating",
+      "type": "number"
+    },
+    {
+      "name": "tomatoes.viewer.numReviews",
+      "type": "number"
+    },
+    {
+      "name": "tomatoes.viewer.meter",
+      "type": "number"
+    },
+    {
+      "name": "tomatoes.critic",
+      "type": "object"
+    },
+    {
+      "name": "tomatoes.critic.rating",
+      "type": "number"
+    },
+    {
+      "name": "tomatoes.critic.numReviews",
+      "type": "number"
+    },
+    {
+      "name": "tomatoes.critic.meter",
+      "type": "number"
+    },
+    {
+      "name": "tomatoes.fresh",
+      "type": "number"
+    },
+    {
+      "name": "tomatoes.rotten",
+      "type": "number"
+    },
+    {
+      "name": "tomatoes.consensus",
+      "type": "string"
+    },
+    {
+      "name": "tomatoes.lastUpdated",
+      "type": "date"
+    }
+  ],
+  "pipeline": [
+    {
+      "$match": {
+        "type": "movie"
+      }
+    },
+    {
+      "$addFields": {
+        "compositeScore": {
+          "$avg": [
+            {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$imdb.rating",
+                    null
+                  ]
+                },
+                10
+              ]
+            },
+            {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$tomatoes.viewer.rating",
+                    null
+                  ]
+                },
+                10
+              ]
+            },
+            {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$tomatoes.critic.rating",
+                    null
+                  ]
+                },
+                10
+              ]
+            },
+            {
+              "$ifNull": [
+                "$metacritic",
+                null
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "$sort": {
+        "compositeScore": -1
+      }
+    },
+    {
+      "$limit": 10
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "title": 1,
+        "year": 1,
+        "compositeScore": {
+          "$round": [
+            "$compositeScore",
+            2
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": null
+    },
+    {
+      "fixture": "B",
+      "rows": null
+    }
+  ]
+}

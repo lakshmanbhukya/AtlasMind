@@ -1,0 +1,10 @@
+{
+  "product":["name","_id","item","itemName","items.name"],"symbol":["_id","transactions.symbol"],
+  "bucketId":["_id"],"movieId":["_id"],"saleId":["_id"],
+  "gross_sales_revenue":["revenue","totalRevenue","totalSales","grossRevenue"],
+  "units_sold":["unitsSold","totalUnits","totalQuantity","quantitySold"],
+  "total_traded_quantity":["totalAmount","totalQuantity"],
+  "items[].price":["price","items.price"],"items[].quantity":["quantity","items.quantity"],
+  "transactions[].amount":["amount","transactions.amount"],"imdb.rating":["rating","imdb.rating"],
+  "additionalIdentity":"direct paths only through supported stages with complete key and matching grain"
+}

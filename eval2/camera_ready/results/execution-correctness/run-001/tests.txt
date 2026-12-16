@@ -1,0 +1,16 @@
+✔ membership preserves duplicates but ignores document key order (3.4484ms)
+✔ typed BSON dates, IDs, exact decimals and large integers (3.8974ms)
+✔ ties allow reorder and boundary substitution without reuse (0.674ms)
+✔ equivalent projection aliases, conflicts and empty matches (0.4907ms)
+✔ wrong grain and missing occurrence identity (0.443ms)
+✔ all actual reference self-comparisons and reversed distinct rankings (252.5222ms)
+✔ checkpoint reconciliation and deterministic comparison (1361.9543ms)
+✔ live MongoDB equivalent rewrite and incorrect aggregation grain (5719.0531ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8257.8656

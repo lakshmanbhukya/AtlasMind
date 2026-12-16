@@ -1,0 +1,313 @@
+{
+  "code": "918000898ff8aa2ed731e4f3",
+  "question": "Show the leading assets.",
+  "target": {
+    "entity": "asset",
+    "filters": [
+      {
+        "transactions.amount": {
+          "$type": "number"
+        }
+      },
+      {
+        "transactions.symbol": {
+          "$type": "string"
+        }
+      }
+    ],
+    "grain": "$transactions.symbol",
+    "metric": "total_traded_quantity",
+    "direction": "desc",
+    "requested": null,
+    "countClass": "unspecified",
+    "fields": [
+      "symbol",
+      "metricValue"
+    ],
+    "ties": "full cutoff without reuse",
+    "interpretation": "Rank assets by total traded quantity per symbol, highest first."
+  },
+  "collection": "transactions",
+  "schema": [
+    {
+      "name": "account_id",
+      "type": "number"
+    },
+    {
+      "name": "transaction_count",
+      "type": "number"
+    },
+    {
+      "name": "bucket_start_date",
+      "type": "date"
+    },
+    {
+      "name": "bucket_end_date",
+      "type": "date"
+    },
+    {
+      "name": "transactions",
+      "type": "array"
+    },
+    {
+      "name": "transactions[].date",
+      "type": "date"
+    },
+    {
+      "name": "transactions[].amount",
+      "type": "number"
+    },
+    {
+      "name": "transactions[].transaction_code",
+      "type": "string"
+    },
+    {
+      "name": "transactions[].symbol",
+      "type": "string"
+    },
+    {
+      "name": "transactions[].price",
+      "type": "string"
+    },
+    {
+      "name": "transactions[].total",
+      "type": "string"
+    }
+  ],
+  "pipeline": [
+    {
+      "$unwind": "$transactions"
+    },
+    {
+      "$group": {
+        "_id": {
+          "$ifNull": [
+            "$transactions.symbol",
+            "UNKNOWN"
+          ]
+        },
+        "totalValue": {
+          "$sum": {
+            "$toDouble": {
+              "$ifNull": [
+                "$transactions.total",
+                "0"
+              ]
+            }
+          }
+        },
+        "tradeCount": {
+          "$sum": 1
+        }
+      }
+    },
+    {
+      "$sort": {
+        "totalValue": -1
+      }
+    },
+    {
+      "$limit": 10
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "asset": "$_id",
+        "totalValue": 1,
+        "tradeCount": 1
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": [
+        {
+          "totalValue": {
+            "$numberDouble": "206.5"
+          },
+          "tradeCount": {
+            "$numberInt": "8"
+          },
+          "asset": "asset0"
+        },
+        {
+          "totalValue": {
+            "$numberDouble": "91.0"
+          },
+          "tradeCount": {
+            "$numberInt": "1"
+          },
+          "asset": "asset13"
+        },
+        {
+          "totalValue": {
+            "$numberDouble": "87.5"
+          },
+          "tradeCount": {
+            "$numberInt": "1"
+          },
+          "asset": "asset12"
+        },
+        {
+          "totalValue": {
+            "$numberDouble": "84.0"
+          },
+          "tradeCount": {
+            "$numberInt": "1"
+          },
+          "asset": "asset11"
+        },
+        {
+          "totalValue": {
+            "$numberDouble": "80.5"
+          },
+          "tradeCount": {
+            "$numberInt": "1"
+          },
+          "asset": "asset10"
+        },
+        {
+          "totalValue": {
+            "$numberDouble": "77.0"
+          },
+          "tradeCount": {
+            "$numberInt": "1"
+          },
+          "asset": "asset9"
+        },
+        {
+          "totalValue": {
+            "$numberDouble": "73.5"
+          },
+          "tradeCount": {
+            "$numberInt": "1"
+          },
+          "asset": "asset8"
+        },
+        {
+          "totalValue": {
+            "$numberDouble": "70.0"
+          },
+          "tradeCount": {
+            "$numberInt": "1"
+          },
+          "asset": "asset7"
+        },
+        {
+          "totalValue": {
+            "$numberDouble": "56.0"
+          },
+          "tradeCount": {
+            "$numberInt": "1"
+          },
+          "asset": "asset6"
+        },
+        {
+          "totalValue": {
+            "$numberDouble": "52.5"
+          },
+          "tradeCount": {
+            "$numberInt": "1"
+          },
+          "asset": "asset5"
+        }
+      ]
+    },
+    {
+      "fixture": "B",
+      "rows": [
+        {
+          "totalValue": {
+            "$numberDouble": "91.0"
+          },
+          "tradeCount": {
+            "$numberInt": "1"
+          },
+          "asset": "asset13"
+        },
+        {
+          "totalValue": {
+            "$numberDouble": "87.5"
+          },
+          "tradeCount": {
+            "$numberInt": "1"
+          },
+          "asset": "asset12"
+        },
+        {
+          "totalValue": {
+            "$numberDouble": "84.0"
+          },
+          "tradeCount": {
+            "$numberInt": "1"
+          },
+          "asset": "asset11"
+        },
+        {
+          "totalValue": {
+            "$numberDouble": "80.5"
+          },
+          "tradeCount": {
+            "$numberInt": "1"
+          },
+          "asset": "asset10"
+        },
+        {
+          "totalValue": {
+            "$numberDouble": "77.0"
+          },
+          "tradeCount": {
+            "$numberInt": "1"
+          },
+          "asset": "asset9"
+        },
+        {
+          "totalValue": {
+            "$numberDouble": "73.5"
+          },
+          "tradeCount": {
+            "$numberInt": "1"
+          },
+          "asset": "asset8"
+        },
+        {
+          "totalValue": {
+            "$numberDouble": "70.0"
+          },
+          "tradeCount": {
+            "$numberInt": "1"
+          },
+          "asset": "asset7"
+        },
+        {
+          "totalValue": {
+            "$numberDouble": "59.5"
+          },
+          "tradeCount": {
+            "$numberInt": "8"
+          },
+          "asset": "asset0"
+        },
+        {
+          "totalValue": {
+            "$numberDouble": "56.0"
+          },
+          "tradeCount": {
+            "$numberInt": "1"
+          },
+          "asset": "asset6"
+        },
+        {
+          "totalValue": {
+            "$numberDouble": "52.5"
+          },
+          "tradeCount": {
+            "$numberInt": "1"
+          },
+          "asset": "asset5"
+        }
+      ]
+    }
+  ]
+}

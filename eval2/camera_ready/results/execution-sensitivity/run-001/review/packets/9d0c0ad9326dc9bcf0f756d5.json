@@ -1,0 +1,355 @@
+{
+  "code": "9d0c0ad9326dc9bcf0f756d5",
+  "question": "Find the films with the strongest overall reception.",
+  "target": {
+    "entity": "film",
+    "filters": [
+      {
+        "type": "movie",
+        "imdb.rating": {
+          "$type": "number"
+        }
+      }
+    ],
+    "grain": [
+      "movieId"
+    ],
+    "metric": "imdb.rating",
+    "direction": "desc",
+    "requested": null,
+    "countClass": "unspecified",
+    "fields": [
+      "movieId",
+      "metricValue"
+    ],
+    "ties": "full cutoff without reuse",
+    "interpretation": "Rank films by IMDb rating, highest first."
+  },
+  "collection": "movies",
+  "schema": [
+    {
+      "name": "title",
+      "type": "string"
+    },
+    {
+      "name": "year",
+      "type": "number"
+    },
+    {
+      "name": "runtime",
+      "type": "number"
+    },
+    {
+      "name": "cast",
+      "type": "array"
+    },
+    {
+      "name": "num_mflix_comments",
+      "type": "number"
+    },
+    {
+      "name": "poster",
+      "type": "string"
+    },
+    {
+      "name": "plot",
+      "type": "string"
+    },
+    {
+      "name": "fullplot",
+      "type": "string"
+    },
+    {
+      "name": "lastupdated",
+      "type": "string"
+    },
+    {
+      "name": "type",
+      "type": "string"
+    },
+    {
+      "name": "directors",
+      "type": "array"
+    },
+    {
+      "name": "rated",
+      "type": "string"
+    },
+    {
+      "name": "awards",
+      "type": "object"
+    },
+    {
+      "name": "awards.wins",
+      "type": "number"
+    },
+    {
+      "name": "awards.nominations",
+      "type": "number"
+    },
+    {
+      "name": "awards.text",
+      "type": "string"
+    },
+    {
+      "name": "imdb",
+      "type": "object"
+    },
+    {
+      "name": "imdb.rating",
+      "type": "number"
+    },
+    {
+      "name": "imdb.votes",
+      "type": "number"
+    },
+    {
+      "name": "imdb.id",
+      "type": "number"
+    },
+    {
+      "name": "countries",
+      "type": "array"
+    },
+    {
+      "name": "genres",
+      "type": "array"
+    },
+    {
+      "name": "metacritic",
+      "type": "number"
+    },
+    {
+      "name": "tomatoes",
+      "type": "object"
+    },
+    {
+      "name": "tomatoes.viewer",
+      "type": "object"
+    },
+    {
+      "name": "tomatoes.viewer.rating",
+      "type": "number"
+    },
+    {
+      "name": "tomatoes.viewer.numReviews",
+      "type": "number"
+    },
+    {
+      "name": "tomatoes.viewer.meter",
+      "type": "number"
+    },
+    {
+      "name": "tomatoes.critic",
+      "type": "object"
+    },
+    {
+      "name": "tomatoes.critic.rating",
+      "type": "number"
+    },
+    {
+      "name": "tomatoes.critic.numReviews",
+      "type": "number"
+    },
+    {
+      "name": "tomatoes.critic.meter",
+      "type": "number"
+    },
+    {
+      "name": "tomatoes.fresh",
+      "type": "number"
+    },
+    {
+      "name": "tomatoes.rotten",
+      "type": "number"
+    },
+    {
+      "name": "tomatoes.consensus",
+      "type": "string"
+    },
+    {
+      "name": "tomatoes.lastUpdated",
+      "type": "date"
+    }
+  ],
+  "pipeline": [
+    {
+      "$addFields": {
+        "overallScore": {
+          "$avg": {
+            "$filter": {
+              "input": [
+                "$imdb.rating",
+                "$tomatoes.viewer.rating",
+                "$tomatoes.critic.rating",
+                "$metacritic"
+              ],
+              "as": "r",
+              "cond": {
+                "$ne": [
+                  "$$r",
+                  null
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$match": {
+        "overallScore": {
+          "$ne": null
+        }
+      }
+    },
+    {
+      "$sort": {
+        "overallScore": -1
+      }
+    },
+    {
+      "$limit": 10
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "title": 1,
+        "year": 1,
+        "overallScore": 1
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": [
+        {
+          "title": "Title 0",
+          "overallScore": {
+            "$numberDouble": "10.0"
+          }
+        },
+        {
+          "title": "Title 1",
+          "overallScore": {
+            "$numberDouble": "9.5"
+          }
+        },
+        {
+          "title": "Title 2",
+          "overallScore": {
+            "$numberDouble": "9.0"
+          }
+        },
+        {
+          "title": "Title 3",
+          "overallScore": {
+            "$numberDouble": "8.5"
+          }
+        },
+        {
+          "title": "Title 4",
+          "overallScore": {
+            "$numberDouble": "8.0"
+          }
+        },
+        {
+          "title": "Title 5",
+          "overallScore": {
+            "$numberDouble": "7.5"
+          }
+        },
+        {
+          "title": "Title 6",
+          "overallScore": {
+            "$numberDouble": "7.0"
+          }
+        },
+        {
+          "title": "Title 7",
+          "overallScore": {
+            "$numberDouble": "6.5"
+          }
+        },
+        {
+          "title": "Title 8",
+          "overallScore": {
+            "$numberDouble": "6.0"
+          }
+        },
+        {
+          "title": "Title 9",
+          "overallScore": {
+            "$numberDouble": "5.5"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "B",
+      "rows": [
+        {
+          "title": "Title 0",
+          "overallScore": {
+            "$numberDouble": "10.0"
+          }
+        },
+        {
+          "title": "Title 13",
+          "overallScore": {
+            "$numberDouble": "6.5"
+          }
+        },
+        {
+          "title": "Title 12",
+          "overallScore": {
+            "$numberDouble": "6.0"
+          }
+        },
+        {
+          "title": "Title 11",
+          "overallScore": {
+            "$numberDouble": "5.5"
+          }
+        },
+        {
+          "title": "Title 10",
+          "overallScore": {
+            "$numberDouble": "5.0"
+          }
+        },
+        {
+          "title": "Title 9",
+          "overallScore": {
+            "$numberDouble": "4.5"
+          }
+        },
+        {
+          "title": "Title 8",
+          "overallScore": {
+            "$numberDouble": "4.0"
+          }
+        },
+        {
+          "title": "Title 7",
+          "overallScore": {
+            "$numberDouble": "3.5"
+          }
+        },
+        {
+          "title": "Title 6",
+          "overallScore": {
+            "$numberDouble": "3.0"
+          }
+        },
+        {
+          "title": "Title 5",
+          "overallScore": {
+            "$numberDouble": "2.5"
+          }
+        }
+      ]
+    }
+  ]
+}

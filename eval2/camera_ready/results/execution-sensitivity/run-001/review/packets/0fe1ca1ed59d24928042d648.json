@@ -1,0 +1,526 @@
+{
+  "code": "0fe1ca1ed59d24928042d648",
+  "question": "Which trades had the strongest outcome?",
+  "target": {
+    "entity": "trade_entry",
+    "filters": [
+      {
+        "transactions.amount": {
+          "$type": "number"
+        }
+      }
+    ],
+    "grain": [
+      "bucketId",
+      "tradeIndex"
+    ],
+    "metric": "transactions[].amount",
+    "direction": "desc",
+    "requested": null,
+    "countClass": "unspecified",
+    "fields": [
+      "bucketId",
+      "tradeIndex",
+      "metricValue"
+    ],
+    "ties": "full cutoff without reuse",
+    "interpretation": "Rank individual trades by traded quantity, highest first."
+  },
+  "collection": "transactions",
+  "schema": [
+    {
+      "name": "account_id",
+      "type": "number"
+    },
+    {
+      "name": "transaction_count",
+      "type": "number"
+    },
+    {
+      "name": "bucket_start_date",
+      "type": "date"
+    },
+    {
+      "name": "bucket_end_date",
+      "type": "date"
+    },
+    {
+      "name": "transactions",
+      "type": "array"
+    },
+    {
+      "name": "transactions[].date",
+      "type": "date"
+    },
+    {
+      "name": "transactions[].amount",
+      "type": "number"
+    },
+    {
+      "name": "transactions[].transaction_code",
+      "type": "string"
+    },
+    {
+      "name": "transactions[].symbol",
+      "type": "string"
+    },
+    {
+      "name": "transactions[].price",
+      "type": "string"
+    },
+    {
+      "name": "transactions[].total",
+      "type": "string"
+    }
+  ],
+  "pipeline": [
+    {
+      "$unwind": "$transactions"
+    },
+    {
+      "$addFields": {
+        "totalValue": {
+          "$toDouble": {
+            "$ifNull": [
+              "$transactions.total",
+              "0"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$sort": {
+        "totalValue": -1
+      }
+    },
+    {
+      "$limit": 10
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "account_id": 1,
+        "date": "$transactions.date",
+        "symbol": "$transactions.symbol",
+        "transaction_code": "$transactions.transaction_code",
+        "amount": "$transactions.amount",
+        "price": "$transactions.price",
+        "total": "$transactions.total",
+        "totalValue": 1
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": [
+        {
+          "account_id": {
+            "$numberInt": "206"
+          },
+          "totalValue": {
+            "$numberDouble": "91.0"
+          },
+          "date": {
+            "$date": {
+              "$numberLong": "1404172800000"
+            }
+          },
+          "symbol": "asset13",
+          "transaction_code": "sell",
+          "amount": {
+            "$numberInt": "26"
+          },
+          "price": "3.50",
+          "total": "91"
+        },
+        {
+          "account_id": {
+            "$numberInt": "205"
+          },
+          "totalValue": {
+            "$numberDouble": "87.5"
+          },
+          "date": {
+            "$date": {
+              "$numberLong": "1401580800000"
+            }
+          },
+          "symbol": "asset12",
+          "transaction_code": "buy",
+          "amount": {
+            "$numberInt": "25"
+          },
+          "price": "3.50",
+          "total": "87.5"
+        },
+        {
+          "account_id": {
+            "$numberInt": "204"
+          },
+          "totalValue": {
+            "$numberDouble": "84.0"
+          },
+          "date": {
+            "$date": {
+              "$numberLong": "1398902400000"
+            }
+          },
+          "symbol": "asset11",
+          "transaction_code": "sell",
+          "amount": {
+            "$numberInt": "24"
+          },
+          "price": "3.50",
+          "total": "84"
+        },
+        {
+          "account_id": {
+            "$numberInt": "203"
+          },
+          "totalValue": {
+            "$numberDouble": "80.5"
+          },
+          "date": {
+            "$date": {
+              "$numberLong": "1396310400000"
+            }
+          },
+          "symbol": "asset10",
+          "transaction_code": "buy",
+          "amount": {
+            "$numberInt": "23"
+          },
+          "price": "3.50",
+          "total": "80.5"
+        },
+        {
+          "account_id": {
+            "$numberInt": "202"
+          },
+          "totalValue": {
+            "$numberDouble": "77.0"
+          },
+          "date": {
+            "$date": {
+              "$numberLong": "1393632000000"
+            }
+          },
+          "symbol": "asset9",
+          "transaction_code": "sell",
+          "amount": {
+            "$numberInt": "22"
+          },
+          "price": "3.50",
+          "total": "77"
+        },
+        {
+          "account_id": {
+            "$numberInt": "201"
+          },
+          "totalValue": {
+            "$numberDouble": "73.5"
+          },
+          "date": {
+            "$date": {
+              "$numberLong": "1391212800000"
+            }
+          },
+          "symbol": "asset8",
+          "transaction_code": "buy",
+          "amount": {
+            "$numberInt": "21"
+          },
+          "price": "3.50",
+          "total": "73.5"
+        },
+        {
+          "account_id": {
+            "$numberInt": "200"
+          },
+          "totalValue": {
+            "$numberDouble": "70.0"
+          },
+          "date": {
+            "$date": {
+              "$numberLong": "1388534400000"
+            }
+          },
+          "symbol": "asset7",
+          "transaction_code": "sell",
+          "amount": {
+            "$numberInt": "20"
+          },
+          "price": "3.50",
+          "total": "70"
+        },
+        {
+          "account_id": {
+            "$numberInt": "206"
+          },
+          "totalValue": {
+            "$numberDouble": "56.0"
+          },
+          "date": {
+            "$date": {
+              "$numberLong": "1404172800000"
+            }
+          },
+          "symbol": "asset6",
+          "transaction_code": "sell",
+          "amount": {
+            "$numberInt": "16"
+          },
+          "price": "3.50",
+          "total": "56"
+        },
+        {
+          "account_id": {
+            "$numberInt": "205"
+          },
+          "totalValue": {
+            "$numberDouble": "52.5"
+          },
+          "date": {
+            "$date": {
+              "$numberLong": "1401580800000"
+            }
+          },
+          "symbol": "asset5",
+          "transaction_code": "buy",
+          "amount": {
+            "$numberInt": "15"
+          },
+          "price": "3.50",
+          "total": "52.5"
+        },
+        {
+          "account_id": {
+            "$numberInt": "204"
+          },
+          "totalValue": {
+            "$numberDouble": "49.0"
+          },
+          "date": {
+            "$date": {
+              "$numberLong": "1398902400000"
+            }
+          },
+          "symbol": "asset4",
+          "transaction_code": "sell",
+          "amount": {
+            "$numberInt": "14"
+          },
+          "price": "3.50",
+          "total": "49"
+        }
+      ]
+    },
+    {
+      "fixture": "B",
+      "rows": [
+        {
+          "account_id": {
+            "$numberInt": "206"
+          },
+          "totalValue": {
+            "$numberDouble": "91.0"
+          },
+          "date": {
+            "$date": {
+              "$numberLong": "1404172800000"
+            }
+          },
+          "symbol": "asset13",
+          "transaction_code": "sell",
+          "amount": {
+            "$numberInt": "26"
+          },
+          "price": "3.50",
+          "total": "91"
+        },
+        {
+          "account_id": {
+            "$numberInt": "205"
+          },
+          "totalValue": {
+            "$numberDouble": "87.5"
+          },
+          "date": {
+            "$date": {
+              "$numberLong": "1401580800000"
+            }
+          },
+          "symbol": "asset12",
+          "transaction_code": "buy",
+          "amount": {
+            "$numberInt": "25"
+          },
+          "price": "3.50",
+          "total": "87.5"
+        },
+        {
+          "account_id": {
+            "$numberInt": "204"
+          },
+          "totalValue": {
+            "$numberDouble": "84.0"
+          },
+          "date": {
+            "$date": {
+              "$numberLong": "1398902400000"
+            }
+          },
+          "symbol": "asset11",
+          "transaction_code": "sell",
+          "amount": {
+            "$numberInt": "24"
+          },
+          "price": "3.50",
+          "total": "84"
+        },
+        {
+          "account_id": {
+            "$numberInt": "203"
+          },
+          "totalValue": {
+            "$numberDouble": "80.5"
+          },
+          "date": {
+            "$date": {
+              "$numberLong": "1396310400000"
+            }
+          },
+          "symbol": "asset10",
+          "transaction_code": "buy",
+          "amount": {
+            "$numberInt": "23"
+          },
+          "price": "3.50",
+          "total": "80.5"
+        },
+        {
+          "account_id": {
+            "$numberInt": "202"
+          },
+          "totalValue": {
+            "$numberDouble": "77.0"
+          },
+          "date": {
+            "$date": {
+              "$numberLong": "1393632000000"
+            }
+          },
+          "symbol": "asset9",
+          "transaction_code": "sell",
+          "amount": {
+            "$numberInt": "22"
+          },
+          "price": "3.50",
+          "total": "77"
+        },
+        {
+          "account_id": {
+            "$numberInt": "201"
+          },
+          "totalValue": {
+            "$numberDouble": "73.5"
+          },
+          "date": {
+            "$date": {
+              "$numberLong": "1391212800000"
+            }
+          },
+          "symbol": "asset8",
+          "transaction_code": "buy",
+          "amount": {
+            "$numberInt": "21"
+          },
+          "price": "3.50",
+          "total": "73.5"
+        },
+        {
+          "account_id": {
+            "$numberInt": "200"
+          },
+          "totalValue": {
+            "$numberDouble": "70.0"
+          },
+          "date": {
+            "$date": {
+              "$numberLong": "1388534400000"
+            }
+          },
+          "symbol": "asset7",
+          "transaction_code": "sell",
+          "amount": {
+            "$numberInt": "20"
+          },
+          "price": "3.50",
+          "total": "70"
+        },
+        {
+          "account_id": {
+            "$numberInt": "206"
+          },
+          "totalValue": {
+            "$numberDouble": "56.0"
+          },
+          "date": {
+            "$date": {
+              "$numberLong": "1404172800000"
+            }
+          },
+          "symbol": "asset6",
+          "transaction_code": "sell",
+          "amount": {
+            "$numberInt": "16"
+          },
+          "price": "3.50",
+          "total": "56"
+        },
+        {
+          "account_id": {
+            "$numberInt": "205"
+          },
+          "totalValue": {
+            "$numberDouble": "52.5"
+          },
+          "date": {
+            "$date": {
+              "$numberLong": "1401580800000"
+            }
+          },
+          "symbol": "asset5",
+          "transaction_code": "buy",
+          "amount": {
+            "$numberInt": "15"
+          },
+          "price": "3.50",
+          "total": "52.5"
+        },
+        {
+          "account_id": {
+            "$numberInt": "204"
+          },
+          "totalValue": {
+            "$numberDouble": "49.0"
+          },
+          "date": {
+            "$date": {
+              "$numberLong": "1398902400000"
+            }
+          },
+          "symbol": "asset4",
+          "transaction_code": "sell",
+          "amount": {
+            "$numberInt": "14"
+          },
+          "price": "3.50",
+          "total": "49"
+        }
+      ]
+    }
+  ]
+}

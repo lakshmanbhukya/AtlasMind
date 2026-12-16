@@ -1,0 +1,16 @@
+{
+  "hashes": {
+    "fixtures/120b-C0a-C.jsonl": "8aba40ee02911cdaff34f9bec2202bbabae65c42336d120aef5f935d41ada99e",
+    "fixtures/120b-C0a-D.jsonl": "d7eb84e84ae1bdb1e83d755930b8471ae0eceffb8df5b1975a8164e384bfb9d4",
+    "fixtures/120b-C0b-C.jsonl": "4aa77db3044a9e719f07f8e0d12617f23f2e09c4788dd68f1c9bab197427c7cc",
+    "fixtures/120b-C0b-D.jsonl": "3e814e2fd4c467baa7e40a354cb934a50b2dc5c7eb7281f1ddcc75208fcb7ed9",
+    "fixtures/120b-C2-C.jsonl": "d3b95844c54f9306bbae0e1d9d67fb902b27cee9703996459932e4c8c102c9ab",
+    "fixtures/120b-C2-D.jsonl": "b55a5d6f9e3d18bb3d8a43031a3fb64369a4ee8d8a1cf8a59cb5392ae1d7ac40",
+    "fixtures/20b-C0a-C.jsonl": "1c29033c636df9aa238c1504b1b5737b87c662833820af3315d9dcd2b3b6ecc9",
+    "fixtures/20b-C0a-D.jsonl": "8c279083edc5f38a02a602e47ac1f0333bd1eaf98dcc051efd36ccea41eb5f62",
+    "fixtures/20b-C0b-C.jsonl": "92aa1878ce9146a5ef4b6365d869307cd6f3f8bf7f68781e39b3e9e54b46ae4d",
+    "fixtures/20b-C0b-D.jsonl": "3b9c251cf501b4cd7d7c20520bc3a7d270453ff4225574c2820462bd18b09380",
+    "fixtures/20b-C2-C.jsonl": "26591085d9305b7e0c3fd91e3c7804b8473c4d54a86ee32b0bf085b40d249e52",
+    "fixtures/20b-C2-D.jsonl": "fcd20e6cee7f4b8ceee824947f73c6dcb241e4b469df70b49b6d856c679b85d0"
+  }
+}

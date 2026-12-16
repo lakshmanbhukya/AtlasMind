@@ -1,0 +1,155 @@
+{
+  "code": "8ab5b564f46ab4433f2512e3",
+  "question": "Rank the items from highest to lowest price and return the first three.",
+  "target": {
+    "entity": "purchased_item",
+    "filters": [
+      {
+        "items.price": {
+          "$type": "number"
+        }
+      }
+    ],
+    "grain": [
+      "saleId",
+      "itemIndex"
+    ],
+    "metric": "items[].price",
+    "direction": "desc",
+    "requested": 3,
+    "countClass": "explicit",
+    "fields": [
+      "saleId",
+      "itemIndex",
+      "metricValue"
+    ],
+    "ties": "full cutoff without reuse"
+  },
+  "collection": "sales",
+  "schema": [
+    {
+      "name": "saleDate",
+      "type": "date"
+    },
+    {
+      "name": "items",
+      "type": "array"
+    },
+    {
+      "name": "items[].name",
+      "type": "string"
+    },
+    {
+      "name": "items[].tags",
+      "type": "array"
+    },
+    {
+      "name": "items[].price",
+      "type": "decimal"
+    },
+    {
+      "name": "items[].quantity",
+      "type": "number"
+    },
+    {
+      "name": "storeLocation",
+      "type": "string"
+    },
+    {
+      "name": "customer",
+      "type": "object"
+    },
+    {
+      "name": "customer.gender",
+      "type": "string"
+    },
+    {
+      "name": "customer.age",
+      "type": "number"
+    },
+    {
+      "name": "customer.email",
+      "type": "string"
+    },
+    {
+      "name": "customer.satisfaction",
+      "type": "number"
+    },
+    {
+      "name": "couponUsed",
+      "type": "boolean"
+    },
+    {
+      "name": "purchaseMethod",
+      "type": "string"
+    }
+  ],
+  "pipeline": [
+    {
+      "$unwind": "$items"
+    },
+    {
+      "$sort": {
+        "items.price": -1
+      }
+    },
+    {
+      "$limit": 3
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "itemName": "$items.name",
+        "price": "$items.price"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": [
+        {
+          "itemName": "camera",
+          "price": {
+            "$numberDecimal": "99"
+          }
+        },
+        {
+          "itemName": "backpack",
+          "price": {
+            "$numberDecimal": "55"
+          }
+        },
+        {
+          "itemName": "printer paper",
+          "price": {
+            "$numberDecimal": "40.01"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "B",
+      "rows": [
+        {
+          "itemName": "binder",
+          "price": {
+            "$numberDecimal": "150"
+          }
+        },
+        {
+          "itemName": "camera",
+          "price": {
+            "$numberDecimal": "99"
+          }
+        },
+        {
+          "itemName": "sku9",
+          "price": {
+            "$numberDecimal": "80"
+          }
+        }
+      ]
+    }
+  ]
+}

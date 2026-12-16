@@ -1,0 +1,187 @@
+{
+  "code": "6745527a00a316205ea23005",
+  "question": "Which 5 items have the greatest quantity?",
+  "target": {
+    "entity": "purchased_item",
+    "filters": [
+      {
+        "items.quantity": {
+          "$type": "number"
+        }
+      }
+    ],
+    "grain": [
+      "saleId",
+      "itemIndex"
+    ],
+    "metric": "items[].quantity",
+    "direction": "desc",
+    "requested": 5,
+    "countClass": "explicit",
+    "fields": [
+      "saleId",
+      "itemIndex",
+      "metricValue"
+    ],
+    "ties": "full cutoff without reuse"
+  },
+  "collection": "sales",
+  "schema": [
+    {
+      "name": "saleDate",
+      "type": "date"
+    },
+    {
+      "name": "items",
+      "type": "array"
+    },
+    {
+      "name": "items[].name",
+      "type": "string"
+    },
+    {
+      "name": "items[].tags",
+      "type": "array"
+    },
+    {
+      "name": "items[].price",
+      "type": "decimal"
+    },
+    {
+      "name": "items[].quantity",
+      "type": "number"
+    },
+    {
+      "name": "storeLocation",
+      "type": "string"
+    },
+    {
+      "name": "customer",
+      "type": "object"
+    },
+    {
+      "name": "customer.gender",
+      "type": "string"
+    },
+    {
+      "name": "customer.age",
+      "type": "number"
+    },
+    {
+      "name": "customer.email",
+      "type": "string"
+    },
+    {
+      "name": "customer.satisfaction",
+      "type": "number"
+    },
+    {
+      "name": "couponUsed",
+      "type": "boolean"
+    },
+    {
+      "name": "purchaseMethod",
+      "type": "string"
+    }
+  ],
+  "pipeline": [
+    {
+      "$unwind": "$items"
+    },
+    {
+      "$group": {
+        "_id": "$items.name",
+        "totalQuantity": {
+          "$sum": "$items.quantity"
+        }
+      }
+    },
+    {
+      "$sort": {
+        "totalQuantity": -1
+      }
+    },
+    {
+      "$limit": 5
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "item": "$_id",
+        "totalQuantity": 1
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": [
+        {
+          "totalQuantity": {
+            "$numberInt": "36"
+          },
+          "item": "pens"
+        },
+        {
+          "totalQuantity": {
+            "$numberInt": "15"
+          },
+          "item": "backpack"
+        },
+        {
+          "totalQuantity": {
+            "$numberInt": "11"
+          },
+          "item": "sku9"
+        },
+        {
+          "totalQuantity": {
+            "$numberInt": "10"
+          },
+          "item": "sku8"
+        },
+        {
+          "totalQuantity": {
+            "$numberInt": "10"
+          },
+          "item": "clips"
+        }
+      ]
+    },
+    {
+      "fixture": "B",
+      "rows": [
+        {
+          "totalQuantity": {
+            "$numberInt": "70"
+          },
+          "item": "backpack"
+        },
+        {
+          "totalQuantity": {
+            "$numberInt": "43"
+          },
+          "item": "sku9"
+        },
+        {
+          "totalQuantity": {
+            "$numberInt": "37"
+          },
+          "item": "pens"
+        },
+        {
+          "totalQuantity": {
+            "$numberInt": "17"
+          },
+          "item": "envelopes"
+        },
+        {
+          "totalQuantity": {
+            "$numberInt": "11"
+          },
+          "item": "clips"
+        }
+      ]
+    }
+  ]
+}

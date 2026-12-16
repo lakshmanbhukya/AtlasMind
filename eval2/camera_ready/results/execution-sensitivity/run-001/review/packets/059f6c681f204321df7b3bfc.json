@@ -1,0 +1,267 @@
+{
+  "code": "059f6c681f204321df7b3bfc",
+  "question": "Which assets had the strongest performance?",
+  "target": {
+    "entity": "asset",
+    "filters": [
+      {
+        "transactions.amount": {
+          "$type": "number"
+        }
+      },
+      {
+        "transactions.symbol": {
+          "$type": "string"
+        }
+      }
+    ],
+    "grain": "$transactions.symbol",
+    "metric": "total_traded_quantity",
+    "direction": "desc",
+    "requested": null,
+    "countClass": "unspecified",
+    "fields": [
+      "symbol",
+      "metricValue"
+    ],
+    "ties": "full cutoff without reuse",
+    "interpretation": "Rank assets by total traded quantity per symbol, highest first."
+  },
+  "collection": "transactions",
+  "schema": [
+    {
+      "name": "account_id",
+      "type": "number"
+    },
+    {
+      "name": "transaction_count",
+      "type": "number"
+    },
+    {
+      "name": "bucket_start_date",
+      "type": "date"
+    },
+    {
+      "name": "bucket_end_date",
+      "type": "date"
+    },
+    {
+      "name": "transactions",
+      "type": "array"
+    },
+    {
+      "name": "transactions[].date",
+      "type": "date"
+    },
+    {
+      "name": "transactions[].amount",
+      "type": "number"
+    },
+    {
+      "name": "transactions[].transaction_code",
+      "type": "string"
+    },
+    {
+      "name": "transactions[].symbol",
+      "type": "string"
+    },
+    {
+      "name": "transactions[].price",
+      "type": "string"
+    },
+    {
+      "name": "transactions[].total",
+      "type": "string"
+    }
+  ],
+  "pipeline": [
+    {
+      "$unwind": "$transactions"
+    },
+    {
+      "$group": {
+        "_id": "$transactions.symbol",
+        "netPerformance": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$transactions.transaction_code",
+                  "sell"
+                ]
+              },
+              {
+                "$toDouble": {
+                  "$ifNull": [
+                    "$transactions.total",
+                    "0"
+                  ]
+                }
+              },
+              {
+                "$multiply": [
+                  -1,
+                  {
+                    "$toDouble": {
+                      "$ifNull": [
+                        "$transactions.total",
+                        "0"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$sort": {
+        "netPerformance": -1
+      }
+    },
+    {
+      "$limit": 10
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "symbol": "$_id",
+        "netPerformance": 1
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "A",
+      "rows": [
+        {
+          "netPerformance": {
+            "$numberDouble": "91.0"
+          },
+          "symbol": "asset13"
+        },
+        {
+          "netPerformance": {
+            "$numberDouble": "84.0"
+          },
+          "symbol": "asset11"
+        },
+        {
+          "netPerformance": {
+            "$numberDouble": "77.0"
+          },
+          "symbol": "asset9"
+        },
+        {
+          "netPerformance": {
+            "$numberDouble": "70.0"
+          },
+          "symbol": "asset7"
+        },
+        {
+          "netPerformance": {
+            "$numberDouble": "59.5"
+          },
+          "symbol": "asset0"
+        },
+        {
+          "netPerformance": {
+            "$numberDouble": "56.0"
+          },
+          "symbol": "asset6"
+        },
+        {
+          "netPerformance": {
+            "$numberDouble": "49.0"
+          },
+          "symbol": "asset4"
+        },
+        {
+          "netPerformance": {
+            "$numberDouble": "42.0"
+          },
+          "symbol": "asset2"
+        },
+        {
+          "netPerformance": {
+            "$numberDouble": "-38.5"
+          },
+          "symbol": "asset1"
+        },
+        {
+          "netPerformance": {
+            "$numberDouble": "-45.5"
+          },
+          "symbol": "asset3"
+        }
+      ]
+    },
+    {
+      "fixture": "B",
+      "rows": [
+        {
+          "netPerformance": {
+            "$numberDouble": "91.0"
+          },
+          "symbol": "asset13"
+        },
+        {
+          "netPerformance": {
+            "$numberDouble": "84.0"
+          },
+          "symbol": "asset11"
+        },
+        {
+          "netPerformance": {
+            "$numberDouble": "77.0"
+          },
+          "symbol": "asset9"
+        },
+        {
+          "netPerformance": {
+            "$numberDouble": "70.0"
+          },
+          "symbol": "asset7"
+        },
+        {
+          "netPerformance": {
+            "$numberDouble": "56.0"
+          },
+          "symbol": "asset6"
+        },
+        {
+          "netPerformance": {
+            "$numberDouble": "49.0"
+          },
+          "symbol": "asset4"
+        },
+        {
+          "netPerformance": {
+            "$numberDouble": "42.0"
+          },
+          "symbol": "asset2"
+        },
+        {
+          "netPerformance": {
+            "$numberDouble": "38.5"
+          },
+          "symbol": "asset0"
+        },
+        {
+          "netPerformance": {
+            "$numberDouble": "-38.5"
+          },
+          "symbol": "asset1"
+        },
+        {
+          "netPerformance": {
+            "$numberDouble": "-45.5"
+          },
+          "symbol": "asset3"
+        }
+      ]
+    }
+  ]
+}

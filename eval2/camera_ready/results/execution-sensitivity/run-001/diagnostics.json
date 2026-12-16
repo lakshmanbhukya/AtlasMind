@@ -1,0 +1,1343 @@
+{
+  "development": {
+    "baseline": {
+      "AMB_LEX": [
+        15,
+        15
+      ],
+      "AMB_PARA": [
+        0,
+        7
+      ],
+      "CLR_AGG": [
+        0,
+        3
+      ],
+      "clear": [
+        13,
+        80
+      ]
+    },
+    "ask": {
+      "AMB_LEX": [
+        15,
+        15
+      ],
+      "AMB_PARA": [
+        7,
+        7
+      ],
+      "CLR_AGG": [
+        3,
+        3
+      ],
+      "clear": [
+        13,
+        80
+      ]
+    },
+    "further": {
+      "AMB_LEX": [
+        15,
+        15
+      ],
+      "AMB_PARA": [
+        5,
+        7
+      ],
+      "CLR_AGG": [
+        3,
+        3
+      ],
+      "clear": [
+        13,
+        80
+      ]
+    }
+  },
+  "evaluation": {
+    "baseline": {
+      "AMB_LEX": [
+        23,
+        23
+      ],
+      "AMB_PARA": [
+        0,
+        19
+      ],
+      "CLR_AGG": [
+        0,
+        2
+      ],
+      "clear": [
+        22,
+        169
+      ]
+    },
+    "ask": {
+      "AMB_LEX": [
+        23,
+        23
+      ],
+      "AMB_PARA": [
+        13,
+        19
+      ],
+      "CLR_AGG": [
+        0,
+        2
+      ],
+      "clear": [
+        23,
+        169
+      ]
+    },
+    "further": {
+      "AMB_LEX": [
+        23,
+        23
+      ],
+      "AMB_PARA": [
+        15,
+        19
+      ],
+      "CLR_AGG": [
+        2,
+        2
+      ],
+      "clear": [
+        25,
+        169
+      ]
+    }
+  },
+  "all": {
+    "baseline": {
+      "AMB_LEX": [
+        38,
+        38
+      ],
+      "AMB_PARA": [
+        0,
+        26
+      ],
+      "CLR_AGG": [
+        0,
+        5
+      ],
+      "clear": [
+        35,
+        249
+      ]
+    },
+    "ask": {
+      "AMB_LEX": [
+        38,
+        38
+      ],
+      "AMB_PARA": [
+        20,
+        26
+      ],
+      "CLR_AGG": [
+        3,
+        5
+      ],
+      "clear": [
+        36,
+        249
+      ]
+    },
+    "further": {
+      "AMB_LEX": [
+        38,
+        38
+      ],
+      "AMB_PARA": [
+        20,
+        26
+      ],
+      "CLR_AGG": [
+        5,
+        5
+      ],
+      "clear": [
+        38,
+        249
+      ]
+    }
+  },
+  "tables": {
+    "120b C0a": {
+      "S0": {
+        "checked": {},
+        "flagged": {},
+        "compliant": {},
+        "unchecked": {
+          "indeterminate": 52,
+          "agreement": 23,
+          "disagreement": 4,
+          "failure": 2
+        }
+      },
+      "S1": {
+        "checked": {},
+        "flagged": {},
+        "compliant": {},
+        "unchecked": {
+          "disagreement": 19,
+          "agreement": 23,
+          "indeterminate": 37,
+          "failure": 2
+        }
+      },
+      "S2": {
+        "checked": {},
+        "flagged": {},
+        "compliant": {},
+        "unchecked": {
+          "disagreement": 19,
+          "agreement": 23,
+          "indeterminate": 37,
+          "failure": 2
+        }
+      },
+      "S3": {
+        "checked": {},
+        "flagged": {},
+        "compliant": {},
+        "unchecked": {
+          "disagreement": 19,
+          "agreement": 23,
+          "indeterminate": 37,
+          "failure": 2
+        }
+      },
+      "checks": {
+        "metric": {
+          "flag": 20,
+          "pass": 39,
+          "abstain": 8,
+          "na": 14,
+          "newFlags": [
+            "analytics-0183",
+            "analytics-0184",
+            "supplies-0064",
+            "supplies-0066",
+            "supplies-0070",
+            "analytics-0186",
+            "analytics-0203",
+            "analytics-0205",
+            "analytics-0206",
+            "analytics-0208",
+            "analytics-0209",
+            "analytics-0216",
+            "analytics-0217",
+            "analytics-0218",
+            "supplies-0086",
+            "supplies-0094",
+            "supplies-0023",
+            "supplies-0025",
+            "supplies-0028",
+            "supplies-0031"
+          ]
+        },
+        "grain": {
+          "pass": 71,
+          "flag": 10,
+          "newFlags": [
+            "supplies-0043",
+            "supplies-0046",
+            "supplies-0023",
+            "supplies-0025",
+            "supplies-0028",
+            "supplies-0029",
+            "supplies-0031",
+            "supplies-0049",
+            "supplies-0055",
+            "supplies-0056"
+          ]
+        },
+        "keys": {
+          "pass": 34,
+          "flag": 44,
+          "abstain": 3,
+          "newFlags": [
+            "analytics-0184",
+            "analytics-0205",
+            "analytics-0208",
+            "analytics-0217",
+            "analytics-0218",
+            "mflix-0312",
+            "supplies-0043",
+            "supplies-0044",
+            "supplies-0045",
+            "supplies-0046",
+            "supplies-0047",
+            "supplies-0003",
+            "supplies-0005",
+            "supplies-0006",
+            "supplies-0007",
+            "supplies-0008",
+            "supplies-0009",
+            "supplies-0011",
+            "supplies-0015",
+            "supplies-0023",
+            "supplies-0024",
+            "supplies-0025",
+            "supplies-0026",
+            "supplies-0027",
+            "supplies-0028",
+            "supplies-0029",
+            "supplies-0030",
+            "supplies-0031",
+            "supplies-0032",
+            "supplies-0033",
+            "supplies-0034",
+            "supplies-0035",
+            "supplies-0036",
+            "supplies-0037",
+            "supplies-0048",
+            "supplies-0049",
+            "supplies-0050",
+            "supplies-0051",
+            "supplies-0052",
+            "supplies-0053",
+            "supplies-0054",
+            "supplies-0055",
+            "supplies-0056",
+            "supplies-0057"
+          ]
+        },
+        "count": {
+          "advisory": 37,
+          "pass": 29,
+          "na": 14,
+          "flag": 1,
+          "newFlags": [
+            "supplies-0055"
+          ]
+        },
+        "combined": {
+          "flag": 55,
+          "pass": 24,
+          "abstain": 2,
+          "newFlags": [
+            "analytics-0183",
+            "analytics-0184",
+            "supplies-0064",
+            "supplies-0066",
+            "supplies-0070",
+            "analytics-0186",
+            "analytics-0203",
+            "analytics-0205",
+            "analytics-0206",
+            "analytics-0208",
+            "analytics-0209",
+            "analytics-0216",
+            "analytics-0217",
+            "analytics-0218",
+            "mflix-0312",
+            "supplies-0043",
+            "supplies-0044",
+            "supplies-0045",
+            "supplies-0046",
+            "supplies-0047",
+            "supplies-0086",
+            "supplies-0094",
+            "supplies-0003",
+            "supplies-0005",
+            "supplies-0006",
+            "supplies-0007",
+            "supplies-0008",
+            "supplies-0009",
+            "supplies-0011",
+            "supplies-0015",
+            "supplies-0023",
+            "supplies-0024",
+            "supplies-0025",
+            "supplies-0026",
+            "supplies-0027",
+            "supplies-0028",
+            "supplies-0029",
+            "supplies-0030",
+            "supplies-0031",
+            "supplies-0032",
+            "supplies-0033",
+            "supplies-0034",
+            "supplies-0035",
+            "supplies-0036",
+            "supplies-0037",
+            "supplies-0048",
+            "supplies-0049",
+            "supplies-0050",
+            "supplies-0051",
+            "supplies-0052",
+            "supplies-0053",
+            "supplies-0054",
+            "supplies-0055",
+            "supplies-0056",
+            "supplies-0057"
+          ]
+        }
+      }
+    },
+    "120b C0b": {
+      "S0": {
+        "checked": {},
+        "flagged": {},
+        "compliant": {},
+        "unchecked": {
+          "indeterminate": 51,
+          "disagreement": 13,
+          "agreement": 17
+        }
+      },
+      "S1": {
+        "checked": {},
+        "flagged": {},
+        "compliant": {},
+        "unchecked": {
+          "disagreement": 18,
+          "agreement": 22,
+          "indeterminate": 41
+        }
+      },
+      "S2": {
+        "checked": {},
+        "flagged": {},
+        "compliant": {},
+        "unchecked": {
+          "disagreement": 26,
+          "agreement": 17,
+          "indeterminate": 38
+        }
+      },
+      "S3": {
+        "checked": {},
+        "flagged": {},
+        "compliant": {},
+        "unchecked": {
+          "disagreement": 19,
+          "agreement": 22,
+          "indeterminate": 40
+        }
+      },
+      "checks": {
+        "metric": {
+          "flag": 16,
+          "abstain": 10,
+          "pass": 41,
+          "na": 14,
+          "newFlags": [
+            "analytics-0183",
+            "analytics-0184",
+            "analytics-0186",
+            "supplies-0064",
+            "supplies-0066",
+            "supplies-0070",
+            "supplies-0086",
+            "supplies-0094",
+            "analytics-0205",
+            "analytics-0209",
+            "analytics-0216",
+            "analytics-0217",
+            "supplies-0023",
+            "supplies-0025",
+            "supplies-0028",
+            "supplies-0031"
+          ]
+        },
+        "grain": {
+          "pass": 69,
+          "flag": 12,
+          "newFlags": [
+            "supplies-0015",
+            "supplies-0023",
+            "supplies-0025",
+            "supplies-0028",
+            "supplies-0029",
+            "supplies-0031",
+            "supplies-0037",
+            "supplies-0043",
+            "supplies-0046",
+            "supplies-0047",
+            "supplies-0052",
+            "supplies-0056"
+          ]
+        },
+        "keys": {
+          "abstain": 4,
+          "flag": 44,
+          "pass": 33,
+          "newFlags": [
+            "analytics-0184",
+            "analytics-0205",
+            "analytics-0208",
+            "analytics-0217",
+            "analytics-0218",
+            "mflix-0312",
+            "supplies-0003",
+            "supplies-0006",
+            "supplies-0007",
+            "supplies-0008",
+            "supplies-0010",
+            "supplies-0011",
+            "supplies-0016",
+            "supplies-0017",
+            "supplies-0023",
+            "supplies-0024",
+            "supplies-0025",
+            "supplies-0026",
+            "supplies-0027",
+            "supplies-0028",
+            "supplies-0029",
+            "supplies-0030",
+            "supplies-0031",
+            "supplies-0032",
+            "supplies-0033",
+            "supplies-0034",
+            "supplies-0035",
+            "supplies-0036",
+            "supplies-0037",
+            "supplies-0043",
+            "supplies-0044",
+            "supplies-0045",
+            "supplies-0046",
+            "supplies-0047",
+            "supplies-0048",
+            "supplies-0049",
+            "supplies-0050",
+            "supplies-0051",
+            "supplies-0052",
+            "supplies-0053",
+            "supplies-0054",
+            "supplies-0055",
+            "supplies-0056",
+            "supplies-0057"
+          ]
+        },
+        "count": {
+          "advisory": 37,
+          "na": 14,
+          "pass": 30,
+          "newFlags": []
+        },
+        "combined": {
+          "flag": 54,
+          "abstain": 3,
+          "pass": 24,
+          "newFlags": [
+            "analytics-0183",
+            "analytics-0184",
+            "analytics-0186",
+            "supplies-0064",
+            "supplies-0066",
+            "supplies-0070",
+            "supplies-0086",
+            "supplies-0094",
+            "analytics-0205",
+            "analytics-0208",
+            "analytics-0209",
+            "analytics-0216",
+            "analytics-0217",
+            "analytics-0218",
+            "mflix-0312",
+            "supplies-0003",
+            "supplies-0006",
+            "supplies-0007",
+            "supplies-0008",
+            "supplies-0010",
+            "supplies-0011",
+            "supplies-0015",
+            "supplies-0016",
+            "supplies-0017",
+            "supplies-0023",
+            "supplies-0024",
+            "supplies-0025",
+            "supplies-0026",
+            "supplies-0027",
+            "supplies-0028",
+            "supplies-0029",
+            "supplies-0030",
+            "supplies-0031",
+            "supplies-0032",
+            "supplies-0033",
+            "supplies-0034",
+            "supplies-0035",
+            "supplies-0036",
+            "supplies-0037",
+            "supplies-0043",
+            "supplies-0044",
+            "supplies-0045",
+            "supplies-0046",
+            "supplies-0047",
+            "supplies-0048",
+            "supplies-0049",
+            "supplies-0050",
+            "supplies-0051",
+            "supplies-0052",
+            "supplies-0053",
+            "supplies-0054",
+            "supplies-0055",
+            "supplies-0056",
+            "supplies-0057"
+          ]
+        }
+      }
+    },
+    "120b C2": {
+      "S0": {
+        "checked": {
+          "disagreement": 20,
+          "agreement": 5
+        },
+        "flagged": {
+          "agreement": 1
+        },
+        "compliant": {
+          "disagreement": 20,
+          "agreement": 4
+        },
+        "unchecked": {
+          "disagreement": 3,
+          "indeterminate": 43,
+          "agreement": 9,
+          "failure": 1
+        }
+      },
+      "S1": {
+        "checked": {
+          "agreement": 22,
+          "indeterminate": 3
+        },
+        "flagged": {
+          "agreement": 1
+        },
+        "compliant": {
+          "agreement": 21,
+          "indeterminate": 3
+        },
+        "unchecked": {
+          "disagreement": 9,
+          "indeterminate": 37,
+          "agreement": 9,
+          "failure": 1
+        }
+      },
+      "S2": {
+        "checked": {
+          "disagreement": 20,
+          "agreement": 5
+        },
+        "flagged": {
+          "agreement": 1
+        },
+        "compliant": {
+          "disagreement": 20,
+          "agreement": 4
+        },
+        "unchecked": {
+          "disagreement": 9,
+          "indeterminate": 37,
+          "agreement": 9,
+          "failure": 1
+        }
+      },
+      "S3": {
+        "checked": {
+          "agreement": 22,
+          "indeterminate": 3
+        },
+        "flagged": {
+          "agreement": 1
+        },
+        "compliant": {
+          "agreement": 21,
+          "indeterminate": 3
+        },
+        "unchecked": {
+          "disagreement": 9,
+          "indeterminate": 37,
+          "agreement": 9,
+          "failure": 1
+        }
+      },
+      "checks": {
+        "metric": {
+          "pass": 49,
+          "flag": 9,
+          "abstain": 9,
+          "na": 14,
+          "newFlags": [
+            "analytics-0205",
+            "analytics-0209",
+            "analytics-0217",
+            "supplies-0023",
+            "supplies-0025",
+            "supplies-0028",
+            "supplies-0031",
+            "supplies-0086",
+            "supplies-0094"
+          ]
+        },
+        "grain": {
+          "pass": 68,
+          "flag": 13,
+          "newFlags": [
+            "supplies-0023",
+            "supplies-0025",
+            "supplies-0028",
+            "supplies-0029",
+            "supplies-0031",
+            "supplies-0037",
+            "supplies-0043",
+            "supplies-0046",
+            "supplies-0047",
+            "supplies-0049",
+            "supplies-0053",
+            "supplies-0055",
+            "supplies-0056"
+          ]
+        },
+        "keys": {
+          "abstain": 4,
+          "flag": 44,
+          "pass": 33,
+          "newFlags": [
+            "analytics-0184",
+            "analytics-0205",
+            "analytics-0208",
+            "analytics-0217",
+            "analytics-0218",
+            "mflix-0312",
+            "supplies-0003",
+            "supplies-0006",
+            "supplies-0007",
+            "supplies-0010",
+            "supplies-0011",
+            "supplies-0015",
+            "supplies-0016",
+            "supplies-0017",
+            "supplies-0023",
+            "supplies-0024",
+            "supplies-0025",
+            "supplies-0026",
+            "supplies-0027",
+            "supplies-0028",
+            "supplies-0029",
+            "supplies-0030",
+            "supplies-0031",
+            "supplies-0032",
+            "supplies-0033",
+            "supplies-0034",
+            "supplies-0035",
+            "supplies-0036",
+            "supplies-0037",
+            "supplies-0043",
+            "supplies-0044",
+            "supplies-0045",
+            "supplies-0046",
+            "supplies-0047",
+            "supplies-0048",
+            "supplies-0049",
+            "supplies-0050",
+            "supplies-0051",
+            "supplies-0052",
+            "supplies-0053",
+            "supplies-0054",
+            "supplies-0055",
+            "supplies-0056",
+            "supplies-0057"
+          ]
+        },
+        "count": {
+          "advisory": 37,
+          "na": 14,
+          "pass": 30,
+          "newFlags": []
+        },
+        "combined": {
+          "abstain": 4,
+          "flag": 47,
+          "pass": 30,
+          "newFlags": [
+            "analytics-0184",
+            "analytics-0205",
+            "analytics-0208",
+            "analytics-0209",
+            "analytics-0217",
+            "analytics-0218",
+            "mflix-0312",
+            "supplies-0003",
+            "supplies-0006",
+            "supplies-0007",
+            "supplies-0010",
+            "supplies-0011",
+            "supplies-0015",
+            "supplies-0016",
+            "supplies-0017",
+            "supplies-0023",
+            "supplies-0024",
+            "supplies-0025",
+            "supplies-0026",
+            "supplies-0027",
+            "supplies-0028",
+            "supplies-0029",
+            "supplies-0030",
+            "supplies-0031",
+            "supplies-0032",
+            "supplies-0033",
+            "supplies-0034",
+            "supplies-0035",
+            "supplies-0036",
+            "supplies-0037",
+            "supplies-0043",
+            "supplies-0044",
+            "supplies-0045",
+            "supplies-0046",
+            "supplies-0047",
+            "supplies-0048",
+            "supplies-0049",
+            "supplies-0050",
+            "supplies-0051",
+            "supplies-0052",
+            "supplies-0053",
+            "supplies-0054",
+            "supplies-0055",
+            "supplies-0056",
+            "supplies-0057",
+            "supplies-0086",
+            "supplies-0094"
+          ]
+        }
+      }
+    },
+    "20b C0a": {
+      "S0": {
+        "checked": {},
+        "flagged": {},
+        "compliant": {},
+        "unchecked": {
+          "indeterminate": 14,
+          "agreement": 7,
+          "disagreement": 3,
+          "failure": 1
+        }
+      },
+      "S1": {
+        "checked": {},
+        "flagged": {},
+        "compliant": {},
+        "unchecked": {
+          "indeterminate": 11,
+          "agreement": 8,
+          "disagreement": 5,
+          "failure": 1
+        }
+      },
+      "S2": {
+        "checked": {},
+        "flagged": {},
+        "compliant": {},
+        "unchecked": {
+          "indeterminate": 10,
+          "agreement": 7,
+          "disagreement": 7,
+          "failure": 1
+        }
+      },
+      "S3": {
+        "checked": {},
+        "flagged": {},
+        "compliant": {},
+        "unchecked": {
+          "indeterminate": 10,
+          "agreement": 8,
+          "disagreement": 6,
+          "failure": 1
+        }
+      },
+      "checks": {
+        "metric": {
+          "na": 5,
+          "flag": 6,
+          "pass": 12,
+          "abstain": 2,
+          "newFlags": [
+            "supplies-0023",
+            "supplies-0025",
+            "supplies-0064",
+            "supplies-0066",
+            "supplies-0086",
+            "supplies-0094"
+          ]
+        },
+        "grain": {
+          "pass": 22,
+          "flag": 3,
+          "newFlags": [
+            "supplies-0023",
+            "supplies-0025",
+            "supplies-0043"
+          ]
+        },
+        "keys": {
+          "flag": 12,
+          "pass": 13,
+          "newFlags": [
+            "supplies-0003",
+            "supplies-0007",
+            "supplies-0023",
+            "supplies-0024",
+            "supplies-0025",
+            "supplies-0026",
+            "supplies-0027",
+            "supplies-0043",
+            "supplies-0044",
+            "supplies-0045",
+            "supplies-0046",
+            "supplies-0047"
+          ]
+        },
+        "count": {
+          "na": 5,
+          "pass": 10,
+          "advisory": 10,
+          "newFlags": []
+        },
+        "combined": {
+          "flag": 16,
+          "pass": 9,
+          "newFlags": [
+            "supplies-0003",
+            "supplies-0007",
+            "supplies-0023",
+            "supplies-0024",
+            "supplies-0025",
+            "supplies-0026",
+            "supplies-0027",
+            "supplies-0043",
+            "supplies-0044",
+            "supplies-0045",
+            "supplies-0046",
+            "supplies-0047",
+            "supplies-0064",
+            "supplies-0066",
+            "supplies-0086",
+            "supplies-0094"
+          ]
+        }
+      }
+    },
+    "20b C0b": {
+      "S0": {
+        "checked": {},
+        "flagged": {},
+        "compliant": {},
+        "unchecked": {
+          "indeterminate": 13,
+          "agreement": 5,
+          "disagreement": 7
+        }
+      },
+      "S1": {
+        "checked": {},
+        "flagged": {},
+        "compliant": {},
+        "unchecked": {
+          "indeterminate": 10,
+          "agreement": 11,
+          "disagreement": 4
+        }
+      },
+      "S2": {
+        "checked": {},
+        "flagged": {},
+        "compliant": {},
+        "unchecked": {
+          "indeterminate": 10,
+          "agreement": 5,
+          "disagreement": 10
+        }
+      },
+      "S3": {
+        "checked": {},
+        "flagged": {},
+        "compliant": {},
+        "unchecked": {
+          "indeterminate": 10,
+          "agreement": 11,
+          "disagreement": 4
+        }
+      },
+      "checks": {
+        "metric": {
+          "na": 5,
+          "flag": 4,
+          "pass": 13,
+          "abstain": 3,
+          "newFlags": [
+            "supplies-0023",
+            "supplies-0025",
+            "supplies-0064",
+            "supplies-0066"
+          ]
+        },
+        "grain": {
+          "pass": 21,
+          "flag": 4,
+          "newFlags": [
+            "supplies-0023",
+            "supplies-0025",
+            "supplies-0043",
+            "supplies-0047"
+          ]
+        },
+        "keys": {
+          "flag": 11,
+          "pass": 14,
+          "newFlags": [
+            "supplies-0003",
+            "supplies-0023",
+            "supplies-0024",
+            "supplies-0025",
+            "supplies-0026",
+            "supplies-0027",
+            "supplies-0043",
+            "supplies-0044",
+            "supplies-0045",
+            "supplies-0046",
+            "supplies-0047"
+          ]
+        },
+        "count": {
+          "na": 5,
+          "pass": 10,
+          "advisory": 10,
+          "newFlags": []
+        },
+        "combined": {
+          "flag": 13,
+          "pass": 12,
+          "newFlags": [
+            "supplies-0003",
+            "supplies-0023",
+            "supplies-0024",
+            "supplies-0025",
+            "supplies-0026",
+            "supplies-0027",
+            "supplies-0043",
+            "supplies-0044",
+            "supplies-0045",
+            "supplies-0046",
+            "supplies-0047",
+            "supplies-0064",
+            "supplies-0066"
+          ]
+        }
+      }
+    },
+    "20b C2": {
+      "S0": {
+        "checked": {
+          "disagreement": 9
+        },
+        "flagged": {
+          "disagreement": 4
+        },
+        "compliant": {
+          "disagreement": 5
+        },
+        "unchecked": {
+          "agreement": 4,
+          "indeterminate": 10,
+          "failure": 1,
+          "disagreement": 1
+        }
+      },
+      "S1": {
+        "checked": {
+          "agreement": 9
+        },
+        "flagged": {
+          "agreement": 4
+        },
+        "compliant": {
+          "agreement": 5
+        },
+        "unchecked": {
+          "agreement": 4,
+          "indeterminate": 9,
+          "failure": 1,
+          "disagreement": 2
+        }
+      },
+      "S2": {
+        "checked": {
+          "disagreement": 9
+        },
+        "flagged": {
+          "disagreement": 4
+        },
+        "compliant": {
+          "disagreement": 5
+        },
+        "unchecked": {
+          "agreement": 4,
+          "indeterminate": 9,
+          "failure": 1,
+          "disagreement": 2
+        }
+      },
+      "S3": {
+        "checked": {
+          "agreement": 9
+        },
+        "flagged": {
+          "agreement": 4
+        },
+        "compliant": {
+          "agreement": 5
+        },
+        "unchecked": {
+          "agreement": 4,
+          "indeterminate": 9,
+          "failure": 1,
+          "disagreement": 2
+        }
+      },
+      "checks": {
+        "metric": {
+          "na": 5,
+          "flag": 3,
+          "pass": 16,
+          "abstain": 1,
+          "newFlags": [
+            "supplies-0023",
+            "supplies-0025",
+            "supplies-0094"
+          ]
+        },
+        "grain": {
+          "pass": 22,
+          "flag": 2,
+          "abstain": 1,
+          "newFlags": [
+            "supplies-0023",
+            "supplies-0025"
+          ]
+        },
+        "keys": {
+          "pass": 15,
+          "flag": 10,
+          "newFlags": [
+            "supplies-0023",
+            "supplies-0024",
+            "supplies-0025",
+            "supplies-0026",
+            "supplies-0027",
+            "supplies-0043",
+            "supplies-0044",
+            "supplies-0045",
+            "supplies-0046",
+            "supplies-0047"
+          ]
+        },
+        "count": {
+          "na": 5,
+          "pass": 10,
+          "advisory": 10,
+          "newFlags": []
+        },
+        "combined": {
+          "pass": 13,
+          "flag": 11,
+          "abstain": 1,
+          "newFlags": [
+            "supplies-0023",
+            "supplies-0024",
+            "supplies-0025",
+            "supplies-0026",
+            "supplies-0027",
+            "supplies-0043",
+            "supplies-0044",
+            "supplies-0045",
+            "supplies-0046",
+            "supplies-0047",
+            "supplies-0094"
+          ]
+        }
+      }
+    }
+  },
+  "controls": [
+    {
+      "fault": "good",
+      "p": [
+        {
+          "$unwind": {
+            "path": "$items",
+            "includeArrayIndex": "itemIndex"
+          }
+        },
+        {
+          "$sort": {
+            "items.price": -1
+          }
+        },
+        {
+          "$limit": 3
+        }
+      ],
+      "checks": {
+        "metric": "pass",
+        "grain": "pass",
+        "keys": "pass",
+        "count": "pass",
+        "combined": "pass",
+        "actual": "items.price",
+        "target": "items.price",
+        "limit": 3
+      }
+    },
+    {
+      "fault": "metric",
+      "p": [
+        {
+          "$unwind": {
+            "path": "$items",
+            "includeArrayIndex": "itemIndex"
+          }
+        },
+        {
+          "$sort": {
+            "items.quantity": -1
+          }
+        },
+        {
+          "$limit": 3
+        }
+      ],
+      "checks": {
+        "metric": "flag",
+        "grain": "pass",
+        "keys": "pass",
+        "count": "pass",
+        "combined": "flag",
+        "actual": "items.quantity",
+        "target": "items.price",
+        "limit": 3
+      }
+    },
+    {
+      "fault": "grain",
+      "p": [
+        {
+          "$unwind": {
+            "path": "$items",
+            "includeArrayIndex": "itemIndex"
+          }
+        },
+        {
+          "$group": {
+            "_id": "$items.name"
+          }
+        },
+        {
+          "$sort": {
+            "items.price": -1
+          }
+        },
+        {
+          "$limit": 3
+        }
+      ],
+      "checks": {
+        "metric": "pass",
+        "grain": "flag",
+        "keys": "abstain",
+        "count": "pass",
+        "combined": "flag",
+        "actual": "items.price",
+        "target": "items.price",
+        "limit": 3
+      }
+    },
+    {
+      "fault": "keys",
+      "p": [
+        {
+          "$unwind": "$items"
+        },
+        {
+          "$sort": {
+            "items.price": -1
+          }
+        },
+        {
+          "$limit": 3
+        }
+      ],
+      "checks": {
+        "metric": "pass",
+        "grain": "pass",
+        "keys": "flag",
+        "count": "pass",
+        "combined": "flag",
+        "actual": "items.price",
+        "target": "items.price",
+        "limit": 3
+      }
+    },
+    {
+      "fault": "count",
+      "p": [
+        {
+          "$unwind": {
+            "path": "$items",
+            "includeArrayIndex": "itemIndex"
+          }
+        },
+        {
+          "$sort": {
+            "items.price": -1
+          }
+        },
+        {
+          "$limit": 2
+        }
+      ],
+      "checks": {
+        "metric": "pass",
+        "grain": "pass",
+        "keys": "pass",
+        "count": "flag",
+        "combined": "flag",
+        "actual": "items.price",
+        "target": "items.price",
+        "limit": 2
+      }
+    },
+    {
+      "fault": "unknown",
+      "p": [
+        {
+          "$unwind": {
+            "path": "$items",
+            "includeArrayIndex": "itemIndex"
+          }
+        }
+      ],
+      "checks": {
+        "metric": "abstain",
+        "grain": "pass",
+        "keys": "pass",
+        "count": "abstain",
+        "combined": "abstain",
+        "actual": null,
+        "target": "items.price"
+      }
+    }
+  ]
+}

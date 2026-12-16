@@ -1,0 +1,1453 @@
+{
+  "families": {
+    "entity have highest sales": [
+      "supplies-0063"
+    ],
+    "best-performing entity": [
+      "supplies-0064"
+    ],
+    "entity generated most revenue": [
+      "supplies-0065"
+    ],
+    "biggest sellers": [
+      "supplies-0066"
+    ],
+    "entity performed best": [
+      "supplies-0067"
+    ],
+    "entity with highest sales performance": [
+      "supplies-0068"
+    ],
+    "most successful entity": [
+      "supplies-0069"
+    ],
+    "top-selling entity": [
+      "supplies-0070"
+    ],
+    "best entity": [
+      "supplies-0072",
+      "analytics-0184"
+    ],
+    "entity are biggest contributors to revenue": [
+      "supplies-0075"
+    ],
+    "worst-performing entity": [
+      "supplies-0076"
+    ],
+    "highest-performing entity": [
+      "supplies-0078"
+    ],
+    "top revenue-generating entity": [
+      "supplies-0079"
+    ],
+    "entity stand out most": [
+      "supplies-0081"
+    ],
+    "entity were most significant": [
+      "supplies-0091",
+      "supplies-0100"
+    ],
+    "entity were most valuable": [
+      "supplies-0095"
+    ],
+    "entity had highest trading performance": [
+      "analytics-0183"
+    ],
+    "biggest performers among traded entity": [
+      "analytics-0186"
+    ],
+    "entity had strongest performance": [
+      "analytics-0189"
+    ],
+    "leading entity": [
+      "supplies-0086",
+      "analytics-0206"
+    ],
+    "standout entity": [
+      "supplies-0088",
+      "analytics-0208"
+    ],
+    "entity delivered strongest results": [
+      "supplies-0089",
+      "analytics-0209"
+    ],
+    "key entity": [
+      "supplies-0094",
+      "analytics-0218"
+    ],
+    "entity that led": [
+      "supplies-0096"
+    ],
+    "entity had strongest outcome": [
+      "supplies-0097",
+      "analytics-0217"
+    ],
+    "entity that stood out in terms of results": [
+      "supplies-0098"
+    ],
+    "entity made greatest impact": [
+      "analytics-0203"
+    ],
+    "entity did particularly well": [
+      "analytics-0205"
+    ],
+    "entity that led results": [
+      "analytics-0216"
+    ],
+    "entity with strongest reception": [
+      "mflix-0312"
+    ],
+    "entity has largest price": [
+      "supplies-0043"
+    ],
+    "most expensive entity": [
+      "supplies-0044"
+    ],
+    "entity with lowest price": [
+      "supplies-0045"
+    ],
+    "priciest entity": [
+      "supplies-0046"
+    ],
+    "entity costs least": [
+      "supplies-0047"
+    ],
+    "highest-priced entity in list": [
+      "supplies-0048"
+    ],
+    "entity has smallest price value": [
+      "supplies-0049"
+    ],
+    "entity with greatest price": [
+      "supplies-0050"
+    ],
+    "least expensive entity purchased": [
+      "supplies-0051"
+    ],
+    "most costly entity": [
+      "supplies-0052"
+    ],
+    "entity has lowest listed price": [
+      "supplies-0053"
+    ],
+    "entity with maximum price": [
+      "supplies-0054"
+    ],
+    "minimum-priced entity": [
+      "supplies-0055"
+    ],
+    "entity is most expensive": [
+      "supplies-0056"
+    ],
+    "entity with smallest cost": [
+      "supplies-0057"
+    ],
+    "N entity with highest quantity purchased": [
+      "supplies-0023"
+    ],
+    "N least expensive entity by price": [
+      "supplies-0024"
+    ],
+    "N entity have greatest quantity": [
+      "supplies-0025"
+    ],
+    "rank entity from highest to lowest price and return first N": [
+      "supplies-0026"
+    ],
+    "N entity with lowest price": [
+      "supplies-0027"
+    ],
+    "top N entity by quantity": [
+      "supplies-0028"
+    ],
+    "N priciest entity": [
+      "supplies-0029"
+    ],
+    "N cheapest entity based on price": [
+      "supplies-0030"
+    ],
+    "N entity have highest quantity purchased": [
+      "supplies-0031"
+    ],
+    "top N entity by price, from most expensive to least expensive": [
+      "supplies-0032"
+    ],
+    "N entity with smallest quantity": [
+      "supplies-0033"
+    ],
+    "N entity with largest price values": [
+      "supplies-0034"
+    ],
+    "N entity with lowest quantity purchased": [
+      "supplies-0035"
+    ],
+    "top N entity by price in descending order": [
+      "supplies-0036"
+    ],
+    "N least expensive entity": [
+      "supplies-0037"
+    ],
+    "entity made by customers aged N": [
+      "supplies-0003"
+    ],
+    "entity with a customer satisfaction rating of N": [
+      "supplies-0004"
+    ],
+    "entity made on march N, N": [
+      "supplies-0005"
+    ],
+    "entity containing printer paper": [
+      "supplies-0006"
+    ],
+    "entity that include both pens and notepads": [
+      "supplies-0007"
+    ],
+    "entity containing entity tagged for school": [
+      "supplies-0008"
+    ],
+    "entity that include envelopes priced at NN": [
+      "supplies-0009"
+    ],
+    "entity where customer used a coupon and purchased online": [
+      "supplies-0010"
+    ],
+    "entity made by male customers who are N years old": [
+      "supplies-0011"
+    ],
+    "entity containing a backpack and a binder": [
+      "supplies-0012"
+    ],
+    "entity with at least one entity priced at NN": [
+      "supplies-0014"
+    ],
+    "entity containing envelopes with a quantity of N": [
+      "supplies-0015"
+    ],
+    "entity made in denver where customer satisfaction rating is N": [
+      "supplies-0016"
+    ],
+    "entity that include an entity tagged for travel": [
+      "supplies-0017"
+    ]
+  },
+  "results": {
+    "AB/S0": {
+      "groups": {
+        "120b C0a": {
+          "all": [
+            23,
+            60
+          ],
+          "matched": [
+            7,
+            20
+          ],
+          "changes": {
+            "non-success": 58,
+            "strict": 23
+          }
+        },
+        "120b C0b": {
+          "all": [
+            17,
+            55
+          ],
+          "matched": [
+            6,
+            19
+          ],
+          "changes": {
+            "non-success": 64,
+            "strict": 17
+          }
+        },
+        "120b C2": {
+          "all": [
+            14,
+            51
+          ],
+          "matched": [
+            4,
+            17
+          ],
+          "changes": {
+            "non-success": 67,
+            "strict": 14
+          }
+        },
+        "20b C0a": {
+          "all": [
+            7,
+            17
+          ],
+          "matched": [
+            7,
+            17
+          ],
+          "changes": {
+            "non-success": 18,
+            "strict": 7
+          }
+        },
+        "20b C0b": {
+          "all": [
+            5,
+            15
+          ],
+          "matched": [
+            5,
+            15
+          ],
+          "changes": {
+            "non-success": 20,
+            "strict": 5
+          }
+        },
+        "20b C2": {
+          "all": [
+            4,
+            13
+          ],
+          "matched": [
+            4,
+            13
+          ],
+          "changes": {
+            "strict": 4,
+            "non-success": 21
+          }
+        }
+      },
+      "contrasts": {
+        "120b": [
+          -0.5061728395061729,
+          0.41975308641975306
+        ],
+        "20b": [
+          -0.44,
+          0.32
+        ]
+      },
+      "equalWording": -0.033783783783783786
+    },
+    "AB/S1": {
+      "groups": {
+        "120b C0a": {
+          "all": [
+            23,
+            60
+          ],
+          "matched": [
+            7,
+            20
+          ],
+          "changes": {
+            "non-success": 58,
+            "strict": 23
+          }
+        },
+        "120b C0b": {
+          "all": [
+            22,
+            62
+          ],
+          "matched": [
+            6,
+            19
+          ],
+          "changes": {
+            "non-success": 59,
+            "strict": 17,
+            "count only": 5
+          }
+        },
+        "120b C2": {
+          "all": [
+            31,
+            71
+          ],
+          "matched": [
+            9,
+            22
+          ],
+          "changes": {
+            "count only": 17,
+            "non-success": 50,
+            "strict": 14
+          }
+        },
+        "20b C0a": {
+          "all": [
+            8,
+            18
+          ],
+          "matched": [
+            8,
+            18
+          ],
+          "changes": {
+            "non-success": 17,
+            "strict": 7,
+            "count only": 1
+          }
+        },
+        "20b C0b": {
+          "all": [
+            11,
+            21
+          ],
+          "matched": [
+            11,
+            21
+          ],
+          "changes": {
+            "non-success": 14,
+            "strict": 5,
+            "count only": 6
+          }
+        },
+        "20b C2": {
+          "all": [
+            13,
+            22
+          ],
+          "matched": [
+            13,
+            22
+          ],
+          "changes": {
+            "strict": 4,
+            "non-success": 12,
+            "count only": 9
+          }
+        }
+      },
+      "contrasts": {
+        "120b": [
+          -0.38271604938271603,
+          0.6049382716049383
+        ],
+        "20b": [
+          -0.32,
+          0.44
+        ]
+      },
+      "equalWording": 0.12162162162162163
+    },
+    "AB/S2": {
+      "groups": {
+        "120b C0a": {
+          "all": [
+            23,
+            60
+          ],
+          "matched": [
+            7,
+            20
+          ],
+          "changes": {
+            "non-success": 58,
+            "strict": 23
+          }
+        },
+        "120b C0b": {
+          "all": [
+            17,
+            55
+          ],
+          "matched": [
+            6,
+            19
+          ],
+          "changes": {
+            "non-success": 64,
+            "strict": 17
+          }
+        },
+        "120b C2": {
+          "all": [
+            14,
+            51
+          ],
+          "matched": [
+            4,
+            17
+          ],
+          "changes": {
+            "non-success": 67,
+            "strict": 14
+          }
+        },
+        "20b C0a": {
+          "all": [
+            7,
+            17
+          ],
+          "matched": [
+            7,
+            17
+          ],
+          "changes": {
+            "non-success": 18,
+            "strict": 7
+          }
+        },
+        "20b C0b": {
+          "all": [
+            5,
+            15
+          ],
+          "matched": [
+            5,
+            15
+          ],
+          "changes": {
+            "non-success": 20,
+            "strict": 5
+          }
+        },
+        "20b C2": {
+          "all": [
+            4,
+            13
+          ],
+          "matched": [
+            4,
+            13
+          ],
+          "changes": {
+            "strict": 4,
+            "non-success": 21
+          }
+        }
+      },
+      "contrasts": {
+        "120b": [
+          -0.5061728395061729,
+          0.41975308641975306
+        ],
+        "20b": [
+          -0.44,
+          0.32
+        ]
+      },
+      "equalWording": -0.033783783783783786
+    },
+    "AB/S3": {
+      "groups": {
+        "120b C0a": {
+          "all": [
+            23,
+            60
+          ],
+          "matched": [
+            7,
+            20
+          ],
+          "changes": {
+            "non-success": 58,
+            "strict": 23
+          }
+        },
+        "120b C0b": {
+          "all": [
+            22,
+            62
+          ],
+          "matched": [
+            6,
+            19
+          ],
+          "changes": {
+            "non-success": 59,
+            "strict": 17,
+            "count only": 5
+          }
+        },
+        "120b C2": {
+          "all": [
+            31,
+            71
+          ],
+          "matched": [
+            9,
+            22
+          ],
+          "changes": {
+            "count only": 17,
+            "non-success": 50,
+            "strict": 14
+          }
+        },
+        "20b C0a": {
+          "all": [
+            8,
+            18
+          ],
+          "matched": [
+            8,
+            18
+          ],
+          "changes": {
+            "non-success": 17,
+            "strict": 7,
+            "count only": 1
+          }
+        },
+        "20b C0b": {
+          "all": [
+            11,
+            21
+          ],
+          "matched": [
+            11,
+            21
+          ],
+          "changes": {
+            "non-success": 14,
+            "strict": 5,
+            "count only": 6
+          }
+        },
+        "20b C2": {
+          "all": [
+            13,
+            22
+          ],
+          "matched": [
+            13,
+            22
+          ],
+          "changes": {
+            "strict": 4,
+            "non-success": 12,
+            "count only": 9
+          }
+        }
+      },
+      "contrasts": {
+        "120b": [
+          -0.38271604938271603,
+          0.6049382716049383
+        ],
+        "20b": [
+          -0.32,
+          0.44
+        ]
+      },
+      "equalWording": 0.12162162162162163
+    },
+    "CD/S0": {
+      "groups": {
+        "120b C0a": {
+          "all": [
+            23,
+            60
+          ],
+          "matched": [
+            7,
+            20
+          ],
+          "changes": {
+            "non-success": 58,
+            "strict": 23
+          }
+        },
+        "120b C0b": {
+          "all": [
+            16,
+            54
+          ],
+          "matched": [
+            6,
+            19
+          ],
+          "changes": {
+            "non-success": 65,
+            "strict": 16
+          }
+        },
+        "120b C2": {
+          "all": [
+            14,
+            51
+          ],
+          "matched": [
+            4,
+            17
+          ],
+          "changes": {
+            "non-success": 67,
+            "strict": 14
+          }
+        },
+        "20b C0a": {
+          "all": [
+            7,
+            17
+          ],
+          "matched": [
+            7,
+            17
+          ],
+          "changes": {
+            "non-success": 18,
+            "strict": 7
+          }
+        },
+        "20b C0b": {
+          "all": [
+            5,
+            15
+          ],
+          "matched": [
+            5,
+            15
+          ],
+          "changes": {
+            "non-success": 20,
+            "strict": 5
+          }
+        },
+        "20b C2": {
+          "all": [
+            4,
+            13
+          ],
+          "matched": [
+            4,
+            13
+          ],
+          "changes": {
+            "strict": 4,
+            "non-success": 21
+          }
+        }
+      },
+      "contrasts": {
+        "120b": [
+          -0.49382716049382713,
+          0.43209876543209874
+        ],
+        "20b": [
+          -0.44,
+          0.32
+        ]
+      },
+      "equalWording": -0.02027027027027027
+    },
+    "CD/S1": {
+      "groups": {
+        "120b C0a": {
+          "all": [
+            23,
+            60
+          ],
+          "matched": [
+            7,
+            20
+          ],
+          "changes": {
+            "non-success": 58,
+            "strict": 23
+          }
+        },
+        "120b C0b": {
+          "all": [
+            21,
+            61
+          ],
+          "matched": [
+            6,
+            19
+          ],
+          "changes": {
+            "non-success": 60,
+            "strict": 16,
+            "count only": 5
+          }
+        },
+        "120b C2": {
+          "all": [
+            31,
+            71
+          ],
+          "matched": [
+            9,
+            22
+          ],
+          "changes": {
+            "count only": 17,
+            "non-success": 50,
+            "strict": 14
+          }
+        },
+        "20b C0a": {
+          "all": [
+            8,
+            18
+          ],
+          "matched": [
+            8,
+            18
+          ],
+          "changes": {
+            "non-success": 17,
+            "strict": 7,
+            "count only": 1
+          }
+        },
+        "20b C0b": {
+          "all": [
+            11,
+            21
+          ],
+          "matched": [
+            11,
+            21
+          ],
+          "changes": {
+            "non-success": 14,
+            "strict": 5,
+            "count only": 6
+          }
+        },
+        "20b C2": {
+          "all": [
+            13,
+            22
+          ],
+          "matched": [
+            13,
+            22
+          ],
+          "changes": {
+            "strict": 4,
+            "non-success": 12,
+            "count only": 9
+          }
+        }
+      },
+      "contrasts": {
+        "120b": [
+          -0.37037037037037035,
+          0.6172839506172839
+        ],
+        "20b": [
+          -0.32,
+          0.44
+        ]
+      },
+      "equalWording": 0.13513513513513514
+    },
+    "CD/S2": {
+      "groups": {
+        "120b C0a": {
+          "all": [
+            23,
+            60
+          ],
+          "matched": [
+            7,
+            20
+          ],
+          "changes": {
+            "non-success": 58,
+            "strict": 23
+          }
+        },
+        "120b C0b": {
+          "all": [
+            16,
+            54
+          ],
+          "matched": [
+            6,
+            19
+          ],
+          "changes": {
+            "non-success": 65,
+            "strict": 16
+          }
+        },
+        "120b C2": {
+          "all": [
+            14,
+            51
+          ],
+          "matched": [
+            4,
+            17
+          ],
+          "changes": {
+            "non-success": 67,
+            "strict": 14
+          }
+        },
+        "20b C0a": {
+          "all": [
+            7,
+            17
+          ],
+          "matched": [
+            7,
+            17
+          ],
+          "changes": {
+            "non-success": 18,
+            "strict": 7
+          }
+        },
+        "20b C0b": {
+          "all": [
+            5,
+            15
+          ],
+          "matched": [
+            5,
+            15
+          ],
+          "changes": {
+            "non-success": 20,
+            "strict": 5
+          }
+        },
+        "20b C2": {
+          "all": [
+            4,
+            13
+          ],
+          "matched": [
+            4,
+            13
+          ],
+          "changes": {
+            "strict": 4,
+            "non-success": 21
+          }
+        }
+      },
+      "contrasts": {
+        "120b": [
+          -0.49382716049382713,
+          0.43209876543209874
+        ],
+        "20b": [
+          -0.44,
+          0.32
+        ]
+      },
+      "equalWording": -0.02027027027027027
+    },
+    "CD/S3": {
+      "groups": {
+        "120b C0a": {
+          "all": [
+            23,
+            60
+          ],
+          "matched": [
+            7,
+            20
+          ],
+          "changes": {
+            "non-success": 58,
+            "strict": 23
+          }
+        },
+        "120b C0b": {
+          "all": [
+            21,
+            61
+          ],
+          "matched": [
+            6,
+            19
+          ],
+          "changes": {
+            "non-success": 60,
+            "strict": 16,
+            "count only": 5
+          }
+        },
+        "120b C2": {
+          "all": [
+            31,
+            71
+          ],
+          "matched": [
+            9,
+            22
+          ],
+          "changes": {
+            "count only": 17,
+            "non-success": 50,
+            "strict": 14
+          }
+        },
+        "20b C0a": {
+          "all": [
+            8,
+            18
+          ],
+          "matched": [
+            8,
+            18
+          ],
+          "changes": {
+            "non-success": 17,
+            "strict": 7,
+            "count only": 1
+          }
+        },
+        "20b C0b": {
+          "all": [
+            11,
+            21
+          ],
+          "matched": [
+            11,
+            21
+          ],
+          "changes": {
+            "non-success": 14,
+            "strict": 5,
+            "count only": 6
+          }
+        },
+        "20b C2": {
+          "all": [
+            13,
+            22
+          ],
+          "matched": [
+            13,
+            22
+          ],
+          "changes": {
+            "strict": 4,
+            "non-success": 12,
+            "count only": 9
+          }
+        }
+      },
+      "contrasts": {
+        "120b": [
+          -0.37037037037037035,
+          0.6172839506172839
+        ],
+        "20b": [
+          -0.32,
+          0.44
+        ]
+      },
+      "equalWording": 0.13513513513513514
+    },
+    "ABCD/S0": {
+      "groups": {
+        "120b C0a": {
+          "all": [
+            23,
+            60
+          ],
+          "matched": [
+            7,
+            20
+          ],
+          "changes": {
+            "non-success": 58,
+            "strict": 23
+          }
+        },
+        "120b C0b": {
+          "all": [
+            16,
+            54
+          ],
+          "matched": [
+            6,
+            19
+          ],
+          "changes": {
+            "non-success": 65,
+            "strict": 16
+          }
+        },
+        "120b C2": {
+          "all": [
+            14,
+            51
+          ],
+          "matched": [
+            4,
+            17
+          ],
+          "changes": {
+            "non-success": 67,
+            "strict": 14
+          }
+        },
+        "20b C0a": {
+          "all": [
+            7,
+            17
+          ],
+          "matched": [
+            7,
+            17
+          ],
+          "changes": {
+            "non-success": 18,
+            "strict": 7
+          }
+        },
+        "20b C0b": {
+          "all": [
+            5,
+            15
+          ],
+          "matched": [
+            5,
+            15
+          ],
+          "changes": {
+            "non-success": 20,
+            "strict": 5
+          }
+        },
+        "20b C2": {
+          "all": [
+            4,
+            13
+          ],
+          "matched": [
+            4,
+            13
+          ],
+          "changes": {
+            "strict": 4,
+            "non-success": 21
+          }
+        }
+      },
+      "contrasts": {
+        "120b": [
+          -0.49382716049382713,
+          0.43209876543209874
+        ],
+        "20b": [
+          -0.44,
+          0.32
+        ]
+      },
+      "equalWording": -0.02027027027027027
+    },
+    "ABCD/S1": {
+      "groups": {
+        "120b C0a": {
+          "all": [
+            23,
+            60
+          ],
+          "matched": [
+            7,
+            20
+          ],
+          "changes": {
+            "non-success": 58,
+            "strict": 23
+          }
+        },
+        "120b C0b": {
+          "all": [
+            21,
+            61
+          ],
+          "matched": [
+            6,
+            19
+          ],
+          "changes": {
+            "non-success": 60,
+            "strict": 16,
+            "count only": 5
+          }
+        },
+        "120b C2": {
+          "all": [
+            31,
+            71
+          ],
+          "matched": [
+            9,
+            22
+          ],
+          "changes": {
+            "count only": 17,
+            "non-success": 50,
+            "strict": 14
+          }
+        },
+        "20b C0a": {
+          "all": [
+            8,
+            18
+          ],
+          "matched": [
+            8,
+            18
+          ],
+          "changes": {
+            "non-success": 17,
+            "strict": 7,
+            "count only": 1
+          }
+        },
+        "20b C0b": {
+          "all": [
+            11,
+            21
+          ],
+          "matched": [
+            11,
+            21
+          ],
+          "changes": {
+            "non-success": 14,
+            "strict": 5,
+            "count only": 6
+          }
+        },
+        "20b C2": {
+          "all": [
+            13,
+            22
+          ],
+          "matched": [
+            13,
+            22
+          ],
+          "changes": {
+            "strict": 4,
+            "non-success": 12,
+            "count only": 9
+          }
+        }
+      },
+      "contrasts": {
+        "120b": [
+          -0.37037037037037035,
+          0.6172839506172839
+        ],
+        "20b": [
+          -0.32,
+          0.44
+        ]
+      },
+      "equalWording": 0.13513513513513514
+    },
+    "ABCD/S2": {
+      "groups": {
+        "120b C0a": {
+          "all": [
+            23,
+            60
+          ],
+          "matched": [
+            7,
+            20
+          ],
+          "changes": {
+            "non-success": 58,
+            "strict": 23
+          }
+        },
+        "120b C0b": {
+          "all": [
+            16,
+            54
+          ],
+          "matched": [
+            6,
+            19
+          ],
+          "changes": {
+            "non-success": 65,
+            "strict": 16
+          }
+        },
+        "120b C2": {
+          "all": [
+            14,
+            51
+          ],
+          "matched": [
+            4,
+            17
+          ],
+          "changes": {
+            "non-success": 67,
+            "strict": 14
+          }
+        },
+        "20b C0a": {
+          "all": [
+            7,
+            17
+          ],
+          "matched": [
+            7,
+            17
+          ],
+          "changes": {
+            "non-success": 18,
+            "strict": 7
+          }
+        },
+        "20b C0b": {
+          "all": [
+            5,
+            15
+          ],
+          "matched": [
+            5,
+            15
+          ],
+          "changes": {
+            "non-success": 20,
+            "strict": 5
+          }
+        },
+        "20b C2": {
+          "all": [
+            4,
+            13
+          ],
+          "matched": [
+            4,
+            13
+          ],
+          "changes": {
+            "strict": 4,
+            "non-success": 21
+          }
+        }
+      },
+      "contrasts": {
+        "120b": [
+          -0.49382716049382713,
+          0.43209876543209874
+        ],
+        "20b": [
+          -0.44,
+          0.32
+        ]
+      },
+      "equalWording": -0.02027027027027027
+    },
+    "ABCD/S3": {
+      "groups": {
+        "120b C0a": {
+          "all": [
+            23,
+            60
+          ],
+          "matched": [
+            7,
+            20
+          ],
+          "changes": {
+            "non-success": 58,
+            "strict": 23
+          }
+        },
+        "120b C0b": {
+          "all": [
+            21,
+            61
+          ],
+          "matched": [
+            6,
+            19
+          ],
+          "changes": {
+            "non-success": 60,
+            "strict": 16,
+            "count only": 5
+          }
+        },
+        "120b C2": {
+          "all": [
+            31,
+            71
+          ],
+          "matched": [
+            9,
+            22
+          ],
+          "changes": {
+            "count only": 17,
+            "non-success": 50,
+            "strict": 14
+          }
+        },
+        "20b C0a": {
+          "all": [
+            8,
+            18
+          ],
+          "matched": [
+            8,
+            18
+          ],
+          "changes": {
+            "non-success": 17,
+            "strict": 7,
+            "count only": 1
+          }
+        },
+        "20b C0b": {
+          "all": [
+            11,
+            21
+          ],
+          "matched": [
+            11,
+            21
+          ],
+          "changes": {
+            "non-success": 14,
+            "strict": 5,
+            "count only": 6
+          }
+        },
+        "20b C2": {
+          "all": [
+            13,
+            22
+          ],
+          "matched": [
+            13,
+            22
+          ],
+          "changes": {
+            "strict": 4,
+            "non-success": 12,
+            "count only": 9
+          }
+        }
+      },
+      "contrasts": {
+        "120b": [
+          -0.37037037037037035,
+          0.6172839506172839
+        ],
+        "20b": [
+          -0.32,
+          0.44
+        ]
+      },
+      "equalWording": 0.13513513513513514
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "manifest.json": "68554704c81c01af8e3e667b111ff21e6cedcaffa0ef3317e5dcc9405b91bc03",
+  "references.jsonl": "40cc1e557cc39cfdeaab94a627cb1f042a1e03b29680a501df66794bb72bdbef",
+  "reference-check.json": "3758e8bfb2ac08b614c65ab3125ae3cc5c58f5d3c65c9fc884e78acb062a736e",
+  "reference-review.md": "9d964abb9977fe69099917a0c84d982e101b63a2d78a3bd602b17160e5fcb53d",
+  "checkpoint.json": "a554396b3c14114ecc65add5841eeeacde7909ae7817266d6ff77e109283c91e",
+  "comparisons.jsonl": "1fa264685b264636232c2989e5f6874099cc949db92e128661b901c647c6d7b8",
+  "tests.txt": "c44f563246dd54737a13e218016119b8d8b682c33d16f20ba1bf81433ad4e0d3",
+  "errors.md": "ca98db95a546d012b115c3207821ed120d07c69a4417abfd8d9a73e010f1117e",
+  "reproduce.md": "4d85b883435ec2737fbd250898bee278534efba192ee0a0bf5d8a1b4dd01a5ed",
+  "../audit.cjs": "4c3445ac6f4d3e6f228f4488e32780c950991fa3103422f086109d6c8c72b9b2",
+  "../compare.cjs": "88fa420de8a1cd2931b2b783f32eb8b926b04615d93a6f516242ce93f283c2cf",
+  "../compare.test.cjs": "20ede776d1b5b8ae701cda35da42110b937253a0e1da524fe8d830d11278a44e",
+  "../fixtures.cjs": "d7720dacb72e5ec371b7c8722d9b63d7ab809bfdc62a39c88f37adf2b9d195db",
+  "../isolated.cjs": "ebf8ec062a3e86a5cedd1edea6562dc295440e71e5ae93d04b45b2b9964c3b0f",
+  "../references.cjs": "95fcf322ebf770d01b1cab7719c31db14b85f9739d5d899dff829a4eb7922bb1",
+  "../replay.cjs": "358b84a443d3e822884331599c5247196e89583d26344a8e773b9cb9fa03a470",
+  "../study.cjs": "8f534fa9a9aa23195e7f259b0803a5e7cabf3e350e0cf2229de252632c49cf2c"
+}

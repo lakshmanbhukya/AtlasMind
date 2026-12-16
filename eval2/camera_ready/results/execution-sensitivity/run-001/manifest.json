@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "postHoc": true,
+  "seed": null,
+  "bootstrapSeed": 830,
+  "counts": {
+    "unspecified": 37,
+    "implied": 15,
+    "explicit": 15,
+    "exhaustive": 14
+  },
+  "datasets": {
+    "sample_supplies": 68,
+    "sample_analytics": 12,
+    "sample_mflix": 1
+  },
+  "families": {
+    "product/gross_sales_revenue/desc/unspecified": 21,
+    "product/units_sold/desc/unspecified": 2,
+    "product/gross_sales_revenue/asc/unspecified": 1,
+    "asset/total_traded_quantity/desc/unspecified": 7,
+    "trade_entry/transactions[].amount/desc/unspecified": 5,
+    "film/imdb.rating/desc/unspecified": 1,
+    "purchased_item/items[].price/desc/implied": 8,
+    "purchased_item/items[].price/asc/implied": 7,
+    "purchased_item/items[].quantity/desc/explicit": 4,
+    "purchased_item/items[].price/asc/explicit": 4,
+    "purchased_item/items[].price/desc/explicit": 5,
+    "purchased_item/items[].quantity/asc/explicit": 2,
+    "purchase/customer.age//exhaustive": 1,
+    "purchase/customer.satisfaction//exhaustive": 1,
+    "purchase/saleDate//exhaustive": 1,
+    "purchase/items.name//exhaustive": 3,
+    "purchase/items.tags//exhaustive": 2,
+    "purchase/items//exhaustive": 2,
+    "purchase/couponUsed+purchaseMethod//exhaustive": 1,
+    "purchase/customer.age+customer.gender//exhaustive": 1,
+    "purchase/items.price//exhaustive": 1,
+    "purchase/customer.satisfaction+storeLocation//exhaustive": 1
+  },
+  "hashes": {
+    "../freeze.cjs": "41bb43f41e054157d348ed2caab83ea4497556ac5bbe0bdd9d0ee91d96084cd6",
+    "../io.cjs": "46eaa49d46301dc685ec43c1ee3a7c48ae0d74f2837a1a8ad98a0f6be8dca473",
+    "../fixtures.cjs": "7b831f1333e8665702c6e26d63a1e7c3757bb782b2f5d71ff3f7220e7f4da49a",
+    "../score.cjs": "7da2b742c7cf653f73fc1ed95fce64b851a5658b80f45073d142727afd7162ff",
+    "../audit.cjs": "c4322786e2b958299937e7bdb33fe8d79201cd2911a042db34bb2b6fb4320be1",
+    "inventory.json": "b833f97eefc8e6f08068e10a2b2d955a421e43247ac0c4fe576aecda153a02c8",
+    "strict-audit.json": "3e6bd325a4c195d0a8136cb3f32e6fb88632c6c92cb327899c0e4cb09fb9b4b3",
+    "intent.jsonl": "900e4f5e7b09aa33e6f62e12cda017efd779692b619458226ad57c3c723ed322",
+    "protocol.md": "a9538ab173e89a54935ddf0bd818da572c69ff5e22daffebf185236a63db73f8",
+    "aliases.json": "5767225902ecf7f5649ae5c858dc9d3c90acd88f6e389d18f099175850cb2594",
+    "review/rubric.md": "3b3ca5062b73d68d7b8448017574adeed4e543a4ded0e9131cfee4e238be3d36",
+    "fixtures/C.json": "82f0ead1ec2a58e4a641e00a2352a241040c84c5e0af7ad7f37b6228f2576a7e",
+    "fixtures/D.json": "a2cadaab3b20809b0c2f7a0c987677dcb4c5f5b2226796cb6887963c108d114d",
+    "../../execution-correctness/isolated.cjs": "ebf8ec062a3e86a5cedd1edea6562dc295440e71e5ae93d04b45b2b9964c3b0f",
+    "../../execution-correctness/review-data.cjs": "1039a84992767415b4e7ce8fd2aa674a470f4ceef111722d1063d75e144891d0",
+    "../../execution-correctness/run-001/questions.jsonl": "69ec6cf25500e162ceb4b453040eff75b592927b448436e43ff02017ebcfdb92"
+  }
+}

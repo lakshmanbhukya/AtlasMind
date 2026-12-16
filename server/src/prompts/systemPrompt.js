@@ -14,8 +14,11 @@
  * @returns {string}
  */
 function buildSystemPrompt(schemaContext, fewShotExamples = [], options = {}) {
-    const currentDate = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
-    const currentMonth = new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' });
+    const now = options.promptDate ? new Date(options.promptDate) : new Date();
+    const currentDate = now.toISOString().split('T')[0];
+    const currentMonth = now.toLocaleString('en-US', {
+        month: 'long', year: 'numeric', ...(options.promptDate ? { timeZone: 'UTC' } : {}),
+    });
 
     const modeSection = (options.isClarificationPass === true || options.disableClarificationMode === true || options.forceFinalQueryMode === true)
         ? `\n## FINAL QUERY MODE (REQUIRED)\nDO NOT return needsClarification:true. You MUST return a concrete aggregation pipeline.\n`

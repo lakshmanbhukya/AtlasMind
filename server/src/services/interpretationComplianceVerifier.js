@@ -57,9 +57,14 @@ function normalizeMetricField(metricStr) {
  * @param {Array<object>} pipeline - The generated aggregation pipeline
  * @param {string|object} clarifiedMetric - The metric selected by user (field name or clarification object)
  * @param {string} [queryText=''] - Original query text to infer ranking direction
+ * @param {object} [options] - Offline ablation controls. All checks are enabled by default.
  * @returns {{ compliant: boolean, reason?: string, details?: object }}
  */
-function verifyInterpretationCompliance(pipeline, clarifiedMetric, queryText = '') {
+function verifyInterpretationCompliance(pipeline, clarifiedMetric, queryText = '', {
+  checkMetricBinding = true,
+  checkSortDirection = true,
+  resolveAliases = true,
+} = {}) {
   if (!Array.isArray(pipeline) || pipeline.length === 0) {
     return {
       compliant: false,
@@ -109,7 +114,7 @@ function verifyInterpretationCompliance(pipeline, clarifiedMetric, queryText = '
     }
 
     // Check $group accumulators
-    if (stage.$group && typeof stage.$group === 'object') {
+    if (resolveAliases && stage.$group && typeof stage.$group === 'object') {
       for (const [key, expr] of Object.entries(stage.$group)) {
         if (key === '_id') continue;
         if (expr && typeof expr === 'object') {
@@ -130,7 +135,7 @@ function verifyInterpretationCompliance(pipeline, clarifiedMetric, queryText = '
 
     // Check $addFields / $set
     const addFieldsStage = stage.$addFields || stage.$set;
-    if (addFieldsStage && typeof addFieldsStage === 'object') {
+    if (resolveAliases && addFieldsStage && typeof addFieldsStage === 'object') {
       for (const [key, expr] of Object.entries(addFieldsStage)) {
         const exprStr = JSON.stringify(expr);
         if (
@@ -145,7 +150,7 @@ function verifyInterpretationCompliance(pipeline, clarifiedMetric, queryText = '
     }
 
     // Check $project
-    if (stage.$project && typeof stage.$project === 'object') {
+    if (resolveAliases && stage.$project && typeof stage.$project === 'object') {
       for (const [key, expr] of Object.entries(stage.$project)) {
         if (expr && typeof expr === 'object') {
           const exprStr = JSON.stringify(expr);
@@ -185,12 +190,12 @@ function verifyInterpretationCompliance(pipeline, clarifiedMetric, queryText = '
         cleanSortField.endsWith('.' + targetLeaf);
 
       const aliasMatch = aliasToFieldMap.get(cleanSortField);
-      const isCompliantMetric = isDirectTarget || Boolean(aliasMatch);
+      const isCompliantMetric = !checkMetricBinding || isDirectTarget || Boolean(aliasMatch);
 
       if (isCompliantMetric) {
         // Metric matches! Now check direction:
         const dirNum = Number(sortDir);
-        if (dirNum === expectedDirection) {
+        if (!checkSortDirection || dirNum === expectedDirection) {
           foundCompliantSort = true;
           return {
             compliant: true,

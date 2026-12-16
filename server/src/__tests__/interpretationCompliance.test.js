@@ -68,4 +68,29 @@ describe('Interpretation Compliance Verifier Tests', () => {
     expect(res.compliant).toBe(false);
     expect(res.reason).toContain('contains no $sort stage');
   });
+
+  test('can disable metric binding and direction independently while still requiring a sort', () => {
+    const query = 'Show highest rated films';
+    const metric = 'imdb.rating';
+    const wrongMetric = [{ $sort: { runtime: -1 } }];
+    const wrongDirection = [{ $sort: { 'imdb.rating': 1 } }];
+    const noMetric = { checkMetricBinding: false };
+    const noDirection = { checkSortDirection: false };
+    expect(verifyInterpretationCompliance(wrongMetric, metric, query, noMetric).compliant).toBe(true);
+    expect(verifyInterpretationCompliance(wrongMetric, metric, query, noDirection).compliant).toBe(false);
+    expect(verifyInterpretationCompliance(wrongDirection, metric, query, noDirection).compliant).toBe(true);
+    expect(verifyInterpretationCompliance(wrongDirection, metric, query, noMetric).compliant).toBe(false);
+    expect(verifyInterpretationCompliance([{ $limit: 1 }], metric, query, { ...noMetric, ...noDirection }).compliant).toBe(false);
+  });
+
+  test('disabling alias resolution preserves direct-field binding', () => {
+    const options = { resolveAliases: false };
+    const metric = 'imdb.rating';
+    const query = 'Show highest rated films';
+    const aliased = [{ $set: { score: '$imdb.rating' } }, { $sort: { score: -1 } }];
+    const direct = [{ $sort: { 'imdb.rating': -1 } }];
+    expect(verifyInterpretationCompliance(aliased, metric, query).compliant).toBe(true);
+    expect(verifyInterpretationCompliance(aliased, metric, query, options).compliant).toBe(false);
+    expect(verifyInterpretationCompliance(direct, metric, query, options).compliant).toBe(true);
+  });
 });

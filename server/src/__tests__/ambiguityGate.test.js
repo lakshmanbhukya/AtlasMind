@@ -43,6 +43,18 @@ describe('A2: ambiguityGate diagnostics and refinements', () => {
 
     // 1. Diagnostics reason codes
     describe('analyzeAmbiguity diagnostics reason', () => {
+        test('uses the explicit proximity threshold and defaults to three tokens', () => {
+            const query = 'Show top result using quantity';
+            const options = { useDefaultSettings: true };
+            const narrow = analyzeAmbiguity(query, multiMetricSchema, { ...options, proximityThreshold: 2 });
+            const historical = analyzeAmbiguity(query, multiMetricSchema, options);
+
+            expect(narrow.result?.needsClarification).toBe(true);
+            expect(narrow.diagnostics).toMatchObject({ proximityThreshold: 2, reason: 'asked' });
+            expect(historical.result).toBeNull();
+            expect(historical.diagnostics).toMatchObject({ proximityThreshold: 3, bindingRule: 'proximity' });
+        });
+
         test('reason is "write_intent" for write queries', () => {
             const { result, diagnostics } = analyzeAmbiguity('delete from orders where id=1', multiMetricSchema);
             expect(result).toBeNull();

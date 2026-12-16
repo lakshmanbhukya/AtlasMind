@@ -232,11 +232,13 @@ class QueryExecutionEngine {
         let gateMs = 0;
         let schemaMs = 0;
         let fewShotMs = 0;
+        let promptExampleIds = [];
         let llmMs = 0;
         let validateMs = 0;
         let dbMs = 0;
         let gateInfo = { reason: null, matchedTerms: [] };
         let safetyInfo = { code: null, reason: null };
+        let pipelineValidated = false;
         let currentLlmResult = null;
         let clarificationSource = null;
         let complianceInfo = { checked: false, compliant: true, reason: null };
@@ -263,10 +265,13 @@ class QueryExecutionEngine {
                     model: currentLlmResult?.model || evalOpts.model || model || null,
                     retries: currentLlmResult?.retries || 0,
                     gate: gateInfo,
+                    promptExampleIds,
                     safety: safetyInfo,
+                    pipelineValidated,
                     compliance: complianceInfo,
                     clarificationSource,
                     rawText: currentLlmResult?.rawText || null,
+                    jsonModeUsed: currentLlmResult?.jsonModeUsed ?? null,
                     finishReason: currentLlmResult?.finishReason || null,
                 };
             }
@@ -320,16 +325,18 @@ class QueryExecutionEngine {
         schemaMs = toMs(tSchemaStart);
 
         const tFewShotStart = hrNow();
-        let fewShotExamples = [];
-        try {
-            fewShotExamples = await getSimilarExamples(
-                query,
-                fewShotLimit,
-                connectionId,
-                isRestrictedScope ? effectiveScope : null
-            );
-        } catch {
-            fewShotExamples = [];
+        let fewShotExamples = evalOpts.fixedFewShotExamples;
+        if (fewShotExamples === undefined) {
+            try {
+                fewShotExamples = await getSimilarExamples(
+                    query,
+                    fewShotLimit,
+                    connectionId,
+                    isRestrictedScope ? effectiveScope : null
+                );
+            } catch {
+                fewShotExamples = [];
+            }
         }
         fewShotMs = toMs(tFewShotStart);
 
@@ -371,13 +378,12 @@ class QueryExecutionEngine {
         } else {
             try {
                 const tGateStart = hrNow();
-                const ambiguityAnalysis = analyzeAmbiguity(query, rawSchema);
+                const ambiguityAnalysis = analyzeAmbiguity(query, rawSchema, {
+                    useDefaultSettings: evalOpts.useDefaultGateSettings === true,
+                });
                 gateMs = toMs(tGateStart);
 
-                gateInfo = {
-                    reason: ambiguityAnalysis.diagnostics.reason,
-                    matchedTerms: ambiguityAnalysis.diagnostics.matchedTerms,
-                };
+                gateInfo = ambiguityAnalysis.diagnostics;
 
                 if (ambiguityAnalysis.result && ambiguityAnalysis.result.needsClarification) {
                     clarificationSource = 'gate';
@@ -399,6 +405,9 @@ class QueryExecutionEngine {
         }
 
         // 5. Generate MQL via Groq LLM
+        if (evalOpts.fixedFewShotExamples !== undefined) {
+            promptExampleIds = fewShotExamples.map((example) => example.id);
+        }
         const targetModel = evalOpts.model || model;
         const llmGenOptions = {
             isClarificationPass,
@@ -407,16 +416,27 @@ class QueryExecutionEngine {
             rawSchema,
             scopedCollections: isRestrictedScope ? effectiveScope : [],
             ...(evalOpts.temperature !== undefined ? { temperature: evalOpts.temperature } : {}),
+            ...(evalOpts.promptDate ? { promptDate: evalOpts.promptDate } : {}),
+            ...(evalOpts.signal ? { signal: evalOpts.signal } : {}),
         };
 
         const tLlmStart = hrNow();
-        const llmResult = await generateMQL(
-            queryForGeneration,
-            schemaContext,
-            fewShotExamples,
-            targetModel,
-            llmGenOptions
-        );
+        let llmResult;
+        try {
+            llmResult = await generateMQL(queryForGeneration, schemaContext, fewShotExamples, targetModel, llmGenOptions);
+        } catch (error) {
+            if (evalOpts.signal) {
+                currentLlmResult = error.response || null;
+                llmMs = toMs(tLlmStart);
+                const { diagnostics } = buildOutcomePayload({});
+                if (!currentLlmResult) {
+                    diagnostics.plannedExampleIds = diagnostics.promptExampleIds;
+                    diagnostics.promptExampleIds = [];
+                }
+                error.diagnostics = diagnostics;
+            }
+            throw error;
+        }
         llmMs = llmResult.timings?.llmMs !== undefined ? llmResult.timings.llmMs : toMs(tLlmStart);
         currentLlmResult = llmResult;
 
@@ -510,7 +530,8 @@ class QueryExecutionEngine {
         }
 
         // 7.5 Interpretation Compliance Check (Post-Clarification Verification)
-        if (sanitizedClarifications && sanitizedClarifications.length > 0 && Array.isArray(llmResult.pipeline) && llmResult.pipeline.length > 0) {
+        if (!evalOpts.disableInterpretationVerifier && sanitizedClarifications?.length > 0
+            && Array.isArray(llmResult.pipeline) && llmResult.pipeline.length > 0) {
             const targetClarification = sanitizedClarifications.find((c) => c.value && c.value !== '__other__') || sanitizedClarifications[0];
             const compRes = verifyInterpretationCompliance(llmResult.pipeline, targetClarification, query);
             complianceInfo = {
@@ -557,6 +578,7 @@ class QueryExecutionEngine {
                 allowedCollections: isRestrictedScope ? effectiveScope : null,
                 targetCollection: llmResult.collection,
             });
+            pipelineValidated = true;
             validateMs = toMs(tValStart);
             safetyInfo = { code: pipelineCheck.code || null, reason: pipelineCheck.reason || null };
 
@@ -596,7 +618,7 @@ class QueryExecutionEngine {
 
                 // Mutating write intercepted for human approval
                 if (pipelineCheck.isWrite) {
-                    const approvalToken = jwt.sign(
+                    const approvalToken = evalOpts.skipExecution ? null : jwt.sign(
                         {
                             jti: crypto.randomUUID(),
                             connectionId,
@@ -664,7 +686,7 @@ class QueryExecutionEngine {
 
         // 9. Execute aggregation against USER DB
         const tDbStart = hrNow();
-        const { results, executionTimeMs } = await executePipeline(
+        const { results, executionTimeMs } = evalOpts.skipExecution ? { results: [], executionTimeMs: 0 } : await executePipeline(
             userDb,
             llmResult.collection,
             pipelineCheck.pipeline
@@ -680,22 +702,24 @@ class QueryExecutionEngine {
         }
 
         // 11. Save to query_history and few-shot examples
-        saveQueryHistory({
-            connectionId,
-            naturalLanguage: query,
-            clarifications: sanitizedClarifications || null,
-            isEdit: Boolean(isEdit),
-            generatedPipeline: pipelineCheck.pipeline,
-            collection: llmResult.collection,
-            chartType: llmResult.chartType,
-            resultCount: results.length,
-            confidenceScore,
-            similarQueriesCount,
-            schemaContext,
-            results,
-            scope: effectiveScope,
-            source,
-        });
+        if (!evalOpts.skipExecution) {
+            saveQueryHistory({
+                connectionId,
+                naturalLanguage: query,
+                clarifications: sanitizedClarifications || null,
+                isEdit: Boolean(isEdit),
+                generatedPipeline: pipelineCheck.pipeline,
+                collection: llmResult.collection,
+                chartType: llmResult.chartType,
+                resultCount: results.length,
+                confidenceScore,
+                similarQueriesCount,
+                schemaContext,
+                results,
+                scope: effectiveScope,
+                source,
+            });
+        }
 
         // Add example only when result is non-empty and memory writing is not disabled
         if (results && results.length > 0 && !evalOpts.disableMemoryWrite) {

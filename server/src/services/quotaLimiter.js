@@ -2,6 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { setTimeout: sleep } = require('node:timers/promises');
 
 class QuotaExhaustedError extends Error {
     constructor(message, modelId) {
@@ -97,6 +98,10 @@ function getRollingTpdUsed(modelId) {
     return entry.tokensUsed || 0;
 }
 
+function getDailyTokenStop(limits) {
+    return limits.dailyTokenStop ?? limits.tpd * 0.90;
+}
+
 function estimatePromptTokens(messages, maxTokens = 2048) {
     let totalChars = 0;
     if (Array.isArray(messages)) {
@@ -110,11 +115,11 @@ function estimatePromptTokens(messages, maxTokens = 2048) {
 /**
  * Separate rate limit wait loop (not counted as retries).
  */
-async function waitForWindowReset(windowStart, durationMs) {
+async function waitForWindowReset(windowStart, durationMs, signal) {
     const now = Date.now();
     const remainingMs = durationMs - (now - windowStart) + 50; // buffer 50ms
     if (remainingMs > 0) {
-        await new Promise((r) => setTimeout(r, remainingMs));
+        await sleep(remainingMs, undefined, { signal });
     }
 }
 
@@ -122,7 +127,8 @@ async function waitForWindowReset(windowStart, durationMs) {
  * Consume quota before calling LLM.
  * Returns consumed tokens amount for potential refund on failure.
  */
-async function consumeQuota(modelId, estimatedTokens, limits) {
+async function consumeQuota(modelId, estimatedTokens, limits, signal) {
+    signal?.throwIfAborted();
     if (!limits) return 0;
 
     // Fail-fast if one request alone exceeds TPM
@@ -145,7 +151,7 @@ async function consumeQuota(modelId, estimatedTokens, limits) {
 
     // Separate RPM wait loop
     while (limits.rpm && bucket.rpmCount >= limits.rpm) {
-        await waitForWindowReset(bucket.rpmWindowStart, 60000);
+        await waitForWindowReset(bucket.rpmWindowStart, 60000, signal);
         now = Date.now();
         if (now - bucket.rpmWindowStart >= 60000) {
             bucket.rpmCount = 0;
@@ -155,7 +161,7 @@ async function consumeQuota(modelId, estimatedTokens, limits) {
 
     // Separate TPM wait loop
     while (limits.tpm && (bucket.tpmTokens + estimatedTokens > limits.tpm)) {
-        await waitForWindowReset(bucket.tpmWindowStart, 60000);
+        await waitForWindowReset(bucket.tpmWindowStart, 60000, signal);
         now = Date.now();
         if (now - bucket.tpmWindowStart >= 60000) {
             bucket.tpmTokens = 0;
@@ -163,17 +169,18 @@ async function consumeQuota(modelId, estimatedTokens, limits) {
         }
     }
 
-    // Check rolling 24h TPD limit (at 90% threshold)
+    // Check the configured rolling 24-hour stop before reserving a generation.
     if (limits.tpd) {
         const currentTpd = getRollingTpdUsed(modelId);
-        if (currentTpd + estimatedTokens >= limits.tpd * 0.90) {
+        const dailyTokenStop = getDailyTokenStop(limits);
+        if (currentTpd + estimatedTokens >= dailyTokenStop) {
             const state = loadUsageState();
             const entry = state[modelId];
             const remainingMinutes = entry?.windowStart
                 ? Math.ceil((ROLLING_WINDOW_MS - (Date.now() - entry.windowStart)) / 60000)
                 : 1440;
             throw new QuotaExhaustedError(
-                `TPD threshold 90% reached for model "${modelId}" (${currentTpd}/${limits.tpd} tokens). Resume in ~${remainingMinutes} minutes.`,
+                `TPD reservation would reach the ${dailyTokenStop}-token stop for model "${modelId}" (${currentTpd} used). Resume in ~${remainingMinutes} minutes.`,
                 modelId
             );
         }
@@ -192,7 +199,7 @@ function refundQuota(modelId, consumedTokens) {
     bucket.tpmTokens = Math.max(0, bucket.tpmTokens - consumedTokens);
 }
 
-function recordActualUsage(modelId, estimatedTokens, actualTokens, limits) {
+function recordActualUsage(modelId, estimatedTokens, actualTokens, limits, deferThreshold = false) {
     const bucket = getBucket(modelId);
     // Correct token bucket with actual token count
     bucket.tpmTokens = Math.max(0, bucket.tpmTokens - estimatedTokens + actualTokens);
@@ -205,14 +212,25 @@ function recordActualUsage(modelId, estimatedTokens, actualTokens, limits) {
     if (!entry || (now - entry.windowStart > ROLLING_WINDOW_MS)) {
         entry = { windowStart: now, tokensUsed: 0 };
     }
-    entry.tokensUsed = (entry.tokensUsed || 0) + actualTokens;
+    const previousTokens = entry.tokensUsed || 0;
+    entry.tokensUsed = previousTokens + actualTokens;
     state[modelId] = entry;
     saveUsageState(state);
 
-    if (limits?.tpd && entry.tokensUsed >= limits.tpd * 0.90) {
+    const notice = limits?.notifyAtDailyTokens;
+    if (Number.isFinite(notice) && previousTokens < notice && entry.tokensUsed >= notice) {
+        console.log(JSON.stringify({
+            event: 'groq_daily_tokens_reached',
+            model: modelId,
+            tokensUsed: entry.tokensUsed,
+            notifyAt: notice,
+        }));
+    }
+
+    if (!deferThreshold && limits?.tpd && entry.tokensUsed >= getDailyTokenStop(limits)) {
         const remainingMinutes = Math.ceil((ROLLING_WINDOW_MS - (now - entry.windowStart)) / 60000);
         throw new QuotaExhaustedError(
-            `TPD reached 90% limit for model "${modelId}" (${entry.tokensUsed}/${limits.tpd} tokens). Resume in ~${remainingMinutes} minutes.`,
+            `TPD reached the ${getDailyTokenStop(limits)}-token stop for model "${modelId}" (${entry.tokensUsed} used). Resume in ~${remainingMinutes} minutes.`,
             modelId
         );
     }
@@ -225,7 +243,7 @@ const jsonModeCache = new Map();
  * Probe JSON-mode support once per model; cache.
  * Only marks unsupported on HTTP 400 that mentions response_format.
  */
-async function probeJsonModeSupport(client, modelId) {
+async function probeJsonModeSupport(client, modelId, requestOptions) {
     if (jsonModeCache.has(modelId)) {
         return jsonModeCache.get(modelId);
     }
@@ -236,7 +254,7 @@ async function probeJsonModeSupport(client, modelId) {
             model: modelId,
             max_tokens: 10,
             response_format: { type: 'json_object' },
-        });
+        }, ...(requestOptions ? [requestOptions] : []));
         jsonModeCache.set(modelId, true);
         return true;
     } catch (err) {

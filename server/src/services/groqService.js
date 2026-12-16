@@ -1,4 +1,5 @@
 const Groq = require('groq-sdk');
+const { setTimeout: sleep } = require('node:timers/promises');
 const { buildSystemPrompt } = require('../prompts/systemPrompt');
 
 /** @type {Groq|null} */
@@ -34,6 +35,14 @@ const {
 
 const DEFAULT_MODEL = 'openai/gpt-oss-120b';
 
+class ModelResponseError extends Error {
+    constructor(code, message, response) {
+        super(message);
+        this.code = code;
+        this.response = response;
+    }
+}
+
 /**
  * Generate an MQL aggregation pipeline from natural language.
  *
@@ -50,6 +59,9 @@ async function generateMQL(naturalLanguage, schemaContext, fewShotExamples, mode
     const targetModel = model || DEFAULT_MODEL;
 
     const isEvalMode = process.env.EVAL_MODE === '1';
+    const signal = isEvalMode ? options.signal : undefined;
+    const requestArgs = signal ? [{ signal }] : [];
+    signal?.throwIfAborted();
     const strictModel = isEvalMode && process.env.STRICT_MODEL === '1';
     const modelLimits = isEvalMode ? getModelLimits(targetModel) : null;
     const maxTokens = (isEvalMode && modelLimits?.maxTokens) ? modelLimits.maxTokens : (options.max_tokens || 2048);
@@ -59,8 +71,10 @@ async function generateMQL(naturalLanguage, schemaContext, fewShotExamples, mode
     let jsonModeUsed = true;
     if (isEvalMode) {
         try {
-            jsonModeUsed = await probeJsonModeSupport(client, targetModel);
-        } catch {
+            jsonModeUsed = await probeJsonModeSupport(client, targetModel, ...requestArgs);
+        } catch (error) {
+            signal?.throwIfAborted();
+            if (signal && [401, 403, 404, 429].includes(error.status)) throw error;
             // Default to true if probe fails non-definitively
             jsonModeUsed = true;
         }
@@ -82,7 +96,7 @@ async function generateMQL(naturalLanguage, schemaContext, fewShotExamples, mode
     let consumed = 0;
     if (isEvalMode && modelLimits) {
         const estimated = estimatePromptTokens(messages, maxTokens);
-        consumed = await consumeQuota(targetModel, estimated, modelLimits);
+        consumed = await consumeQuota(targetModel, estimated, modelLimits, signal);
     }
 
     const maxRetries = 6;
@@ -101,7 +115,8 @@ async function generateMQL(naturalLanguage, schemaContext, fewShotExamples, mode
                 ...(jsonModeUsed ? { response_format: { type: 'json_object' } } : {}),
                 ...extraParams,
             };
-            chatCompletion = await client.chat.completions.create(createParams);
+            signal?.throwIfAborted();
+            chatCompletion = await client.chat.completions.create(createParams, ...requestArgs);
             break;
         } catch (err) {
             const isRetryable = err.status === 429 || (err.status >= 500 && err.status < 600);
@@ -110,7 +125,12 @@ async function generateMQL(naturalLanguage, schemaContext, fewShotExamples, mode
                 const retryAfterSec = err.headers?.['retry-after'] || (typeof err.headers?.get === 'function' ? err.headers.get('retry-after') : null);
                 let delayMs = retryAfterSec ? parseFloat(retryAfterSec) * 1000 : (1000 * Math.pow(2, attempt));
                 delayMs = Math.min(delayMs, 32000) + Math.random() * 500;
-                await new Promise((r) => setTimeout(r, delayMs));
+                try {
+                    await sleep(delayMs, undefined, { signal });
+                } catch (error) {
+                    refundQuota(targetModel, consumed);
+                    throw error;
+                }
                 continue;
             }
 
@@ -147,29 +167,11 @@ async function generateMQL(naturalLanguage, schemaContext, fewShotExamples, mode
 
     if (consumed > 0 && isEvalMode && modelLimits) {
         const actualTokens = chatCompletion?.usage?.total_tokens || 0;
-        recordActualUsage(targetModel, consumed, actualTokens, modelLimits);
+        // The batch runner keeps the completed response and checks the updated quota before its next request.
+        recordActualUsage(targetModel, consumed, actualTokens, modelLimits, Boolean(signal));
     }
 
-    const content = chatCompletion?.choices[0]?.message?.content;
-
-    if (!content) {
-        throw new Error('LLM returned empty response');
-    }
-
-    // Parse the JSON response
-    let parsed;
-    try {
-        parsed = JSON.parse(content);
-    } catch (parseError) {
-        // Try to extract JSON from markdown code blocks
-        const jsonMatch = content.match(/```(?:json)?\s*([\s\S]*?)```/);
-        if (jsonMatch) {
-            parsed = JSON.parse(jsonMatch[1].trim());
-        } else {
-            throw new Error(`Failed to parse LLM response as JSON: ${content.substring(0, 200)}`);
-        }
-    }
-
+    const content = chatCompletion?.choices?.[0]?.message?.content;
     const usage = {
         prompt_tokens: chatCompletion?.usage?.prompt_tokens ?? 0,
         completion_tokens: chatCompletion?.usage?.completion_tokens ?? 0,
@@ -177,6 +179,28 @@ async function generateMQL(naturalLanguage, schemaContext, fewShotExamples, mode
     };
     const modelId = chatCompletion?.model || targetModel;
     const finishReason = chatCompletion?.choices?.[0]?.finish_reason || 'stop';
+    const response = { usage, model: modelId, rawText: content ?? null, finishReason, timings: { llmMs }, retries };
+    if (content == null || (typeof content === 'string' && !content.trim())) {
+        throw new ModelResponseError('empty_model_response', 'LLM returned empty response', response);
+    }
+    if (typeof content !== 'string') {
+        throw new ModelResponseError('invalid_model_response', 'LLM response is not text', response);
+    }
+
+    let parsed;
+    try {
+        parsed = JSON.parse(content);
+    } catch {
+        const fenced = content.match(/```(?:json)?\s*([\s\S]*?)```/);
+        try {
+            parsed = fenced ? JSON.parse(fenced[1]) : null;
+        } catch {
+            parsed = null;
+        }
+    }
+    if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new ModelResponseError('invalid_model_response', 'Failed to parse LLM response as JSON object', response);
+    }
 
     // If the LLM indicates clarification is needed
     if (parsed.needsClarification === true) {
@@ -213,7 +237,7 @@ async function generateMQL(naturalLanguage, schemaContext, fewShotExamples, mode
     if (validationErrors.length > 0) {
         console.error(`⚠️ LLM response validation failed: ${validationErrors.join(', ')}`);
         console.error('Raw content:', content);
-        throw new Error(`LLM response validation failed: ${validationErrors[0]}`);
+        throw new ModelResponseError('invalid_model_response', `LLM response validation failed: ${validationErrors[0]}`, response);
     }
 
     const result = {

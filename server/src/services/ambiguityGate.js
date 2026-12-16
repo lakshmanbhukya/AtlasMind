@@ -500,18 +500,26 @@ function queryAlreadyNamesSpecificField(lowerQuery, numericFields, enableBindFix
  *
  * @param {string} queryText
  * @param {object} schemaObject
+ * @param {object} [gateOptions]
+ * @param {number} [gateOptions.proximityThreshold=3] Inclusive token distance for metric binding.
  * @returns {{ result: object|null, diagnostics: { matchedTerms: string[], numericCandidateCount: number, explicitBindingFound: boolean, reason: 'no_vague_term'|'lt2_numeric'|'explicit_binding'|'write_intent'|'asked' } }}
  */
 function analyzeAmbiguity(queryText, schemaObject, gateOptions = {}) {
-    const bindFixActive = gateOptions.enableBindFix !== false && process.env.DISABLE_BIND_FIX !== "1";
+    const mode = gateOptions.useDefaultSettings ? 'hybrid' : AMBIGUITY_MODE;
+    const terms = gateOptions.useDefaultSettings ? DEFAULT_VAGUE_TERMS : VAGUE_TERMS;
+    const bindFixActive = gateOptions.enableBindFix !== false
+        && (gateOptions.useDefaultSettings || process.env.DISABLE_BIND_FIX !== "1");
     const diagnostics = {
         matchedTerms: [],
+        removedCollocationTerms: [],
         numericCandidateCount: 0,
         explicitBindingFound: false,
+        bindingRule: null,
+        proximityThreshold: gateOptions.proximityThreshold ?? 3,
         reason: 'no_vague_term',
     };
 
-    if (AMBIGUITY_MODE === 'off' || AMBIGUITY_MODE === 'llm') {
+    if (mode === 'off' || mode === 'llm') {
         return { result: null, diagnostics };
     }
 
@@ -534,13 +542,14 @@ function analyzeAmbiguity(queryText, schemaObject, gateOptions = {}) {
     }
 
     const words = lower.replace(/[^a-z0-9_]/g, ' ').split(/\s+/).filter(Boolean);
-    let matchedTerms = words.filter((word) => VAGUE_TERMS.has(word));
+    let matchedTerms = words.filter((word) => terms.has(word));
 
     // Strip idiomatic non-metric collocations
     for (const idiomRe of IDIOMATIC_COLLOCATIONS) {
         const m = lower.match(idiomRe);
         if (m) {
             const idiomTokens = m[0].replace(/[^a-z0-9]/g, ' ').split(/\s+/);
+            diagnostics.removedCollocationTerms.push(...matchedTerms.filter((t) => idiomTokens.includes(t)));
             matchedTerms = matchedTerms.filter((t) => !idiomTokens.includes(t));
         }
     }
@@ -552,12 +561,14 @@ function analyzeAmbiguity(queryText, schemaObject, gateOptions = {}) {
         return { result: null, diagnostics };
     }
 
-    const isExplicitlyBound =
-        queryAlreadyNamesSpecificField(lower, numericFields, bindFixActive) ||
-        detectInlineProximityBinding(lower, matchedTerms, numericFields, 3) ||
-        detectHyphenatedCompound(lower, numericFields);
-
-    if (isExplicitlyBound) {
+    if (queryAlreadyNamesSpecificField(lower, numericFields, bindFixActive)) {
+        diagnostics.bindingRule = 'field_binding';
+    } else if (detectInlineProximityBinding(lower, matchedTerms, numericFields, diagnostics.proximityThreshold)) {
+        diagnostics.bindingRule = 'proximity';
+    } else if (detectHyphenatedCompound(lower, numericFields)) {
+        diagnostics.bindingRule = 'hyphenated_compound';
+    }
+    if (diagnostics.bindingRule) {
         diagnostics.explicitBindingFound = true;
         diagnostics.reason = 'explicit_binding';
         return { result: null, diagnostics };

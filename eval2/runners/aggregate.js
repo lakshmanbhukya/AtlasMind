@@ -643,27 +643,6 @@ ${taxonomyRows.trim()}
   fs.writeFileSync(sens55Path, JSON.stringify(sensitivitySummary, null, 2) + '\n');
   console.log('✅ Wrote results/summary_sensitivity_55.json (sensitivity variant n=55)');
 
-  // Also sync to evaluation_progress
-  const evalProgSummary = path.resolve(__dirname, '../../evaluation_progress/data/summary.json');
-  if (fs.existsSync(path.dirname(evalProgSummary))) {
-    fs.writeFileSync(evalProgSummary, JSON.stringify(summary, null, 2) + '\n');
-    console.log('✅ Synced to evaluation_progress/data/summary.json');
-  }
-
-  const evalProgSens55 = path.resolve(__dirname, '../../evaluation_progress/data/summary_sensitivity_55.json');
-  if (fs.existsSync(path.dirname(evalProgSens55))) {
-    fs.writeFileSync(evalProgSens55, JSON.stringify(sensitivitySummary, null, 2) + '\n');
-    console.log('✅ Synced to evaluation_progress/data/summary_sensitivity_55.json');
-  }
-
-  const evalProgTables = path.resolve(__dirname, '../../evaluation_progress/tables');
-  if (fs.existsSync(evalProgTables)) {
-    for (const f of fs.readdirSync(tablesDir)) {
-      fs.copyFileSync(path.join(tablesDir, f), path.join(evalProgTables, f));
-    }
-    console.log('✅ Synced tables to evaluation_progress/tables/');
-  }
-
   console.log('\n[SUCCESS] Aggregation complete and mathematically reconciled.');
 }
 

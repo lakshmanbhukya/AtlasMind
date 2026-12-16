@@ -33,7 +33,7 @@ describe('Human Labeling Workflow (eval2/benchmark)', () => {
     test('2. llm_labels.csv preserves LLM labels separately', () => {
         expect(fs.existsSync(llmLabelsPath)).toBe(true);
         const content = fs.readFileSync(llmLabelsPath, 'utf8');
-        const lines = content.trim().split('\n');
+        const lines = content.trim().split(/\r?\n/);
         expect(lines.length).toBe(331); // 1 header + 330 queries
 
         const header = lines[0].split(',');

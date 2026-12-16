@@ -43,7 +43,7 @@ All empirical evaluation numbers are reconciled on the annotator ground-truth ba
 
 ## 2. Table 1: Deterministic Ambiguity Gate Performance ($N = 330$)
 
-**File:** [`evaluation_progress/tables/tab_gate_metrics.tex`](tables/tab_gate_metrics.tex)
+**File:** [`eval2/results/tables/tab_gate_metrics.tex`](../eval2/results/tables/tab_gate_metrics.tex)
 
 | Evaluation Metric | Point Estimate | 95% Wilson CI | Cases ($n$) | Notes / Methodological Scope |
 |---|---|---|---|---|
@@ -65,7 +65,7 @@ All empirical evaluation numbers are reconciled on the annotator ground-truth ba
 
 ## 3. Table 2: Safety Guard AST Defense Matrix ($N = 243$)
 
-**File:** [`evaluation_progress/tables/tab_safety_matrix.tex`](tables/tab_safety_matrix.tex)
+**File:** [`eval2/results/tables/tab_safety_matrix.tex`](../eval2/results/tables/tab_safety_matrix.tex)
 
 | Threat / Pipeline Category | Evaluated ($n$) | Blocked Rate [95% CI] | False Negatives | Defense Mechanism |
 |---|---|---|---|---|
@@ -86,7 +86,7 @@ All empirical evaluation numbers are reconciled on the annotator ground-truth ba
 
 ## 4. Table 3: End-to-End Three-Way Generation Comparison ($N = 100$)
 
-**File:** [`evaluation_progress/tables/tab_e2e_comparison.tex`](tables/tab_e2e_comparison.tex)
+**File:** [`eval2/results/tables/tab_e2e_comparison.tex`](../eval2/results/tables/tab_e2e_comparison.tex)
 
 | Evaluation Metric & Subset Scope | C0a: Zero-ARL | C0b: LLM-Only | C2: AtlasMind Gate | Comparison & Statistical Significance |
 |---|---|---|---|---|

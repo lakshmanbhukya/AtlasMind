@@ -94,6 +94,6 @@ node eval2/scripts/eval_independent_set.js
 # 4. Run the fair baseline comparison across C0a, C0b, and C2
 node eval2/runners/run_benchmark_comparison.js --limit 100
 
-# 5. Compile LaTeX tables and summary statistics
-node paper/latex/scripts/generate_latex_data.js
+# 5. Generate tables for the archived modular manuscript
+node archive/latex/scripts/generate_latex_data.js
 ```

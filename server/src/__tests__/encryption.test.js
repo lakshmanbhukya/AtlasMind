@@ -70,3 +70,39 @@ describe('B1: encryption', () => {
         }
     });
 });
+
+describe('authenticated storage', () => {
+    const key = 'ab'.repeat(32);
+    const original = process.env.ENCRYPTION_KEY;
+    beforeEach(() => { process.env.ENCRYPTION_KEY = key; });
+    afterEach(() => {
+        if (original === undefined) delete process.env.ENCRYPTION_KEY;
+        else process.env.ENCRYPTION_KEY = original;
+    });
+
+    test('authenticates each field and uses fresh nonces', () => {
+        jest.isolateModules(() => {
+            const { encrypt, decrypt } = require('../utils/encryption');
+            const value = encrypt('sample-λ');
+            expect(value).toMatch(/^v2:/);
+            expect(value).not.toBe(encrypt('sample-λ'));
+            expect(decrypt(value)).toBe('sample-λ');
+            for (const index of [1, 2, 3]) {
+                const parts = value.split(':');
+                parts[index] = (parts[index][0] === '0' ? '1' : '0') + parts[index].slice(1);
+                expect(() => decrypt(parts.join(':'))).toThrow();
+            }
+            expect(() => decrypt(value.slice(0, -1))).toThrow();
+            expect(() => decrypt(value.replace('v2:', 'v3:'))).toThrow();
+        });
+    });
+
+    test('reads existing CBC records', () => {
+        const iv = Buffer.alloc(16);
+        const cipher = require('crypto').createCipheriv('aes-256-cbc', Buffer.from(key, 'hex'), iv);
+        const value = iv.toString('hex') + ':' + cipher.update('sample', 'utf8', 'hex') + cipher.final('hex');
+        jest.isolateModules(() => {
+            expect(require('../utils/encryption').decrypt(value)).toBe('sample');
+        });
+    });
+});

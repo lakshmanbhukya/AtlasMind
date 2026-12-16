@@ -1,6 +1,6 @@
 const crypto = require('crypto');
 
-// Ensure key is exactly 32 bytes (256 bits) for aes-256-cbc.
+// Ensure key is exactly 32 bytes (256 bits) for AES-256.
 // It MUST be provided as a 64-character hexadecimal string in process.env.ENCRYPTION_KEY.
 const HEX_64_REGEX = /^[0-9a-fA-F]{64}$/;
 const rawKey = process.env.ENCRYPTION_KEY;
@@ -11,36 +11,35 @@ if (!rawKey || typeof rawKey !== 'string' || !HEX_64_REGEX.test(rawKey)) {
 
 const KEY = Buffer.from(rawKey, 'hex');
 
-const IV_LENGTH = 16;
-const ALGO = 'aes-256-cbc';
+// New records use a separate subkey. Legacy CBC reads remain available
+// until existing connections are saved again.
+const GCM_KEY = crypto.hkdfSync('sha256', KEY, Buffer.alloc(0), 'AtlasMind/connection-uri/v2', 32);
 
-/**
- * Encrypts a string using AES-256-CBC.
- */
 function encrypt(text) {
-  if (!text) return text;
-  const iv = crypto.randomBytes(IV_LENGTH);
-  const cipher = crypto.createCipheriv(ALGO, KEY, iv);
-  let encrypted = cipher.update(text, 'utf8', 'hex');
-  encrypted += cipher.final('hex');
-  return `${iv.toString('hex')}:${encrypted}`;
+    if (!text) return text;
+    const nonce = crypto.randomBytes(12);
+    const cipher = crypto.createCipheriv('aes-256-gcm', GCM_KEY, nonce);
+    const ciphertext = Buffer.concat([cipher.update(text, 'utf8'), cipher.final()]);
+    return ['v2', nonce.toString('hex'), ciphertext.toString('hex'), cipher.getAuthTag().toString('hex')].join(':');
 }
 
-/**
- * Decrypts a string that was encrypted by `encrypt()`.
- */
 function decrypt(encrypted) {
-  if (!encrypted) return encrypted;
-  const parts = encrypted.split(':');
-  if (parts.length !== 2) throw new Error('Invalid encrypted format');
-  
-  const [ivHex, encryptedText] = parts;
-  const iv = Buffer.from(ivHex, 'hex');
-  const decipher = crypto.createDecipheriv(ALGO, KEY, iv);
-  
-  let decrypted = decipher.update(encryptedText, 'hex', 'utf8');
-  decrypted += decipher.final('utf8');
-  return decrypted;
+    if (!encrypted) return encrypted;
+    let decipher;
+    let ciphertext;
+    if (/^v2:[a-f0-9]{24}:(?:[a-f0-9]{2})+:[a-f0-9]{32}$/.test(encrypted)) {
+        const [, nonce, data, tag] = encrypted.split(':');
+        decipher = crypto.createDecipheriv('aes-256-gcm', GCM_KEY, Buffer.from(nonce, 'hex'));
+        decipher.setAuthTag(Buffer.from(tag, 'hex'));
+        ciphertext = data;
+    } else if (/^[a-f0-9]{32}:(?:[a-f0-9]{32})+$/.test(encrypted)) {
+        const [iv, data] = encrypted.split(':');
+        decipher = crypto.createDecipheriv('aes-256-cbc', KEY, Buffer.from(iv, 'hex'));
+        ciphertext = data;
+    } else {
+        throw new Error('Invalid encrypted format');
+    }
+    return Buffer.concat([decipher.update(ciphertext, 'hex'), decipher.final()]).toString('utf8');
 }
 
 /**

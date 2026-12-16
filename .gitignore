@@ -6,3 +6,16 @@ evaluation/
 docs/AMBIGUITY_RESEARCH_EVALUATION.md
 eval2/models.json
 eval2/state/
+eval2/camera_ready/results/*.sqlite*
+
+# Generated test reports, bytecode and manuscript previews
+**/__pycache__/
+*.pyc
+archive/publication/*.png
+archive/publication/lib31/
+
+# Local revision plans and reviewer working notes
+/docs/planning/
+/docs/CAMERA_READY.md
+/docs/research/reviewer-response.md
+/AGENTS.md

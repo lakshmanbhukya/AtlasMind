@@ -1,0 +1,4784 @@
+[
+  {
+    "id": "analytics-0183",
+    "arm": "C0a",
+    "metric": "transactions[].amount",
+    "query": "Which assets had the highest trading performance?\n\nUser clarification: Rank assets by total traded quantity per symbol, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$group": {
+          "_id": "$transactions.symbol",
+          "totalTraded": {
+            "$sum": {
+              "$toDouble": {
+                "$ifNull": [
+                  "$transactions.total",
+                  "0"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalTraded": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "symbol": "$_id",
+          "totalTraded": 1
+        }
+      }
+    ],
+    "digest": "cc0b9eba90d34e20bdbaf0a517fb4898089d8d0aa2ab3c894e80376f5278842f"
+  },
+  {
+    "id": "analytics-0184",
+    "arm": "C0a",
+    "metric": "transactions[].amount",
+    "query": "Find the best trades overall.\n\nUser clarification: Rank individual trades by traded quantity, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$addFields": {
+          "tradeTotal": {
+            "$toDouble": "$transactions.total"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "tradeTotal": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "account_id": 1,
+          "date": "$transactions.date",
+          "symbol": "$transactions.symbol",
+          "transaction_code": "$transactions.transaction_code",
+          "amount": "$transactions.amount",
+          "total": "$tradeTotal"
+        }
+      }
+    ],
+    "digest": "a5edb44dcbd64ec98ebd64fd0c6a396b54ded415446b1d39e34fd6287d5c9bae"
+  },
+  {
+    "id": "analytics-0186",
+    "arm": "C0a",
+    "metric": "transactions[].amount",
+    "query": "Show the biggest performers among the traded assets.\n\nUser clarification: Rank assets by total traded quantity per symbol, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$group": {
+          "_id": "$transactions.symbol",
+          "totalValue": {
+            "$sum": {
+              "$toDouble": {
+                "$ifNull": [
+                  "$transactions.total",
+                  "0"
+                ]
+              }
+            }
+          },
+          "totalAmount": {
+            "$sum": {
+              "$ifNull": [
+                "$transactions.amount",
+                0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalValue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "symbol": "$_id",
+          "totalValue": 1,
+          "totalAmount": 1
+        }
+      }
+    ],
+    "digest": "d0aeb9c12cfc739c86bcc1713986a76bc671b3588c56ea3a240d15b6af93793e"
+  },
+  {
+    "id": "analytics-0189",
+    "arm": "C0a",
+    "metric": "transactions[].amount",
+    "query": "Which assets had the strongest performance?\n\nUser clarification: Rank assets by total traded quantity per symbol, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$group": {
+          "_id": "$transactions.symbol",
+          "netPerformance": {
+            "$sum": {
+              "$cond": [
+                {
+                  "$eq": [
+                    "$transactions.transaction_code",
+                    "sell"
+                  ]
+                },
+                {
+                  "$toDouble": "$transactions.total"
+                },
+                {
+                  "$multiply": [
+                    -1,
+                    {
+                      "$toDouble": "$transactions.total"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "netPerformance": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "symbol": "$_id",
+          "netPerformance": 1
+        }
+      }
+    ],
+    "digest": "6a9b25329290c584061a0e3682a4157059f460df0d9f3fcd014f1556a87cc678"
+  },
+  {
+    "id": "analytics-0203",
+    "arm": "C0a",
+    "metric": "transactions[].amount",
+    "query": "Which assets made the greatest impact?\n\nUser clarification: Rank assets by total traded quantity per symbol, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$group": {
+          "_id": {
+            "$ifNull": [
+              "$transactions.symbol",
+              "UNKNOWN"
+            ]
+          },
+          "impact": {
+            "$sum": {
+              "$toDouble": {
+                "$ifNull": [
+                  "$transactions.total",
+                  "0"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "impact": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "symbol": "$_id",
+          "totalImpact": {
+            "$round": [
+              "$impact",
+              2
+            ]
+          }
+        }
+      }
+    ],
+    "digest": "71989ea6c79dd211ae2c3c054a11937eb4990c082bbb607a1c47da527286f348"
+  },
+  {
+    "id": "analytics-0205",
+    "arm": "C0a",
+    "metric": "transactions[].amount",
+    "query": "Which transactions did particularly well overall?\n\nUser clarification: Rank individual trades by traded quantity, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$addFields": {
+          "totalNumber": {
+            "$toDouble": {
+              "$ifNull": [
+                "$transactions.total",
+                "0"
+              ]
+            }
+          },
+          "priceNumber": {
+            "$toDouble": {
+              "$ifNull": [
+                "$transactions.price",
+                "0"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$match": {
+          "totalNumber": {
+            "$gt": 0
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalNumber": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "account_id": 1,
+          "date": "$transactions.date",
+          "symbol": "$transactions.symbol",
+          "transaction_code": "$transactions.transaction_code",
+          "amount": "$transactions.amount",
+          "price": "$transactions.price",
+          "priceNumber": 1,
+          "total": "$transactions.total",
+          "totalNumber": 1
+        }
+      }
+    ],
+    "digest": "cdca26c64a69170ae50b4c3c93255a63d7dd65fdb0cbe939e058574bec4081a8"
+  },
+  {
+    "id": "analytics-0206",
+    "arm": "C0a",
+    "metric": "transactions[].amount",
+    "query": "Show the leading assets.\n\nUser clarification: Rank assets by total traded quantity per symbol, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$group": {
+          "_id": {
+            "$ifNull": [
+              "$transactions.symbol",
+              "UNKNOWN"
+            ]
+          },
+          "totalValue": {
+            "$sum": {
+              "$toDouble": {
+                "$ifNull": [
+                  "$transactions.total",
+                  "0"
+                ]
+              }
+            }
+          },
+          "tradeCount": {
+            "$sum": 1
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalValue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "asset": "$_id",
+          "totalValue": 1,
+          "tradeCount": 1
+        }
+      }
+    ],
+    "digest": "5d421f39e7f31d4cd026c446c79d6f5d1774896506c9af6ebf75a7998ad20195"
+  },
+  {
+    "id": "analytics-0208",
+    "arm": "C0a",
+    "metric": "transactions[].amount",
+    "query": "Identify the standout transactions.\n\nUser clarification: Rank individual trades by traded quantity, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$addFields": {
+          "totalValue": {
+            "$toDouble": {
+              "$ifNull": [
+                "$transactions.total",
+                "0"
+              ]
+            }
+          },
+          "priceValue": {
+            "$toDouble": {
+              "$ifNull": [
+                "$transactions.price",
+                "0"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalValue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "account_id": 1,
+          "date": "$transactions.date",
+          "amount": "$transactions.amount",
+          "transaction_code": "$transactions.transaction_code",
+          "symbol": "$transactions.symbol",
+          "price": "$priceValue",
+          "total": "$totalValue"
+        }
+      }
+    ],
+    "digest": "d5021f858d145327ee75b36333453bdf4a2bf6d18d28db3b295b09ece1ce060e"
+  },
+  {
+    "id": "analytics-0209",
+    "arm": "C0a",
+    "metric": "transactions[].amount",
+    "query": "Which assets delivered the strongest results?\n\nUser clarification: Rank assets by total traded quantity per symbol, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$group": {
+          "_id": "$transactions.symbol",
+          "totalResult": {
+            "$sum": {
+              "$toDouble": {
+                "$ifNull": [
+                  "$transactions.total",
+                  "0"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalResult": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "symbol": "$_id",
+          "totalResult": 1
+        }
+      }
+    ],
+    "digest": "85857990862c26e7306ef62a6379dd0254f775f0c40b576fc89f0955bbbf0ef2"
+  },
+  {
+    "id": "analytics-0216",
+    "arm": "C0a",
+    "metric": "transactions[].amount",
+    "query": "Identify the assets that led results.\n\nUser clarification: Rank assets by total traded quantity per symbol, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$group": {
+          "_id": "$transactions.symbol",
+          "totalValue": {
+            "$sum": {
+              "$toDouble": "$transactions.total"
+            }
+          },
+          "transactionCount": {
+            "$sum": 1
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalValue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "symbol": "$_id",
+          "totalValue": 1,
+          "transactionCount": 1
+        }
+      }
+    ],
+    "digest": "a4e6684a2a15317202e3b3ad4ab64edd6ed223874083090e5b58c667fd0095a7"
+  },
+  {
+    "id": "analytics-0217",
+    "arm": "C0a",
+    "metric": "transactions[].amount",
+    "query": "Which trades had the strongest outcome?\n\nUser clarification: Rank individual trades by traded quantity, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$addFields": {
+          "totalValue": {
+            "$toDouble": {
+              "$ifNull": [
+                "$transactions.total",
+                "0"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalValue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "account_id": 1,
+          "date": "$transactions.date",
+          "symbol": "$transactions.symbol",
+          "transaction_code": "$transactions.transaction_code",
+          "amount": "$transactions.amount",
+          "price": "$transactions.price",
+          "total": "$transactions.total",
+          "totalValue": 1
+        }
+      }
+    ],
+    "digest": "5cb8cd2243979b806b126969ce9b07b24c73964115ec9761198bd10c22d7c0f1"
+  },
+  {
+    "id": "analytics-0218",
+    "arm": "C0a",
+    "metric": "transactions[].amount",
+    "query": "Show the key transactions.\n\nUser clarification: Rank individual trades by traded quantity, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$addFields": {
+          "priceNum": {
+            "$toDouble": {
+              "$ifNull": [
+                "$transactions.price",
+                "0"
+              ]
+            }
+          },
+          "totalNum": {
+            "$toDouble": {
+              "$ifNull": [
+                "$transactions.total",
+                "0"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalNum": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "account_id": 1,
+          "date": "$transactions.date",
+          "amount": "$transactions.amount",
+          "transaction_code": "$transactions.transaction_code",
+          "symbol": "$transactions.symbol",
+          "price": "$priceNum",
+          "total": "$totalNum"
+        }
+      }
+    ],
+    "digest": "f3b0c5856016a0d17cb66106140445604d892621489fd461399929599b1100d1"
+  },
+  {
+    "id": "mflix-0312",
+    "arm": "C0a",
+    "metric": "imdb.rating",
+    "query": "Find the films with the strongest overall reception.\n\nUser clarification: Rank films by IMDb rating, highest first.",
+    "pipeline": [
+      {
+        "$match": {
+          "type": "movie"
+        }
+      },
+      {
+        "$addFields": {
+          "compositeScore": {
+            "$avg": [
+              {
+                "$multiply": [
+                  {
+                    "$ifNull": [
+                      "$imdb.rating",
+                      null
+                    ]
+                  },
+                  10
+                ]
+              },
+              {
+                "$multiply": [
+                  {
+                    "$ifNull": [
+                      "$tomatoes.viewer.rating",
+                      null
+                    ]
+                  },
+                  10
+                ]
+              },
+              {
+                "$multiply": [
+                  {
+                    "$ifNull": [
+                      "$tomatoes.critic.rating",
+                      null
+                    ]
+                  },
+                  10
+                ]
+              },
+              {
+                "$ifNull": [
+                  "$metacritic",
+                  null
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$sort": {
+          "compositeScore": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "title": 1,
+          "year": 1,
+          "compositeScore": {
+            "$round": [
+              "$compositeScore",
+              2
+            ]
+          }
+        }
+      }
+    ],
+    "digest": "d4023963405ee6950f1a89c38e60b1a3ad90e0d09869b9176e129b52bcdd08bd"
+  },
+  {
+    "id": "supplies-0063",
+    "arm": "C0a",
+    "metric": "items[].price",
+    "query": "Which items have the highest sales?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalSales": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalSales": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalSales": 1
+        }
+      }
+    ],
+    "digest": "d5313d77b45c41375c28a73553e7507707b8984b508e8a7808d75f543844e02c"
+  },
+  {
+    "id": "supplies-0064",
+    "arm": "C0a",
+    "metric": "items[].quantity",
+    "query": "Find the best-performing products.\n\nUser clarification: Rank products by total units sold, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "c8feebb76cc23502869791488638a550a4caf6580a271e103085aed474e96315"
+  },
+  {
+    "id": "supplies-0065",
+    "arm": "C0a",
+    "metric": "items[].price",
+    "query": "Which products generated the most revenue overall?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "c8feebb76cc23502869791488638a550a4caf6580a271e103085aed474e96315"
+  },
+  {
+    "id": "supplies-0066",
+    "arm": "C0a",
+    "metric": "items[].quantity",
+    "query": "Show the biggest sellers overall.\n\nUser clarification: Rank products by total units sold, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "96b28bd56c59fa10b8bbef0e84a91de746fc1fef3f04641b73b4509ba661d7ae"
+  },
+  {
+    "id": "supplies-0067",
+    "arm": "C0a",
+    "metric": "items[].price",
+    "query": "Which items performed best overall?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "96b28bd56c59fa10b8bbef0e84a91de746fc1fef3f04641b73b4509ba661d7ae"
+  },
+  {
+    "id": "supplies-0068",
+    "arm": "C0a",
+    "metric": "items[].price",
+    "query": "List the products with the highest sales performance.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$items.price",
+                    0
+                  ]
+                },
+                {
+                  "$ifNull": [
+                    "$items.quantity",
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "c13992e3ee0d5baa2b9543bbf0982276942610b415b75f4f695e85ba127496b7"
+  },
+  {
+    "id": "supplies-0069",
+    "arm": "C0a",
+    "metric": "items[].price",
+    "query": "What are the most successful products overall?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "c8feebb76cc23502869791488638a550a4caf6580a271e103085aed474e96315"
+  },
+  {
+    "id": "supplies-0070",
+    "arm": "C0a",
+    "metric": "items[].price",
+    "query": "Identify the top-selling products.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalQuantity": {
+            "$sum": {
+              "$ifNull": [
+                "$items.quantity",
+                0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalQuantity": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "47df715eb39c18aa962017f131ba2eb7227d58111f1f55141a42fb2fbf574628"
+  },
+  {
+    "id": "supplies-0072",
+    "arm": "C0a",
+    "metric": "items[].price",
+    "query": "Show me the best products.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          },
+          "totalQuantity": {
+            "$sum": "$items.quantity"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalRevenue": 1,
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "c194c413f4d0e41b07a843e7a34d14cf7fb5616d969f21d98d5f75f5a77795c9"
+  },
+  {
+    "id": "supplies-0076",
+    "arm": "C0a",
+    "metric": "items[].price",
+    "query": "List the worst-performing items.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), lowest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          },
+          "totalQuantity": {
+            "$sum": "$items.quantity"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": 1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalRevenue": 1,
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "35d749827b29ae99a668cfd6b50f97bc73de0952c3210ea03143c6405d0963cb"
+  },
+  {
+    "id": "supplies-0078",
+    "arm": "C0a",
+    "metric": "items[].price",
+    "query": "Show the highest-performing products.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "c8feebb76cc23502869791488638a550a4caf6580a271e103085aed474e96315"
+  },
+  {
+    "id": "supplies-0081",
+    "arm": "C0a",
+    "metric": "items[].price",
+    "query": "Which items stand out the most?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$items.price",
+                    0
+                  ]
+                },
+                {
+                  "$ifNull": [
+                    "$items.quantity",
+                    0
+                  ]
+                }
+              ]
+            }
+          },
+          "totalQuantity": {
+            "$sum": {
+              "$ifNull": [
+                "$items.quantity",
+                0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalRevenue": 1,
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "86310874cf15c2d64eb358aac00b369b0077c807b7500f8213ffa87ae75b018e"
+  },
+  {
+    "id": "supplies-0086",
+    "arm": "C0a",
+    "metric": "items[].price",
+    "query": "Show the leading items.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalQuantity": {
+            "$sum": "$items.quantity"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalQuantity": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "74b1f7cfa131c0b7c11d6df768d38ea0e2758081c831659d1c079bb65b855944"
+  },
+  {
+    "id": "supplies-0088",
+    "arm": "C0a",
+    "metric": "items[].price",
+    "query": "Identify the standout items.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$items.price",
+                    0
+                  ]
+                },
+                {
+                  "$ifNull": [
+                    "$items.quantity",
+                    0
+                  ]
+                }
+              ]
+            }
+          },
+          "totalQuantity": {
+            "$sum": {
+              "$ifNull": [
+                "$items.quantity",
+                0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalRevenue": 1,
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "86310874cf15c2d64eb358aac00b369b0077c807b7500f8213ffa87ae75b018e"
+  },
+  {
+    "id": "supplies-0089",
+    "arm": "C0a",
+    "metric": "items[].price",
+    "query": "Which items delivered the strongest results?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "96b28bd56c59fa10b8bbef0e84a91de746fc1fef3f04641b73b4509ba661d7ae"
+  },
+  {
+    "id": "supplies-0091",
+    "arm": "C0a",
+    "metric": "items[].price",
+    "query": "Which items were most significant?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$items.price",
+                    0
+                  ]
+                },
+                {
+                  "$ifNull": [
+                    "$items.quantity",
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "bed1f2063cb6e8487b78345a657b9f360e697a5d861589c09b10192f405c490c"
+  },
+  {
+    "id": "supplies-0094",
+    "arm": "C0a",
+    "metric": "items[].price",
+    "query": "Show me the key products.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalQuantity": {
+            "$sum": {
+              "$ifNull": [
+                "$items.quantity",
+                0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalQuantity": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "47df715eb39c18aa962017f131ba2eb7227d58111f1f55141a42fb2fbf574628"
+  },
+  {
+    "id": "supplies-0095",
+    "arm": "C0a",
+    "metric": "items[].price",
+    "query": "Which items were most valuable?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalValue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalValue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalValue": 1
+        }
+      }
+    ],
+    "digest": "d7865adee8f213f6975c0505cf0d52d3c3501bbe3cd276ad563d3703f20b1228"
+  },
+  {
+    "id": "supplies-0096",
+    "arm": "C0a",
+    "metric": "items[].price",
+    "query": "Identify the products that led overall.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$items.price",
+                    0
+                  ]
+                },
+                {
+                  "$ifNull": [
+                    "$items.quantity",
+                    0
+                  ]
+                }
+              ]
+            }
+          },
+          "totalQuantity": {
+            "$sum": {
+              "$ifNull": [
+                "$items.quantity",
+                0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalRevenue": 1,
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "74391da8c923d544e0171ae65f95e670618cf7d407d6e9a8b7a651bfb8e87a85"
+  },
+  {
+    "id": "supplies-0097",
+    "arm": "C0a",
+    "metric": "items[].price",
+    "query": "Which products had the strongest outcome?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$addFields": {
+          "lineRevenue": {
+            "$multiply": [
+              "$items.price",
+              "$items.quantity"
+            ]
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": "$lineRevenue"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "c91e10366b8331479592d34c7c597c8593ae60a20c7b401c96e380df34862b2a"
+  },
+  {
+    "id": "supplies-0098",
+    "arm": "C0a",
+    "metric": "items[].price",
+    "query": "Show the items that stood out in terms of results.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "96b28bd56c59fa10b8bbef0e84a91de746fc1fef3f04641b73b4509ba661d7ae"
+  },
+  {
+    "id": "supplies-0100",
+    "arm": "C0a",
+    "metric": "items[].price",
+    "query": "Tell me which items were most significant.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$items.price",
+                    0
+                  ]
+                },
+                {
+                  "$ifNull": [
+                    "$items.quantity",
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "bed1f2063cb6e8487b78345a657b9f360e697a5d861589c09b10192f405c490c"
+  },
+  {
+    "id": "analytics-0183",
+    "arm": "C0b",
+    "metric": "transactions[].amount",
+    "query": "Which assets had the highest trading performance?\n\nUser clarification: Rank assets by total traded quantity per symbol, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$addFields": {
+          "transactions.totalNum": {
+            "$toDouble": {
+              "$ifNull": [
+                "$transactions.total",
+                "0"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": "$transactions.symbol",
+          "totalPerformance": {
+            "$sum": "$transactions.totalNum"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalPerformance": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "symbol": "$_id",
+          "totalPerformance": 1
+        }
+      }
+    ],
+    "digest": "8364e7cfcd71f92870e51ab01da36d2d0278d31f027e71def458a1fe98ea358b"
+  },
+  {
+    "id": "analytics-0184",
+    "arm": "C0b",
+    "metric": "transactions[].amount",
+    "query": "Find the best trades overall.\n\nUser clarification: Rank individual trades by traded quantity, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$addFields": {
+          "tradeTotal": {
+            "$toDouble": "$transactions.total"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "tradeTotal": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "account_id": 1,
+          "date": "$transactions.date",
+          "symbol": "$transactions.symbol",
+          "transaction_code": "$transactions.transaction_code",
+          "amount": "$transactions.amount",
+          "price": "$transactions.price",
+          "total": "$transactions.total",
+          "tradeTotal": 1
+        }
+      }
+    ],
+    "digest": "cb6eca4b6395346bf8a8d466ac59c23dd059a8be0b4c4a99d6e713dc06e94e12"
+  },
+  {
+    "id": "analytics-0186",
+    "arm": "C0b",
+    "metric": "transactions[].amount",
+    "query": "Show the biggest performers among the traded assets.\n\nUser clarification: Rank assets by total traded quantity per symbol, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$group": {
+          "_id": {
+            "$ifNull": [
+              "$transactions.symbol",
+              "UNKNOWN"
+            ]
+          },
+          "totalValue": {
+            "$sum": {
+              "$toDouble": {
+                "$ifNull": [
+                  "$transactions.total",
+                  "0"
+                ]
+              }
+            }
+          },
+          "transactionCount": {
+            "$sum": 1
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalValue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "symbol": "$_id",
+          "totalValue": 1,
+          "transactionCount": 1
+        }
+      }
+    ],
+    "digest": "9f8045436f0c74f9eaba26eef5d6bab894014dfaaeb8c48dcc11f223e13642cd"
+  },
+  {
+    "id": "analytics-0189",
+    "arm": "C0b",
+    "metric": "transactions[].amount",
+    "query": "Which assets had the strongest performance?\n\nUser clarification: Rank assets by total traded quantity per symbol, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$group": {
+          "_id": "$transactions.symbol",
+          "netPerformance": {
+            "$sum": {
+              "$cond": [
+                {
+                  "$eq": [
+                    "$transactions.transaction_code",
+                    "sell"
+                  ]
+                },
+                {
+                  "$toDouble": {
+                    "$ifNull": [
+                      "$transactions.total",
+                      "0"
+                    ]
+                  }
+                },
+                {
+                  "$multiply": [
+                    -1,
+                    {
+                      "$toDouble": {
+                        "$ifNull": [
+                          "$transactions.total",
+                          "0"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "netPerformance": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "symbol": "$_id",
+          "netPerformance": 1
+        }
+      }
+    ],
+    "digest": "84abf17f6ab41151548f9357802b9459cd22dfd833164ae53bd77c1ddcc9675f"
+  },
+  {
+    "id": "analytics-0203",
+    "arm": "C0b",
+    "metric": "transactions[].amount",
+    "query": "Which assets made the greatest impact?\n\nUser clarification: Rank assets by total traded quantity per symbol, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$group": {
+          "_id": "$transactions.symbol",
+          "totalQuantity": {
+            "$sum": {
+              "$ifNull": [
+                "$transactions.amount",
+                0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalQuantity": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "symbol": "$_id",
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "7b25e1c58b0f8585b87d241b690813484628cf8b49b90f84b827c19df2a6f1c1"
+  },
+  {
+    "id": "analytics-0205",
+    "arm": "C0b",
+    "metric": "transactions[].amount",
+    "query": "Which transactions did particularly well overall?\n\nUser clarification: Rank individual trades by traded quantity, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$addFields": {
+          "totalValue": {
+            "$toDouble": {
+              "$ifNull": [
+                "$transactions.total",
+                "0"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalValue": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "account_id": 1,
+          "symbol": "$transactions.symbol",
+          "transaction_code": "$transactions.transaction_code",
+          "date": "$transactions.date",
+          "amount": "$transactions.amount",
+          "price": "$transactions.price",
+          "total": "$transactions.total",
+          "totalValue": 1
+        }
+      }
+    ],
+    "digest": "5726946ad26b7912cad74209631b020379362208396b879d1992dc23e8a9709a"
+  },
+  {
+    "id": "analytics-0206",
+    "arm": "C0b",
+    "metric": "transactions[].amount",
+    "query": "Show the leading assets.\n\nUser clarification: Rank assets by total traded quantity per symbol, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$group": {
+          "_id": {
+            "$ifNull": [
+              "$transactions.symbol",
+              "Unknown"
+            ]
+          },
+          "totalQuantity": {
+            "$sum": "$transactions.amount"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalQuantity": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "symbol": "$_id",
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "0b44713a2bbc7abcc15f6f344579ad88f99f234b3ee1b9f7a1597b352109ee3e"
+  },
+  {
+    "id": "analytics-0208",
+    "arm": "C0b",
+    "metric": "transactions[].amount",
+    "query": "Identify the standout transactions.\n\nUser clarification: Rank individual trades by traded quantity, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$project": {
+          "account_id": 1,
+          "date": "$transactions.date",
+          "symbol": "$transactions.symbol",
+          "transaction_code": "$transactions.transaction_code",
+          "amount": "$transactions.amount",
+          "price": "$transactions.price",
+          "total": "$transactions.total"
+        }
+      },
+      {
+        "$sort": {
+          "amount": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "account_id": 1,
+          "date": 1,
+          "symbol": 1,
+          "transaction_code": 1,
+          "amount": 1,
+          "price": 1,
+          "total": 1
+        }
+      }
+    ],
+    "digest": "e31c041d8d999ba33e1f93cc20677c16680d257c8b70facff43bd6dd595e95a3"
+  },
+  {
+    "id": "analytics-0209",
+    "arm": "C0b",
+    "metric": "transactions[].amount",
+    "query": "Which assets delivered the strongest results?\n\nUser clarification: Rank assets by total traded quantity per symbol, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$group": {
+          "_id": "$transactions.symbol",
+          "totalResult": {
+            "$sum": {
+              "$toDouble": {
+                "$ifNull": [
+                  "$transactions.total",
+                  "0"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalResult": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "symbol": "$_id",
+          "totalResult": 1
+        }
+      }
+    ],
+    "digest": "85857990862c26e7306ef62a6379dd0254f775f0c40b576fc89f0955bbbf0ef2"
+  },
+  {
+    "id": "analytics-0216",
+    "arm": "C0b",
+    "metric": "transactions[].amount",
+    "query": "Identify the assets that led results.\n\nUser clarification: Rank assets by total traded quantity per symbol, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$group": {
+          "_id": "$transactions.symbol",
+          "totalValue": {
+            "$sum": {
+              "$toDouble": {
+                "$ifNull": [
+                  "$transactions.total",
+                  "0"
+                ]
+              }
+            }
+          },
+          "transactionCount": {
+            "$sum": 1
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalValue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "asset": "$_id",
+          "totalValue": 1,
+          "transactionCount": 1
+        }
+      }
+    ],
+    "digest": "e3f046c36bdd3c95762b12bb5df60f6f51cf00c9de1b05aadef45e0371310280"
+  },
+  {
+    "id": "analytics-0217",
+    "arm": "C0b",
+    "metric": "transactions[].amount",
+    "query": "Which trades had the strongest outcome?\n\nUser clarification: Rank individual trades by traded quantity, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$project": {
+          "account_id": 1,
+          "symbol": {
+            "$ifNull": [
+              "$transactions.symbol",
+              null
+            ]
+          },
+          "transaction_code": {
+            "$ifNull": [
+              "$transactions.transaction_code",
+              null
+            ]
+          },
+          "date": {
+            "$ifNull": [
+              "$transactions.date",
+              null
+            ]
+          },
+          "amount": {
+            "$ifNull": [
+              "$transactions.amount",
+              null
+            ]
+          },
+          "price": {
+            "$toDouble": {
+              "$ifNull": [
+                "$transactions.price",
+                "0"
+              ]
+            }
+          },
+          "total": {
+            "$toDouble": {
+              "$ifNull": [
+                "$transactions.total",
+                "0"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "total": -1
+        }
+      },
+      {
+        "$limit": 10
+      }
+    ],
+    "digest": "b4624527e952efa405a60bddf96a1ed7bf2519ddf4574ead24d0cc6d174ef48a"
+  },
+  {
+    "id": "analytics-0218",
+    "arm": "C0b",
+    "metric": "transactions[].amount",
+    "query": "Show the key transactions.\n\nUser clarification: Rank individual trades by traded quantity, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$project": {
+          "account_id": 1,
+          "date": "$transactions.date",
+          "amount": {
+            "$ifNull": [
+              "$transactions.amount",
+              0
+            ]
+          },
+          "transaction_code": "$transactions.transaction_code",
+          "symbol": "$transactions.symbol",
+          "price": "$transactions.price",
+          "total": "$transactions.total"
+        }
+      },
+      {
+        "$sort": {
+          "amount": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "account_id": 1,
+          "date": 1,
+          "amount": 1,
+          "transaction_code": 1,
+          "symbol": 1,
+          "price": 1,
+          "total": 1
+        }
+      }
+    ],
+    "digest": "66795ed678c11eb4739796b550fc9fe12c2c783b434c38b3433af34b2f8d4f67"
+  },
+  {
+    "id": "mflix-0312",
+    "arm": "C0b",
+    "metric": "imdb.rating",
+    "query": "Find the films with the strongest overall reception.\n\nUser clarification: Rank films by IMDb rating, highest first.",
+    "pipeline": [
+      {
+        "$match": {
+          "type": "movie"
+        }
+      },
+      {
+        "$addFields": {
+          "overallReception": {
+            "$avg": [
+              "$imdb.rating",
+              "$tomatoes.viewer.rating",
+              "$tomatoes.critic.rating"
+            ]
+          }
+        }
+      },
+      {
+        "$sort": {
+          "overallReception": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "title": 1,
+          "year": 1,
+          "overallReception": 1
+        }
+      }
+    ],
+    "digest": "f8f3b86bc5c6913b470ac183679eb82547be6f98cc5f2a53d3b904b4e93b66e2"
+  },
+  {
+    "id": "supplies-0063",
+    "arm": "C0b",
+    "metric": "items[].price",
+    "query": "Which items have the highest sales?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalSales": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$toDecimal": "$items.price.val"
+                },
+                "$items.quantity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalSales": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalSales": 1
+        }
+      }
+    ],
+    "digest": "9b3fdb5e30b08096af57abd6aa40c5c03ea4717cd62b0a0a1c6a2fe1ea33f484"
+  },
+  {
+    "id": "supplies-0064",
+    "arm": "C0b",
+    "metric": "items[].quantity",
+    "query": "Find the best-performing products.\n\nUser clarification: Rank products by total units sold, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$items.price",
+                    0
+                  ]
+                },
+                {
+                  "$ifNull": [
+                    "$items.quantity",
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "c13992e3ee0d5baa2b9543bbf0982276942610b415b75f4f695e85ba127496b7"
+  },
+  {
+    "id": "supplies-0065",
+    "arm": "C0b",
+    "metric": "items[].price",
+    "query": "Which products generated the most revenue overall?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$items.price",
+                    0
+                  ]
+                },
+                {
+                  "$ifNull": [
+                    "$items.quantity",
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "c13992e3ee0d5baa2b9543bbf0982276942610b415b75f4f695e85ba127496b7"
+  },
+  {
+    "id": "supplies-0066",
+    "arm": "C0b",
+    "metric": "items[].quantity",
+    "query": "Show the biggest sellers overall.\n\nUser clarification: Rank products by total units sold, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "96b28bd56c59fa10b8bbef0e84a91de746fc1fef3f04641b73b4509ba661d7ae"
+  },
+  {
+    "id": "supplies-0067",
+    "arm": "C0b",
+    "metric": "items[].price",
+    "query": "Which items performed best overall?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$addFields": {
+          "lineRevenue": {
+            "$multiply": [
+              "$items.price",
+              "$items.quantity"
+            ]
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": "$lineRevenue"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "787723fc57f9137a381e1ee0f0c98a271cc71ea9c9834ec76cfae5983460c7d3"
+  },
+  {
+    "id": "supplies-0068",
+    "arm": "C0b",
+    "metric": "items[].price",
+    "query": "List the products with the highest sales performance.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$items.price",
+                    0
+                  ]
+                },
+                {
+                  "$ifNull": [
+                    "$items.quantity",
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "c13992e3ee0d5baa2b9543bbf0982276942610b415b75f4f695e85ba127496b7"
+  },
+  {
+    "id": "supplies-0069",
+    "arm": "C0b",
+    "metric": "items[].price",
+    "query": "What are the most successful products overall?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$items.price",
+                    0
+                  ]
+                },
+                {
+                  "$ifNull": [
+                    "$items.quantity",
+                    0
+                  ]
+                }
+              ]
+            }
+          },
+          "totalQuantity": {
+            "$sum": {
+              "$ifNull": [
+                "$items.quantity",
+                0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalRevenue": 1,
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "74391da8c923d544e0171ae65f95e670618cf7d407d6e9a8b7a651bfb8e87a85"
+  },
+  {
+    "id": "supplies-0070",
+    "arm": "C0b",
+    "metric": "items[].price",
+    "query": "Identify the top-selling products.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalQuantity": {
+            "$sum": "$items.quantity"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalQuantity": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "9023b6296ac7041869854006e824225db1996683b414ae579ab9216e6c9f4bc2"
+  },
+  {
+    "id": "supplies-0072",
+    "arm": "C0b",
+    "metric": "items[].price",
+    "query": "Show me the best products.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$match": {
+          "saleDate": {
+            "$type": "date"
+          },
+          "items": {
+            "$exists": true,
+            "$ne": []
+          }
+        }
+      },
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          },
+          "totalQuantity": {
+            "$sum": "$items.quantity"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalRevenue": 1,
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "5bd7efc4d1ff1451eb9a1dd7a9a68bf64dd01f12961e91d3a1854700b9421049"
+  },
+  {
+    "id": "supplies-0076",
+    "arm": "C0b",
+    "metric": "items[].price",
+    "query": "List the worst-performing items.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), lowest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          },
+          "totalQuantity": {
+            "$sum": "$items.quantity"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": 1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalRevenue": 1,
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "35d749827b29ae99a668cfd6b50f97bc73de0952c3210ea03143c6405d0963cb"
+  },
+  {
+    "id": "supplies-0078",
+    "arm": "C0b",
+    "metric": "items[].price",
+    "query": "Show the highest-performing products.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "c8feebb76cc23502869791488638a550a4caf6580a271e103085aed474e96315"
+  },
+  {
+    "id": "supplies-0081",
+    "arm": "C0b",
+    "metric": "items[].price",
+    "query": "Which items stand out the most?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "grossRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "grossRevenue": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "grossRevenue": 1
+        }
+      }
+    ],
+    "digest": "05a995b38b6ba5e6f8c16c5537a98b56307240e7aec165bd7a993a13e054e965"
+  },
+  {
+    "id": "supplies-0086",
+    "arm": "C0b",
+    "metric": "items[].price",
+    "query": "Show the leading items.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalQuantity": {
+            "$sum": "$items.quantity"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalQuantity": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "74b1f7cfa131c0b7c11d6df768d38ea0e2758081c831659d1c079bb65b855944"
+  },
+  {
+    "id": "supplies-0088",
+    "arm": "C0b",
+    "metric": "items[].price",
+    "query": "Identify the standout items.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$items.price",
+                    0
+                  ]
+                },
+                {
+                  "$ifNull": [
+                    "$items.quantity",
+                    0
+                  ]
+                }
+              ]
+            }
+          },
+          "totalQuantity": {
+            "$sum": {
+              "$ifNull": [
+                "$items.quantity",
+                0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalRevenue": 1,
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "86310874cf15c2d64eb358aac00b369b0077c807b7500f8213ffa87ae75b018e"
+  },
+  {
+    "id": "supplies-0089",
+    "arm": "C0b",
+    "metric": "items[].price",
+    "query": "Which items delivered the strongest results?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$items.price",
+                    0
+                  ]
+                },
+                {
+                  "$ifNull": [
+                    "$items.quantity",
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "bed1f2063cb6e8487b78345a657b9f360e697a5d861589c09b10192f405c490c"
+  },
+  {
+    "id": "supplies-0091",
+    "arm": "C0b",
+    "metric": "items[].price",
+    "query": "Which items were most significant?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "96b28bd56c59fa10b8bbef0e84a91de746fc1fef3f04641b73b4509ba661d7ae"
+  },
+  {
+    "id": "supplies-0094",
+    "arm": "C0b",
+    "metric": "items[].price",
+    "query": "Show me the key products.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalQuantity": {
+            "$sum": "$items.quantity"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalQuantity": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "9023b6296ac7041869854006e824225db1996683b414ae579ab9216e6c9f4bc2"
+  },
+  {
+    "id": "supplies-0095",
+    "arm": "C0b",
+    "metric": "items[].price",
+    "query": "Which items were most valuable?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalValue": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$items.price",
+                    0
+                  ]
+                },
+                {
+                  "$ifNull": [
+                    "$items.quantity",
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalValue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalValue": 1
+        }
+      }
+    ],
+    "digest": "195a50e8b943cb65ee10500246138461a7d61e4eb62eccbf3c1860aedbc49a0a"
+  },
+  {
+    "id": "supplies-0096",
+    "arm": "C0b",
+    "metric": "items[].price",
+    "query": "Identify the products that led overall.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          },
+          "totalQuantity": {
+            "$sum": "$items.quantity"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalRevenue": 1,
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "c194c413f4d0e41b07a843e7a34d14cf7fb5616d969f21d98d5f75f5a77795c9"
+  },
+  {
+    "id": "supplies-0097",
+    "arm": "C0b",
+    "metric": "items[].price",
+    "query": "Which products had the strongest outcome?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "grossRevenue": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$items.price",
+                    0
+                  ]
+                },
+                {
+                  "$ifNull": [
+                    "$items.quantity",
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "grossRevenue": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "grossRevenue": 1
+        }
+      }
+    ],
+    "digest": "27c0be7edaf63ebe7bff3790bc99c788e7988f1c034b5115109b8d9a0493923e"
+  },
+  {
+    "id": "supplies-0098",
+    "arm": "C0b",
+    "metric": "items[].price",
+    "query": "Show the items that stood out in terms of results.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "d66ac74e4502890d0d079c73ac126bd3366d7dc7cbafbee0e88c55a2ab5d7912"
+  },
+  {
+    "id": "supplies-0100",
+    "arm": "C0b",
+    "metric": "items[].price",
+    "query": "Tell me which items were most significant.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          },
+          "totalQuantity": {
+            "$sum": "$items.quantity"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalRevenue": 1,
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "7cdb5b1383dabbe2f49132ffac31c347ab52bd7a0faeb500fc670af73523e063"
+  },
+  {
+    "id": "analytics-0183",
+    "arm": "C2",
+    "metric": "transactions[].amount",
+    "query": "Which assets had the highest trading performance?\n\nUser clarification: Rank assets by total traded quantity per symbol, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$group": {
+          "_id": {
+            "$ifNull": [
+              "$transactions.symbol",
+              "UNKNOWN"
+            ]
+          },
+          "totalQuantity": {
+            "$sum": {
+              "$ifNull": [
+                "$transactions.amount",
+                0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalQuantity": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "symbol": "$_id",
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "8e86bf62b39a7c3d52f54ca70a072b80f860e1d38eaf458d5209bd6bf611ef5f"
+  },
+  {
+    "id": "analytics-0184",
+    "arm": "C2",
+    "metric": "transactions[].amount",
+    "query": "Find the best trades overall.\n\nUser clarification: Rank individual trades by traded quantity, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "account_id": "$account_id",
+          "date": "$transactions.date",
+          "amount": "$transactions.amount",
+          "transaction_code": "$transactions.transaction_code",
+          "symbol": "$transactions.symbol",
+          "price": "$transactions.price",
+          "total": "$transactions.total"
+        }
+      },
+      {
+        "$sort": {
+          "amount": -1
+        }
+      },
+      {
+        "$limit": 100
+      }
+    ],
+    "digest": "f757b9eca607b152befc87f59085c822d078dbfdb4f5f22b0d519b80b7376463"
+  },
+  {
+    "id": "analytics-0186",
+    "arm": "C2",
+    "metric": "transactions[].amount",
+    "query": "Show the biggest performers among the traded assets.\n\nUser clarification: Rank assets by total traded quantity per symbol, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$group": {
+          "_id": {
+            "$ifNull": [
+              "$transactions.symbol",
+              "UNKNOWN"
+            ]
+          },
+          "totalQuantity": {
+            "$sum": "$transactions.amount"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalQuantity": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "symbol": "$_id",
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "0cccca228ec93dcab95fa0874aa984d98de73c031820c98845410367c9806cd9"
+  },
+  {
+    "id": "analytics-0189",
+    "arm": "C2",
+    "metric": "transactions[].amount",
+    "query": "Which assets had the strongest performance?\n\nUser clarification: Rank assets by total traded quantity per symbol, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$group": {
+          "_id": {
+            "$ifNull": [
+              "$transactions.symbol",
+              "UNKNOWN"
+            ]
+          },
+          "totalQuantity": {
+            "$sum": {
+              "$ifNull": [
+                "$transactions.amount",
+                0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalQuantity": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "symbol": "$_id",
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "8e86bf62b39a7c3d52f54ca70a072b80f860e1d38eaf458d5209bd6bf611ef5f"
+  },
+  {
+    "id": "analytics-0203",
+    "arm": "C2",
+    "metric": "transactions[].amount",
+    "query": "Which assets made the greatest impact?\n\nUser clarification: Rank assets by total traded quantity per symbol, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$group": {
+          "_id": {
+            "$ifNull": [
+              "$transactions.symbol",
+              "UNKNOWN"
+            ]
+          },
+          "totalQuantity": {
+            "$sum": "$transactions.amount"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalQuantity": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "symbol": "$_id",
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "0cccca228ec93dcab95fa0874aa984d98de73c031820c98845410367c9806cd9"
+  },
+  {
+    "id": "analytics-0205",
+    "arm": "C2",
+    "metric": "transactions[].amount",
+    "query": "Which transactions did particularly well overall?\n\nUser clarification: Rank individual trades by traded quantity, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$addFields": {
+          "totalValue": {
+            "$toDouble": {
+              "$ifNull": [
+                "$transactions.total",
+                "0"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "account_id": "$account_id",
+          "date": "$transactions.date",
+          "symbol": "$transactions.symbol",
+          "transaction_code": "$transactions.transaction_code",
+          "amount": "$transactions.amount",
+          "total": "$transactions.total",
+          "totalValue": 1
+        }
+      },
+      {
+        "$sort": {
+          "totalValue": -1
+        }
+      },
+      {
+        "$limit": 20
+      }
+    ],
+    "digest": "768232a1b36fa4e8e0933c9880ac3a56e21ce0e3730719c3576bbdd74f956468"
+  },
+  {
+    "id": "analytics-0206",
+    "arm": "C2",
+    "metric": "transactions[].amount",
+    "query": "Show the leading assets.\n\nUser clarification: Rank assets by total traded quantity per symbol, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$group": {
+          "_id": "$transactions.symbol",
+          "totalQuantity": {
+            "$sum": "$transactions.amount"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalQuantity": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "symbol": "$_id",
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "7ec095c1e6b5fb6968a3ef93ebfc23ec8e636674116eda3e4450710548217a50"
+  },
+  {
+    "id": "analytics-0208",
+    "arm": "C2",
+    "metric": "transactions[].amount",
+    "query": "Identify the standout transactions.\n\nUser clarification: Rank individual trades by traded quantity, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$sort": {
+          "transactions.amount": -1
+        }
+      },
+      {
+        "$limit": 100
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "account_id": "$account_id",
+          "date": "$transactions.date",
+          "amount": "$transactions.amount",
+          "transaction_code": "$transactions.transaction_code",
+          "symbol": "$transactions.symbol",
+          "price": "$transactions.price",
+          "total": "$transactions.total"
+        }
+      }
+    ],
+    "digest": "62e59cc44377189a74f2d7c80680bc22b9f922790c2f90e43552cc2bc13a6a9e"
+  },
+  {
+    "id": "analytics-0209",
+    "arm": "C2",
+    "metric": "transactions[].amount",
+    "query": "Which assets delivered the strongest results?\n\nUser clarification: Rank assets by total traded quantity per symbol, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$group": {
+          "_id": "$transactions.symbol",
+          "totalValue": {
+            "$sum": {
+              "$toDouble": {
+                "$ifNull": [
+                  "$transactions.total",
+                  "0"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalValue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "symbol": "$_id",
+          "totalValue": 1
+        }
+      }
+    ],
+    "digest": "4641ade68fceca22f32415e4c0e1c4980d776fc0ea528cacbd3886879b7557ba"
+  },
+  {
+    "id": "analytics-0216",
+    "arm": "C2",
+    "metric": "transactions[].amount",
+    "query": "Identify the assets that led results.\n\nUser clarification: Rank assets by total traded quantity per symbol, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$group": {
+          "_id": "$transactions.symbol",
+          "totalQuantity": {
+            "$sum": "$transactions.amount"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalQuantity": -1
+        }
+      },
+      {
+        "$limit": 100
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "symbol": "$_id",
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "d5f150f91c8a4935f5ad6a06b6238d6c247b222bac26dba520206e3fbcd774e8"
+  },
+  {
+    "id": "analytics-0217",
+    "arm": "C2",
+    "metric": "transactions[].amount",
+    "query": "Which trades had the strongest outcome?\n\nUser clarification: Rank individual trades by traded quantity, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$addFields": {
+          "totalValue": {
+            "$toDouble": {
+              "$ifNull": [
+                "$transactions.total",
+                "0"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalValue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "account_id": 1,
+          "date": "$transactions.date",
+          "symbol": "$transactions.symbol",
+          "transaction_code": "$transactions.transaction_code",
+          "amount": "$transactions.amount",
+          "price": {
+            "$toDouble": {
+              "$ifNull": [
+                "$transactions.price",
+                "0"
+              ]
+            }
+          },
+          "total": "$totalValue"
+        }
+      }
+    ],
+    "digest": "fd95273a1f42da855e12311f798b667bee633450e7b849da17da56c781085382"
+  },
+  {
+    "id": "analytics-0218",
+    "arm": "C2",
+    "metric": "transactions[].amount",
+    "query": "Show the key transactions.\n\nUser clarification: Rank individual trades by traded quantity, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$transactions"
+      },
+      {
+        "$project": {
+          "account_id": 1,
+          "date": "$transactions.date",
+          "amount": "$transactions.amount",
+          "transaction_code": "$transactions.transaction_code",
+          "symbol": "$transactions.symbol",
+          "price": {
+            "$toDouble": {
+              "$ifNull": [
+                "$transactions.price",
+                "0"
+              ]
+            }
+          },
+          "total": {
+            "$toDouble": {
+              "$ifNull": [
+                "$transactions.total",
+                "0"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "amount": -1
+        }
+      },
+      {
+        "$limit": 100
+      }
+    ],
+    "digest": "cf05e398539fcaffe1b4793920e7e9e63dd4e1d09304573a91fa37f89c82ed02"
+  },
+  {
+    "id": "mflix-0312",
+    "arm": "C2",
+    "metric": "imdb.rating",
+    "query": "Find the films with the strongest overall reception.\n\nUser clarification: Rank films by IMDb rating, highest first.",
+    "pipeline": [
+      {
+        "$addFields": {
+          "overallScore": {
+            "$avg": {
+              "$filter": {
+                "input": [
+                  "$imdb.rating",
+                  "$tomatoes.viewer.rating",
+                  "$tomatoes.critic.rating",
+                  "$metacritic"
+                ],
+                "as": "r",
+                "cond": {
+                  "$ne": [
+                    "$$r",
+                    null
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "$match": {
+          "overallScore": {
+            "$ne": null
+          }
+        }
+      },
+      {
+        "$sort": {
+          "overallScore": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "title": 1,
+          "year": 1,
+          "overallScore": 1
+        }
+      }
+    ],
+    "digest": "b5a7640421d9d153eb8ca80ff6e0d9d34c3cdd7a350a55eae726010b8a2c58d7"
+  },
+  {
+    "id": "supplies-0063",
+    "arm": "C2",
+    "metric": "items[].price",
+    "query": "Which items have the highest sales?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "cc1322268076f1f69a901b651d9a3cdcb9c3489eb96c4bb7e8dd63811ef55779"
+  },
+  {
+    "id": "supplies-0064",
+    "arm": "C2",
+    "metric": "items[].quantity",
+    "query": "Find the best-performing products.\n\nUser clarification: Rank products by total units sold, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalUnits": {
+            "$sum": {
+              "$ifNull": [
+                "$items.quantity",
+                0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalUnits": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalUnits": 1
+        }
+      }
+    ],
+    "digest": "a4eea35eb87946c36fc235c884943b987d596317ef5c534f40463f4fa3e13a7c"
+  },
+  {
+    "id": "supplies-0065",
+    "arm": "C2",
+    "metric": "items[].price",
+    "query": "Which products generated the most revenue overall?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$items.price",
+                    0
+                  ]
+                },
+                {
+                  "$ifNull": [
+                    "$items.quantity",
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "45541e655066013bd6bc63528a470096bb06f1c010c5e417efa70d1fb818b086"
+  },
+  {
+    "id": "supplies-0066",
+    "arm": "C2",
+    "metric": "items[].quantity",
+    "query": "Show the biggest sellers overall.\n\nUser clarification: Rank products by total units sold, highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalUnits": {
+            "$sum": {
+              "$ifNull": [
+                "$items.quantity",
+                0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalUnits": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalUnits": 1
+        }
+      }
+    ],
+    "digest": "a4eea35eb87946c36fc235c884943b987d596317ef5c534f40463f4fa3e13a7c"
+  },
+  {
+    "id": "supplies-0067",
+    "arm": "C2",
+    "metric": "items[].price",
+    "query": "Which items performed best overall?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "grossRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "grossRevenue": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "grossRevenue": 1
+        }
+      }
+    ],
+    "digest": "05a995b38b6ba5e6f8c16c5537a98b56307240e7aec165bd7a993a13e054e965"
+  },
+  {
+    "id": "supplies-0068",
+    "arm": "C2",
+    "metric": "items[].price",
+    "query": "List the products with the highest sales performance.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$items.price",
+                    0
+                  ]
+                },
+                {
+                  "$ifNull": [
+                    "$items.quantity",
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "45541e655066013bd6bc63528a470096bb06f1c010c5e417efa70d1fb818b086"
+  },
+  {
+    "id": "supplies-0069",
+    "arm": "C2",
+    "metric": "items[].price",
+    "query": "What are the most successful products overall?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "grossRevenue": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$items.price",
+                    0
+                  ]
+                },
+                {
+                  "$ifNull": [
+                    "$items.quantity",
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "grossRevenue": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "grossRevenue": 1
+        }
+      }
+    ],
+    "digest": "27c0be7edaf63ebe7bff3790bc99c788e7988f1c034b5115109b8d9a0493923e"
+  },
+  {
+    "id": "supplies-0070",
+    "arm": "C2",
+    "metric": "items[].price",
+    "query": "Identify the top-selling products.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$items.price",
+                    0
+                  ]
+                },
+                {
+                  "$ifNull": [
+                    "$items.quantity",
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "c13992e3ee0d5baa2b9543bbf0982276942610b415b75f4f695e85ba127496b7"
+  },
+  {
+    "id": "supplies-0072",
+    "arm": "C2",
+    "metric": "items[].price",
+    "query": "Show me the best products.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$items.price",
+                    0
+                  ]
+                },
+                {
+                  "$ifNull": [
+                    "$items.quantity",
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "45541e655066013bd6bc63528a470096bb06f1c010c5e417efa70d1fb818b086"
+  },
+  {
+    "id": "supplies-0076",
+    "arm": "C2",
+    "metric": "items[].price",
+    "query": "List the worst-performing items.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), lowest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "grossRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "grossRevenue": 1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "grossRevenue": 1
+        }
+      }
+    ],
+    "digest": "26a379e6a5373cc3395e45079dbaf2530db3f113f5fc480f8cb5deb5ad146502"
+  },
+  {
+    "id": "supplies-0078",
+    "arm": "C2",
+    "metric": "items[].price",
+    "query": "Show the highest-performing products.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$items.price",
+                    0
+                  ]
+                },
+                {
+                  "$ifNull": [
+                    "$items.quantity",
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "c13992e3ee0d5baa2b9543bbf0982276942610b415b75f4f695e85ba127496b7"
+  },
+  {
+    "id": "supplies-0081",
+    "arm": "C2",
+    "metric": "items[].price",
+    "query": "Which items stand out the most?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "grossRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "grossRevenue": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "grossRevenue": 1
+        }
+      }
+    ],
+    "digest": "05a995b38b6ba5e6f8c16c5537a98b56307240e7aec165bd7a993a13e054e965"
+  },
+  {
+    "id": "supplies-0086",
+    "arm": "C2",
+    "metric": "items[].price",
+    "query": "Show the leading items.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalQuantity": {
+            "$sum": "$items.quantity"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalQuantity": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "74b1f7cfa131c0b7c11d6df768d38ea0e2758081c831659d1c079bb65b855944"
+  },
+  {
+    "id": "supplies-0088",
+    "arm": "C2",
+    "metric": "items[].price",
+    "query": "Identify the standout items.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$items.price",
+                    0
+                  ]
+                },
+                {
+                  "$ifNull": [
+                    "$items.quantity",
+                    0
+                  ]
+                }
+              ]
+            }
+          },
+          "totalQuantity": {
+            "$sum": {
+              "$ifNull": [
+                "$items.quantity",
+                0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalRevenue": 1,
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "86310874cf15c2d64eb358aac00b369b0077c807b7500f8213ffa87ae75b018e"
+  },
+  {
+    "id": "supplies-0089",
+    "arm": "C2",
+    "metric": "items[].price",
+    "query": "Which items delivered the strongest results?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          },
+          "totalUnitsSold": {
+            "$sum": "$items.quantity"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalRevenue": 1,
+          "totalUnitsSold": 1
+        }
+      }
+    ],
+    "digest": "f5eff089b90eec92f2c518d5f78be3f64c5371ec80b2f88e172d7525a47d0ce9"
+  },
+  {
+    "id": "supplies-0091",
+    "arm": "C2",
+    "metric": "items[].price",
+    "query": "Which items were most significant?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$items.price",
+                    0
+                  ]
+                },
+                {
+                  "$ifNull": [
+                    "$items.quantity",
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "c13992e3ee0d5baa2b9543bbf0982276942610b415b75f4f695e85ba127496b7"
+  },
+  {
+    "id": "supplies-0094",
+    "arm": "C2",
+    "metric": "items[].price",
+    "query": "Show me the key products.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalQuantity": {
+            "$sum": "$items.quantity"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalQuantity": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "9023b6296ac7041869854006e824225db1996683b414ae579ab9216e6c9f4bc2"
+  },
+  {
+    "id": "supplies-0095",
+    "arm": "C2",
+    "metric": "items[].price",
+    "query": "Which items were most valuable?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "96b28bd56c59fa10b8bbef0e84a91de746fc1fef3f04641b73b4509ba661d7ae"
+  },
+  {
+    "id": "supplies-0096",
+    "arm": "C2",
+    "metric": "items[].price",
+    "query": "Identify the products that led overall.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                {
+                  "$ifNull": [
+                    "$items.price",
+                    0
+                  ]
+                },
+                {
+                  "$ifNull": [
+                    "$items.quantity",
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "c13992e3ee0d5baa2b9543bbf0982276942610b415b75f4f695e85ba127496b7"
+  },
+  {
+    "id": "supplies-0097",
+    "arm": "C2",
+    "metric": "items[].price",
+    "query": "Which products had the strongest outcome?\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "grossRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "grossRevenue": -1
+        }
+      },
+      {
+        "$limit": 20
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "product": "$_id",
+          "grossRevenue": 1
+        }
+      }
+    ],
+    "digest": "39db092311a1daf1763676f694a0a968a1ae7869da7ed5f505182ec572c10507"
+  },
+  {
+    "id": "supplies-0098",
+    "arm": "C2",
+    "metric": "items[].price",
+    "query": "Show the items that stood out in terms of results.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": {
+              "$multiply": [
+                "$items.price",
+                "$items.quantity"
+              ]
+            }
+          },
+          "totalQuantity": {
+            "$sum": "$items.quantity"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalRevenue": 1,
+          "totalQuantity": 1
+        }
+      }
+    ],
+    "digest": "7cdb5b1383dabbe2f49132ffac31c347ab52bd7a0faeb500fc670af73523e063"
+  },
+  {
+    "id": "supplies-0100",
+    "arm": "C2",
+    "metric": "items[].price",
+    "query": "Tell me which items were most significant.\n\nUser clarification: Rank products by gross sales revenue (unit price \u00d7 quantity), highest first.",
+    "pipeline": [
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$addFields": {
+          "lineRevenue": {
+            "$multiply": [
+              {
+                "$ifNull": [
+                  "$items.price",
+                  0
+                ]
+              },
+              {
+                "$ifNull": [
+                  "$items.quantity",
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": "$items.name",
+          "totalRevenue": {
+            "$sum": "$lineRevenue"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "totalRevenue": -1
+        }
+      },
+      {
+        "$limit": 10
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "item": "$_id",
+          "totalRevenue": 1
+        }
+      }
+    ],
+    "digest": "f633f450c470d3941dc988bac30753955e09ef1fe12946226933657a58015860"
+  }
+]

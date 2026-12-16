@@ -1,0 +1,1353 @@
+{
+    "model": "openai/gpt-oss-120b",
+    "condition": "C0b",
+    "protocol": "camera-ready-extension-v1",
+    "promptDate": "2026-12-14",
+    "checkpoints": [
+        {
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "completed": 39,
+            "modelConfig": "1f14ad97bdc64018af1a9977dc48bf75771439d4fc60c939e286dffce1b718e1"
+        },
+        {
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "completed": 61,
+            "modelConfig": "7267db3113a6d59d11ea30b0c047511fc0eabcf359dbdb41e479a389745ddaf0"
+        }
+    ],
+    "expected": 100,
+    "completed": 100,
+    "missing": 0,
+    "nextOffset": -1,
+    "outcomeCounts": {
+        "pipeline_generated": 100
+    },
+    "clarificationCounts": {
+        "not_requested": 91,
+        "answered": 9
+    },
+    "reportedTokens": {
+        "prompt": 211160,
+        "completion": 51664,
+        "total": 262824,
+        "responses": 109
+    },
+    "failureAttempts": [
+        {
+            "queryId": "supplies-0096",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "kind": "rate_limit",
+            "status": null,
+            "durationMs": 3
+        },
+        {
+            "queryId": "supplies-0096",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "kind": "provider_configuration",
+            "status": 401,
+            "durationMs": 256
+        }
+    ],
+    "queries": [
+        {
+            "queryId": "supplies-0063",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 1929
+        },
+        {
+            "queryId": "supplies-0064",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 1701
+        },
+        {
+            "queryId": "supplies-0065",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 1619
+        },
+        {
+            "queryId": "supplies-0066",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 12040
+        },
+        {
+            "queryId": "supplies-0067",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 16681
+        },
+        {
+            "queryId": "supplies-0068",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18840
+        },
+        {
+            "queryId": "supplies-0069",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 20124
+        },
+        {
+            "queryId": "supplies-0070",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 17299
+        },
+        {
+            "queryId": "supplies-0071",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 20406
+        },
+        {
+            "queryId": "supplies-0072",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 4139
+        },
+        {
+            "queryId": "supplies-0073",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18428
+        },
+        {
+            "queryId": "supplies-0074",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 15213
+        },
+        {
+            "queryId": "supplies-0075",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 1389
+        },
+        {
+            "queryId": "supplies-0076",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 19654
+        },
+        {
+            "queryId": "supplies-0077",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 6309
+        },
+        {
+            "queryId": "supplies-0078",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 17964
+        },
+        {
+            "queryId": "supplies-0079",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18507
+        },
+        {
+            "queryId": "supplies-0080",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 4988
+        },
+        {
+            "queryId": "supplies-0081",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "llm",
+                "replyMode": "open_ended",
+                "reason": null
+            },
+            "durationMs": 33114
+        },
+        {
+            "queryId": "supplies-0084",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "llm",
+                "replyMode": "bypass",
+                "reason": null
+            },
+            "durationMs": 14152
+        },
+        {
+            "queryId": "supplies-0085",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "llm",
+                "replyMode": "bypass",
+                "reason": null
+            },
+            "durationMs": 20123
+        },
+        {
+            "queryId": "supplies-0087",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 13979
+        },
+        {
+            "queryId": "supplies-0090",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18207
+        },
+        {
+            "queryId": "supplies-0091",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 19717
+        },
+        {
+            "queryId": "supplies-0092",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18979
+        },
+        {
+            "queryId": "supplies-0093",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 17674
+        },
+        {
+            "queryId": "supplies-0095",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 7251
+        },
+        {
+            "queryId": "supplies-0100",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 3542
+        },
+        {
+            "queryId": "analytics-0183",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18775
+        },
+        {
+            "queryId": "analytics-0184",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 21659
+        },
+        {
+            "queryId": "analytics-0185",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 19391
+        },
+        {
+            "queryId": "analytics-0186",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 19849
+        },
+        {
+            "queryId": "analytics-0187",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 19025
+        },
+        {
+            "queryId": "analytics-0188",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 21476
+        },
+        {
+            "queryId": "analytics-0189",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 6074
+        },
+        {
+            "queryId": "supplies-0086",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 19203
+        },
+        {
+            "queryId": "supplies-0088",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18919
+        },
+        {
+            "queryId": "supplies-0089",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 4102
+        },
+        {
+            "queryId": "supplies-0094",
+            "checkpoint": "120b-c0b-provider-paced.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 4750
+        },
+        {
+            "queryId": "supplies-0096",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 2260
+        },
+        {
+            "queryId": "supplies-0097",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "llm",
+                "replyMode": "open_ended",
+                "reason": null
+            },
+            "durationMs": 2230
+        },
+        {
+            "queryId": "supplies-0098",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "llm",
+                "replyMode": "open_ended",
+                "reason": null
+            },
+            "durationMs": 26422
+        },
+        {
+            "queryId": "supplies-0099",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 15695
+        },
+        {
+            "queryId": "analytics-0203",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "llm",
+                "replyMode": "open_ended",
+                "reason": null
+            },
+            "durationMs": 36672
+        },
+        {
+            "queryId": "analytics-0205",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 19970
+        },
+        {
+            "queryId": "analytics-0206",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "llm",
+                "replyMode": "open_ended",
+                "reason": null
+            },
+            "durationMs": 35498
+        },
+        {
+            "queryId": "analytics-0208",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "llm",
+                "replyMode": "open_ended",
+                "reason": null
+            },
+            "durationMs": 37570
+        },
+        {
+            "queryId": "analytics-0209",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18734
+        },
+        {
+            "queryId": "analytics-0211",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 20136
+        },
+        {
+            "queryId": "analytics-0213",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 17112
+        },
+        {
+            "queryId": "analytics-0216",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18960
+        },
+        {
+            "queryId": "analytics-0217",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 19838
+        },
+        {
+            "queryId": "analytics-0218",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "llm",
+                "replyMode": "open_ended",
+                "reason": null
+            },
+            "durationMs": 12861
+        },
+        {
+            "queryId": "analytics-0219",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 11858
+        },
+        {
+            "queryId": "mflix-0312",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 22025
+        },
+        {
+            "queryId": "supplies-0043",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 19578
+        },
+        {
+            "queryId": "supplies-0044",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 15831
+        },
+        {
+            "queryId": "supplies-0045",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 19650
+        },
+        {
+            "queryId": "supplies-0046",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 17684
+        },
+        {
+            "queryId": "supplies-0047",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 17193
+        },
+        {
+            "queryId": "supplies-0048",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18667
+        },
+        {
+            "queryId": "supplies-0049",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 3871
+        },
+        {
+            "queryId": "supplies-0050",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 3603
+        },
+        {
+            "queryId": "supplies-0051",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18622
+        },
+        {
+            "queryId": "supplies-0052",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 19282
+        },
+        {
+            "queryId": "supplies-0053",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 2520
+        },
+        {
+            "queryId": "supplies-0054",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 4501
+        },
+        {
+            "queryId": "supplies-0055",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 17543
+        },
+        {
+            "queryId": "supplies-0056",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18631
+        },
+        {
+            "queryId": "supplies-0057",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 17452
+        },
+        {
+            "queryId": "supplies-0023",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 17225
+        },
+        {
+            "queryId": "supplies-0024",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 17492
+        },
+        {
+            "queryId": "supplies-0025",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 17308
+        },
+        {
+            "queryId": "supplies-0026",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 3419
+        },
+        {
+            "queryId": "supplies-0027",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 4377
+        },
+        {
+            "queryId": "supplies-0028",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 17414
+        },
+        {
+            "queryId": "supplies-0029",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 17617
+        },
+        {
+            "queryId": "supplies-0030",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 17270
+        },
+        {
+            "queryId": "supplies-0031",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 16434
+        },
+        {
+            "queryId": "supplies-0032",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 4371
+        },
+        {
+            "queryId": "supplies-0033",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 17562
+        },
+        {
+            "queryId": "supplies-0034",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 3311
+        },
+        {
+            "queryId": "supplies-0035",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 17157
+        },
+        {
+            "queryId": "supplies-0036",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 4236
+        },
+        {
+            "queryId": "supplies-0037",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 17803
+        },
+        {
+            "queryId": "supplies-0003",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18703
+        },
+        {
+            "queryId": "supplies-0004",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 3287
+        },
+        {
+            "queryId": "supplies-0005",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 3252
+        },
+        {
+            "queryId": "supplies-0006",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 15615
+        },
+        {
+            "queryId": "supplies-0007",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 17532
+        },
+        {
+            "queryId": "supplies-0008",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 5632
+        },
+        {
+            "queryId": "supplies-0009",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 3278
+        },
+        {
+            "queryId": "supplies-0010",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18236
+        },
+        {
+            "queryId": "supplies-0011",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 4547
+        },
+        {
+            "queryId": "supplies-0012",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 1608
+        },
+        {
+            "queryId": "supplies-0013",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 19381
+        },
+        {
+            "queryId": "supplies-0014",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 19600
+        },
+        {
+            "queryId": "supplies-0015",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 3575
+        },
+        {
+            "queryId": "supplies-0016",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 4214
+        },
+        {
+            "queryId": "supplies-0017",
+            "checkpoint": "120b-c0b-provider-quota.sqlite",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18007
+        }
+    ]
+}

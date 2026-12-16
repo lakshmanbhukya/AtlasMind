@@ -1,0 +1,1003 @@
+{
+    "complete": true,
+    "consistentSettings": true,
+    "runs": {
+        "C0a": {
+            "identity": {
+                "protocol": "camera-ready-extension-v1",
+                "cohort": "pilot-v1",
+                "model": "openai/gpt-oss-120b",
+                "condition": "C0a",
+                "provider": "groq",
+                "temperature": 0.1,
+                "timeoutMs": 240000,
+                "exampleBank": "camera-ready-few-shot-v1",
+                "runtime": "v24.17.0",
+                "requestedPromptDate": "2026-12-14",
+                "fingerprints": {
+                    "eval2/camera_ready/benchmark/queries.jsonl": "9366a6e60b2abb93c20b1cd6d07cde48b70dfd3fe9a1927e099bcfaeaafae9a9",
+                    "eval2/schemas/schemas_snapshot.json": "8512a24a3ab9b6f7e447333366b6c4e8fd2cc9d5f591b54c1989d8a99c280d7d",
+                    "eval2/camera_ready/benchmark/reference_manifest.jsonl": "1cac6ada32aaaa62077b06db011f0e73914930ef06e3860decdc59adee96bd3b",
+                    "eval2/camera_ready/examples/v1.json": "ba9df65eadc5253229b58e232ee5542d0fb0cf8f4739100fcf1b1077a18f2734",
+                    "eval2/camera_ready/examples/select.js": "31cd8575ed77ceee36d222543ae43de30fa930c295b17d0906d738b30dc2099f",
+                    "eval2/camera_ready/clarificationProtocol.js": "0131d9c4f9e3ff948f49da00b51a960d9b72d1e0c5ab317c48ac1eaf1982d118",
+                    "eval2/camera_ready/score.js": "6f7f2d25945ede60128c15ffaf0a13ba3c72166ebede3f56eb6d54e0c09e3a53",
+                    "eval2/camera_ready/checkpoint.js": "f56841a504684bb8a78b5955e20c8fddb890ea1ace35426318e5b6b2d1c0a040",
+                    "eval2/camera_ready/run.js": "ba0dbab6cafbcfd23ffbf346dc945956a46a428951b652b84194158f5c1f89e3",
+                    "server/package-lock.json": "5ae0c6016ac80a16957f047f11975106c597523750098d19aa73247f53bd8a0b",
+                    "server/src/prompts/systemPrompt.js": "b9e8ff7cdec52af5ee0e309cd33cf0b80c892f015b91609d72d44236fe809bb8",
+                    "server/src/services/ambiguityGate.js": "e5ae0e80eb2b78fd15959a6bfba0b407b4656aca99a5c300b09ca6ac4fdeee1e",
+                    "server/src/services/groqService.js": "007485c3955e018a88f7adbe5c4379bffaeeebe60b04662f8034711664eb7cc4",
+                    "server/src/services/interpretationComplianceVerifier.js": "3f3242ec15c1b4f94ef42df777ca64ef3512074ba6b397952fb0f8080c12d31a",
+                    "server/src/services/queryExecutionEngine.js": "4c10ac731fcf00fd297095c6bc0cbd4ea8c942889e46a9c7d34c0a328579e04f",
+                    "server/src/services/quotaLimiter.js": "32c770f680b4b4e210a51e107b192648a9178d7e6e3a7461df8267979ecf48ca",
+                    "server/src/services/safetyGuard.js": "9f4ab93222168738fc4f501897d7f16d7358d4024ba56ee5dcf2b87c83fe6706",
+                    "server/src/services/schemaProfiler.js": "3a6c4c44e47c43a3cd5d1f027645597e85d028372364516d97554de0d1f7678f",
+                    "eval2/camera_ready/benchmark/pilot-v1.json": "5b86cf9cb8682d34c4d8ba3a11445f2d7146fb50db8b6df1e0519a294e018eae"
+                },
+                "modelConfig": "97e8596f0a88816b10aad78cf719398de42a71ae6692b1965c6ea3c6fa5843d5"
+            },
+            "promptDate": "2026-12-14",
+            "outcomes": [
+                {
+                    "queryId": "pilot-v1-01",
+                    "outcome": "pipeline_generated",
+                    "clarification": {
+                        "turns": 0,
+                        "status": "not_requested",
+                        "source": null,
+                        "replyMode": null,
+                        "reason": null
+                    },
+                    "durationMs": 3394,
+                    "steps": [
+                        {
+                            "type": "success",
+                            "model": "openai/gpt-oss-120b",
+                            "exampleIds": [
+                                "shot-supplies-weekday",
+                                "shot-supplies-untagged-lines"
+                            ],
+                            "gate": {
+                                "reason": "gate_disabled",
+                                "matchedTerms": []
+                            },
+                            "compliance": {
+                                "checked": false,
+                                "compliant": true,
+                                "reason": null
+                            },
+                            "pipelineValidated": true,
+                            "usage": {
+                                "prompt_tokens": 1916,
+                                "completion_tokens": 1024,
+                                "total_tokens": 2940
+                            },
+                            "timings": {
+                                "gateMs": 0,
+                                "schemaMs": 1.2052,
+                                "fewShotMs": 0.0011,
+                                "llmMs": 2579,
+                                "validateMs": 2.1542,
+                                "dbMs": 0.0149,
+                                "totalMs": 3116.8362
+                            },
+                            "retries": 0,
+                            "jsonModeUsed": false
+                        }
+                    ]
+                },
+                {
+                    "queryId": "pilot-v1-02",
+                    "outcome": "pipeline_generated",
+                    "clarification": {
+                        "turns": 0,
+                        "status": "not_requested",
+                        "source": null,
+                        "replyMode": null,
+                        "reason": null
+                    },
+                    "durationMs": 59253,
+                    "steps": [
+                        {
+                            "type": "success",
+                            "model": "openai/gpt-oss-120b",
+                            "exampleIds": [
+                                "shot-mflix-coproductions",
+                                "shot-mflix-missing-poster"
+                            ],
+                            "gate": {
+                                "reason": "gate_disabled",
+                                "matchedTerms": []
+                            },
+                            "compliance": {
+                                "checked": false,
+                                "compliant": true,
+                                "reason": null
+                            },
+                            "pipelineValidated": true,
+                            "usage": {
+                                "prompt_tokens": 2289,
+                                "completion_tokens": 627,
+                                "total_tokens": 2916
+                            },
+                            "timings": {
+                                "gateMs": 0,
+                                "schemaMs": 1.2695,
+                                "fewShotMs": 0.0064,
+                                "llmMs": 1761,
+                                "validateMs": 0.7792,
+                                "dbMs": 0.0085,
+                                "totalMs": 59252.4755
+                            },
+                            "retries": 0,
+                            "jsonModeUsed": false
+                        }
+                    ]
+                },
+                {
+                    "queryId": "pilot-v1-03",
+                    "outcome": "pipeline_generated",
+                    "clarification": {
+                        "turns": 0,
+                        "status": "not_requested",
+                        "source": null,
+                        "replyMode": null,
+                        "reason": null
+                    },
+                    "durationMs": 60992,
+                    "steps": [
+                        {
+                            "type": "success",
+                            "model": "openai/gpt-oss-120b",
+                            "exampleIds": [
+                                "shot-analytics-distinct-symbols",
+                                "shot-analytics-bucket-days"
+                            ],
+                            "gate": {
+                                "reason": "gate_disabled",
+                                "matchedTerms": []
+                            },
+                            "compliance": {
+                                "checked": false,
+                                "compliant": true,
+                                "reason": null
+                            },
+                            "pipelineValidated": true,
+                            "usage": {
+                                "prompt_tokens": 2001,
+                                "completion_tokens": 619,
+                                "total_tokens": 2620
+                            },
+                            "timings": {
+                                "gateMs": 0,
+                                "schemaMs": 2.0371,
+                                "fewShotMs": 0.0013,
+                                "llmMs": 2718,
+                                "validateMs": 0.2503,
+                                "dbMs": 0.0174,
+                                "totalMs": 60991.844
+                            },
+                            "retries": 0,
+                            "jsonModeUsed": false
+                        }
+                    ]
+                },
+                {
+                    "queryId": "pilot-v1-04",
+                    "outcome": "pipeline_generated",
+                    "clarification": {
+                        "turns": 0,
+                        "status": "not_requested",
+                        "source": null,
+                        "replyMode": null,
+                        "reason": null
+                    },
+                    "durationMs": 59320,
+                    "steps": [
+                        {
+                            "type": "success",
+                            "model": "openai/gpt-oss-120b",
+                            "exampleIds": [
+                                "shot-supplies-weekday",
+                                "shot-supplies-untagged-lines"
+                            ],
+                            "gate": {
+                                "reason": "gate_disabled",
+                                "matchedTerms": []
+                            },
+                            "compliance": {
+                                "checked": false,
+                                "compliant": true,
+                                "reason": null
+                            },
+                            "pipelineValidated": true,
+                            "usage": {
+                                "prompt_tokens": 1909,
+                                "completion_tokens": 671,
+                                "total_tokens": 2580
+                            },
+                            "timings": {
+                                "gateMs": 0,
+                                "schemaMs": 1.4239,
+                                "fewShotMs": 0.0003,
+                                "llmMs": 1990,
+                                "validateMs": 0.0788,
+                                "dbMs": 0.0029,
+                                "totalMs": 59319.4133
+                            },
+                            "retries": 0,
+                            "jsonModeUsed": false
+                        }
+                    ]
+                },
+                {
+                    "queryId": "pilot-v1-05",
+                    "outcome": "pipeline_generated",
+                    "clarification": {
+                        "turns": 0,
+                        "status": "not_requested",
+                        "source": null,
+                        "replyMode": null,
+                        "reason": null
+                    },
+                    "durationMs": 59355,
+                    "steps": [
+                        {
+                            "type": "success",
+                            "model": "openai/gpt-oss-120b",
+                            "exampleIds": [
+                                "shot-mflix-coproductions",
+                                "shot-mflix-missing-poster"
+                            ],
+                            "gate": {
+                                "reason": "gate_disabled",
+                                "matchedTerms": []
+                            },
+                            "compliance": {
+                                "checked": false,
+                                "compliant": true,
+                                "reason": null
+                            },
+                            "pipelineValidated": true,
+                            "usage": {
+                                "prompt_tokens": 2286,
+                                "completion_tokens": 367,
+                                "total_tokens": 2653
+                            },
+                            "timings": {
+                                "gateMs": 0,
+                                "schemaMs": 0.5189,
+                                "fewShotMs": 0.0005,
+                                "llmMs": 1298,
+                                "validateMs": 0.2342,
+                                "dbMs": 0.0137,
+                                "totalMs": 59355.1582
+                            },
+                            "retries": 0,
+                            "jsonModeUsed": false
+                        }
+                    ]
+                }
+            ],
+            "failures": [
+                {
+                    "queryId": "pilot-v1-01",
+                    "kind": "request_error",
+                    "status": null,
+                    "durationMs": 2829
+                },
+                {
+                    "queryId": "pilot-v1-01",
+                    "kind": "provider_configuration",
+                    "status": 401,
+                    "durationMs": 493
+                }
+            ],
+            "missingIds": []
+        },
+        "C0b": {
+            "identity": {
+                "protocol": "camera-ready-extension-v1",
+                "cohort": "pilot-v1",
+                "model": "openai/gpt-oss-120b",
+                "condition": "C0b",
+                "provider": "groq",
+                "temperature": 0.1,
+                "timeoutMs": 240000,
+                "exampleBank": "camera-ready-few-shot-v1",
+                "runtime": "v24.17.0",
+                "requestedPromptDate": "2026-12-14",
+                "fingerprints": {
+                    "eval2/camera_ready/benchmark/queries.jsonl": "9366a6e60b2abb93c20b1cd6d07cde48b70dfd3fe9a1927e099bcfaeaafae9a9",
+                    "eval2/schemas/schemas_snapshot.json": "8512a24a3ab9b6f7e447333366b6c4e8fd2cc9d5f591b54c1989d8a99c280d7d",
+                    "eval2/camera_ready/benchmark/reference_manifest.jsonl": "1cac6ada32aaaa62077b06db011f0e73914930ef06e3860decdc59adee96bd3b",
+                    "eval2/camera_ready/examples/v1.json": "ba9df65eadc5253229b58e232ee5542d0fb0cf8f4739100fcf1b1077a18f2734",
+                    "eval2/camera_ready/examples/select.js": "31cd8575ed77ceee36d222543ae43de30fa930c295b17d0906d738b30dc2099f",
+                    "eval2/camera_ready/clarificationProtocol.js": "0131d9c4f9e3ff948f49da00b51a960d9b72d1e0c5ab317c48ac1eaf1982d118",
+                    "eval2/camera_ready/score.js": "6f7f2d25945ede60128c15ffaf0a13ba3c72166ebede3f56eb6d54e0c09e3a53",
+                    "eval2/camera_ready/checkpoint.js": "f56841a504684bb8a78b5955e20c8fddb890ea1ace35426318e5b6b2d1c0a040",
+                    "eval2/camera_ready/run.js": "ba0dbab6cafbcfd23ffbf346dc945956a46a428951b652b84194158f5c1f89e3",
+                    "server/package-lock.json": "5ae0c6016ac80a16957f047f11975106c597523750098d19aa73247f53bd8a0b",
+                    "server/src/prompts/systemPrompt.js": "b9e8ff7cdec52af5ee0e309cd33cf0b80c892f015b91609d72d44236fe809bb8",
+                    "server/src/services/ambiguityGate.js": "e5ae0e80eb2b78fd15959a6bfba0b407b4656aca99a5c300b09ca6ac4fdeee1e",
+                    "server/src/services/groqService.js": "007485c3955e018a88f7adbe5c4379bffaeeebe60b04662f8034711664eb7cc4",
+                    "server/src/services/interpretationComplianceVerifier.js": "3f3242ec15c1b4f94ef42df777ca64ef3512074ba6b397952fb0f8080c12d31a",
+                    "server/src/services/queryExecutionEngine.js": "4c10ac731fcf00fd297095c6bc0cbd4ea8c942889e46a9c7d34c0a328579e04f",
+                    "server/src/services/quotaLimiter.js": "32c770f680b4b4e210a51e107b192648a9178d7e6e3a7461df8267979ecf48ca",
+                    "server/src/services/safetyGuard.js": "9f4ab93222168738fc4f501897d7f16d7358d4024ba56ee5dcf2b87c83fe6706",
+                    "server/src/services/schemaProfiler.js": "3a6c4c44e47c43a3cd5d1f027645597e85d028372364516d97554de0d1f7678f",
+                    "eval2/camera_ready/benchmark/pilot-v1.json": "5b86cf9cb8682d34c4d8ba3a11445f2d7146fb50db8b6df1e0519a294e018eae"
+                },
+                "modelConfig": "97e8596f0a88816b10aad78cf719398de42a71ae6692b1965c6ea3c6fa5843d5"
+            },
+            "promptDate": "2026-12-14",
+            "outcomes": [
+                {
+                    "queryId": "pilot-v1-01",
+                    "outcome": "pipeline_generated",
+                    "clarification": {
+                        "turns": 0,
+                        "status": "not_requested",
+                        "source": null,
+                        "replyMode": null,
+                        "reason": null
+                    },
+                    "durationMs": 2293,
+                    "steps": [
+                        {
+                            "type": "success",
+                            "model": "openai/gpt-oss-120b",
+                            "exampleIds": [
+                                "shot-supplies-weekday",
+                                "shot-supplies-untagged-lines"
+                            ],
+                            "gate": {
+                                "reason": "gate_disabled",
+                                "matchedTerms": []
+                            },
+                            "compliance": {
+                                "checked": false,
+                                "compliant": true,
+                                "reason": null
+                            },
+                            "pipelineValidated": true,
+                            "usage": {
+                                "prompt_tokens": 1927,
+                                "completion_tokens": 957,
+                                "total_tokens": 2884
+                            },
+                            "timings": {
+                                "gateMs": 0,
+                                "schemaMs": 0.5582,
+                                "fewShotMs": 0.0006,
+                                "llmMs": 2045,
+                                "validateMs": 1.2156,
+                                "dbMs": 0.0112,
+                                "totalMs": 2209.0797
+                            },
+                            "retries": 0,
+                            "jsonModeUsed": false
+                        }
+                    ]
+                },
+                {
+                    "queryId": "pilot-v1-02",
+                    "outcome": "pipeline_generated",
+                    "clarification": {
+                        "turns": 1,
+                        "status": "answered",
+                        "source": "llm",
+                        "replyMode": "open_ended",
+                        "reason": null
+                    },
+                    "durationMs": 119392,
+                    "steps": [
+                        {
+                            "type": "clarification_required",
+                            "model": "openai/gpt-oss-120b",
+                            "exampleIds": [
+                                "shot-mflix-coproductions",
+                                "shot-mflix-missing-poster"
+                            ],
+                            "gate": {
+                                "reason": "gate_disabled",
+                                "matchedTerms": []
+                            },
+                            "compliance": {
+                                "checked": false,
+                                "compliant": true,
+                                "reason": null
+                            },
+                            "pipelineValidated": false,
+                            "usage": {
+                                "prompt_tokens": 2300,
+                                "completion_tokens": 228,
+                                "total_tokens": 2528
+                            },
+                            "timings": {
+                                "gateMs": 0,
+                                "schemaMs": 0.4911,
+                                "fewShotMs": 0.0032,
+                                "llmMs": 1355,
+                                "validateMs": 0,
+                                "dbMs": 0,
+                                "totalMs": 59365.4141
+                            },
+                            "retries": 0,
+                            "jsonModeUsed": false
+                        },
+                        {
+                            "type": "success",
+                            "model": "openai/gpt-oss-120b",
+                            "exampleIds": [
+                                "shot-mflix-coproductions",
+                                "shot-mflix-missing-poster"
+                            ],
+                            "gate": {
+                                "reason": "clarified",
+                                "matchedTerms": []
+                            },
+                            "compliance": {
+                                "checked": false,
+                                "compliant": true,
+                                "reason": null
+                            },
+                            "pipelineValidated": true,
+                            "usage": {
+                                "prompt_tokens": 2316,
+                                "completion_tokens": 457,
+                                "total_tokens": 2773
+                            },
+                            "timings": {
+                                "gateMs": 0,
+                                "schemaMs": 0.486,
+                                "fewShotMs": 0.0058,
+                                "llmMs": 1318,
+                                "validateMs": 0.2124,
+                                "dbMs": 0.0036,
+                                "totalMs": 60026.3229
+                            },
+                            "retries": 0,
+                            "jsonModeUsed": false
+                        }
+                    ]
+                },
+                {
+                    "queryId": "pilot-v1-03",
+                    "outcome": "pipeline_generated",
+                    "clarification": {
+                        "turns": 0,
+                        "status": "not_requested",
+                        "source": null,
+                        "replyMode": null,
+                        "reason": null
+                    },
+                    "durationMs": 60243,
+                    "steps": [
+                        {
+                            "type": "success",
+                            "model": "openai/gpt-oss-120b",
+                            "exampleIds": [
+                                "shot-analytics-distinct-symbols",
+                                "shot-analytics-bucket-days"
+                            ],
+                            "gate": {
+                                "reason": "gate_disabled",
+                                "matchedTerms": []
+                            },
+                            "compliance": {
+                                "checked": false,
+                                "compliant": true,
+                                "reason": null
+                            },
+                            "pipelineValidated": true,
+                            "usage": {
+                                "prompt_tokens": 2012,
+                                "completion_tokens": 559,
+                                "total_tokens": 2571
+                            },
+                            "timings": {
+                                "gateMs": 0,
+                                "schemaMs": 0.5612,
+                                "fewShotMs": 0.0005,
+                                "llmMs": 1514,
+                                "validateMs": 0.1342,
+                                "dbMs": 0.0021,
+                                "totalMs": 60241.356
+                            },
+                            "retries": 0,
+                            "jsonModeUsed": false
+                        }
+                    ]
+                },
+                {
+                    "queryId": "pilot-v1-04",
+                    "outcome": "pipeline_generated",
+                    "clarification": {
+                        "turns": 0,
+                        "status": "not_requested",
+                        "source": null,
+                        "replyMode": null,
+                        "reason": null
+                    },
+                    "durationMs": 60437,
+                    "steps": [
+                        {
+                            "type": "success",
+                            "model": "openai/gpt-oss-120b",
+                            "exampleIds": [
+                                "shot-supplies-weekday",
+                                "shot-supplies-untagged-lines"
+                            ],
+                            "gate": {
+                                "reason": "gate_disabled",
+                                "matchedTerms": []
+                            },
+                            "compliance": {
+                                "checked": false,
+                                "compliant": true,
+                                "reason": null
+                            },
+                            "pipelineValidated": true,
+                            "usage": {
+                                "prompt_tokens": 1920,
+                                "completion_tokens": 745,
+                                "total_tokens": 2665
+                            },
+                            "timings": {
+                                "gateMs": 0,
+                                "schemaMs": 0.4831,
+                                "fewShotMs": 0.0005,
+                                "llmMs": 1902,
+                                "validateMs": 0.0686,
+                                "dbMs": 0.0019,
+                                "totalMs": 60436.9156
+                            },
+                            "retries": 0,
+                            "jsonModeUsed": false
+                        }
+                    ]
+                },
+                {
+                    "queryId": "pilot-v1-05",
+                    "outcome": "pipeline_generated",
+                    "clarification": {
+                        "turns": 0,
+                        "status": "not_requested",
+                        "source": null,
+                        "replyMode": null,
+                        "reason": null
+                    },
+                    "durationMs": 59670,
+                    "steps": [
+                        {
+                            "type": "success",
+                            "model": "openai/gpt-oss-120b",
+                            "exampleIds": [
+                                "shot-mflix-coproductions",
+                                "shot-mflix-missing-poster"
+                            ],
+                            "gate": {
+                                "reason": "gate_disabled",
+                                "matchedTerms": []
+                            },
+                            "compliance": {
+                                "checked": false,
+                                "compliant": true,
+                                "reason": null
+                            },
+                            "pipelineValidated": true,
+                            "usage": {
+                                "prompt_tokens": 2297,
+                                "completion_tokens": 416,
+                                "total_tokens": 2713
+                            },
+                            "timings": {
+                                "gateMs": 0,
+                                "schemaMs": 0.4814,
+                                "fewShotMs": 0.0004,
+                                "llmMs": 1520,
+                                "validateMs": 0.0503,
+                                "dbMs": 0.0016,
+                                "totalMs": 59670.1414
+                            },
+                            "retries": 0,
+                            "jsonModeUsed": false
+                        }
+                    ]
+                }
+            ],
+            "failures": [],
+            "missingIds": []
+        },
+        "C2": {
+            "identity": {
+                "protocol": "camera-ready-extension-v1",
+                "cohort": "pilot-v1",
+                "model": "openai/gpt-oss-120b",
+                "condition": "C2",
+                "provider": "groq",
+                "temperature": 0.1,
+                "timeoutMs": 240000,
+                "exampleBank": "camera-ready-few-shot-v1",
+                "runtime": "v24.17.0",
+                "requestedPromptDate": "2026-12-14",
+                "fingerprints": {
+                    "eval2/camera_ready/benchmark/queries.jsonl": "9366a6e60b2abb93c20b1cd6d07cde48b70dfd3fe9a1927e099bcfaeaafae9a9",
+                    "eval2/schemas/schemas_snapshot.json": "8512a24a3ab9b6f7e447333366b6c4e8fd2cc9d5f591b54c1989d8a99c280d7d",
+                    "eval2/camera_ready/benchmark/reference_manifest.jsonl": "1cac6ada32aaaa62077b06db011f0e73914930ef06e3860decdc59adee96bd3b",
+                    "eval2/camera_ready/examples/v1.json": "ba9df65eadc5253229b58e232ee5542d0fb0cf8f4739100fcf1b1077a18f2734",
+                    "eval2/camera_ready/examples/select.js": "31cd8575ed77ceee36d222543ae43de30fa930c295b17d0906d738b30dc2099f",
+                    "eval2/camera_ready/clarificationProtocol.js": "0131d9c4f9e3ff948f49da00b51a960d9b72d1e0c5ab317c48ac1eaf1982d118",
+                    "eval2/camera_ready/score.js": "6f7f2d25945ede60128c15ffaf0a13ba3c72166ebede3f56eb6d54e0c09e3a53",
+                    "eval2/camera_ready/checkpoint.js": "f56841a504684bb8a78b5955e20c8fddb890ea1ace35426318e5b6b2d1c0a040",
+                    "eval2/camera_ready/run.js": "ba0dbab6cafbcfd23ffbf346dc945956a46a428951b652b84194158f5c1f89e3",
+                    "server/package-lock.json": "5ae0c6016ac80a16957f047f11975106c597523750098d19aa73247f53bd8a0b",
+                    "server/src/prompts/systemPrompt.js": "b9e8ff7cdec52af5ee0e309cd33cf0b80c892f015b91609d72d44236fe809bb8",
+                    "server/src/services/ambiguityGate.js": "e5ae0e80eb2b78fd15959a6bfba0b407b4656aca99a5c300b09ca6ac4fdeee1e",
+                    "server/src/services/groqService.js": "007485c3955e018a88f7adbe5c4379bffaeeebe60b04662f8034711664eb7cc4",
+                    "server/src/services/interpretationComplianceVerifier.js": "3f3242ec15c1b4f94ef42df777ca64ef3512074ba6b397952fb0f8080c12d31a",
+                    "server/src/services/queryExecutionEngine.js": "4c10ac731fcf00fd297095c6bc0cbd4ea8c942889e46a9c7d34c0a328579e04f",
+                    "server/src/services/quotaLimiter.js": "32c770f680b4b4e210a51e107b192648a9178d7e6e3a7461df8267979ecf48ca",
+                    "server/src/services/safetyGuard.js": "9f4ab93222168738fc4f501897d7f16d7358d4024ba56ee5dcf2b87c83fe6706",
+                    "server/src/services/schemaProfiler.js": "3a6c4c44e47c43a3cd5d1f027645597e85d028372364516d97554de0d1f7678f",
+                    "eval2/camera_ready/benchmark/pilot-v1.json": "5b86cf9cb8682d34c4d8ba3a11445f2d7146fb50db8b6df1e0519a294e018eae"
+                },
+                "modelConfig": "97e8596f0a88816b10aad78cf719398de42a71ae6692b1965c6ea3c6fa5843d5"
+            },
+            "promptDate": "2026-12-14",
+            "outcomes": [
+                {
+                    "queryId": "pilot-v1-01",
+                    "outcome": "pipeline_generated",
+                    "clarification": {
+                        "turns": 1,
+                        "status": "answered",
+                        "source": "gate",
+                        "replyMode": "offered_metric",
+                        "reason": null
+                    },
+                    "durationMs": 2152,
+                    "steps": [
+                        {
+                            "type": "clarification_required",
+                            "model": "openai/gpt-oss-120b",
+                            "exampleIds": [],
+                            "gate": {
+                                "matchedTerms": [
+                                    "most"
+                                ],
+                                "removedCollocationTerms": [],
+                                "numericCandidateCount": 4,
+                                "explicitBindingFound": false,
+                                "bindingRule": null,
+                                "proximityThreshold": 3,
+                                "reason": "asked"
+                            },
+                            "compliance": {
+                                "checked": false,
+                                "compliant": true,
+                                "reason": null
+                            },
+                            "pipelineValidated": false,
+                            "usage": null,
+                            "timings": {
+                                "gateMs": 2.8586,
+                                "schemaMs": 0.5934,
+                                "fewShotMs": 0.0006,
+                                "llmMs": 0,
+                                "validateMs": 0,
+                                "dbMs": 0,
+                                "totalMs": 5.7809
+                            },
+                            "retries": 0,
+                            "jsonModeUsed": null
+                        },
+                        {
+                            "type": "success",
+                            "model": "openai/gpt-oss-120b",
+                            "exampleIds": [
+                                "shot-supplies-weekday",
+                                "shot-supplies-untagged-lines"
+                            ],
+                            "gate": {
+                                "reason": "clarified",
+                                "matchedTerms": []
+                            },
+                            "compliance": {
+                                "checked": true,
+                                "compliant": true,
+                                "reason": null,
+                                "details": {
+                                    "targetMetric": "items.quantity",
+                                    "sortField": "totalUnits",
+                                    "direction": -1,
+                                    "aliasMatch": {
+                                        "source": "items.quantity",
+                                        "op": "$sum"
+                                    },
+                                    "unwindUsed": true
+                                }
+                            },
+                            "pipelineValidated": true,
+                            "usage": {
+                                "prompt_tokens": 1938,
+                                "completion_tokens": 644,
+                                "total_tokens": 2582
+                            },
+                            "timings": {
+                                "gateMs": 0,
+                                "schemaMs": 0.4884,
+                                "fewShotMs": 0.0006,
+                                "llmMs": 1925,
+                                "validateMs": 1.1662,
+                                "dbMs": 0.005,
+                                "totalMs": 2085.9343
+                            },
+                            "retries": 0,
+                            "jsonModeUsed": false
+                        }
+                    ]
+                },
+                {
+                    "queryId": "pilot-v1-02",
+                    "outcome": "pipeline_generated",
+                    "clarification": {
+                        "turns": 1,
+                        "status": "answered",
+                        "source": "llm",
+                        "replyMode": "open_ended",
+                        "reason": null
+                    },
+                    "durationMs": 119734,
+                    "steps": [
+                        {
+                            "type": "clarification_required",
+                            "model": "openai/gpt-oss-120b",
+                            "exampleIds": [
+                                "shot-mflix-coproductions",
+                                "shot-mflix-missing-poster"
+                            ],
+                            "gate": {
+                                "matchedTerms": [],
+                                "removedCollocationTerms": [],
+                                "numericCandidateCount": 15,
+                                "explicitBindingFound": false,
+                                "bindingRule": null,
+                                "proximityThreshold": 3,
+                                "reason": "no_vague_term"
+                            },
+                            "compliance": {
+                                "checked": false,
+                                "compliant": true,
+                                "reason": null
+                            },
+                            "pipelineValidated": false,
+                            "usage": {
+                                "prompt_tokens": 2300,
+                                "completion_tokens": 285,
+                                "total_tokens": 2585
+                            },
+                            "timings": {
+                                "gateMs": 0.4559,
+                                "schemaMs": 0.4834,
+                                "fewShotMs": 0.0006,
+                                "llmMs": 994,
+                                "validateMs": 0,
+                                "dbMs": 0,
+                                "totalMs": 59116.1907
+                            },
+                            "retries": 0,
+                            "jsonModeUsed": false
+                        },
+                        {
+                            "type": "success",
+                            "model": "openai/gpt-oss-120b",
+                            "exampleIds": [
+                                "shot-mflix-coproductions",
+                                "shot-mflix-missing-poster"
+                            ],
+                            "gate": {
+                                "reason": "clarified",
+                                "matchedTerms": []
+                            },
+                            "compliance": {
+                                "checked": true,
+                                "compliant": true,
+                                "reason": null,
+                                "details": {
+                                    "targetMetric": "num_mflix_comments",
+                                    "sortField": "num_mflix_comments",
+                                    "direction": -1,
+                                    "aliasMatch": null,
+                                    "unwindUsed": false
+                                }
+                            },
+                            "pipelineValidated": true,
+                            "usage": {
+                                "prompt_tokens": 2316,
+                                "completion_tokens": 564,
+                                "total_tokens": 2880
+                            },
+                            "timings": {
+                                "gateMs": 0,
+                                "schemaMs": 0.6546,
+                                "fewShotMs": 0.0006,
+                                "llmMs": 1556,
+                                "validateMs": 0.1695,
+                                "dbMs": 0.0038,
+                                "totalMs": 60617.2585
+                            },
+                            "retries": 0,
+                            "jsonModeUsed": false
+                        }
+                    ]
+                },
+                {
+                    "queryId": "pilot-v1-03",
+                    "outcome": "pipeline_generated",
+                    "clarification": {
+                        "turns": 0,
+                        "status": "not_requested",
+                        "source": null,
+                        "replyMode": null,
+                        "reason": null
+                    },
+                    "durationMs": 60714,
+                    "steps": [
+                        {
+                            "type": "success",
+                            "model": "openai/gpt-oss-120b",
+                            "exampleIds": [
+                                "shot-analytics-distinct-symbols",
+                                "shot-analytics-bucket-days"
+                            ],
+                            "gate": {
+                                "matchedTerms": [],
+                                "removedCollocationTerms": [],
+                                "numericCandidateCount": 2,
+                                "explicitBindingFound": false,
+                                "bindingRule": null,
+                                "proximityThreshold": 3,
+                                "reason": "no_vague_term"
+                            },
+                            "compliance": {
+                                "checked": false,
+                                "compliant": true,
+                                "reason": null
+                            },
+                            "pipelineValidated": true,
+                            "usage": {
+                                "prompt_tokens": 2012,
+                                "completion_tokens": 366,
+                                "total_tokens": 2378
+                            },
+                            "timings": {
+                                "gateMs": 0.092,
+                                "schemaMs": 0.8571,
+                                "fewShotMs": 0.0005,
+                                "llmMs": 2210,
+                                "validateMs": 0.1678,
+                                "dbMs": 0.0036,
+                                "totalMs": 60713.9016
+                            },
+                            "retries": 0,
+                            "jsonModeUsed": false
+                        }
+                    ]
+                },
+                {
+                    "queryId": "pilot-v1-04",
+                    "outcome": "pipeline_generated",
+                    "clarification": {
+                        "turns": 0,
+                        "status": "not_requested",
+                        "source": null,
+                        "replyMode": null,
+                        "reason": null
+                    },
+                    "durationMs": 60723,
+                    "steps": [
+                        {
+                            "type": "success",
+                            "model": "openai/gpt-oss-120b",
+                            "exampleIds": [
+                                "shot-supplies-weekday",
+                                "shot-supplies-untagged-lines"
+                            ],
+                            "gate": {
+                                "matchedTerms": [],
+                                "removedCollocationTerms": [
+                                    "least"
+                                ],
+                                "numericCandidateCount": 4,
+                                "explicitBindingFound": false,
+                                "bindingRule": null,
+                                "proximityThreshold": 3,
+                                "reason": "no_vague_term"
+                            },
+                            "compliance": {
+                                "checked": false,
+                                "compliant": true,
+                                "reason": null
+                            },
+                            "pipelineValidated": true,
+                            "usage": {
+                                "prompt_tokens": 1920,
+                                "completion_tokens": 1132,
+                                "total_tokens": 3052
+                            },
+                            "timings": {
+                                "gateMs": 0.2849,
+                                "schemaMs": 0.6066,
+                                "fewShotMs": 0.0004,
+                                "llmMs": 2891,
+                                "validateMs": 0.0928,
+                                "dbMs": 0.0025,
+                                "totalMs": 60723.5771
+                            },
+                            "retries": 0,
+                            "jsonModeUsed": false
+                        }
+                    ]
+                },
+                {
+                    "queryId": "pilot-v1-05",
+                    "outcome": "pipeline_generated",
+                    "clarification": {
+                        "turns": 0,
+                        "status": "not_requested",
+                        "source": null,
+                        "replyMode": null,
+                        "reason": null
+                    },
+                    "durationMs": 58391,
+                    "steps": [
+                        {
+                            "type": "success",
+                            "model": "openai/gpt-oss-120b",
+                            "exampleIds": [
+                                "shot-mflix-coproductions",
+                                "shot-mflix-missing-poster"
+                            ],
+                            "gate": {
+                                "matchedTerms": [],
+                                "removedCollocationTerms": [],
+                                "numericCandidateCount": 15,
+                                "explicitBindingFound": false,
+                                "bindingRule": null,
+                                "proximityThreshold": 3,
+                                "reason": "no_vague_term"
+                            },
+                            "compliance": {
+                                "checked": false,
+                                "compliant": true,
+                                "reason": null
+                            },
+                            "pipelineValidated": true,
+                            "usage": {
+                                "prompt_tokens": 2297,
+                                "completion_tokens": 467,
+                                "total_tokens": 2764
+                            },
+                            "timings": {
+                                "gateMs": 0.1656,
+                                "schemaMs": 0.4557,
+                                "fewShotMs": 0.0004,
+                                "llmMs": 1222,
+                                "validateMs": 0.0666,
+                                "dbMs": 0.003,
+                                "totalMs": 58390.4197
+                            },
+                            "retries": 0,
+                            "jsonModeUsed": false
+                        }
+                    ]
+                }
+            ],
+            "failures": [],
+            "missingIds": []
+        }
+    }
+}

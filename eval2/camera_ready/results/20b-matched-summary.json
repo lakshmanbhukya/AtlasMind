@@ -1,0 +1,345 @@
+{
+    "protocol": "camera-ready-extension-v1",
+    "sample": {
+        "path": "eval2/benchmark/balanced_sample.jsonl",
+        "sha256": "239f1bd9b47f7561e859e3e0d2863a72f7ed2a0ae6c49b79da9d8ec1cc2749b0",
+        "queryCount": 25
+    },
+    "expectedRecords": 75,
+    "promptDate": "2026-12-14",
+    "pacing": "groq-pacing-amendment-v2.json",
+    "completed": 75,
+    "conditions": {
+        "C0a": {
+            "missingIds": [],
+            "matchedIds": [
+                "supplies-0063",
+                "supplies-0064",
+                "supplies-0065",
+                "supplies-0066",
+                "supplies-0067",
+                "supplies-0086",
+                "supplies-0088",
+                "supplies-0089",
+                "supplies-0094",
+                "supplies-0096",
+                "supplies-0043",
+                "supplies-0044",
+                "supplies-0045",
+                "supplies-0046",
+                "supplies-0047",
+                "supplies-0023",
+                "supplies-0024",
+                "supplies-0025",
+                "supplies-0026",
+                "supplies-0027",
+                "supplies-0003",
+                "supplies-0004",
+                "supplies-0005",
+                "supplies-0006",
+                "supplies-0007"
+            ],
+            "120b": {
+                "outcomes": {
+                    "pipeline_generated": 25
+                },
+                "clarification": {
+                    "not_requested": 25
+                },
+                "clarificationSources": {},
+                "verifier": {
+                    "unchecked": 25
+                },
+                "pipelineShape": {
+                    "differs": 25
+                },
+                "execution": {
+                    "unscored": 25
+                },
+                "responseFormats": {
+                    "raw_json": 25
+                },
+                "ambiguous": 10,
+                "ambiguousWithNoClarification": 10,
+                "clear": 15,
+                "clearWithClarification": 0,
+                "turns": 0,
+                "totalDurationMs": 685943,
+                "reportedTokens": {
+                    "prompt": 47603,
+                    "completion": 11463,
+                    "total": 59066,
+                    "responses": 25
+                }
+            },
+            "20b": {
+                "outcomes": {
+                    "pipeline_generated": 25
+                },
+                "clarification": {
+                    "not_requested": 25
+                },
+                "clarificationSources": {},
+                "verifier": {
+                    "unchecked": 25
+                },
+                "pipelineShape": {
+                    "differs": 25
+                },
+                "execution": {
+                    "unscored": 25
+                },
+                "responseFormats": {
+                    "raw_json": 25
+                },
+                "ambiguous": 10,
+                "ambiguousWithNoClarification": 10,
+                "clear": 15,
+                "clearWithClarification": 0,
+                "turns": 0,
+                "totalDurationMs": 315002,
+                "reportedTokens": {
+                    "prompt": 47603,
+                    "completion": 14230,
+                    "total": 61833,
+                    "responses": 25
+                }
+            },
+            "generatedPairs": {
+                "both": 25,
+                "only120b": 0,
+                "only20b": 0,
+                "neither": 0
+            },
+            "failureAttempts": []
+        },
+        "C0b": {
+            "missingIds": [],
+            "matchedIds": [
+                "supplies-0063",
+                "supplies-0064",
+                "supplies-0065",
+                "supplies-0066",
+                "supplies-0067",
+                "supplies-0086",
+                "supplies-0088",
+                "supplies-0089",
+                "supplies-0094",
+                "supplies-0096",
+                "supplies-0043",
+                "supplies-0044",
+                "supplies-0045",
+                "supplies-0046",
+                "supplies-0047",
+                "supplies-0023",
+                "supplies-0024",
+                "supplies-0025",
+                "supplies-0026",
+                "supplies-0027",
+                "supplies-0003",
+                "supplies-0004",
+                "supplies-0005",
+                "supplies-0006",
+                "supplies-0007"
+            ],
+            "120b": {
+                "outcomes": {
+                    "pipeline_generated": 25
+                },
+                "clarification": {
+                    "not_requested": 25
+                },
+                "clarificationSources": {},
+                "verifier": {
+                    "unchecked": 25
+                },
+                "pipelineShape": {
+                    "differs": 25
+                },
+                "execution": {
+                    "unscored": 25
+                },
+                "responseFormats": {
+                    "raw_json": 25
+                },
+                "ambiguous": 10,
+                "ambiguousWithNoClarification": 10,
+                "clear": 15,
+                "clearWithClarification": 0,
+                "turns": 0,
+                "totalDurationMs": 291350,
+                "reportedTokens": {
+                    "prompt": 47878,
+                    "completion": 11109,
+                    "total": 58987,
+                    "responses": 25
+                }
+            },
+            "20b": {
+                "outcomes": {
+                    "pipeline_generated": 25
+                },
+                "clarification": {
+                    "not_requested": 19,
+                    "answered": 6
+                },
+                "clarificationSources": {
+                    "llm": 6
+                },
+                "verifier": {
+                    "unchecked": 25
+                },
+                "pipelineShape": {
+                    "differs": 25
+                },
+                "execution": {
+                    "unscored": 25
+                },
+                "responseFormats": {
+                    "raw_json": 31
+                },
+                "ambiguous": 10,
+                "ambiguousWithNoClarification": 4,
+                "clear": 15,
+                "clearWithClarification": 0,
+                "turns": 6,
+                "totalDurationMs": 342607,
+                "reportedTokens": {
+                    "prompt": 59452,
+                    "completion": 15579,
+                    "total": 75031,
+                    "responses": 31
+                }
+            },
+            "generatedPairs": {
+                "both": 25,
+                "only120b": 0,
+                "only20b": 0,
+                "neither": 0
+            },
+            "failureAttempts": []
+        },
+        "C2": {
+            "missingIds": [],
+            "matchedIds": [
+                "supplies-0063",
+                "supplies-0064",
+                "supplies-0065",
+                "supplies-0066",
+                "supplies-0067",
+                "supplies-0086",
+                "supplies-0088",
+                "supplies-0089",
+                "supplies-0094",
+                "supplies-0096",
+                "supplies-0043",
+                "supplies-0044",
+                "supplies-0045",
+                "supplies-0046",
+                "supplies-0047",
+                "supplies-0023",
+                "supplies-0024",
+                "supplies-0025",
+                "supplies-0026",
+                "supplies-0027",
+                "supplies-0003",
+                "supplies-0004",
+                "supplies-0005",
+                "supplies-0006",
+                "supplies-0007"
+            ],
+            "120b": {
+                "outcomes": {
+                    "pipeline_generated": 25
+                },
+                "clarification": {
+                    "answered": 5,
+                    "not_requested": 20
+                },
+                "clarificationSources": {
+                    "gate": 5
+                },
+                "verifier": {
+                    "compliant": 5,
+                    "unchecked": 20
+                },
+                "pipelineShape": {
+                    "differs": 25
+                },
+                "execution": {
+                    "unscored": 25
+                },
+                "responseFormats": {
+                    "raw_json": 25
+                },
+                "ambiguous": 10,
+                "ambiguousWithNoClarification": 5,
+                "clear": 15,
+                "clearWithClarification": 0,
+                "turns": 5,
+                "totalDurationMs": 267593,
+                "reportedTokens": {
+                    "prompt": 47948,
+                    "completion": 11001,
+                    "total": 58949,
+                    "responses": 25
+                }
+            },
+            "20b": {
+                "outcomes": {
+                    "pipeline_generated": 25
+                },
+                "clarification": {
+                    "answered": 9,
+                    "not_requested": 16
+                },
+                "clarificationSources": {
+                    "gate": 5,
+                    "llm": 4
+                },
+                "verifier": {
+                    "noncompliant": 4,
+                    "compliant": 5,
+                    "unchecked": 16
+                },
+                "pipelineShape": {
+                    "differs": 25
+                },
+                "execution": {
+                    "unscored": 25
+                },
+                "responseFormats": {
+                    "raw_json": 29
+                },
+                "ambiguous": 10,
+                "ambiguousWithNoClarification": 1,
+                "clear": 15,
+                "clearWithClarification": 0,
+                "turns": 9,
+                "totalDurationMs": 208863,
+                "reportedTokens": {
+                    "prompt": 55664,
+                    "completion": 14021,
+                    "total": 69685,
+                    "responses": 29
+                }
+            },
+            "generatedPairs": {
+                "both": 25,
+                "only120b": 0,
+                "only20b": 0,
+                "neither": 0
+            },
+            "failureAttempts": [
+                {
+                    "queryId": "supplies-0004",
+                    "kind": "rate_limit",
+                    "status": null,
+                    "startedAt": "2026-12-15T05:45:31.988Z",
+                    "durationMs": 2
+                }
+            ]
+        }
+    },
+    "continuationPacing": "phase19-provider-quota-amendment.json"
+}

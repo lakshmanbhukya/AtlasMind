@@ -1,0 +1,2146 @@
+{
+    "model": "openai/gpt-oss-120b",
+    "condition": "C2",
+    "protocol": "camera-ready-extension-v1",
+    "promptDate": "2026-12-14",
+    "checkpoint": "120b-c2-provider-quota.sqlite",
+    "expected": 100,
+    "completed": 100,
+    "missing": 0,
+    "nextOffset": -1,
+    "outcomeCounts": {
+        "pipeline_generated": 97,
+        "clarification_unresolved": 3
+    },
+    "clarificationCounts": {
+        "answered": 38,
+        "unresolved": 3,
+        "not_requested": 59
+    },
+    "clarificationSources": {
+        "gate": 35,
+        "llm": 6
+    },
+    "verifierCounts": {
+        "compliant": 24,
+        "noncompliant": 1,
+        "unchecked": 75
+    },
+    "reportedTokens": {
+        "prompt": 199633,
+        "completion": 49064,
+        "total": 248697,
+        "responses": 103
+    },
+    "failureAttempts": [
+        {
+            "queryId": "supplies-0015",
+            "kind": "rate_limit",
+            "status": 429,
+            "retryAfter": "864",
+            "durationMs": 194328
+        }
+    ],
+    "queries": [
+        {
+            "queryId": "supplies-0063",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "offered_metric",
+                "reason": null
+            },
+            "durationMs": 1993,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0064",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "offered_metric",
+                "reason": null
+            },
+            "durationMs": 1357,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0065",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "offered_metric",
+                "reason": null
+            },
+            "durationMs": 1543,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0066",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "offered_metric",
+                "reason": null
+            },
+            "durationMs": 9958,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0067",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "offered_metric",
+                "reason": null
+            },
+            "durationMs": 17760,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0068",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "offered_metric",
+                "reason": null
+            },
+            "durationMs": 17725,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0069",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "offered_metric",
+                "reason": null
+            },
+            "durationMs": 18841,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0070",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "offered_metric",
+                "reason": null
+            },
+            "durationMs": 20225,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0071",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "bypass",
+                "reason": null
+            },
+            "durationMs": 17479,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "unscored",
+                "reason": "Sales could mean revenue or units."
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "Sales could mean revenue or units."
+            }
+        },
+        {
+            "queryId": "supplies-0072",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "offered_metric",
+                "reason": null
+            },
+            "durationMs": 18791,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0073",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "bypass",
+                "reason": null
+            },
+            "durationMs": 18874,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "unscored",
+                "reason": "Sales could mean revenue or units."
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "Sales could mean revenue or units."
+            }
+        },
+        {
+            "queryId": "supplies-0074",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "bypass",
+                "reason": null
+            },
+            "durationMs": 18208,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "unscored",
+                "reason": "No verified proxy for popularity."
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "No verified proxy for popularity."
+            }
+        },
+        {
+            "queryId": "supplies-0075",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "bypass",
+                "reason": null
+            },
+            "durationMs": 4172,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0076",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "offered_metric",
+                "reason": null
+            },
+            "durationMs": 18497,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0077",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "bypass",
+                "reason": null
+            },
+            "durationMs": 18375,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "unscored",
+                "reason": "Sales could mean revenue or units."
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "Sales could mean revenue or units."
+            }
+        },
+        {
+            "queryId": "supplies-0078",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "offered_metric",
+                "reason": null
+            },
+            "durationMs": 4891,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0079",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "bypass",
+                "reason": null
+            },
+            "durationMs": 3665,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0080",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "bypass",
+                "reason": null
+            },
+            "durationMs": 18709,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "unscored",
+                "reason": "No verified proxy for popularity."
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "No verified proxy for popularity."
+            }
+        },
+        {
+            "queryId": "supplies-0081",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "offered_metric",
+                "reason": null
+            },
+            "durationMs": 17796,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0084",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "bypass",
+                "reason": null
+            },
+            "durationMs": 19147,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "unscored",
+                "reason": "No verified measure of importance."
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "No verified measure of importance."
+            }
+        },
+        {
+            "queryId": "supplies-0085",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "bypass",
+                "reason": null
+            },
+            "durationMs": 4998,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "unscored",
+                "reason": "No verified measure of impact."
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "No verified measure of impact."
+            }
+        },
+        {
+            "queryId": "supplies-0087",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "bypass",
+                "reason": null
+            },
+            "durationMs": 8033,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "unscored",
+                "reason": "No verified measure of success."
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "No verified measure of success."
+            }
+        },
+        {
+            "queryId": "supplies-0090",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "bypass",
+                "reason": null
+            },
+            "durationMs": 21886,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "unscored",
+                "reason": "No verified performance metric."
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "No verified performance metric."
+            }
+        },
+        {
+            "queryId": "supplies-0091",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "offered_metric",
+                "reason": null
+            },
+            "durationMs": 3970,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0092",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "bypass",
+                "reason": null
+            },
+            "durationMs": 4948,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "unscored",
+                "reason": "No verified measure of contribution."
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "No verified measure of contribution."
+            }
+        },
+        {
+            "queryId": "supplies-0093",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "bypass",
+                "reason": null
+            },
+            "durationMs": 5593,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "unscored",
+                "reason": "No verified measure of impact."
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "No verified measure of impact."
+            }
+        },
+        {
+            "queryId": "supplies-0095",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "offered_metric",
+                "reason": null
+            },
+            "durationMs": 16720,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0100",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "offered_metric",
+                "reason": null
+            },
+            "durationMs": 19600,
+            "verifier": "noncompliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "analytics-0183",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "offered_metric",
+                "reason": null
+            },
+            "durationMs": 17160,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "analytics-0184",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "offered_metric",
+                "reason": null
+            },
+            "durationMs": 19506,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "analytics-0185",
+            "outcome": "clarification_unresolved",
+            "clarification": {
+                "turns": 1,
+                "status": "unresolved",
+                "source": "gate",
+                "replyMode": null,
+                "reason": "no_approved_intention"
+            },
+            "durationMs": 1,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "missing",
+                "reason": "no_pipeline"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "The stored amount is trade quantity. Revenue recognition and the treatment of buys and sells are unspecified."
+            }
+        },
+        {
+            "queryId": "analytics-0186",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "offered_metric",
+                "reason": null
+            },
+            "durationMs": 18396,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "analytics-0187",
+            "outcome": "clarification_unresolved",
+            "clarification": {
+                "turns": 1,
+                "status": "unresolved",
+                "source": "gate",
+                "replyMode": null,
+                "reason": "no_approved_intention"
+            },
+            "durationMs": 1,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "missing",
+                "reason": "no_pipeline"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "Trade quantity and gross total cannot establish gains without a cost basis and matching rule."
+            }
+        },
+        {
+            "queryId": "analytics-0188",
+            "outcome": "clarification_unresolved",
+            "clarification": {
+                "turns": 1,
+                "status": "unresolved",
+                "source": "gate",
+                "replyMode": null,
+                "reason": "no_approved_intention"
+            },
+            "durationMs": 1,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "missing",
+                "reason": "no_pipeline"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "The historical count is at bucket grain. The request does not establish how to rank individual trades using a bucket count."
+            }
+        },
+        {
+            "queryId": "analytics-0189",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "offered_metric",
+                "reason": null
+            },
+            "durationMs": 18895,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0086",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 17436,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0088",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 19948,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0089",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 11964,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0094",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 11485,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0096",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18942,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0097",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "llm",
+                "replyMode": "open_ended",
+                "reason": null
+            },
+            "durationMs": 26505,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0098",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 5170,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0099",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 3268,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "unscored",
+                "reason": "No verified measure of contribution."
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "No verified measure of contribution."
+            }
+        },
+        {
+            "queryId": "analytics-0203",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "llm",
+                "replyMode": "open_ended",
+                "reason": null
+            },
+            "durationMs": 29414,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "analytics-0205",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 19162,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "analytics-0206",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "llm",
+                "replyMode": "open_ended",
+                "reason": null
+            },
+            "durationMs": 37675,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "analytics-0208",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "llm",
+                "replyMode": "open_ended",
+                "reason": null
+            },
+            "durationMs": 34762,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "analytics-0209",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 20105,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "analytics-0211",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 4928,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "unscored",
+                "reason": "No verified measure of impact."
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "No verified measure of impact."
+            }
+        },
+        {
+            "queryId": "analytics-0213",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18984,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "unscored",
+                "reason": "A bucket count alone does not attribute trades to assets, and volume versus count is unresolved."
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "A bucket count alone does not attribute trades to assets, and volume versus count is unresolved."
+            }
+        },
+        {
+            "queryId": "analytics-0216",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "llm",
+                "replyMode": "open_ended",
+                "reason": null
+            },
+            "durationMs": 37739,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "analytics-0217",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 19316,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "analytics-0218",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "llm",
+                "replyMode": "open_ended",
+                "reason": null
+            },
+            "durationMs": 30788,
+            "verifier": "compliant",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "analytics-0219",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 6788,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "unscored",
+                "reason": "No verified measure of results."
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "No verified measure of results."
+            }
+        },
+        {
+            "queryId": "mflix-0312",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 15189,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0043",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18616,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0044",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18080,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0045",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18296,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0046",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 3455,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0047",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18108,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0048",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18798,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0049",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 4326,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0050",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 10857,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0051",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 4731,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0052",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18242,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0053",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 4667,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0054",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 5447,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0055",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 11832,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0056",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 13009,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0057",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 3706,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0023",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 19643,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0024",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 4349,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0025",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 11658,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0026",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 3573,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0027",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 4918,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0028",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 3273,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0029",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18312,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0030",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 3398,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0031",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 3144,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0032",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 4331,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0033",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 3500,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0034",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 16391,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0035",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 4351,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0036",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 17640,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0037",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 17643,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0003",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 5796,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0004",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 4944,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0005",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 9391,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0006",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 11172,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0007",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 3208,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0008",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 4065,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0009",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 11612,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0010",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 18171,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0011",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 4805,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0012",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 5191,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0013",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 3995,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "unscored",
+                "reason": "The snapshot shows office and stationary, but provides no authoritative mapping for writing materials."
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "The snapshot shows office and stationary, but provides no authoritative mapping for writing materials."
+            }
+        },
+        {
+            "queryId": "supplies-0014",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 7782,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0015",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 1809,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0016",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 974,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        },
+        {
+            "queryId": "supplies-0017",
+            "outcome": "pipeline_generated",
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "durationMs": 1324,
+            "verifier": "unchecked",
+            "pipelineShape": {
+                "status": "differs",
+                "reason": "different_pipeline_shape"
+            },
+            "execution": {
+                "status": "unscored",
+                "reason": "fixed_mongodb_execution_required"
+            }
+        }
+    ]
+}

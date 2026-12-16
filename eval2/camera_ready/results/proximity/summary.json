@@ -1,0 +1,266 @@
+{
+    "inputs": {
+        "labels": {
+            "path": "eval2/benchmark/test_split.jsonl",
+            "sha256": "e09718a121039403767cc23c6a12a7d13a58dc7d2e5bf2f0af8e29cf645ae6ac"
+        },
+        "archivedExtendedDecisions": {
+            "path": "eval2/results/gate_eval_results.jsonl",
+            "sha256": "effbdcb6e0e43d3019130facbf91503d3f039c5a3a842faf8676e934d0fba62e"
+        },
+        "schema": {
+            "path": "eval2/schemas/schemas_snapshot.json",
+            "sha256": "19194a92fdbcb85a008abca43d98524dccf246f0ca311a855d2e7b1037aea912"
+        },
+        "gate": {
+            "path": "server/src/services/ambiguityGate.js",
+            "sha256": "18dd2f7acd7e0bcf3d433a8fbe981f047959ac2f79045723a8ea7d8ebfc10074"
+        }
+    },
+    "referenceThreshold": 3,
+    "cohort": {
+        "replayed": 330,
+        "scored": 318,
+        "ambiguous": 69,
+        "clear": 249,
+        "unscored": 12
+    },
+    "scoring": "Exclude OOS_UNSCORED. Among scored cases, humanAmbiguous && scopeCapable defines ambiguity. ASK is positive.",
+    "gateSettings": {
+        "useDefaultSettings": true
+    },
+    "referenceMatchesArchivedDecisions": 330,
+    "settings": [
+        {
+            "threshold": 1,
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 42,
+                "TN": 207,
+                "FN": 31
+            },
+            "recall": 0.5507246376811594,
+            "precision": 0.475,
+            "f1": 0.5100671140939598,
+            "unnecessaryClarificationRate": 0.1686746987951807,
+            "changedIdsFromReference": [
+                "supplies-0047",
+                "supplies-0053",
+                "analytics-0169",
+                "analytics-0173",
+                "analytics-0176",
+                "mflix-0266",
+                "mflix-0289"
+            ]
+        },
+        {
+            "threshold": 2,
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 38,
+                "TN": 211,
+                "FN": 31
+            },
+            "recall": 0.5507246376811594,
+            "precision": 0.5,
+            "f1": 0.5241379310344828,
+            "unnecessaryClarificationRate": 0.15261044176706828,
+            "changedIdsFromReference": [
+                "analytics-0173",
+                "mflix-0266",
+                "mflix-0289"
+            ]
+        },
+        {
+            "threshold": 3,
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "changedIdsFromReference": []
+        },
+        {
+            "threshold": 4,
+            "confusionMatrix": {
+                "TP": 37,
+                "FP": 34,
+                "TN": 215,
+                "FN": 32
+            },
+            "recall": 0.5362318840579711,
+            "precision": 0.5211267605633803,
+            "f1": 0.5285714285714286,
+            "unnecessaryClarificationRate": 0.13654618473895583,
+            "changedIdsFromReference": [
+                "mflix-0313",
+                "mflix-0319"
+            ]
+        },
+        {
+            "threshold": 5,
+            "confusionMatrix": {
+                "TP": 37,
+                "FP": 33,
+                "TN": 216,
+                "FN": 32
+            },
+            "recall": 0.5362318840579711,
+            "precision": 0.5285714285714286,
+            "f1": 0.5323741007194245,
+            "unnecessaryClarificationRate": 0.13253012048192772,
+            "changedIdsFromReference": [
+                "analytics-0194",
+                "mflix-0313",
+                "mflix-0319"
+            ]
+        }
+    ],
+    "changedQueries": [
+        {
+            "id": "supplies-0047",
+            "dataset": "sample_supplies",
+            "category": "CLR_FIELD",
+            "text": "Which item costs the least?",
+            "label": "clear",
+            "decisions": {
+                "1": "ASK",
+                "2": "CLEAR",
+                "3": "CLEAR",
+                "4": "CLEAR",
+                "5": "CLEAR"
+            }
+        },
+        {
+            "id": "supplies-0053",
+            "dataset": "sample_supplies",
+            "category": "CLR_FIELD",
+            "text": "Which item has the lowest listed price?",
+            "label": "clear",
+            "decisions": {
+                "1": "ASK",
+                "2": "CLEAR",
+                "3": "CLEAR",
+                "4": "CLEAR",
+                "5": "CLEAR"
+            }
+        },
+        {
+            "id": "analytics-0169",
+            "dataset": "sample_analytics",
+            "category": "CLR_FIELD",
+            "text": "Which transaction bucket contains the most recorded events?",
+            "label": "clear",
+            "decisions": {
+                "1": "ASK",
+                "2": "CLEAR",
+                "3": "CLEAR",
+                "4": "CLEAR",
+                "5": "CLEAR"
+            }
+        },
+        {
+            "id": "analytics-0173",
+            "dataset": "sample_analytics",
+            "category": "CLR_FIELD",
+            "text": "Which transaction has the largest number of units?",
+            "label": "clear",
+            "decisions": {
+                "1": "ASK",
+                "2": "ASK",
+                "3": "CLEAR",
+                "4": "CLEAR",
+                "5": "CLEAR"
+            }
+        },
+        {
+            "id": "analytics-0176",
+            "dataset": "sample_analytics",
+            "category": "CLR_FIELD",
+            "text": "Find the transaction bucket with the highest event count.",
+            "label": "clear",
+            "decisions": {
+                "1": "ASK",
+                "2": "CLEAR",
+                "3": "CLEAR",
+                "4": "CLEAR",
+                "5": "CLEAR"
+            }
+        },
+        {
+            "id": "analytics-0194",
+            "dataset": "sample_analytics",
+            "category": "AMB_LEX",
+            "text": "Identify the best-selling assets in the transaction history.",
+            "label": "clear",
+            "decisions": {
+                "1": "ASK",
+                "2": "ASK",
+                "3": "ASK",
+                "4": "ASK",
+                "5": "CLEAR"
+            }
+        },
+        {
+            "id": "mflix-0266",
+            "dataset": "sample_mflix",
+            "category": "CLR_BOUND",
+            "text": "Find the 5 movies with the largest number of awards won.",
+            "label": "clear",
+            "decisions": {
+                "1": "ASK",
+                "2": "ASK",
+                "3": "CLEAR",
+                "4": "CLEAR",
+                "5": "CLEAR"
+            }
+        },
+        {
+            "id": "mflix-0289",
+            "dataset": "sample_mflix",
+            "category": "CLR_FIELD",
+            "text": "Which movie has the largest number of comments?",
+            "label": "clear",
+            "decisions": {
+                "1": "ASK",
+                "2": "ASK",
+                "3": "CLEAR",
+                "4": "CLEAR",
+                "5": "CLEAR"
+            }
+        },
+        {
+            "id": "mflix-0313",
+            "dataset": "sample_mflix",
+            "category": "AMB_LEX",
+            "text": "Which movies had the most impressive results across reviews and ratings?",
+            "label": "clear",
+            "decisions": {
+                "1": "ASK",
+                "2": "ASK",
+                "3": "ASK",
+                "4": "CLEAR",
+                "5": "CLEAR"
+            }
+        },
+        {
+            "id": "mflix-0319",
+            "dataset": "sample_mflix",
+            "category": "AMB_LEX",
+            "text": "Which films performed worst across audience and critic measures?",
+            "label": "ambiguous",
+            "decisions": {
+                "1": "ASK",
+                "2": "ASK",
+                "3": "ASK",
+                "4": "CLEAR",
+                "5": "CLEAR"
+            }
+        }
+    ]
+}

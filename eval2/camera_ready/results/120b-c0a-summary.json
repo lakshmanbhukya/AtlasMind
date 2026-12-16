@@ -1,0 +1,531 @@
+{
+    "protocol": "camera-ready-extension-v1",
+    "model": "openai/gpt-oss-120b",
+    "condition": "C0a",
+    "promptDate": "2026-12-14",
+    "expected": 100,
+    "completed": 100,
+    "failures": 1,
+    "nextOffset": -1,
+    "outcomeCounts": {
+        "pipeline_generated": 100
+    },
+    "reportedOutcomeTokens": {
+        "prompt": 192406,
+        "completion": 51224,
+        "total": 243630,
+        "responses": 100
+    },
+    "totalOutcomeDurationMs": 2560568,
+    "failureAttempts": [
+        {
+            "queryId": "supplies-0048",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "kind": "rate_limit",
+            "status": null,
+            "durationMs": 13
+        }
+    ],
+    "queries": [
+        {
+            "queryId": "supplies-0063",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0064",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0065",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0066",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0067",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0068",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0069",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0070",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0071",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0072",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0073",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0074",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0075",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0076",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0077",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0078",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0079",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0080",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0081",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0084",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0085",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0087",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0090",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0091",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0092",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0093",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0095",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0100",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "analytics-0183",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "analytics-0184",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "analytics-0185",
+            "checkpoint": "120b-c0a.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "analytics-0186",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "analytics-0187",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "analytics-0188",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "analytics-0189",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0086",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0088",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0089",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0094",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0096",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0097",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0098",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0099",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "analytics-0203",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "analytics-0205",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "analytics-0206",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "analytics-0208",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "analytics-0209",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "analytics-0211",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "analytics-0213",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "analytics-0216",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "analytics-0217",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "analytics-0218",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "analytics-0219",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "mflix-0312",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0043",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0044",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0045",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0046",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0047",
+            "checkpoint": "120b-c0a-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0048",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0049",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0050",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0051",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0052",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0053",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0054",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0055",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0056",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0057",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0023",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0024",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0025",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0026",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0027",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0028",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0029",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0030",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0031",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0032",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0033",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0034",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0035",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0036",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0037",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0003",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0004",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0005",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0006",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0007",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0008",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0009",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0010",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0011",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0012",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0013",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0014",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0015",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0016",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        },
+        {
+            "queryId": "supplies-0017",
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "outcome": "pipeline_generated"
+        }
+    ]
+}

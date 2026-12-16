@@ -1,0 +1,38 @@
+% Standalone float. Sources and additional runs in docs/research/configuration.md.
+\begin{table}[tb]
+\caption{Reproducibility settings. Counts are distinct questions per
+condition (ambiguous/clear). NR means unrecorded.}
+\label{tab:run-settings}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{.24\linewidth}@{\hspace{.02\linewidth}}p{.74\linewidth}@{}}
+\hline
+Study & Inputs, clarification and scoring \\
+\hline
+Accepted gate & Three databases, 318 of 330 (69/249). Baseline and
+extended gates only. Score recall and unnecessary prompts. \\
+Accepted 120B & Three databases, 100 (38/62). C0b has no recorded
+reply. C2 uses the baseline gate, selection or bypass, and no verifier.
+Score silent assumptions and interruptions. \\
+Uniform 120B & Supplies, 25 (10/15). One simulated reply. C2 uses the
+extended gate (distance NR). Score ambiguous pipelines with the verifier and clear
+ones with legacy checks. \\
+\hline
+Extension 120B & Same 100. One simulated reply. C2 uses the extended
+gate and checks pipelines after structured replies. Score silence,
+interruptions, turns and pipeline shape. \\
+Extension 20B & Same 25 supplies questions. Same extension settings
+and scoring. Neither generation run scored execution equivalence. \\
+\hline
+\end{tabular}\par
+\smallskip
+\begin{minipage}{\linewidth}
+\raggedright\footnotesize
+Groq GPT-OSS runs use C0a (direct), C0b (model may ask) and C2
+(gate plus model). Reply limits apply to C0b and C2. The gate replay
+and extensions use a three-token window. Historical runners specify temperature
+0.1. Historical top-$p$, output cap, examples and runtime versions
+are NR. Extensions use temperature 0.1, top-$p$ 1, a 2,048-token cap,
+up to three fixed examples, Node.js 24.17.0 and Groq SDK 0.12.0.
+\end{minipage}
+\end{table}

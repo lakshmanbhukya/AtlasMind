@@ -1,0 +1,65 @@
+{
+    "split": "eval2/benchmark/test_split.jsonl",
+    "archivedBaseline": "evaluation_progress/data/gate_eval_results.jsonl",
+    "archivedExtended": "eval2/results/gate_eval_results.jsonl",
+    "queries": 330,
+    "transitions": {
+        "baselineClearExtendedClear": 179,
+        "baselineAskExtendedClear": 77,
+        "baselineAskExtendedAsk": 74,
+        "baselineClearExtendedAsk": 0
+    },
+    "examples": [
+        {
+            "id": "supplies-0014",
+            "baseline": "ASK",
+            "archivedExtended": "CLEAR",
+            "replay": "CLEAR",
+            "diagnostics": {
+                "matchedTerms": [],
+                "removedCollocationTerms": [
+                    "least"
+                ],
+                "numericCandidateCount": 4,
+                "explicitBindingFound": false,
+                "bindingRule": null,
+                "proximityThreshold": 3,
+                "reason": "no_vague_term"
+            }
+        },
+        {
+            "id": "supplies-0023",
+            "baseline": "ASK",
+            "archivedExtended": "CLEAR",
+            "replay": "CLEAR",
+            "diagnostics": {
+                "matchedTerms": [
+                    "highest"
+                ],
+                "removedCollocationTerms": [],
+                "numericCandidateCount": 4,
+                "explicitBindingFound": true,
+                "bindingRule": "field_binding",
+                "proximityThreshold": 3,
+                "reason": "explicit_binding"
+            }
+        },
+        {
+            "id": "supplies-0064",
+            "baseline": "ASK",
+            "archivedExtended": "ASK",
+            "replay": "ASK",
+            "diagnostics": {
+                "matchedTerms": [
+                    "best"
+                ],
+                "removedCollocationTerms": [],
+                "numericCandidateCount": 4,
+                "explicitBindingFound": false,
+                "bindingRule": null,
+                "proximityThreshold": 3,
+                "reason": "asked"
+            }
+        }
+    ]
+}

@@ -1,0 +1,66 @@
+{
+    "sources": [
+        {
+            "checkpoint": "120b-c0a-provider-paced.sqlite",
+            "identity": {
+                "protocol": "camera-ready-extension-v1",
+                "cohort": "scored",
+                "model": "openai/gpt-oss-120b",
+                "condition": "C0a",
+                "provider": "groq",
+                "temperature": 0.1,
+                "timeoutMs": 240000,
+                "exampleBank": "camera-ready-few-shot-v1",
+                "runtime": "v24.17.0",
+                "requestedPromptDate": "2026-12-14",
+                "fingerprints": {
+                    "eval2/camera_ready/benchmark/queries.jsonl": "9366a6e60b2abb93c20b1cd6d07cde48b70dfd3fe9a1927e099bcfaeaafae9a9",
+                    "eval2/schemas/schemas_snapshot.json": "8512a24a3ab9b6f7e447333366b6c4e8fd2cc9d5f591b54c1989d8a99c280d7d",
+                    "eval2/camera_ready/benchmark/reference_manifest.jsonl": "1cac6ada32aaaa62077b06db011f0e73914930ef06e3860decdc59adee96bd3b",
+                    "eval2/camera_ready/examples/v1.json": "ba9df65eadc5253229b58e232ee5542d0fb0cf8f4739100fcf1b1077a18f2734",
+                    "eval2/camera_ready/examples/select.js": "31cd8575ed77ceee36d222543ae43de30fa930c295b17d0906d738b30dc2099f",
+                    "eval2/camera_ready/clarificationProtocol.js": "0131d9c4f9e3ff948f49da00b51a960d9b72d1e0c5ab317c48ac1eaf1982d118",
+                    "eval2/camera_ready/score.js": "6f7f2d25945ede60128c15ffaf0a13ba3c72166ebede3f56eb6d54e0c09e3a53",
+                    "eval2/camera_ready/checkpoint.js": "f56841a504684bb8a78b5955e20c8fddb890ea1ace35426318e5b6b2d1c0a040",
+                    "eval2/camera_ready/run.js": "ba0dbab6cafbcfd23ffbf346dc945956a46a428951b652b84194158f5c1f89e3",
+                    "server/package-lock.json": "5ae0c6016ac80a16957f047f11975106c597523750098d19aa73247f53bd8a0b",
+                    "server/src/prompts/systemPrompt.js": "b9e8ff7cdec52af5ee0e309cd33cf0b80c892f015b91609d72d44236fe809bb8",
+                    "server/src/services/ambiguityGate.js": "e5ae0e80eb2b78fd15959a6bfba0b407b4656aca99a5c300b09ca6ac4fdeee1e",
+                    "server/src/services/groqService.js": "007485c3955e018a88f7adbe5c4379bffaeeebe60b04662f8034711664eb7cc4",
+                    "server/src/services/interpretationComplianceVerifier.js": "3f3242ec15c1b4f94ef42df777ca64ef3512074ba6b397952fb0f8080c12d31a",
+                    "server/src/services/queryExecutionEngine.js": "4c10ac731fcf00fd297095c6bc0cbd4ea8c942889e46a9c7d34c0a328579e04f",
+                    "server/src/services/quotaLimiter.js": "c54adc4dad447afa285639308302ff421a78fd42deb5eaa8fbf81e3560cfd028",
+                    "server/src/services/safetyGuard.js": "9f4ab93222168738fc4f501897d7f16d7358d4024ba56ee5dcf2b87c83fe6706",
+                    "server/src/services/schemaProfiler.js": "3a6c4c44e47c43a3cd5d1f027645597e85d028372364516d97554de0d1f7678f"
+                },
+                "modelConfig": "1f14ad97bdc64018af1a9977dc48bf75771439d4fc60c939e286dffce1b718e1"
+            }
+        }
+    ],
+    "offset": 70,
+    "packetFingerprint": null,
+    "cases": [],
+    "excluded": [
+        {
+            "queryId": "supplies-0023",
+            "reason": "no_approved_metric_intent"
+        },
+        {
+            "queryId": "supplies-0024",
+            "reason": "no_approved_metric_intent"
+        },
+        {
+            "queryId": "supplies-0025",
+            "reason": "no_approved_metric_intent"
+        },
+        {
+            "queryId": "supplies-0026",
+            "reason": "no_approved_metric_intent"
+        },
+        {
+            "queryId": "supplies-0027",
+            "reason": "no_approved_metric_intent"
+        }
+    ],
+    "missing": []
+}

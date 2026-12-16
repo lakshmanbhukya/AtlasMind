@@ -1,0 +1,478 @@
+{
+    "provider": "mocked Groq SDK",
+    "execution": "mocked MongoDB results",
+    "schema": "frozen snapshot",
+    "cases": [
+        {
+            "queryId": "supplies-0064",
+            "condition": "C0a",
+            "scenario": "correct metric and direction",
+            "providerCalls": 1,
+            "clarification": {
+                "turns": 0,
+                "status": "not_requested",
+                "source": null,
+                "replyMode": null,
+                "reason": null
+            },
+            "initial": {
+                "status": 200,
+                "gate": {
+                    "reason": "gate_disabled",
+                    "matchedTerms": []
+                },
+                "compliance": {
+                    "checked": false,
+                    "compliant": true,
+                    "reason": null
+                },
+                "pipelineValidated": true,
+                "safety": {
+                    "code": null,
+                    "reason": null
+                },
+                "promptExampleIds": [
+                    "shot-supplies-weekday",
+                    "shot-supplies-untagged-lines"
+                ]
+            },
+            "final": {
+                "status": 200,
+                "gate": {
+                    "reason": "gate_disabled",
+                    "matchedTerms": []
+                },
+                "compliance": {
+                    "checked": false,
+                    "compliant": true,
+                    "reason": null
+                },
+                "pipelineValidated": true,
+                "safety": {
+                    "code": null,
+                    "reason": null
+                },
+                "promptExampleIds": [
+                    "shot-supplies-weekday",
+                    "shot-supplies-untagged-lines"
+                ]
+            }
+        },
+        {
+            "queryId": "supplies-0064",
+            "condition": "C0b",
+            "scenario": "wrong metric",
+            "providerCalls": 2,
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "llm",
+                "replyMode": "offered_metric",
+                "reason": null
+            },
+            "initial": {
+                "status": 200,
+                "gate": {
+                    "reason": "gate_disabled",
+                    "matchedTerms": []
+                },
+                "compliance": {
+                    "checked": false,
+                    "compliant": true,
+                    "reason": null
+                },
+                "pipelineValidated": false,
+                "safety": {
+                    "code": null,
+                    "reason": null
+                },
+                "promptExampleIds": [
+                    "shot-supplies-weekday",
+                    "shot-supplies-untagged-lines"
+                ]
+            },
+            "final": {
+                "status": 200,
+                "gate": {
+                    "reason": "clarified",
+                    "matchedTerms": []
+                },
+                "compliance": {
+                    "checked": false,
+                    "compliant": true,
+                    "reason": null
+                },
+                "pipelineValidated": true,
+                "safety": {
+                    "code": null,
+                    "reason": null
+                },
+                "promptExampleIds": [
+                    "shot-supplies-weekday",
+                    "shot-supplies-untagged-lines"
+                ]
+            }
+        },
+        {
+            "queryId": "supplies-0064",
+            "condition": "C2",
+            "scenario": "correct metric and direction",
+            "providerCalls": 1,
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "offered_metric",
+                "reason": null
+            },
+            "initial": {
+                "status": 200,
+                "gate": {
+                    "matchedTerms": [
+                        "best"
+                    ],
+                    "removedCollocationTerms": [],
+                    "numericCandidateCount": 4,
+                    "explicitBindingFound": false,
+                    "bindingRule": null,
+                    "proximityThreshold": 3,
+                    "reason": "asked"
+                },
+                "compliance": {
+                    "checked": false,
+                    "compliant": true,
+                    "reason": null
+                },
+                "pipelineValidated": false,
+                "safety": {
+                    "code": null,
+                    "reason": null
+                },
+                "promptExampleIds": []
+            },
+            "final": {
+                "status": 200,
+                "gate": {
+                    "reason": "clarified",
+                    "matchedTerms": []
+                },
+                "compliance": {
+                    "checked": true,
+                    "compliant": true,
+                    "reason": null,
+                    "details": {
+                        "targetMetric": "items.quantity",
+                        "sortField": "total",
+                        "direction": -1,
+                        "aliasMatch": {
+                            "source": "items.quantity",
+                            "op": "$sum"
+                        },
+                        "unwindUsed": true
+                    }
+                },
+                "pipelineValidated": true,
+                "safety": {
+                    "code": null,
+                    "reason": null
+                },
+                "promptExampleIds": [
+                    "shot-supplies-weekday",
+                    "shot-supplies-untagged-lines"
+                ]
+            }
+        },
+        {
+            "queryId": "supplies-0064",
+            "condition": "C2",
+            "scenario": "wrong metric",
+            "providerCalls": 1,
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "offered_metric",
+                "reason": null
+            },
+            "initial": {
+                "status": 200,
+                "gate": {
+                    "matchedTerms": [
+                        "best"
+                    ],
+                    "removedCollocationTerms": [],
+                    "numericCandidateCount": 4,
+                    "explicitBindingFound": false,
+                    "bindingRule": null,
+                    "proximityThreshold": 3,
+                    "reason": "asked"
+                },
+                "compliance": {
+                    "checked": false,
+                    "compliant": true,
+                    "reason": null
+                },
+                "pipelineValidated": false,
+                "safety": {
+                    "code": null,
+                    "reason": null
+                },
+                "promptExampleIds": []
+            },
+            "final": {
+                "status": 200,
+                "gate": {
+                    "reason": "clarified",
+                    "matchedTerms": []
+                },
+                "compliance": {
+                    "checked": true,
+                    "compliant": false,
+                    "reason": "Pipeline sorts on \"total\" instead of clarified metric \"items.quantity\"",
+                    "details": {
+                        "targetClean": "items.quantity",
+                        "expectedDirection": -1,
+                        "aliasCount": 0
+                    }
+                },
+                "pipelineValidated": true,
+                "safety": {
+                    "code": null,
+                    "reason": null
+                },
+                "promptExampleIds": [
+                    "shot-supplies-weekday",
+                    "shot-supplies-untagged-lines"
+                ]
+            }
+        },
+        {
+            "queryId": "supplies-0064",
+            "condition": "C2",
+            "scenario": "wrong direction",
+            "providerCalls": 1,
+            "clarification": {
+                "turns": 1,
+                "status": "answered",
+                "source": "gate",
+                "replyMode": "offered_metric",
+                "reason": null
+            },
+            "initial": {
+                "status": 200,
+                "gate": {
+                    "matchedTerms": [
+                        "best"
+                    ],
+                    "removedCollocationTerms": [],
+                    "numericCandidateCount": 4,
+                    "explicitBindingFound": false,
+                    "bindingRule": null,
+                    "proximityThreshold": 3,
+                    "reason": "asked"
+                },
+                "compliance": {
+                    "checked": false,
+                    "compliant": true,
+                    "reason": null
+                },
+                "pipelineValidated": false,
+                "safety": {
+                    "code": null,
+                    "reason": null
+                },
+                "promptExampleIds": []
+            },
+            "final": {
+                "status": 200,
+                "gate": {
+                    "reason": "clarified",
+                    "matchedTerms": []
+                },
+                "compliance": {
+                    "checked": true,
+                    "compliant": false,
+                    "reason": "Pipeline sorts on \"total\" with direction 1, expected -1",
+                    "details": {
+                        "targetClean": "items.quantity",
+                        "expectedDirection": -1,
+                        "aliasCount": 1
+                    }
+                },
+                "pipelineValidated": true,
+                "safety": {
+                    "code": null,
+                    "reason": null
+                },
+                "promptExampleIds": [
+                    "shot-supplies-weekday",
+                    "shot-supplies-untagged-lines"
+                ]
+            }
+        },
+        {
+            "queryId": "supplies-0023",
+            "text": null,
+            "condition": "C2",
+            "providerCalls": 1,
+            "initial": {
+                "status": 200,
+                "gate": {
+                    "matchedTerms": [
+                        "highest"
+                    ],
+                    "removedCollocationTerms": [],
+                    "numericCandidateCount": 4,
+                    "explicitBindingFound": true,
+                    "bindingRule": "field_binding",
+                    "proximityThreshold": 3,
+                    "reason": "explicit_binding"
+                },
+                "compliance": {
+                    "checked": false,
+                    "compliant": true,
+                    "reason": null
+                },
+                "pipelineValidated": true,
+                "safety": {
+                    "code": null,
+                    "reason": null
+                },
+                "promptExampleIds": [
+                    "shot-supplies-weekday",
+                    "shot-supplies-untagged-lines"
+                ]
+            }
+        },
+        {
+            "queryId": "supplies-0014",
+            "text": null,
+            "condition": "C2",
+            "providerCalls": 1,
+            "initial": {
+                "status": 200,
+                "gate": {
+                    "matchedTerms": [],
+                    "removedCollocationTerms": [
+                        "least"
+                    ],
+                    "numericCandidateCount": 4,
+                    "explicitBindingFound": false,
+                    "bindingRule": null,
+                    "proximityThreshold": 3,
+                    "reason": "no_vague_term"
+                },
+                "compliance": {
+                    "checked": false,
+                    "compliant": true,
+                    "reason": null
+                },
+                "pipelineValidated": true,
+                "safety": {
+                    "code": null,
+                    "reason": null
+                },
+                "promptExampleIds": [
+                    "shot-supplies-weekday",
+                    "shot-supplies-untagged-lines"
+                ]
+            }
+        },
+        {
+            "queryId": null,
+            "text": "Show top result using quantity",
+            "condition": "C2",
+            "providerCalls": 1,
+            "initial": {
+                "status": 200,
+                "gate": {
+                    "matchedTerms": [
+                        "top"
+                    ],
+                    "removedCollocationTerms": [],
+                    "numericCandidateCount": 4,
+                    "explicitBindingFound": true,
+                    "bindingRule": "proximity",
+                    "proximityThreshold": 3,
+                    "reason": "explicit_binding"
+                },
+                "compliance": {
+                    "checked": false,
+                    "compliant": true,
+                    "reason": null
+                },
+                "pipelineValidated": true,
+                "safety": {
+                    "code": null,
+                    "reason": null
+                },
+                "promptExampleIds": []
+            }
+        },
+        {
+            "queryId": null,
+            "text": "Show top result ordered around quantity",
+            "condition": "C2",
+            "providerCalls": 0,
+            "initial": {
+                "status": 200,
+                "gate": {
+                    "matchedTerms": [
+                        "top"
+                    ],
+                    "removedCollocationTerms": [],
+                    "numericCandidateCount": 4,
+                    "explicitBindingFound": false,
+                    "bindingRule": null,
+                    "proximityThreshold": 3,
+                    "reason": "asked"
+                },
+                "compliance": {
+                    "checked": false,
+                    "compliant": true,
+                    "reason": null
+                },
+                "pipelineValidated": false,
+                "safety": {
+                    "code": null,
+                    "reason": null
+                },
+                "promptExampleIds": []
+            }
+        },
+        {
+            "queryId": "supplies-0023",
+            "condition": "C2",
+            "scenario": "out-of-scope collection",
+            "providerCalls": 1,
+            "initial": {
+                "status": 200,
+                "gate": {
+                    "matchedTerms": [
+                        "highest"
+                    ],
+                    "removedCollocationTerms": [],
+                    "numericCandidateCount": 4,
+                    "explicitBindingFound": true,
+                    "bindingRule": "field_binding",
+                    "proximityThreshold": 3,
+                    "reason": "explicit_binding"
+                },
+                "compliance": {
+                    "checked": false,
+                    "compliant": true,
+                    "reason": null
+                },
+                "pipelineValidated": true,
+                "safety": {
+                    "code": "scope_violation",
+                    "reason": "Target collection \"movies\" is outside the allowed scope"
+                },
+                "promptExampleIds": [
+                    "shot-supplies-weekday",
+                    "shot-supplies-untagged-lines"
+                ]
+            }
+        }
+    ]
+}

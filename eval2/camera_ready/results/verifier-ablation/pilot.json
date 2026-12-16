@@ -1,0 +1,610 @@
+{
+    "status": "controlled-pilot",
+    "cohort": {
+        "cases": 9,
+        "positives": 4,
+        "negatives": 5,
+        "independentlyReviewed": false
+    },
+    "casesSha256": "5a703261dd66ec22524b52c86d2e5f2a8080834215d51edccec3d1f41bbc3698",
+    "verifierSha256": "28b1fac4e995469a647a7886d66da6f9b1e2125465bd3de641849d43e2d0c769",
+    "timing": {
+        "warmupPassesPerCondition": 500,
+        "batches": 16,
+        "passesPerBatch": 400,
+        "node": "v24.17.0",
+        "platform": "win32",
+        "arch": "x64"
+    },
+    "arrayGrouping": "No separate verdict condition. Unwind contributes diagnostics and group accumulators feed alias resolution.",
+    "settings": [
+        {
+            "id": "full",
+            "options": {},
+            "falseAcceptances": 2,
+            "falseAcceptanceRate": 0.4,
+            "falseRejections": 0,
+            "falseRejectionRate": 0,
+            "decisions": [
+                {
+                    "caseId": "direct-descending",
+                    "expectedCompliant": true,
+                    "compliant": true,
+                    "details": {
+                        "targetMetric": "imdb.rating",
+                        "sortField": "imdb.rating",
+                        "direction": -1,
+                        "aliasMatch": null,
+                        "unwindUsed": false
+                    }
+                },
+                {
+                    "caseId": "direct-ascending",
+                    "expectedCompliant": true,
+                    "compliant": true,
+                    "details": {
+                        "targetMetric": "imdb.rating",
+                        "sortField": "imdb.rating",
+                        "direction": 1,
+                        "aliasMatch": null,
+                        "unwindUsed": false
+                    }
+                },
+                {
+                    "caseId": "wrong-field",
+                    "expectedCompliant": false,
+                    "compliant": false,
+                    "reason": "Pipeline sorts on \"runtime\" instead of clarified metric \"imdb.rating\"",
+                    "details": {
+                        "targetClean": "imdb.rating",
+                        "expectedDirection": -1,
+                        "aliasCount": 0
+                    }
+                },
+                {
+                    "caseId": "wrong-direction",
+                    "expectedCompliant": false,
+                    "compliant": false,
+                    "reason": "Pipeline sorts on \"imdb.rating\" with direction 1, expected -1",
+                    "details": {
+                        "targetClean": "imdb.rating",
+                        "expectedDirection": -1,
+                        "aliasCount": 0
+                    }
+                },
+                {
+                    "caseId": "missing-sort",
+                    "expectedCompliant": false,
+                    "compliant": false,
+                    "reason": "Query requested ranking but pipeline contains no $sort stage for metric \"imdb.rating\"",
+                    "details": {
+                        "targetClean": "imdb.rating",
+                        "expectedDirection": -1,
+                        "foundSort": false
+                    }
+                },
+                {
+                    "caseId": "group-alias",
+                    "expectedCompliant": true,
+                    "compliant": true,
+                    "details": {
+                        "targetMetric": "items.quantity",
+                        "sortField": "units",
+                        "direction": -1,
+                        "aliasMatch": {
+                            "source": "items.quantity",
+                            "op": "$sum"
+                        },
+                        "unwindUsed": true
+                    }
+                },
+                {
+                    "caseId": "wrong-group-key",
+                    "expectedCompliant": false,
+                    "compliant": true,
+                    "details": {
+                        "targetMetric": "items.quantity",
+                        "sortField": "units",
+                        "direction": -1,
+                        "aliasMatch": {
+                            "source": "items.quantity",
+                            "op": "$sum"
+                        },
+                        "unwindUsed": true
+                    }
+                },
+                {
+                    "caseId": "missing-unwind",
+                    "expectedCompliant": false,
+                    "compliant": true,
+                    "details": {
+                        "targetMetric": "items.quantity",
+                        "sortField": "units",
+                        "direction": -1,
+                        "aliasMatch": {
+                            "source": "items.quantity",
+                            "op": "$sum"
+                        },
+                        "unwindUsed": false
+                    }
+                },
+                {
+                    "caseId": "projected-alias",
+                    "expectedCompliant": true,
+                    "compliant": true,
+                    "details": {
+                        "targetMetric": "imdb.rating",
+                        "sortField": "score",
+                        "direction": -1,
+                        "aliasMatch": {
+                            "source": "imdb.rating",
+                            "op": "projected"
+                        },
+                        "unwindUsed": false
+                    }
+                }
+            ],
+            "latencyMicros": {
+                "batchMeans": [
+                    3.896027777777778,
+                    4.544055555555554,
+                    3.6529722222222145,
+                    4.395333333333345,
+                    4.585138888888894,
+                    2.9661388888888816,
+                    2.949249999999984,
+                    4.879083333333337,
+                    4.019055555555567,
+                    4.2530277777777945,
+                    3.64022222222221,
+                    3.6512222222222275,
+                    4.116638888888909,
+                    5.193999999999998,
+                    3.806055555555569,
+                    4.869888888888896
+                ],
+                "medianBatchMean": 4.0678472222222375,
+                "deltaFromFull": 0
+            }
+        },
+        {
+            "id": "without-metric-binding",
+            "options": {
+                "checkMetricBinding": false
+            },
+            "falseAcceptances": 3,
+            "falseAcceptanceRate": 0.6,
+            "falseRejections": 0,
+            "falseRejectionRate": 0,
+            "decisions": [
+                {
+                    "caseId": "direct-descending",
+                    "expectedCompliant": true,
+                    "compliant": true,
+                    "details": {
+                        "targetMetric": "imdb.rating",
+                        "sortField": "imdb.rating",
+                        "direction": -1,
+                        "aliasMatch": null,
+                        "unwindUsed": false
+                    }
+                },
+                {
+                    "caseId": "direct-ascending",
+                    "expectedCompliant": true,
+                    "compliant": true,
+                    "details": {
+                        "targetMetric": "imdb.rating",
+                        "sortField": "imdb.rating",
+                        "direction": 1,
+                        "aliasMatch": null,
+                        "unwindUsed": false
+                    }
+                },
+                {
+                    "caseId": "wrong-field",
+                    "expectedCompliant": false,
+                    "compliant": true,
+                    "details": {
+                        "targetMetric": "imdb.rating",
+                        "sortField": "runtime",
+                        "direction": -1,
+                        "aliasMatch": null,
+                        "unwindUsed": false
+                    }
+                },
+                {
+                    "caseId": "wrong-direction",
+                    "expectedCompliant": false,
+                    "compliant": false,
+                    "reason": "Pipeline sorts on \"imdb.rating\" with direction 1, expected -1",
+                    "details": {
+                        "targetClean": "imdb.rating",
+                        "expectedDirection": -1,
+                        "aliasCount": 0
+                    }
+                },
+                {
+                    "caseId": "missing-sort",
+                    "expectedCompliant": false,
+                    "compliant": false,
+                    "reason": "Query requested ranking but pipeline contains no $sort stage for metric \"imdb.rating\"",
+                    "details": {
+                        "targetClean": "imdb.rating",
+                        "expectedDirection": -1,
+                        "foundSort": false
+                    }
+                },
+                {
+                    "caseId": "group-alias",
+                    "expectedCompliant": true,
+                    "compliant": true,
+                    "details": {
+                        "targetMetric": "items.quantity",
+                        "sortField": "units",
+                        "direction": -1,
+                        "aliasMatch": {
+                            "source": "items.quantity",
+                            "op": "$sum"
+                        },
+                        "unwindUsed": true
+                    }
+                },
+                {
+                    "caseId": "wrong-group-key",
+                    "expectedCompliant": false,
+                    "compliant": true,
+                    "details": {
+                        "targetMetric": "items.quantity",
+                        "sortField": "units",
+                        "direction": -1,
+                        "aliasMatch": {
+                            "source": "items.quantity",
+                            "op": "$sum"
+                        },
+                        "unwindUsed": true
+                    }
+                },
+                {
+                    "caseId": "missing-unwind",
+                    "expectedCompliant": false,
+                    "compliant": true,
+                    "details": {
+                        "targetMetric": "items.quantity",
+                        "sortField": "units",
+                        "direction": -1,
+                        "aliasMatch": {
+                            "source": "items.quantity",
+                            "op": "$sum"
+                        },
+                        "unwindUsed": false
+                    }
+                },
+                {
+                    "caseId": "projected-alias",
+                    "expectedCompliant": true,
+                    "compliant": true,
+                    "details": {
+                        "targetMetric": "imdb.rating",
+                        "sortField": "score",
+                        "direction": -1,
+                        "aliasMatch": {
+                            "source": "imdb.rating",
+                            "op": "projected"
+                        },
+                        "unwindUsed": false
+                    }
+                }
+            ],
+            "latencyMicros": {
+                "batchMeans": [
+                    4.3157499999999995,
+                    3.592777777777777,
+                    4.658999999999986,
+                    3.591722222222226,
+                    3.9001111111111206,
+                    4.587138888888897,
+                    3.267472222222207,
+                    5.126416666666671,
+                    3.3869166666666692,
+                    3.0416111111111057,
+                    3.54802777777776,
+                    3.526555555555559,
+                    3.9098055555555473,
+                    4.284999999999981,
+                    2.9469722222222257,
+                    4.690666666666694
+                ],
+                "medianBatchMean": 3.7464444444444487,
+                "deltaFromFull": -0.3214027777777888
+            }
+        },
+        {
+            "id": "without-sort-direction",
+            "options": {
+                "checkSortDirection": false
+            },
+            "falseAcceptances": 3,
+            "falseAcceptanceRate": 0.6,
+            "falseRejections": 0,
+            "falseRejectionRate": 0,
+            "decisions": [
+                {
+                    "caseId": "direct-descending",
+                    "expectedCompliant": true,
+                    "compliant": true,
+                    "details": {
+                        "targetMetric": "imdb.rating",
+                        "sortField": "imdb.rating",
+                        "direction": -1,
+                        "aliasMatch": null,
+                        "unwindUsed": false
+                    }
+                },
+                {
+                    "caseId": "direct-ascending",
+                    "expectedCompliant": true,
+                    "compliant": true,
+                    "details": {
+                        "targetMetric": "imdb.rating",
+                        "sortField": "imdb.rating",
+                        "direction": 1,
+                        "aliasMatch": null,
+                        "unwindUsed": false
+                    }
+                },
+                {
+                    "caseId": "wrong-field",
+                    "expectedCompliant": false,
+                    "compliant": false,
+                    "reason": "Pipeline sorts on \"runtime\" instead of clarified metric \"imdb.rating\"",
+                    "details": {
+                        "targetClean": "imdb.rating",
+                        "expectedDirection": -1,
+                        "aliasCount": 0
+                    }
+                },
+                {
+                    "caseId": "wrong-direction",
+                    "expectedCompliant": false,
+                    "compliant": true,
+                    "details": {
+                        "targetMetric": "imdb.rating",
+                        "sortField": "imdb.rating",
+                        "direction": 1,
+                        "aliasMatch": null,
+                        "unwindUsed": false
+                    }
+                },
+                {
+                    "caseId": "missing-sort",
+                    "expectedCompliant": false,
+                    "compliant": false,
+                    "reason": "Query requested ranking but pipeline contains no $sort stage for metric \"imdb.rating\"",
+                    "details": {
+                        "targetClean": "imdb.rating",
+                        "expectedDirection": -1,
+                        "foundSort": false
+                    }
+                },
+                {
+                    "caseId": "group-alias",
+                    "expectedCompliant": true,
+                    "compliant": true,
+                    "details": {
+                        "targetMetric": "items.quantity",
+                        "sortField": "units",
+                        "direction": -1,
+                        "aliasMatch": {
+                            "source": "items.quantity",
+                            "op": "$sum"
+                        },
+                        "unwindUsed": true
+                    }
+                },
+                {
+                    "caseId": "wrong-group-key",
+                    "expectedCompliant": false,
+                    "compliant": true,
+                    "details": {
+                        "targetMetric": "items.quantity",
+                        "sortField": "units",
+                        "direction": -1,
+                        "aliasMatch": {
+                            "source": "items.quantity",
+                            "op": "$sum"
+                        },
+                        "unwindUsed": true
+                    }
+                },
+                {
+                    "caseId": "missing-unwind",
+                    "expectedCompliant": false,
+                    "compliant": true,
+                    "details": {
+                        "targetMetric": "items.quantity",
+                        "sortField": "units",
+                        "direction": -1,
+                        "aliasMatch": {
+                            "source": "items.quantity",
+                            "op": "$sum"
+                        },
+                        "unwindUsed": false
+                    }
+                },
+                {
+                    "caseId": "projected-alias",
+                    "expectedCompliant": true,
+                    "compliant": true,
+                    "details": {
+                        "targetMetric": "imdb.rating",
+                        "sortField": "score",
+                        "direction": -1,
+                        "aliasMatch": {
+                            "source": "imdb.rating",
+                            "op": "projected"
+                        },
+                        "unwindUsed": false
+                    }
+                }
+            ],
+            "latencyMicros": {
+                "batchMeans": [
+                    4.3760277777777805,
+                    4.592972222222227,
+                    3.9135833333333396,
+                    4.007777777777793,
+                    3.744305555555548,
+                    4.372194444444438,
+                    4.529999999999998,
+                    4.092444444444443,
+                    3.4258333333333253,
+                    3.3546944444444198,
+                    3.016361111111097,
+                    4.12652777777778,
+                    5.07630555555557,
+                    4.9113888888889,
+                    2.6295833333333323,
+                    3.416888888888915
+                ],
+                "medianBatchMean": 4.050111111111118,
+                "deltaFromFull": -0.017736111111119612
+            }
+        },
+        {
+            "id": "without-alias-resolution",
+            "options": {
+                "resolveAliases": false
+            },
+            "falseAcceptances": 0,
+            "falseAcceptanceRate": 0,
+            "falseRejections": 2,
+            "falseRejectionRate": 0.5,
+            "decisions": [
+                {
+                    "caseId": "direct-descending",
+                    "expectedCompliant": true,
+                    "compliant": true,
+                    "details": {
+                        "targetMetric": "imdb.rating",
+                        "sortField": "imdb.rating",
+                        "direction": -1,
+                        "aliasMatch": null,
+                        "unwindUsed": false
+                    }
+                },
+                {
+                    "caseId": "direct-ascending",
+                    "expectedCompliant": true,
+                    "compliant": true,
+                    "details": {
+                        "targetMetric": "imdb.rating",
+                        "sortField": "imdb.rating",
+                        "direction": 1,
+                        "aliasMatch": null,
+                        "unwindUsed": false
+                    }
+                },
+                {
+                    "caseId": "wrong-field",
+                    "expectedCompliant": false,
+                    "compliant": false,
+                    "reason": "Pipeline sorts on \"runtime\" instead of clarified metric \"imdb.rating\"",
+                    "details": {
+                        "targetClean": "imdb.rating",
+                        "expectedDirection": -1,
+                        "aliasCount": 0
+                    }
+                },
+                {
+                    "caseId": "wrong-direction",
+                    "expectedCompliant": false,
+                    "compliant": false,
+                    "reason": "Pipeline sorts on \"imdb.rating\" with direction 1, expected -1",
+                    "details": {
+                        "targetClean": "imdb.rating",
+                        "expectedDirection": -1,
+                        "aliasCount": 0
+                    }
+                },
+                {
+                    "caseId": "missing-sort",
+                    "expectedCompliant": false,
+                    "compliant": false,
+                    "reason": "Query requested ranking but pipeline contains no $sort stage for metric \"imdb.rating\"",
+                    "details": {
+                        "targetClean": "imdb.rating",
+                        "expectedDirection": -1,
+                        "foundSort": false
+                    }
+                },
+                {
+                    "caseId": "group-alias",
+                    "expectedCompliant": true,
+                    "compliant": false,
+                    "reason": "Pipeline sorts on \"units\" instead of clarified metric \"items.quantity\"",
+                    "details": {
+                        "targetClean": "items.quantity",
+                        "expectedDirection": -1,
+                        "aliasCount": 0
+                    }
+                },
+                {
+                    "caseId": "wrong-group-key",
+                    "expectedCompliant": false,
+                    "compliant": false,
+                    "reason": "Pipeline sorts on \"units\" instead of clarified metric \"items.quantity\"",
+                    "details": {
+                        "targetClean": "items.quantity",
+                        "expectedDirection": -1,
+                        "aliasCount": 0
+                    }
+                },
+                {
+                    "caseId": "missing-unwind",
+                    "expectedCompliant": false,
+                    "compliant": false,
+                    "reason": "Pipeline sorts on \"units\" instead of clarified metric \"items.quantity\"",
+                    "details": {
+                        "targetClean": "items.quantity",
+                        "expectedDirection": -1,
+                        "aliasCount": 0
+                    }
+                },
+                {
+                    "caseId": "projected-alias",
+                    "expectedCompliant": true,
+                    "compliant": false,
+                    "reason": "Pipeline sorts on \"score\" instead of clarified metric \"imdb.rating\"",
+                    "details": {
+                        "targetClean": "imdb.rating",
+                        "expectedDirection": -1,
+                        "aliasCount": 0
+                    }
+                }
+            ],
+            "latencyMicros": {
+                "batchMeans": [
+                    3.5343611111111053,
+                    3.6582222222222227,
+                    3.0299999999999883,
+                    3.8744444444444386,
+                    3.81138888888889,
+                    2.673444444444439,
+                    3.2329444444444437,
+                    3.616111111111119,
+                    3.087166666666658,
+                    3.7960000000000114,
+                    3.61566666666666,
+                    3.4501944444444477,
+                    3.022916666666681,
+                    3.844499999999995,
+                    2.3759722222222184,
+                    3.733444444444432
+                ],
+                "medianBatchMean": 3.5750138888888827,
+                "deltaFromFull": -0.4928333333333548
+            }
+        }
+    ]
+}

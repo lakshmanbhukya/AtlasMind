@@ -1,0 +1,88 @@
+[
+    {
+        "id": "direct-descending",
+        "query": "Show the highest rated films by IMDb rating",
+        "metric": "imdb.rating",
+        "pipeline": [{ "$sort": { "imdb.rating": -1 } }],
+        "expectedCompliant": true,
+        "basis": "The sort ranks by the specified field in descending order."
+    },
+    {
+        "id": "direct-ascending",
+        "query": "Show the lowest rated films by IMDb rating",
+        "metric": "imdb.rating",
+        "pipeline": [{ "$sort": { "imdb.rating": 1 } }],
+        "expectedCompliant": true,
+        "basis": "The sort ranks by the specified field in ascending order."
+    },
+    {
+        "id": "wrong-field",
+        "query": "Show the highest rated films by IMDb rating",
+        "metric": "imdb.rating",
+        "pipeline": [{ "$sort": { "runtime": -1 } }],
+        "expectedCompliant": false,
+        "basis": "Runtime is a different metric from IMDb rating."
+    },
+    {
+        "id": "wrong-direction",
+        "query": "Show the highest rated films by IMDb rating",
+        "metric": "imdb.rating",
+        "pipeline": [{ "$sort": { "imdb.rating": 1 } }],
+        "expectedCompliant": false,
+        "basis": "Ascending order ranks the lowest rating first."
+    },
+    {
+        "id": "missing-sort",
+        "query": "Show the highest rated films by IMDb rating",
+        "metric": "imdb.rating",
+        "pipeline": [{ "$limit": 10 }],
+        "expectedCompliant": false,
+        "basis": "The pipeline applies a limit without ranking."
+    },
+    {
+        "id": "group-alias",
+        "query": "Rank products by highest total units sold",
+        "metric": "items[].quantity",
+        "pipeline": [
+            { "$unwind": "$items" },
+            { "$group": { "_id": "$items.name", "units": { "$sum": "$items.quantity" } } },
+            { "$sort": { "units": -1 } }
+        ],
+        "expectedCompliant": true,
+        "basis": "It sums each product's item quantities and ranks the resulting totals."
+    },
+    {
+        "id": "wrong-group-key",
+        "query": "Rank products by highest total units sold",
+        "metric": "items[].quantity",
+        "pipeline": [
+            { "$unwind": "$items" },
+            { "$group": { "_id": "$storeLocation", "units": { "$sum": "$items.quantity" } } },
+            { "$sort": { "units": -1 } }
+        ],
+        "expectedCompliant": false,
+        "basis": "It ranks stores even though the requested entity is a product."
+    },
+    {
+        "id": "missing-unwind",
+        "query": "Rank products by highest total units sold",
+        "metric": "items[].quantity",
+        "pipeline": [
+            { "$group": { "_id": "$items.name", "units": { "$sum": "$items.quantity" } } },
+            { "$sort": { "units": -1 } }
+        ],
+        "expectedCompliant": false,
+        "basis": "It groups on the array of names and passes an array to the group accumulator."
+    },
+    {
+        "id": "projected-alias",
+        "query": "Show the highest rated films by IMDb rating",
+        "metric": "imdb.rating",
+        "pipeline": [
+            { "$project": { "title": 1, "score": { "$ifNull": ["$imdb.rating", 0] } } },
+            { "$sort": { "score": -1 } }
+        ],
+        "expectedCompliant": true,
+        "basis": "For films with a numeric IMDb rating, the alias copies the requested metric. This fixture assumes that input domain."
+    }
+]

@@ -1,0 +1,2668 @@
+{
+    "snapshotSha256": "cb7bb39bbd433183ca388f839e34024f28dcc2f02acb00c0e44ff72dede9ded8",
+    "labelsSha256": "e09718a121039403767cc23c6a12a7d13a58dc7d2e5bf2f0af8e29cf645ae6ac",
+    "implementation": {
+        "eval2/camera_ready/verification/schemaSampling.js": "9a36968a424e8f9abdd89c798384f62b1f55292afe130e5253196c72e4063733",
+        "server/src/services/schemaProfiler.js": "3a6c4c44e47c43a3cd5d1f027645597e85d028372364516d97554de0d1f7678f",
+        "server/src/services/ambiguityGate.js": "e5ae0e80eb2b78fd15959a6bfba0b407b4656aca99a5c300b09ca6ac4fdeee1e"
+    },
+    "poolSize": 150,
+    "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+    ],
+    "referenceSampleSize": 5,
+    "proximityThreshold": 3,
+    "replayedQueries": 330,
+    "scoredQueries": 318,
+    "summary": {
+        "3": {
+            "fieldCoverage": {
+                "mean": 0.9470873786407766,
+                "min": 0.8349514563106796,
+                "max": 0.9902912621359223
+            },
+            "recall": {
+                "mean": 0.5507246376811594,
+                "min": 0.5507246376811594,
+                "max": 0.5507246376811594
+            },
+            "precision": {
+                "mean": 0.5164917274506315,
+                "min": 0.4935064935064935,
+                "max": 0.5205479452054794
+            },
+            "f1": {
+                "mean": 0.5330117692456108,
+                "min": 0.5205479452054794,
+                "max": 0.5352112676056338
+            },
+            "unnecessaryClarificationRate": {
+                "mean": 0.1429718875502008,
+                "min": 0.14056224899598393,
+                "max": 0.1566265060240964
+            },
+            "profilingMs": {
+                "mean": 0.5228699999999946,
+                "min": 0.348700000000008,
+                "max": 0.8492999999999711
+            },
+            "gateMsPerQuery": {
+                "mean": 0.11981092424242427,
+                "min": 0.09625212121212219,
+                "max": 0.251689090909091
+            }
+        },
+        "5": {
+            "fieldCoverage": {
+                "mean": 0.9723300970873788,
+                "min": 0.912621359223301,
+                "max": 0.9902912621359223
+            },
+            "recall": {
+                "mean": 0.5507246376811594,
+                "min": 0.5507246376811594,
+                "max": 0.5507246376811594
+            },
+            "precision": {
+                "mean": 0.5191958726205301,
+                "min": 0.4935064935064935,
+                "max": 0.5205479452054794
+            },
+            "f1": {
+                "mean": 0.5344781014856262,
+                "min": 0.5205479452054794,
+                "max": 0.5352112676056338
+            },
+            "unnecessaryClarificationRate": {
+                "mean": 0.14136546184738955,
+                "min": 0.14056224899598393,
+                "max": 0.1566265060240964
+            },
+            "profilingMs": {
+                "mean": 0.7092300000000421,
+                "min": 0.4277999999999338,
+                "max": 1.6242999999999483
+            },
+            "gateMsPerQuery": {
+                "mean": 0.11114606060606065,
+                "min": 0.09226939393939354,
+                "max": 0.148376363636364
+            }
+        },
+        "10": {
+            "fieldCoverage": {
+                "mean": 0.9878640776699033,
+                "min": 0.970873786407767,
+                "max": 0.9902912621359223
+            },
+            "recall": {
+                "mean": 0.5507246376811594,
+                "min": 0.5507246376811594,
+                "max": 0.5507246376811594
+            },
+            "precision": {
+                "mean": 0.5205479452054794,
+                "min": 0.5205479452054794,
+                "max": 0.5205479452054794
+            },
+            "f1": {
+                "mean": 0.5352112676056339,
+                "min": 0.5352112676056338,
+                "max": 0.5352112676056338
+            },
+            "unnecessaryClarificationRate": {
+                "mean": 0.14056224899598393,
+                "min": 0.14056224899598393,
+                "max": 0.14056224899598393
+            },
+            "profilingMs": {
+                "mean": 1.0472099999999727,
+                "min": 0.7393999999999323,
+                "max": 1.5005999999998494
+            },
+            "gateMsPerQuery": {
+                "mean": 0.11201104545454547,
+                "min": 0.09577393939393915,
+                "max": 0.13572060606060624
+            }
+        },
+        "20": {
+            "fieldCoverage": {
+                "mean": 0.9907766990291265,
+                "min": 0.9902912621359223,
+                "max": 1
+            },
+            "recall": {
+                "mean": 0.5507246376811594,
+                "min": 0.5507246376811594,
+                "max": 0.5507246376811594
+            },
+            "precision": {
+                "mean": 0.5205479452054794,
+                "min": 0.5205479452054794,
+                "max": 0.5205479452054794
+            },
+            "f1": {
+                "mean": 0.5352112676056339,
+                "min": 0.5352112676056338,
+                "max": 0.5352112676056338
+            },
+            "unnecessaryClarificationRate": {
+                "mean": 0.14056224899598393,
+                "min": 0.14056224899598393,
+                "max": 0.14056224899598393
+            },
+            "profilingMs": {
+                "mean": 1.6565299999999865,
+                "min": 1.0853000000001884,
+                "max": 2.6082000000001244
+            },
+            "gateMsPerQuery": {
+                "mean": 0.11598531818181812,
+                "min": 0.09671393939393882,
+                "max": 0.14021363636363662
+            }
+        }
+    },
+    "settings": [
+        {
+            "seed": 1,
+            "sampleSize": 3,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 58,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9514563106796117,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.8492999999999711,
+            "gateMsPerQuery": 0.251689090909091
+        },
+        {
+            "seed": 1,
+            "sampleSize": 5,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 61,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9805825242718447,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.0884999999999536,
+            "gateMsPerQuery": 0.145807878787879
+        },
+        {
+            "seed": 1,
+            "sampleSize": 10,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.3478000000000065,
+            "gateMsPerQuery": 0.132591515151515
+        },
+        {
+            "seed": 1,
+            "sampleSize": 20,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.9121000000000095,
+            "gateMsPerQuery": 0.12072636363636327
+        },
+        {
+            "seed": 2,
+            "sampleSize": 3,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.7186000000001513,
+            "gateMsPerQuery": 0.13771787878787853
+        },
+        {
+            "seed": 2,
+            "sampleSize": 5,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.7986000000000786,
+            "gateMsPerQuery": 0.148376363636364
+        },
+        {
+            "seed": 2,
+            "sampleSize": 10,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.3958999999999833,
+            "gateMsPerQuery": 0.11579060606060618
+        },
+        {
+            "seed": 2,
+            "sampleSize": 20,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 2.0118999999999687,
+            "gateMsPerQuery": 0.13891515151515182
+        },
+        {
+            "seed": 3,
+            "sampleSize": 3,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 50,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 39,
+                "TN": 210,
+                "FN": 31
+            },
+            "fieldCoverage": 0.8737864077669902,
+            "recall": 0.5507246376811594,
+            "precision": 0.4935064935064935,
+            "f1": 0.5205479452054794,
+            "unnecessaryClarificationRate": 0.1566265060240964,
+            "profilingMs": 0.44810000000006767,
+            "gateMsPerQuery": 0.10161606060606077
+        },
+        {
+            "seed": 3,
+            "sampleSize": 5,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 54,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 39,
+                "TN": 210,
+                "FN": 31
+            },
+            "fieldCoverage": 0.912621359223301,
+            "recall": 0.5507246376811594,
+            "precision": 0.4935064935064935,
+            "f1": 0.5205479452054794,
+            "unnecessaryClarificationRate": 0.1566265060240964,
+            "profilingMs": 0.46670000000017353,
+            "gateMsPerQuery": 0.09226939393939354
+        },
+        {
+            "seed": 3,
+            "sampleSize": 10,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.7817999999999756,
+            "gateMsPerQuery": 0.11533272727272725
+        },
+        {
+            "seed": 3,
+            "sampleSize": 20,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.1987000000001444,
+            "gateMsPerQuery": 0.10528393939393936
+        },
+        {
+            "seed": 4,
+            "sampleSize": 3,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 59,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9611650485436893,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.3949999999999818,
+            "gateMsPerQuery": 0.10881636363636366
+        },
+        {
+            "seed": 4,
+            "sampleSize": 5,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 59,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9611650485436893,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.5351000000000568,
+            "gateMsPerQuery": 0.10839575757575776
+        },
+        {
+            "seed": 4,
+            "sampleSize": 10,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.7917999999999665,
+            "gateMsPerQuery": 0.1236060606060605
+        },
+        {
+            "seed": 4,
+            "sampleSize": 20,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 2.0658999999998287,
+            "gateMsPerQuery": 0.11289787878787882
+        },
+        {
+            "seed": 5,
+            "sampleSize": 3,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 61,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9805825242718447,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.6992999999999938,
+            "gateMsPerQuery": 0.12067424242424239
+        },
+        {
+            "seed": 5,
+            "sampleSize": 5,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.9450000000001637,
+            "gateMsPerQuery": 0.11960515151515183
+        },
+        {
+            "seed": 5,
+            "sampleSize": 10,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.381900000000087,
+            "gateMsPerQuery": 0.13514757575757577
+        },
+        {
+            "seed": 5,
+            "sampleSize": 20,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.9600000000000364,
+            "gateMsPerQuery": 0.11355545454545418
+        },
+        {
+            "seed": 6,
+            "sampleSize": 3,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.5041999999998552,
+            "gateMsPerQuery": 0.11712969696969719
+        },
+        {
+            "seed": 6,
+            "sampleSize": 5,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.7647000000001754,
+            "gateMsPerQuery": 0.10580181818181837
+        },
+        {
+            "seed": 6,
+            "sampleSize": 10,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.7393999999999323,
+            "gateMsPerQuery": 0.0976745454545456
+        },
+        {
+            "seed": 6,
+            "sampleSize": 20,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.5833000000000084,
+            "gateMsPerQuery": 0.14021363636363662
+        },
+        {
+            "seed": 7,
+            "sampleSize": 3,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 21,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 61,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9320388349514563,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.593900000000076,
+            "gateMsPerQuery": 0.1173869696969694
+        },
+        {
+            "seed": 7,
+            "sampleSize": 5,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.6242999999999483,
+            "gateMsPerQuery": 0.11326878787878782
+        },
+        {
+            "seed": 7,
+            "sampleSize": 10,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.8305000000000291,
+            "gateMsPerQuery": 0.10700848484848531
+        },
+        {
+            "seed": 7,
+            "sampleSize": 20,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.6453999999998814,
+            "gateMsPerQuery": 0.12738757575757517
+        },
+        {
+            "seed": 8,
+            "sampleSize": 3,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 50,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 39,
+                "TN": 210,
+                "FN": 31
+            },
+            "fieldCoverage": 0.8737864077669902,
+            "recall": 0.5507246376811594,
+            "precision": 0.4935064935064935,
+            "f1": 0.5205479452054794,
+            "unnecessaryClarificationRate": 0.1566265060240964,
+            "profilingMs": 0.48700000000008004,
+            "gateMsPerQuery": 0.09625212121212219
+        },
+        {
+            "seed": 8,
+            "sampleSize": 5,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 61,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9805825242718447,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.7170999999998457,
+            "gateMsPerQuery": 0.10866878787878842
+        },
+        {
+            "seed": 8,
+            "sampleSize": 10,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.2944000000002234,
+            "gateMsPerQuery": 0.13572060606060624
+        },
+        {
+            "seed": 8,
+            "sampleSize": 20,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 2.6082000000001244,
+            "gateMsPerQuery": 0.11343666666666649
+        },
+        {
+            "seed": 9,
+            "sampleSize": 3,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 21,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 59,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.912621359223301,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.7514999999998508,
+            "gateMsPerQuery": 0.10494727272727246
+        },
+        {
+            "seed": 9,
+            "sampleSize": 5,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 21,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 60,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9223300970873787,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.0500999999999294,
+            "gateMsPerQuery": 0.11840090909090853
+        },
+        {
+            "seed": 9,
+            "sampleSize": 10,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 60,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.970873786407767,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.2436999999999898,
+            "gateMsPerQuery": 0.11413151515151489
+        },
+        {
+            "seed": 9,
+            "sampleSize": 20,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 2.093199999999797,
+            "gateMsPerQuery": 0.1050036363636371
+        },
+        {
+            "seed": 10,
+            "sampleSize": 3,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 21,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 58,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9029126213592233,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.529399999999896,
+            "gateMsPerQuery": 0.11740939393939422
+        },
+        {
+            "seed": 10,
+            "sampleSize": 5,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 58,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9514563106796117,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.46420000000034634,
+            "gateMsPerQuery": 0.10423696969696997
+        },
+        {
+            "seed": 10,
+            "sampleSize": 10,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.7523999999998523,
+            "gateMsPerQuery": 0.10038575757575652
+        },
+        {
+            "seed": 10,
+            "sampleSize": 20,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.6037999999998647,
+            "gateMsPerQuery": 0.10453787878787862
+        },
+        {
+            "seed": 11,
+            "sampleSize": 3,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 60,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.970873786407767,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.4922999999998865,
+            "gateMsPerQuery": 0.120051818181818
+        },
+        {
+            "seed": 11,
+            "sampleSize": 5,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.48489999999992506,
+            "gateMsPerQuery": 0.1050739393939404
+        },
+        {
+            "seed": 11,
+            "sampleSize": 10,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.1237999999998465,
+            "gateMsPerQuery": 0.09577393939393915
+        },
+        {
+            "seed": 11,
+            "sampleSize": 20,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 2.052599999999984,
+            "gateMsPerQuery": 0.11673969696969724
+        },
+        {
+            "seed": 12,
+            "sampleSize": 3,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 59,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9611650485436893,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.44259999999985666,
+            "gateMsPerQuery": 0.11660636363636293
+        },
+        {
+            "seed": 12,
+            "sampleSize": 5,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 60,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.970873786407767,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.5192000000001826,
+            "gateMsPerQuery": 0.10977212121212108
+        },
+        {
+            "seed": 12,
+            "sampleSize": 10,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.5005999999998494,
+            "gateMsPerQuery": 0.13014151515151504
+        },
+        {
+            "seed": 12,
+            "sampleSize": 20,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.8368000000000393,
+            "gateMsPerQuery": 0.1303596969696972
+        },
+        {
+            "seed": 13,
+            "sampleSize": 3,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 21,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 51,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 39,
+                "TN": 210,
+                "FN": 31
+            },
+            "fieldCoverage": 0.8349514563106796,
+            "recall": 0.5507246376811594,
+            "precision": 0.4935064935064935,
+            "f1": 0.5205479452054794,
+            "unnecessaryClarificationRate": 0.1566265060240964,
+            "profilingMs": 0.348700000000008,
+            "gateMsPerQuery": 0.10424666666666588
+        },
+        {
+            "seed": 13,
+            "sampleSize": 5,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 60,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.970873786407767,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.4277999999999338,
+            "gateMsPerQuery": 0.10448484848484854
+        },
+        {
+            "seed": 13,
+            "sampleSize": 10,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 61,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9805825242718447,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.1136999999998807,
+            "gateMsPerQuery": 0.10404181818181783
+        },
+        {
+            "seed": 13,
+            "sampleSize": 20,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.7118000000000393,
+            "gateMsPerQuery": 0.10805757575757607
+        },
+        {
+            "seed": 14,
+            "sampleSize": 3,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 59,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9611650485436893,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.5172999999999774,
+            "gateMsPerQuery": 0.11450969696969684
+        },
+        {
+            "seed": 14,
+            "sampleSize": 5,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 60,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.970873786407767,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.6758999999997286,
+            "gateMsPerQuery": 0.09657303030302997
+        },
+        {
+            "seed": 14,
+            "sampleSize": 10,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 61,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9805825242718447,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.7692999999999302,
+            "gateMsPerQuery": 0.10514818181818142
+        },
+        {
+            "seed": 14,
+            "sampleSize": 20,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.1485999999999876,
+            "gateMsPerQuery": 0.09671393939393882
+        },
+        {
+            "seed": 15,
+            "sampleSize": 3,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 61,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9805825242718447,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.5302000000001499,
+            "gateMsPerQuery": 0.10729121212121258
+        },
+        {
+            "seed": 15,
+            "sampleSize": 5,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 61,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9805825242718447,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.5890999999996893,
+            "gateMsPerQuery": 0.09997696969696997
+        },
+        {
+            "seed": 15,
+            "sampleSize": 10,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.7483000000001994,
+            "gateMsPerQuery": 0.10997909090909051
+        },
+        {
+            "seed": 15,
+            "sampleSize": 20,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 63,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 1,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.9234999999998763,
+            "gateMsPerQuery": 0.09992030303030305
+        },
+        {
+            "seed": 16,
+            "sampleSize": 3,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 59,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9611650485436893,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.3591999999998734,
+            "gateMsPerQuery": 0.10739363636363729
+        },
+        {
+            "seed": 16,
+            "sampleSize": 5,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 61,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9805825242718447,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.44590000000016516,
+            "gateMsPerQuery": 0.11818666666666545
+        },
+        {
+            "seed": 16,
+            "sampleSize": 10,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.4151999999999134,
+            "gateMsPerQuery": 0.11698212121212126
+        },
+        {
+            "seed": 16,
+            "sampleSize": 20,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.0853000000001884,
+            "gateMsPerQuery": 0.1151093939393928
+        },
+        {
+            "seed": 17,
+            "sampleSize": 3,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 60,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.970873786407767,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.42200000000002547,
+            "gateMsPerQuery": 0.11348121212121248
+        },
+        {
+            "seed": 17,
+            "sampleSize": 5,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 61,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9805825242718447,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.7537999999999556,
+            "gateMsPerQuery": 0.11929666666666587
+        },
+        {
+            "seed": 17,
+            "sampleSize": 10,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.0603000000000975,
+            "gateMsPerQuery": 0.10678181818181905
+        },
+        {
+            "seed": 17,
+            "sampleSize": 20,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.2612999999996646,
+            "gateMsPerQuery": 0.12922030303030266
+        },
+        {
+            "seed": 18,
+            "sampleSize": 3,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 58,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9514563106796117,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.38990000000012515,
+            "gateMsPerQuery": 0.11912515151515105
+        },
+        {
+            "seed": 18,
+            "sampleSize": 5,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 58,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9514563106796117,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.6273000000001048,
+            "gateMsPerQuery": 0.11425303030303054
+        },
+        {
+            "seed": 18,
+            "sampleSize": 10,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 61,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9805825242718447,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.8622000000000298,
+            "gateMsPerQuery": 0.09724727272727333
+        },
+        {
+            "seed": 18,
+            "sampleSize": 20,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.1266000000000531,
+            "gateMsPerQuery": 0.10645727272727307
+        },
+        {
+            "seed": 19,
+            "sampleSize": 3,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.5534999999999854,
+            "gateMsPerQuery": 0.1035948484848494
+        },
+        {
+            "seed": 19,
+            "sampleSize": 5,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.7154000000000451,
+            "gateMsPerQuery": 0.09724030303030332
+        },
+        {
+            "seed": 19,
+            "sampleSize": 10,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.0492999999996755,
+            "gateMsPerQuery": 0.09683424242424267
+        },
+        {
+            "seed": 19,
+            "sampleSize": 20,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.1062000000001717,
+            "gateMsPerQuery": 0.12071787878787814
+        },
+        {
+            "seed": 20,
+            "sampleSize": 3,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.4254000000000815,
+            "gateMsPerQuery": 0.1162787878787874
+        },
+        {
+            "seed": 20,
+            "sampleSize": 5,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.4910000000004402,
+            "gateMsPerQuery": 0.09323181818181872
+        },
+        {
+            "seed": 20,
+            "sampleSize": 10,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 0.7418999999999869,
+            "gateMsPerQuery": 0.09990151515151575
+        },
+        {
+            "seed": 20,
+            "sampleSize": 20,
+            "coverageByDatabase": {
+                "sample_supplies": {
+                    "observed": 14,
+                    "pool": 14
+                },
+                "sample_analytics": {
+                    "observed": 26,
+                    "pool": 26
+                },
+                "sample_mflix": {
+                    "observed": 62,
+                    "pool": 63
+                }
+            },
+            "confusionMatrix": {
+                "TP": 38,
+                "FP": 35,
+                "TN": 214,
+                "FN": 31
+            },
+            "fieldCoverage": 0.9902912621359223,
+            "recall": 0.5507246376811594,
+            "precision": 0.5205479452054794,
+            "f1": 0.5352112676056338,
+            "unnecessaryClarificationRate": 0.14056224899598393,
+            "profilingMs": 1.1954000000000633,
+            "gateMsPerQuery": 0.11445212121212177
+        }
+    ]
+}

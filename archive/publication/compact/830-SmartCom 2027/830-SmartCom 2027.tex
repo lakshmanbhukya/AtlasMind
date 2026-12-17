@@ -1,0 +1,318 @@
+\documentclass{svproc}
+\usepackage{url}
+\def\UrlFont{\rmfamily}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\newcommand{\ttt}[1]{\texttt{#1}}
+\newcommand{\mq}[1]{\texttt{\$#1}}
+\begin{document}
+\mainmatter
+\pagestyle{empty}
+\title{AMB-MQL: Ambiguity-Aware Natural Language to MongoDB Query Generation}
+\titlerunning{AMB-MQL}
+\author{T. Srilakshmi \and Davuluri Hima Bindu \and
+Bhukya Lakshman Singh Naik \and Devineni Devi Vara Prasad}
+\authorrunning{T. Srilakshmi et al.}
+\institute{Department of Computer Science and Engineering,\\
+Prasad V. Potluri Siddhartha Institute of Technology, Vijayawada, India\\
+\email{tslakshmi@pvpsiddhartha.ac.in, himabindudavuluri3112@gmail.com}\\
+\email{lakshmannaikbhukya17@gmail.com, varaprasaddevineni88@gmail.com}}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+When asked for the top products, a language model may silently rank by price or quantity. AMB-MQL uses sampled MongoDB schemas to ask which metric to use. We annotated 330 queries across three databases. On 318 scored queries, the extended gate reduced unnecessary clarification from 45.0\% to 14.1\%. Both gates missed all paraphrases. In a 100-query experiment, the baseline gate without verification reduced silent assumptions from 25/38 (65.8\%) with model-led clarification to 7/38 (18.4\%). In a separate run on the same queries with one simulated reply per interactive method, the extended gate with verification reduced silent assumptions from 31/38 to 10/38 but increased interruptions from 2/62 to 13/62 clear requests. Both reductions came from lexical ambiguity. The difference in strict agreement on synthetic data was inconclusive (17/81 versus 14/81). Only a post hoc relaxation of ranking length reversed the difference.
+\keywords{Natural language interfaces, MongoDB, ambiguity resolution, clarification, pipeline validation}
+\end{abstract}
+
+\section{Introduction}
+``Show the top products.'' A store manager might want the products that sold the most units or those with the highest unit price. Both rankings can come from the same sales documents. A MongoDB pipeline can group line items by product and compute either ranking~\cite{mongodb2024agg}. Successful execution alone cannot tell the manager which interpretation the system chose.
+
+We call it a \emph{silent assumption} when a system returns a pipeline for an ambiguous request without asking for clarification. Asking about every ranking would prevent silent choices but interrupt users who already supplied a metric. How often can a system prevent a silent choice without interrupting a clear request?
+
+AMB-MQL uses a deterministic gate before pipeline generation (Fig.~\ref{fig:flow}). When a trigger such as ``top'' matches and several numeric fields are available in sampled documents, the gate can offer those fields on a clarification card. The extended gate also checks whether nearby words already identify the metric. The gate itself makes no language model call.
+
+We scored the gate on 318 of 330 annotated requests. We then compared direct generation, model-led clarification and gated generation on 100 requests. A separate 25-request study matched reply budgets. We repeated the 100 requests with the extended gate and verifier and replayed eligible pipelines on synthetic data. These tests distinguish detection from clarification and result agreement. A model can ask about a metric even if the gate misses a cue. A pipeline can use the right metric but group the wrong records.
+
+\section{System Architecture}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+ b/.style={draw,rounded corners=1.5pt,font=\footnotesize,align=center,minimum height=8mm,minimum width=19mm},
+ >=Stealth,node distance=5mm]
+\node[b] (s) {Profile\\schema};
+\node[b,right=of s] (g) {Check for\\ambiguity};
+\node[b,right=10mm of g] (l) {Generate\\pipeline};
+\node[b,right=of l] (v) {Verify\\ranking};
+\node[b,right=of v] (e) {Validate\\and read};
+\node[b,below=6mm of g,fill=gray!10] (q) {Ask for\\metric};
+\draw[->] (s)--(g);
+\draw[->] (g)--node[above,font=\scriptsize]{clear}(l);
+\draw[->] (g)--(q);
+\draw[->] (q)-|node[pos=.25,above,font=\scriptsize]{reply}(l);
+\draw[->] (l)--(v);
+\draw[->] (v)--(e);
+\end{tikzpicture}
+\caption{Read request with both checks enabled. Verification requires a target metric. Table~\ref{tab:run-settings} lists the steps used in each experiment.}
+\label{fig:flow}
+\end{figure}
+
+\textbf{When to Ask.}
+The profiler samples five documents per authorized collection with \mq{sample} and records paths, BSON types and example values. A field present in 5\% of documents has about a 77\% chance of escaping five independent draws. The gate can offer only fields it sees.
+
+The gate matches 15 ranking terms at word boundaries and collects numeric fields, excluding identifiers and years. In the sales schema, ``top'' matches and both \ttt{items[].quantity} and \ttt{items[].price} qualify. Neither appears in the request, so the gate offers a choice. Without a trigger, even a paraphrase with the same ambiguity passes through.
+
+The extended gate ignores idioms such as ``at least one'' and recognizes a field name or synonym near a ranking term. For example, ``highest unit price'' binds price within the three-token window used in the replay. Explicit phrases such as ``by price'' also bind a metric. If at least two candidates remain without a binding, the gate offers up to four choices plus ``Other'' for free text. Users can bypass the question. The service checks a selected field against the list and schema.
+
+Mean gate latency was 129.07\,\textmu s (median 105.8, p99 407.2) versus a reported 14.61\,\textmu s at baseline, whose trace is unavailable.
+
+\textbf{From a Reply to a Ranking.}
+Suppose the intended ranking is by units sold. In the uniform comparison, the simulator knows this intent and selects quantity if offered. If the list omits quantity, it supplies the metric through ``Other.'' It answers an open question in words and bypasses a question on a clear request. The generator receives the answer without a reference pipeline. All experimental replies were simulated.
+
+The service builds the prompt from the request, schema, aggregation rules and up to three retrieved examples. For units sold, \mq{unwind} produces one row per line item. The pipeline groups rows by product name and sums the quantity for each product. It then sorts the resulting field, \ttt{totalQuantity}, in descending order.
+
+The verifier traces the sort key to a field or a supported expression through one grouping stage or projection aliases. Sorting by price or sorting the total in ascending order fails the check. The verifier accepts several accumulators, so a match on quantity alone cannot establish whether the pipeline sums units or averages them.
+
+\textbf{Validation and Execution.}
+The validator recursively rejects \mq{function}, \mq{accumulator} and \mq{where}, caps top-level pipelines at 20 stages and checks nested stages against a list of 20 allowed stages. It resolves collection references, including document-form sources, and rejects system namespaces and collections outside the authorized scope. If no limit is present it adds a 1,000-row limit.
+
+Writes via \mq{out} or \mq{merge} require confirmation. A single-use HS256 token~\cite{rfc7519,rfc7518} binds the pipeline, collection, scope and session for ten minutes. The service checks the request again when the user submits the token. A unique index prevents reuse of its identifier. The requesting session can approve its own write, so confirmation provides no separation of duties.
+
+The service pools handles by connection and identifies each connection by an unsalted SHA-256 digest of its URI. It stores connection strings under AES-256-CBC with a fresh 16-byte IV~\cite{dworkin2001modes}. The ciphertext lacks an integrity tag. The service requires a key at startup.
+ 
+\section{Experimental Setup}
+\textbf{Benchmark and Annotation.}
+Each of three Atlas databases contributed 110 of the 330 queries. We used sales with nested line items from \ttt{sample\_supplies}, accounts and transactions from \ttt{sample\_analytics} and movies, comments and awards from \ttt{sample\_mflix}. We designed requests around lexical cues, paraphrases, grouping, explicit fields, bounds and plain requests. Annotators labeled 83 ambiguous and 247 clear.
+
+Gate scoring excludes 12 ambiguous requests about unspecified time periods (\ttt{OOS\_UNSCORED}). Two further ambiguous requests concern grouping in scopes with fewer than two numeric candidates. The scoring rule counts both as clear because the gate cannot offer competing metrics. This leaves 318 scored requests, 249 clear and 69 ambiguous. The latter comprise 38 lexical cases (\ttt{AMB\_LEX}), 26 paraphrases (\ttt{AMB\_PARA}) and five cases with unspecified grouping granularity (\ttt{CLR\_AGG}), such as missing age intervals. We also report recall when the 12 temporal requests are included.
+
+Annotator A (intermediate MongoDB experience) labeled all 330 queries. Annotator B (beginner) provided a second label for 95 using the same guide. The initial pass was unblinded. The protocol records a blind relabeling of eight movie requests by Annotator A. On the binary ambiguous/clear label, the annotators agreed on 93/95 (97.89\%), $\kappa=0.9568$, PABAK $=0.9579$. Both disagreements were among four extra rows (\ttt{mflix-0300}, \ttt{mflix-0314}) annotated outside the stratified sample; on the 91 sampled queries $\kappa=1.0000$. Because \ttt{AMB\_LEX} is defined by trigger words, agreement there shows both annotators applied the rule, not independent judgement; lexical recall is definitional for the same reason.
+ 
+\textbf{Experimental Conditions.}
+Table~\ref{tab:run-settings} distinguishes the offline gate test from the generation studies.
+
+\textbf{Historical 100-query run.}
+We sampled 35 lexical and 20 paraphrased requests designed to be ambiguous and 15 from each of the three clear categories (explicit fields, bounds and plain requests). Annotators judged 13 lexical and four paraphrased requests clear, leaving 38 ambiguous (22 lexical, 16 paraphrased) and 62 clear. C2 used the baseline gate without verification. The simulator selected an option or bypassed the gate. C0b recorded no replies, so the methods had unequal opportunities to resolve questions. The extended gate was tested separately for interruptions on the 62 clear requests.
+
+\textbf{Uniform 25-query comparison.}
+On 10 ambiguous and 15 clear sales requests, C0b and C2 each allowed one simulated reply. C2 used the extended gate. The scorer applied the verifier to ambiguous pipelines from all three conditions. Five clear requests had specific checks and the other ten required only a nonempty pipeline. Unresolved requests failed. These checks measure pipeline structure, not execution equivalence.
+
+\textbf{Later extension.}
+We repeated the 100 requests with GPT-OSS 120B and the 25 supplies requests with 20B. Both runs used a fixed example bank and the same one-reply budget for C0b and C2. Only C2 used the extended gate and ran the verifier when a structured reply led to a pipeline. Unchecked pipelines did not count as verifier passes. We tested all six examples on MongoDB 8.0.8 fixtures and checked for overlap with the benchmark. The prompt selected up to three by database and collection. We disabled memory writes so one request could not add examples for the next.
+
+\begin{table}[tb]
+\caption{Reproducibility settings. Counts are distinct questions per
+condition (ambiguous/clear). NR means unrecorded.}
+\label{tab:run-settings}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{.24\linewidth}@{\hspace{.02\linewidth}}p{.74\linewidth}@{}}
+\hline
+Study & Inputs, clarification and scoring \\
+\hline
+Accepted gate & Three databases, 318 of 330 (69/249). Baseline and
+extended gates only. Score recall and unnecessary prompts. \\
+Accepted 120B & Three databases, 100 (38/62). C0b has no recorded
+reply. C2 uses the baseline gate, selection or bypass, and no verifier.
+Score silent assumptions and interruptions. \\
+Uniform 120B & Supplies, 25 (10/15). One simulated reply. C2 uses the
+extended gate (distance NR). Score ambiguous pipelines with the verifier and clear
+ones with legacy checks. \\
+\hline
+Extension 120B & Same 100. One simulated reply. C2 uses the extended
+gate and checks pipelines after structured replies. Score silence,
+interruptions, turns and pipeline shape. \\
+Extension 20B & Same 25 supplies questions. Same extension settings
+and scoring. Neither generation run scored execution equivalence. \\
+\hline
+\end{tabular}\par
+\smallskip
+\begin{minipage}{\linewidth}
+\raggedright\footnotesize
+Groq GPT-OSS runs use C0a (direct), C0b (model may ask) and C2
+(gate plus model). Reply limits apply to C0b and C2. The gate replay
+and extensions use a three-token window. Historical runners specify temperature
+0.1. Historical top-$p$, output cap, examples and runtime versions
+are NR. Extensions use temperature 0.1, top-$p$ 1, a 2,048-token cap,
+up to three fixed examples, Node.js 24.17.0 and Groq SDK 0.12.0.
+\end{minipage}
+\end{table}
+
+\section{Historical Results}
+\textbf{Gate Evaluation.}
+The extended gate removed 77 of 112 false positives without changing recall (Table~\ref{tab:gate}). Proximity resolved 42 bounds, field or synonym binding resolved 33 explicit metrics and the idiom guard resolved two other cases. All 35 remaining false positives came from the 73 requests designed as lexically ambiguous. Annotators judged these 35 clear. Including the 12 temporal requests adds one detection and lowers recall to 39/81 (48.1\%).
+
+\begin{table}[!htbp]
+\centering
+\caption{Gate performance on 318 requests. Rates in percent with 95\% Wilson intervals. Lexical recall follows from the trigger definition.}
+\label{tab:gate}
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Measure & Baseline & Extended \\
+\midrule
+Lexical recall (38) & 100 [90.8, 100] & 100 [90.8, 100] \\
+Paraphrase recall (26) & 0 [0, 12.9] & 0 [0, 12.9] \\
+Grouping recall (5) & 0 [0, 43.4] & 0 [0, 43.4] \\
+Overall recall (69) & 55.1 [43.4, 66.2] & 55.1 [43.4, 66.2] \\
+Precision & 25.3 [19.0, 32.8] & 52.1 [40.8, 63.1] \\
+F1 & 34.7 & 53.5 \\
+Specificity (249) & 55.0 [48.8, 61.1] & 85.9 [81.1, 89.7] \\
+Unnecessary prompts (249) & 45.0 [38.9, 51.2] & 14.1 [10.3, 18.9] \\
+TP / FP / TN / FN & 38 / 112 / 137 / 31 & 38 / 35 / 214 / 31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both gates detected all 38 lexical requests but missed every paraphrase and grouping ambiguity. Precision rose from 25.3\% to 52.1\%.
+ 
+\begin{table}[!htbp]
+\centering
+\caption{Historical GPT-OSS 120B run. Rates in percent with 95\% Wilson intervals where available. The extended gate row covers only the separate interruption test.}
+\label{tab:e2e}
+\scriptsize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Measure (requests) & C0a & C0b & C2 \\
+\midrule
+Silent (38) & 100 [90.8, 100] & 65.8 [49.9, 78.8] & 18.4 [9.2, 33.4] \\
+Silent, lexical (22) & 100 [85.1, 100] & 81.8 [61.5, 92.7] & 0.0 [0, 14.9] \\
+Silent, paraphrase (16) & 100 [80.6, 100] & 43.8 [23.1, 66.8] & 43.8 [23.1, 66.8] \\
+\midrule
+Metric, lexical (22) & 63.6 [43.0, 80.3] & 50.0 [30.7, 69.3] & 100 [85.1, 100] \\
+Metric, paraphrase (16) & 37.5 [18.5, 61.4] & 18.8 [6.6, 43.0] & 18.8 [6.6, 43.0] \\
+Audited check (45) & 100 [92.1, 100] & 100 [92.1, 100] & 100 [92.1, 100] \\
+Valid, clear (62) & 100 [94.2, 100] & 90.3 [80.5, 95.5] & 95.2 [86.7, 98.3] \\
+Valid, all (100) & 100 [96.3, 100] & 81.0 [72.2, 87.5] & 88.0 [80.2, 93.0] \\
+\midrule
+Gate asked (100) & 0.0 & 0.0 & 59.0 \\
+Model asked (100) & 0.0 & 19.0 & 12.0 \\
+Clear interrupted (62) & 0 [0, 5.8] & 9.7 [4.5, 19.5] & 64.5 [52.1, 75.3] \\
+Extended gate (62) & 0 [0, 5.8] & 9.7 [4.5, 19.5] & 41.9 [30.5, 54.3] \\
+\midrule
+Mean tokens & 1911.8 & 1883.3 & 1895.2 \\
+Latency (s), median / mean & 1.40 / 18.80 & 1.38 / 19.28 & 1.23 / 19.82 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Historical generation.} For the 38 ambiguous requests, silent assumptions fell from 25/38 (65.8\%) with C0b to 7/38 (18.4\%) with C2 (Table~\ref{tab:e2e}). All 18 changes favored C2 and involved lexical cues. 
+
+The paired difference was $-47.4$ points (bootstrap 95\% interval $-63.2$ to $-31.6$, two-sided exact McNemar $p=7.63\times10^{-6}$). Recounting silent returns by design label gave 55/55, 36/55 and 8/55 for C0a, C0b and C2 ($-50.9$ points, interval $-63.6$ to $-38.2$, 28 versus zero changes, $p=7.45\times10^{-9}$).
+
+The metric rows measure recovery of the intended interpretation. The baseline gate asked on 22 ambiguous and 37 clear requests. The model interrupted three more clear requests. C2 interrupted 24/45 designed clear requests. The separate extended-gate test reported 26/62 interruptions, but its trace is unavailable. Delays near 58 seconds inflated mean latency.
+
+\textbf{Uniform Simulator and Audit.}
+\label{sec:fair}
+On the 25 requests in the uniform comparison, C0a, C0b and C2 passed 21, 20 and 20 pipeline checks. They made 10, six and two silent assumptions among ten ambiguous requests. Neither interactive method interrupted any of the 15 clear requests. C2 avoided all lexical assumptions but doubled mean turns from 0.16 to 0.32 relative to C0b. Four C0b and three C2 requests remained unresolved, compared with none for C0a.
+ 
+
+\label{sec:audit}
+On a separate 25-question set written without knowledge of the triggers, the current gate detected one of five non-trigger ambiguities and interrupted none of 15 clear requests. It offered the free-text option for three of five absent metrics. The replay recorded no selections.
+
+In the historical 100-query run, the original scorer passed 36, 36 and 35 of the 45 requests designed to be clear in C0a, C0b and C2, respectively. Ten apparent mismatches arose because the scorer looked for a price token on unrelated filters. All ten passed the corrected checks in each condition. Table~\ref{tab:e2e} reports the resulting rates from rescoring the saved pipelines without regenerating them. The historical runner used a mock database, so these checks cannot establish result agreement.
+
+\textbf{Safety Checks.}
+We tested 259 cases of our own design covering 247 pipelines and 12 collection names. The validator rejected all 135 adversarial inputs (95\% CI 97.2--100\%) and allowed all 124 benign inputs (95\% CI 97.0--100\%). All five separate approval checks rejected invalid requests. The suite covers known cases and provides no independent security assessment.
+
+\section{Results on the Frozen Extension}
+\label{sec:extension}
+\textbf{Did Clarification Improve Result Agreement?}
+Table~\ref{tab:extension} shows no clear gain in the prespecified test of strict agreement with reference results. C2 gained agreement on four questions and lost it on seven relative to C0b. The paired difference was $-3.7$ percentage points (95\% interval $-12.3$ to $+3.7$, two-sided exact McNemar $p=0.5488$). We resampled paired questions 10,000 times for percentile intervals on agreement differences.
+
+We replayed stored GPT-OSS 120B pipelines without regeneration. Of 100 questions, 81 had an approved intent and reference (35 ambiguous, 46 clear). The 19 questions without an approved pair include all three unresolved C2 requests. Because the original database export was unavailable, we used two synthetic MongoDB 8.0.8 datasets with different prices, quantities and ranking leaders. Each question counted once per condition and had to match on both datasets. We compared multisets of receipt identifiers and required ranked results to match identities, values, order and length, allowing ties. Indeterminate comparisons and execution failures counted as nonmatches. In 42 cases both C0b and C2 were indeterminate, often because the output lacked a usable identifier.
+
+\begin{table}[htbp]
+\centering
+\caption{GPT-OSS 120B extension. The first two rows use the same 81 questions. Interaction measures include all 100 requests, including unresolved ones.}
+\label{tab:extension}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Measure & C0a & C0b & C2 \\
+\midrule
+Strict agreement & 23/81 & 17/81 & 14/81 \\
+Prefix agreement (post hoc) & 23/81 & 22/81 & 31/81 \\
+\midrule
+Silent assumptions & 38/38 & 31/38 & 10/38 \\
+\quad Lexical & 22/22 & 21/22 & 0/22 \\
+\quad Paraphrase & 16/16 & 10/16 & 10/16 \\
+Clear requests interrupted & 0/62 & 2/62 & 13/62 \\
+Unresolved & 0/100 & 0/100 & 3/100 \\
+Mean clarification turns & 0.00 & 0.09 & 0.41 \\
+Mean reported generation tokens & 2436 & 2628 & 2487 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Sensitivity to Ranking Length and Data.}
+Six of the seven losses had the same explanation. C2 returned the correct top ten followed by eight more products. The reference imposed a default of ten although the request gave no count. After seeing the results, we allowed extra rows after a matching prefix for the 37 plural rankings with unspecified limits. All other requests retained exact lengths. The difference reversed to $+11.1$ points (95\% interval $+3.7$ to $+19.8$). This exploratory rule answers a different question about the leading results. Additional verified identity mappings yielded no further matches under either rule. For a user who wants exactly ten products, the extra rows change the answer. A user who only inspects the first ten would see the same products in the same order. The simulator supplied the metric but provided no evidence about which of these two criteria users prefer.
+
+Two harder datasets tested ties and repeated line items. One previously matching C0b pipeline returned five lines for three receipts. Requiring agreement across all four datasets reduced strict C0b agreement to 16/81 and left C2 unchanged. Finite tests cannot establish semantic equivalence. Independent judgments on the 243 eligible pipelines remain pending.
+
+\textbf{Simulated Interaction and Model Comparison.}
+C2 reduced silent assumptions by 55.3 percentage points relative to C0b (exact McNemar $p=5.72\times10^{-6}$). The entire net reduction came from lexical requests. The model initiated all six C2 paraphrase clarifications. Three lexical requests lacked an approved reply and remained unresolved. Unnecessary questions rose by 17.7 percentage points (exact McNemar $p=0.000977$). C2 added 0.32 turns per request on average (paired bootstrap 95\% interval 0.23 to 0.42). Token counts exclude probes and failed attempts. The verifier passed 24 of 25 checked C2 pipelines. The other 75 requests received no verdict. A free-text reply may guide generation without giving the verifier a field to trace. A request that produces no pipeline also leaves nothing to check. The 24 passes therefore describe a subset of requests that reached the verifier.
+
+The matched model comparison reuses 25 supplies questions from the 100. With C2, GPT-OSS 120B made five silent assumptions among ten ambiguous requests and 20B made one. Both matched four of 25 references strictly. C0b made ten and four silent assumptions respectively and matched six and five references. C0a matched seven with each model. These exploratory counts cannot establish a general advantage for either model.
+
+\textbf{Gate Sensitivity and Verifier Ablation.}
+Across binding windows of one to five tokens on the 318 scored requests, three tokens gave the highest observed F1 (53.5\%). Widening from three to five avoided two unnecessary questions but missed one additional ambiguous request. In a separate sweep, we drew 3, 5, 10 or 20 documents per collection from 150 current document shapes per collection over 20 seeds. Mean field coverage rose from 94.71\% to 99.08\% between the endpoints while recall stayed at 38/69.
+
+Contextual rules developed on supplies detected 13 of 19 paraphrases and neither of two grouping ambiguities on the other databases. Unnecessary prompts rose from 22/169 to 23/169. Wording recurred across databases, limiting evidence of generalization.
+
+In nine author-designed cases the verifier accepted all four intended rankings and two of five incorrect ones. It missed a wrong grouping key and a missing array expansion. Disabling either metric binding or direction checking separately raised false acceptances to three. Disabling alias resolution eliminated false acceptances but rejected two valid rankings. These controlled cases cannot estimate error rates on generated pipelines.
+
+\section{Related Work}
+{\emergencystretch=1em\textbf{MongoDB generation.}
+DocSpider converts Spider SQL to MQL~\cite{yu2018spider,ozer2025docspider}. SM3-Text-to-Query spans data models~\cite{sivasubramaniam2024sm3}, and MultiTEND covers six languages~\cite{qin2025multitend}. On the TEND benchmark, SAG uses stored documents to identify paths and values before generating pipelines~\cite{lu2025tend}. Documents can reveal both price and quantity while leaving the intended ranking unresolved.\par}
+
+\textbf{Ambiguity and interaction.}
+AmbiQT pairs each question with two plausible SQL queries~\cite{bhaskar2023ambiqt}, while AMBROSIA tests ambiguity that persists even with database context~\cite{saparina2024ambrosia}. DTE locates and explains problematic wording~\cite{wang2023dte}. To resolve ambiguity, Eviza offers visual controls~\cite{setlur2016eviza}, and Sphinteract uses a model to ask targeted questions~\cite{zhao2025sphinteract}. PASCAL considers the cost of acquiring evidence before SQL generation~\cite{yan2026bottleneck}, and CLARITY explores what happens when users give incomplete replies~\cite{sarwar2026clarity}. In AMB-MQL, either the gate or the model can ask. Scoring the gate separately exposes missed paraphrases even when the model later asks for clarification.
+
+\section{Threats to Validity and Limitations}
+\label{sec:threats}
+\textbf{What the gate misses.}
+The triggers helped define the lexical cases. Both gates missed all 26 paraphrases and five grouping ambiguities. Sampling can miss sparse fields and the card lists at most four candidates. Even a complete schema cannot specify the intended age intervals. Semantic similarity needs testing on unseen wording, with unnecessary prompts counted alongside recall.
+
+\textbf{Coverage and interaction.}
+The 100 requests span \ttt{sample\_supplies} (81), \ttt{sample\_analytics} (18) and \ttt{sample\_mflix} (1). The matched comparison of two GPT-OSS sizes covered only 25 sales requests. Broader matched tests remain open. Historical reply opportunities differed. The extension equalized reply budgets, but simulated replies cannot measure user satisfaction. The proposed user study still needs an institutional review decision.
+
+\textbf{Verification and safety.}
+The verifier checked only 25 of 100 C2 requests in the extension and can accept averages when users want sums. Independent replay judgments are pending. The safety tests were author-designed. Independent assessment, automated tests of nested pipelines and authenticated credential encryption remain future work.
+
+\section{Conclusion}
+Clarification reduced silent assumptions only on lexical requests. In the historical run, the baseline gate without verification reduced the count from 25/38 to 7/38. With matched reply budgets, the extended system reduced it from 31/38 to 10/38 but interrupted 13/62 clear requests compared with 2/62 for model-led clarification.
+
+Strict agreement was inconclusive (17/81 for C0b and 14/81 for C2). Only a post hoc rule allowing extra rows reversed the difference. Future studies should establish which ranking lengths users accept before scoring answers.
+
+\begin{thebibliography}{99}
+\bibitem{mongodb2024agg} MongoDB, Inc.: Aggregation Pipeline. MongoDB Manual. \url{https://www.mongodb.com/docs/manual/core/aggregation-pipeline/}. Accessed 15 Dec. 2026
+\bibitem{rfc7519} Jones, M., Bradley, J., Sakimura, N.: JSON Web Token (JWT). IETF RFC 7519 (May 2015)
+\bibitem{rfc7518} Jones, M.: JSON Web Algorithms (JWA). IETF RFC 7518 (May 2015)
+\bibitem{dworkin2001modes} Dworkin, M.: Recommendation for block cipher modes of operation: Methods and techniques. NIST, Tech. Rep. SP 800-38A (2001)
+\bibitem{yu2018spider} Yu, T., Zhang, R., Yang, K., Yasunaga, M., Wang, D., Li, Z., Ma, J., Li, I., Yao, Q., Roman, S., Zhang, Z., Radev, D.: Spider: A large-scale human-labeled dataset for complex and cross-domain semantic parsing and Text-to-SQL task. In: \emph{Proc. 2018 Conf. Empirical Methods in Natural Language Processing (EMNLP)}, pp. 3911--3921 (2018)
+\bibitem{ozer2025docspider} {\"O}zer, A. G., Cekinel, R. F., Toroslu, I. H., Karagoz, P.: DocSpider: A dataset of cross-domain natural language querying for MongoDB. \emph{Natural Language Processing} 31(6), 1367--1398 (2025)
+\bibitem{sivasubramaniam2024sm3} Sivasubramaniam, S., Osei-Akoto, C., Zhang, Y., Stockinger, K., F{\"u}rst, J.: SM3-Text-to-Query: Synthetic multi-model medical text-to-query benchmark. In: \emph{Advances in Neural Information Processing Systems}, vol. 37, pp. 88627--88663 (2024)
+\bibitem{qin2025multitend} Qin, Z., Song, Y., Lu, J., Song, Y., Li, S., Zhang, C. J.: MultiTEND: A multilingual benchmark for natural language to NoSQL query translation. In: \emph{Findings of the Association for Computational Linguistics: ACL 2025}, pp. 24632--24657 (2025)
+\bibitem{lu2025tend} Lu, J., Lu, J., Zhang, C., Qin, Z., Zhang, H., Song, Y., Wong, R. C.-W.: Bridging the gap: Enabling natural language queries for NoSQL databases through Text-to-NoSQL translation. arXiv:2502.11201v3 (2026)
+\bibitem{bhaskar2023ambiqt} Bhaskar, A., Tomar, T., Sathe, A., Sarawagi, S.: Benchmarking and improving Text-to-SQL generation under ambiguity. In: \emph{Proc. 2023 Conf. Empirical Methods in Natural Language Processing (EMNLP)}, pp. 7053--7074 (2023)
+\bibitem{saparina2024ambrosia} Saparina, I., Lapata, M.: AMBROSIA: A benchmark for parsing ambiguous questions into database queries. In: \emph{Advances in Neural Information Processing Systems (Datasets and Benchmarks Track)}, vol. 37, pp. 90600--90628 (2024)
+\bibitem{wang2023dte} Wang, B., Gao, Y., Li, Z., Lou, J.-G.: Know what I don't know: Handling ambiguous and unknown questions for Text-to-SQL. In: \emph{Findings of the Association for Computational Linguistics: ACL 2023}, pp. 5701--5714 (2023)
+\bibitem{setlur2016eviza} Setlur, V., Battersby, S. E., Tory, M., Gossweiler, R., Chang, A. X.: Eviza: A natural language interface for visual analysis. In: \emph{Proc. 29th Annu. ACM Symp. User Interface Software and Technology (UIST)}, pp. 365--377 (2016)
+\bibitem{zhao2025sphinteract} Zhao, F., Deep, S., Psallidas, F., Floratou, A., Agrawal, D., El Abbadi, A.: Sphinteract: Resolving ambiguities in NL2SQL through user interaction. \emph{Proc. VLDB Endowment} 18(4), 1145--1158 (2024)
+\bibitem{yan2026bottleneck} Yan, M., Ma, Z., Wang, Y., Wang, Y., Zhu, X., Wang, Z., Zhou, H., Chen, Z.: When the bottleneck shifts: Diagnosing and closing information gaps in interactive Text-to-SQL. In: \emph{Proc. EMNLP}, pp. 10655--10687 (2026)
+\bibitem{sarwar2026clarity} Sarwar, T., Moghimifar, F., Hoang, C.D.V., Ma, X., Xu, S.C., Saleh, F., Zaremoodi, P., Sil, A., Kirchhoff, K.: CLARITY: A framework and benchmark for conversational language ambiguity and unanswerability in interactive NL2SQL systems. In: \emph{Proc. ACL, Industry Track}, pp. 1218--1250 (2026)
+\end{thebibliography}
+
+\end{document}

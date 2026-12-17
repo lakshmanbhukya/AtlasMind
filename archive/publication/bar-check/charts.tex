@@ -1,0 +1,157 @@
+% Vector charts, sized for the 122 mm SVProc column.
+\definecolor{ink}{HTML}{163857}
+\definecolor{sea}{HTML}{00766E}
+\definecolor{rulegray}{HTML}{D5DEE3}
+\tikzset{paperchart/.style={x=1mm,y=1mm,font=\rmfamily\footnotesize,
+    every node/.style={inner sep=0pt,text=ink}},
+    heading/.style={anchor=west,font=\rmfamily\bfseries\footnotesize},
+    tick/.style={font=\rmfamily\scriptsize}}
+% Paired bars with shared quantitative scale and aligned numeric columns.
+\newcommand{\pairhead}[4]{%
+  \node[heading] at (0,#1) {#2};
+  \node[font=\rmfamily\bfseries\scriptsize] at (96,#1) {#3};
+  \node[font=\rmfamily\bfseries\scriptsize,text=sea] at (111,#1) {#4};}
+\newcommand{\pairedBars}[4]{%
+  \fill[ink] (#1,#2+0.32) rectangle ++({#3},1.55);
+  \fill[sea!38] (#1,#2-0.32) rectangle ++({#4},-1.55);
+  \draw[sea,line width=.5pt] (#1,#2-1.87) -- ++({#4},0);}
+\newcommand{\pairrow}[4]{%
+  \node[anchor=west] at (0,#1) {#2};
+  \pairedBars{35}{#1}{.5*#3}{.5*#4}
+  \node at (96,#1) {#3};
+  \node[text=sea] at (111,#1) {#4};}
+\newcommand{\pairgrid}[2]{%
+  \foreach \v in {0,25,50,75,100}{
+    \draw[rulegray] (35+.5*\v,#1) -- (35+.5*\v,#2);
+    \node[tick] at (35+.5*\v,#2-3) {\v\%};}}
+\newcommand{\gatechart}{%
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[paperchart]
+\pairhead{0}{A\quad Scored benchmark (318)}{Baseline}{Extended}
+\pairgrid{-4}{-26}
+\pairrow{-6}{Precision}{25.3}{52.1}
+\pairrow{-12}{Recall}{55.1}{55.1}
+\pairrow{-18}{F1}{34.7}{53.5}
+\pairrow{-24}{Unnecessary prompts}{45.0}{14.1}
+\pairhead{-36}{B\quad Held-out analytics and movie requests (213)}{Extended}{Context}
+\pairgrid{-40}{-62}
+\pairrow{-42}{Overall recall}{52.3}{81.8}
+\pairrow{-48}{Paraphrase recall}{0}{68.4}
+\pairrow{-54}{Grouping recall}{0}{0}
+\pairrow{-60}{Unnecessary prompts}{13.0}{13.6}
+\end{tikzpicture}
+\caption{Gate performance in two separate tests. Upper dark bars show the first column and lower light bars the second. A uses 69 ambiguous and 249 clear requests. B adds contextual rules to the extended gate on 44 ambiguous and 169 clear requests, including 19 paraphrases and two grouping cases among the ambiguous requests.}
+\label{fig:gates}
+\end{figure}}
+\newcommand{\interactionchart}{%
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[paperchart]
+\pairhead{0}{A\quad Historical run, unequal reply opportunities}{C0b}{C2}
+\pairgrid{-4}{-14}
+\pairrow{-6}{Silent assumptions}{65.8}{18.4}
+\pairrow{-12}{Interruptions}{9.7}{64.5}
+\pairhead{-24}{B\quad Extension, one simulated reply allowed per method}{C0b}{C2}
+\pairgrid{-28}{-38}
+\pairrow{-30}{Silent assumptions}{81.6}{26.3}
+\pairrow{-36}{Interruptions}{3.2}{21.0}
+\end{tikzpicture}
+\caption{Clarification trade-off on the same 38 ambiguous and 62 clear requests in each run. Upper bars show model-led clarification (C0b), lower bars gated generation (C2). Historical C2 used the baseline gate alone. In the extension C2 used the extended gate and verifier, averaging 0.41 turns versus 0.09 for C0b.}
+\label{fig:interaction}
+\end{figure}}
+% Each row compares C0b and C2 on the same ten ambiguous sales questions.
+\newcommand{\modelrow}[6]{%
+  \node[anchor=west] at (0,#1) {#2};
+  \pairedBars{42}{#1}{4*#3}{4*#4}
+  \node at (93,#1) {#3 / #4};
+  \node at (111,#1) {#5 / #6};}
+\newcommand{\modelchart}{%
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[paperchart]
+\node[heading] at (0,0) {A\quad Matched settings};
+\foreach \k in {0,2,4,6,8,10}{
+  \node[tick] at (42+4*\k,0) {\k};
+  \draw[rulegray] (42+4*\k,-4)--++(0,-10) (42+4*\k,-24)--++(0,-28);}
+\node[tick] at (93,0) {Silent};
+\node[tick] at (111,0) {Unresolved};
+\modelrow{-6}{GPT-OSS 120B}{10}{5}{0}{0}
+\modelrow{-12}{GPT-OSS 20B}{4}{1}{0}{0}
+\draw[rulegray] (0,-16)--(118,-16);
+\node[heading] at (0,-20) {B\quad Exploratory runs};
+\modelrow{-26}{Muse Ember 1.1}{10}{4}{0}{1}
+\modelrow{-32}{Nemotron original}{3}{0}{7}{5}
+\modelrow{-38}{Nemotron revised}{4}{0}{0}{0}
+\modelrow{-44}{Gemini Hydrogen}{9}{5}{0}{0}
+\modelrow{-50}{GPT Sol chat replay}{1}{0}{0}{0}
+\fill[ink] (23,-58) rectangle ++(6,2);
+\node[anchor=west] at (30,-57) {C0b (model-led)};
+\fill[sea!38] (60,-58) rectangle ++(6,2);
+\draw[sea] (60,-58)--++(6,0);
+\node[anchor=west] at (67,-57) {C2 (gated)};
+\end{tikzpicture}
+\caption{Upper (C0b) and lower (C2) bars count silent assumptions among ten ambiguous sales requests. Columns give C0b / C2 counts for silence and for unresolved requests out of all 25. Panel B varies generation settings. The revised Nemotron run reuses 63 of 75 records.}
+\label{fig:models}
+\end{figure}}
+
+\newcommand{\sweepchart}{%
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[paperchart]
+\node[heading] at (0,0) {A\quad Gate F1 (\%)};
+\node[heading] at (63,0) {B\quad Field coverage (\%)};
+\foreach \v in {0,25,50,75,100}{
+  \draw[rulegray] (7,{-39+.29*\v}) -- ++(49,0) (72,{-39+.29*\v}) -- ++(46,0);
+  \foreach \x in {5,70} \node[tick,anchor=east] at (\x,{-39+.29*\v}) {\v};}
+\foreach \t/\f in {1/51.0,2/52.4,3/53.5,4/52.9,5/53.2}{
+  \fill[ink] (10*\t-2,-39) rectangle ++(7,{.29*\f});
+  \node[tick] at (10*\t+1.5,{-36+.29*\f}) {\f};
+  \node[tick] at (10*\t+1.5,-42) {\t};}
+\foreach \x/\n/\lo/\m/\hi in {78/3/83.50/94.71/99.03,89/5/91.26/97.23/99.03,100/10/97.09/98.79/99.03,111/20/99.03/99.08/100}{
+  \fill[sea!38] (\x-3.5,-39) rectangle ++(7,{.29*\m});
+  \draw[sea] (\x-3.5,{-39+.29*\m}) -- ++(7,0);
+  \draw[ink,|-|,line width=.65pt] (\x,{-39+.29*\lo}) -- (\x,{-39+.29*\hi});
+  \node[tick] at (\x,-6.8) {\m};
+  \node[tick] at (\x,-42) {\n};}
+\node at (31.5,-47) {Window (tokens)};
+\node at (94.5,-47) {Documents per collection};
+\end{tikzpicture}
+\caption{Sensitivity on 318 scored requests. A varies the binding window on the archived schema. In B, bars show mean coverage and whiskers span the full range across 20 seeds on the new document pool. Recall stayed at 38/69 in B.}
+\label{fig:sensitivity}
+\end{figure}}
+\newcommand{\pilotrow}[4]{%
+  \node[anchor=west] at (0,#1) {#2};
+  \fill[ink] (30,#1-1.4) rectangle ++({2.4*#3},2.8);
+  \node[anchor=west] at (31+2.4*#3,#1) {#3};
+  \fill[sea] (47,#1-1.4) rectangle ++({2.4*#4},2.8);
+  \node[anchor=west] at (48+2.4*#4,#1) {#4};}
+\newcommand{\verifierchart}{%
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[paperchart]
+\node[heading] at (0,0) {A\quad Verifier errors};
+\node[heading] at (65,0) {B\quad Agreement difference};
+\node[tick] at (36,-6) {False};
+\node[tick] at (36,-9) {accept};
+\node[tick] at (53,-6) {False};
+\node[tick] at (53,-9) {reject};
+\foreach \x in {30,47} \draw[rulegray] (\x,-12)--(\x,-37);
+\pilotrow{-14}{Full verifier}{2}{0}
+\pilotrow{-21}{No metric check}{3}{0}
+\pilotrow{-28}{No direction check}{3}{0}
+\pilotrow{-35}{No alias tracing}{0}{2}
+\draw[rulegray] (62,1)--(62,-39);
+\draw[ink,dashed] (89,-5)--(89,-35);
+\foreach \i in {-10,0,10,20}{
+  \node[tick] at (89+1.4*\i,-38) {$\i$};}
+\node[tick,anchor=west,fill=white] at (67,-8) {Strict\quad $-3.7$};
+\node[tick,anchor=west,fill=white] at (67,-24) {Prefix (post hoc)\quad $+11.1$};
+\foreach \y/\lo/\m/\hi/\col in {-14/-12.3/-3.7/3.7/ink,-30/3.7/11.1/19.8/sea}{
+  \fill[\col!38] (89,\y-2) rectangle ++({1.4*\m},4);
+  \draw[\col,line width=.8pt] (89+1.4*\m,\y-2)--++(0,4);
+  \draw[ink,|-|,line width=.7pt] (89+1.4*\lo,\y)--(89+1.4*\hi,\y);}
+\end{tikzpicture}
+\caption{Ranking quality. A counts false accepts among five incorrect rankings and false rejects among four correct rankings. In B, bars show C2 minus C0b agreement in percentage points on 81 replayed requests. Whiskers show paired 95\% bootstrap intervals. The strict interval includes zero.}
+\label{fig:verifier}
+\end{figure}}

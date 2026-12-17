@@ -1,0 +1,3274 @@
+%!PS-Adobe-3.0 EPSF-3.0
+%%Creator: poppler pdftops version: 26.09.0 (http://poppler.freedesktop.org). PDF Creator: tectonic
+%%LanguageLevel: 3
+%%DocumentSuppliedResources: (atend)
+%%BoundingBox: 0 0 335 135
+%%HiResBoundingBox: 0 0 334.18 134.54
+%%DocumentSuppliedResources: (atend)
+%%EndComments
+%%BeginProlog
+%%BeginResource: procset xpdf 3.00 0
+%%Copyright: Copyright 1996-2011, 2022 Glyph & Cog, LLC
+/xpdf 75 dict def xpdf begin
+% PDF special state
+/pdfDictSize 15 def
+/pdfSetup {
+  /setpagedevice where {
+    pop
+    currentpagedevice /Policies known {
+      currentpagedevice /Policies get /PageSize known
+    } {
+      false
+    } ifelse
+    {
+      1 dict begin
+        { /Duplex true def } if
+      currentdict end
+      setpagedevice
+    } {
+      2 dict begin
+        /Policies 1 dict dup begin /PageSize 6 def end def
+        { /Duplex true def } if
+      currentdict end
+      setpagedevice
+    } ifelse
+  } {
+    pop
+  } ifelse
+} def
+/pdfSetupPaper {
+  % Change paper size, but only if different from previous paper size otherwise
+  % duplex fails. PLRM specifies a tolerance of 5 pts when matching paper size
+  % so we use the same when checking if the size changes.
+  /setpagedevice where {
+    pop currentpagedevice
+    /PageSize known {
+      2 copy
+      currentpagedevice /PageSize get aload pop
+      exch 4 1 roll
+      sub abs 5 gt
+      3 1 roll
+      sub abs 5 gt
+      or
+    } {
+      true
+    } ifelse
+    {
+      2 array astore
+      2 dict begin
+        /PageSize exch def
+        /ImagingBBox null def
+      currentdict end
+      setpagedevice
+    } {
+      pop pop
+    } ifelse
+  } {
+    pop
+  } ifelse
+} def
+/pdfStartPage {
+  pdfDictSize dict begin
+  /pdfFillCS [] def
+  /pdfFillXform {} def
+  /pdfStrokeCS [] def
+  /pdfStrokeXform {} def
+  /pdfFill [0] def
+  /pdfStroke [0] def
+  /pdfFillOP false def
+  /pdfStrokeOP false def
+  /pdfOPM false def
+  /pdfLastFill false def
+  /pdfLastStroke false def
+  /pdfTextMat [1 0 0 1 0 0] def
+  /pdfFontSize 0 def
+  /pdfCharSpacing 0 def
+  /pdfTextRender 0 def
+  /pdfPatternCS false def
+  /pdfTextRise 0 def
+  /pdfWordSpacing 0 def
+  /pdfHorizScaling 1 def
+  /pdfTextClipPath [] def
+} def
+/pdfEndPage { end } def
+% PDF color state
+/opm { dup /pdfOPM exch def
+      /setoverprintmode where{pop setoverprintmode}{pop}ifelse  } def
+/cs { /pdfFillXform exch def dup /pdfFillCS exch def
+      setcolorspace } def
+/CS { /pdfStrokeXform exch def dup /pdfStrokeCS exch def
+      setcolorspace } def
+/sc { pdfLastFill not { pdfFillCS setcolorspace } if
+      dup /pdfFill exch def aload pop pdfFillXform setcolor
+     /pdfLastFill true def /pdfLastStroke false def } def
+/SC { pdfLastStroke not { pdfStrokeCS setcolorspace } if
+      dup /pdfStroke exch def aload pop pdfStrokeXform setcolor
+     /pdfLastStroke true def /pdfLastFill false def } def
+/op { /pdfFillOP exch def
+      pdfLastFill { pdfFillOP setoverprint } if } def
+/OP { /pdfStrokeOP exch def
+      pdfLastStroke { pdfStrokeOP setoverprint } if } def
+/fCol {
+  pdfLastFill not {
+    pdfFillCS setcolorspace
+    pdfFill aload pop pdfFillXform setcolor
+    pdfFillOP setoverprint
+    /pdfLastFill true def /pdfLastStroke false def
+  } if
+} def
+/sCol {
+  pdfLastStroke not {
+    pdfStrokeCS setcolorspace
+    pdfStroke aload pop pdfStrokeXform setcolor
+    pdfStrokeOP setoverprint
+    /pdfLastStroke true def /pdfLastFill false def
+  } if
+} def
+% build a font
+/pdfMakeFont {
+  4 3 roll findfont
+  4 2 roll matrix scale makefont
+  dup length dict begin
+    { 1 index /FID ne { def } { pop pop } ifelse } forall
+    /Encoding exch def
+    currentdict
+  end
+  definefont pop
+} def
+/pdfMakeFont16 {
+  exch findfont
+  dup length dict begin
+    { 1 index /FID ne { def } { pop pop } ifelse } forall
+    /WMode exch def
+    currentdict
+  end
+  definefont pop
+} def
+/pdfMakeFont16L3 {
+  1 index /CIDFont resourcestatus {
+    pop pop 1 index /CIDFont findresource /CIDFontType known
+  } {
+    false
+  } ifelse
+  {
+    0 eq { /Identity-H } { /Identity-V } ifelse
+    exch 1 array astore composefont pop
+  } {
+    pdfMakeFont16
+  } ifelse
+} def
+% graphics state operators
+/q { gsave pdfDictSize dict begin } def
+/Q {
+  end grestore
+  /pdfLastFill where {
+    pop
+    pdfLastFill {
+      pdfFillOP setoverprint
+    } {
+      pdfStrokeOP setoverprint
+    } ifelse
+  } if
+  /pdfOPM where {
+    pop
+    pdfOPM /setoverprintmode where{pop setoverprintmode}{pop}ifelse 
+  } if
+} def
+/cm { concat } def
+/d { setdash } def
+/i { setflat } def
+/j { setlinejoin } def
+/J { setlinecap } def
+/M { setmiterlimit } def
+/w { setlinewidth } def
+% path segment operators
+/m { moveto } def
+/l { lineto } def
+/c { curveto } def
+/re { 4 2 roll moveto 1 index 0 rlineto 0 exch rlineto
+      neg 0 rlineto closepath } def
+/h { closepath } def
+% path painting operators
+/S { sCol stroke } def
+/Sf { fCol stroke } def
+/f { fCol fill } def
+/f* { fCol eofill } def
+% clipping operators
+/W { clip newpath } def
+/W* { eoclip newpath } def
+/Ws { strokepath clip newpath } def
+% text state operators
+/Tc { /pdfCharSpacing exch def } def
+/Tf { dup /pdfFontSize exch def
+      dup pdfHorizScaling mul exch matrix scale
+      pdfTextMat matrix concatmatrix dup 4 0 put dup 5 0 put
+      exch findfont exch makefont setfont } def
+/Tr { /pdfTextRender exch def } def
+/Tp { /pdfPatternCS exch def } def
+/Ts { /pdfTextRise exch def } def
+/Tw { /pdfWordSpacing exch def } def
+/Tz { /pdfHorizScaling exch def } def
+% text positioning operators
+/Td { pdfTextMat transform moveto } def
+/Tm { /pdfTextMat exch def } def
+% text string operators
+/xyshow where {
+  pop
+  /xyshow2 {
+    dup length array
+    0 2 2 index length 1 sub {
+      2 index 1 index 2 copy get 3 1 roll 1 add get
+      pdfTextMat dtransform
+      4 2 roll 2 copy 6 5 roll put 1 add 3 1 roll dup 4 2 roll put
+    } for
+    exch pop
+    xyshow
+  } def
+}{
+  /xyshow2 {
+    currentfont /FontType get 0 eq {
+      0 2 3 index length 1 sub {
+        currentpoint 4 index 3 index 2 getinterval show moveto
+        2 copy get 2 index 3 2 roll 1 add get
+        pdfTextMat dtransform rmoveto
+      } for
+    } {
+      0 1 3 index length 1 sub {
+        currentpoint 4 index 3 index 1 getinterval show moveto
+        2 copy 2 mul get 2 index 3 2 roll 2 mul 1 add get
+        pdfTextMat dtransform rmoveto
+      } for
+    } ifelse
+    pop pop
+  } def
+} ifelse
+/cshow where {
+  pop
+  /xycp {
+    0 3 2 roll
+    {
+      pop pop currentpoint 3 2 roll
+      1 string dup 0 4 3 roll put false charpath moveto
+      2 copy get 2 index 2 index 1 add get
+      pdfTextMat dtransform rmoveto
+      2 add
+    } exch cshow
+    pop pop
+  } def
+}{
+  /xycp {
+    currentfont /FontType get 0 eq {
+      0 2 3 index length 1 sub {
+        currentpoint 4 index 3 index 2 getinterval false charpath moveto
+        2 copy get 2 index 3 2 roll 1 add get
+        pdfTextMat dtransform rmoveto
+      } for
+    } {
+      0 1 3 index length 1 sub {
+        currentpoint 4 index 3 index 1 getinterval false charpath moveto
+        2 copy 2 mul get 2 index 3 2 roll 2 mul 1 add get
+        pdfTextMat dtransform rmoveto
+      } for
+    } ifelse
+    pop pop
+  } def
+} ifelse
+/Tj {
+  fCol
+  0 pdfTextRise pdfTextMat dtransform rmoveto
+  currentpoint 4 2 roll
+  pdfTextRender 1 and 0 eq {
+    2 copy xyshow2
+  } if
+  pdfTextRender 3 and dup 1 eq exch 2 eq or {
+    3 index 3 index moveto
+    2 copy
+    currentfont /FontType get 3 eq { fCol } { sCol } ifelse
+    xycp currentpoint stroke moveto
+  } if
+  pdfTextRender 4 and 0 ne {
+    4 2 roll moveto xycp
+    /pdfTextClipPath [ pdfTextClipPath aload pop
+      {/moveto cvx}
+      {/lineto cvx}
+      {/curveto cvx}
+      {/closepath cvx}
+    pathforall ] def
+    currentpoint newpath moveto
+  } {
+    pop pop pop pop
+  } ifelse
+  0 pdfTextRise neg pdfTextMat dtransform rmoveto
+} def
+/TJm { 0.001 mul pdfFontSize mul pdfHorizScaling mul neg 0
+       pdfTextMat dtransform rmoveto } def
+/TJmV { 0.001 mul pdfFontSize mul neg 0 exch
+        pdfTextMat dtransform rmoveto } def
+/Tclip { pdfTextClipPath cvx exec clip newpath
+         /pdfTextClipPath [] def } def
+/Tclip* { pdfTextClipPath cvx exec eoclip newpath
+         /pdfTextClipPath [] def } def
+% Level 2/3 image operators
+/pdfImBuf 100 string def
+/pdfImStr {
+  2 copy exch length lt {
+    2 copy get exch 1 add exch
+  } {
+    ()
+  } ifelse
+} def
+/skipEOD {
+  { currentfile pdfImBuf readline
+    not { pop exit } if
+    (%-EOD-) eq { exit } if } loop
+} def
+/pdfIm { image skipEOD } def
+/pdfMask {
+  /ReusableStreamDecode filter
+  skipEOD
+  /maskStream exch def
+} def
+/pdfMaskEnd { maskStream closefile } def
+/pdfMaskInit {
+  /maskArray exch def
+  /maskIdx 0 def
+} def
+/pdfMaskSrc {
+  maskIdx maskArray length lt {
+    maskArray maskIdx get
+    /maskIdx maskIdx 1 add def
+  } {
+    ()
+  } ifelse
+} def
+/pdfImM { fCol imagemask skipEOD } def
+/pr { 2 index 2 index 3 2 roll putinterval 4 add } def
+/pdfImClip {
+  gsave
+  0 2 4 index length 1 sub {
+    dup 4 index exch 2 copy
+    get 5 index div put
+    1 add 3 index exch 2 copy
+    get 3 index div put
+  } for
+  pop pop rectclip
+} def
+/pdfImClipEnd { grestore } def
+% shading operators
+/colordelta {
+  false 0 1 3 index length 1 sub {
+    dup 4 index exch get 3 index 3 2 roll get sub abs 0.004 gt {
+      pop true
+    } if
+  } for
+  exch pop exch pop
+} def
+/funcCol { func n array astore } def
+/funcSH {
+  dup 0 eq {
+    true
+  } {
+    dup 6 eq {
+      false
+    } {
+      4 index 4 index funcCol dup
+      6 index 4 index funcCol dup
+      3 1 roll colordelta 3 1 roll
+      5 index 5 index funcCol dup
+      3 1 roll colordelta 3 1 roll
+      6 index 8 index funcCol dup
+      3 1 roll colordelta 3 1 roll
+      colordelta or or or
+    } ifelse
+  } ifelse
+  {
+    1 add
+    4 index 3 index add 0.5 mul exch 4 index 3 index add 0.5 mul exch
+    6 index 6 index 4 index 4 index 4 index funcSH
+    2 index 6 index 6 index 4 index 4 index funcSH
+    6 index 2 index 4 index 6 index 4 index funcSH
+    5 3 roll 3 2 roll funcSH pop pop
+  } {
+    pop 3 index 2 index add 0.5 mul 3 index  2 index add 0.5 mul
+    funcCol sc
+    dup 4 index exch mat transform m
+    3 index 3 index mat transform l
+    1 index 3 index mat transform l
+    mat transform l pop pop h f*
+  } ifelse
+} def
+/axialCol {
+  dup 0 lt {
+    pop t0
+  } {
+    dup 1 gt {
+      pop t1
+    } {
+      dt mul t0 add
+    } ifelse
+  } ifelse
+  func n array astore
+} def
+/axialSH {
+  dup 0 eq {
+    true
+  } {
+    dup 8 eq {
+      false
+    } {
+      2 index axialCol 2 index axialCol colordelta
+    } ifelse
+  } ifelse
+  {
+    1 add 3 1 roll 2 copy add 0.5 mul
+    dup 4 3 roll exch 4 index axialSH
+    exch 3 2 roll axialSH
+  } {
+    pop 2 copy add 0.5 mul
+    axialCol sc
+    exch dup dx mul x0 add exch dy mul y0 add
+    3 2 roll dup dx mul x0 add exch dy mul y0 add
+    dx abs dy abs ge {
+      2 copy yMin sub dy mul dx div add yMin m
+      yMax sub dy mul dx div add yMax l
+      2 copy yMax sub dy mul dx div add yMax l
+      yMin sub dy mul dx div add yMin l
+      h f*
+    } {
+      exch 2 copy xMin sub dx mul dy div add xMin exch m
+      xMax sub dx mul dy div add xMax exch l
+      exch 2 copy xMax sub dx mul dy div add xMax exch l
+      xMin sub dx mul dy div add xMin exch l
+      h f*
+    } ifelse
+  } ifelse
+} def
+/radialCol {
+  dup t0 lt {
+    pop t0
+  } {
+    dup t1 gt {
+      pop t1
+    } if
+  } ifelse
+  func n array astore
+} def
+/radialSH {
+  dup 0 eq {
+    true
+  } {
+    dup 8 eq {
+      false
+    } {
+      2 index dt mul t0 add radialCol
+      2 index dt mul t0 add radialCol colordelta
+    } ifelse
+  } ifelse
+  {
+    1 add 3 1 roll 2 copy add 0.5 mul
+    dup 4 3 roll exch 4 index radialSH
+    exch 3 2 roll radialSH
+  } {
+    pop 2 copy add 0.5 mul dt mul t0 add
+    radialCol sc
+    encl {
+      exch dup dx mul x0 add exch dup dy mul y0 add exch dr mul r0 add
+      0 360 arc h
+      dup dx mul x0 add exch dup dy mul y0 add exch dr mul r0 add
+      360 0 arcn h f
+    } {
+      2 copy
+      dup dx mul x0 add exch dup dy mul y0 add exch dr mul r0 add
+      a1 a2 arcn
+      dup dx mul x0 add exch dup dy mul y0 add exch dr mul r0 add
+      a2 a1 arcn h
+      dup dx mul x0 add exch dup dy mul y0 add exch dr mul r0 add
+      a1 a2 arc
+      dup dx mul x0 add exch dup dy mul y0 add exch dr mul r0 add
+      a2 a1 arc h f
+    } ifelse
+  } ifelse
+} def
+end
+%%EndResource
+/CIDInit /ProcSet findresource begin
+10 dict begin
+  begincmap
+  /CMapType 1 def
+  /CMapName /Identity-H def
+  /CIDSystemInfo 3 dict dup begin
+    /Registry (Adobe) def
+    /Ordering (Identity) def
+    /Supplement 0 def
+  end def
+  1 begincodespacerange
+    <0000> <ffff>
+  endcodespacerange
+  0 usefont
+  1 begincidrange
+    <0000> <ffff> 0
+  endcidrange
+  endcmap
+  currentdict CMapName exch /CMap defineresource pop
+end
+10 dict begin
+  begincmap
+  /CMapType 1 def
+  /CMapName /Identity-V def
+  /CIDSystemInfo 3 dict dup begin
+    /Registry (Adobe) def
+    /Ordering (Identity) def
+    /Supplement 0 def
+  end def
+  /WMode 1 def
+  1 begincodespacerange
+    <0000> <ffff>
+  endcodespacerange
+  0 usefont
+  1 begincidrange
+    <0000> <ffff> 0
+  endcidrange
+  endcmap
+  currentdict CMapName exch /CMap defineresource pop
+end
+end
+%%EndProlog
+%%BeginSetup
+xpdf begin
+%%BeginResource: font IHAIZV+LMRoman9-Regular
+/CIDInit /ProcSet findresource begin
+20 dict begin
+/CIDFontName /IHAIZV+LMRoman9-Regular def
+/CIDFontType 0 def
+/CIDSystemInfo 3 dict dup begin
+  /Registry (Adobe) def
+  /Ordering (Identity) def
+  /Supplement 0 def
+end def
+/FontMatrix [0.001 0 0 0.001 0 0] def
+/FontBBox [-443 -292 1454 1128] def
+/FontInfo 1 dict dup begin
+  /FSType 8 def
+end def
+/CIDCount 122 def
+/FDBytes 1 def
+/GDBytes 2 def
+/CIDMapOffset 0 def
+/FDArray 1 array
+dup 0 10 dict begin
+/FontType 1 def
+/FontMatrix [1 0 0 1 0 0] def
+/PaintType 0 def
+/Private 32 dict begin
+/BlueValues [-22 0 431 448 666 677 683 705] def
+/BlueScale 0.0455 def
+/BlueFuzz 0 def
+/StdHW [31] def
+/StdVW [90] def
+/StemSnapH [24 25 27 28 30 31 35 41 42 43 50 108] def
+/StemSnapV [28 31 56 64 71 74 86 90 93 97 102 108] def
+currentdict end def
+currentdict end put
+def
+(Hex) 3444 StartData
+00017100017a00017a00017a00017a00017a
+00017a00017a00017a00017a00017a00017a
+00017a00017a00017a00017a00017a00017a
+00017a00017a00017a00017a00017a00017a
+00017a00017a00017a00017a00017a000208
+000208000208000208000208000208000208
+00029f00029f00029f00029f00029f00029f
+00029f00032600032600036e00036e00036e
+0003ed0003ed0003ed000469000469000469
+00046900046900046900050e000579000579
+000656000656000656000656000656000656
+0006560006560006560006560006560006e3
+0006e300071d00071d00071d0007da0007da
+0007da0008690008690008690008de000935
+0009350009b70009b70009b70009b70009b7
+0009b70009b70009b70009b70009b70009b7
+0009b70009b70009b7000a7f000a7f000a7f
+000a7f000a7f000a7f000a7f000ac7000b5b
+000be0000be0000c48000c48000c48000c48
+000c48000c48000c48000c48000c48000ce1
+000ce1000ce1000d74
+59a6827aa7c170019a59a6827aa7cecea2d66990ccb738722fa77d1e95792a30
+97854c0f8f21202d86f34fce406c4fab928cabd2b26129be3f4734e479a59b38
+1085c5ebc68e801b68d85b0b1022ddf7b6ce865ccb41c6b765e14d7dd2f2ff2c
+7ab7a5af9a1612943fb4759bea4106f28eac63aed72b9684dd23e256b8113159
+8af87e5d55a2d8015190fbfd203feffaa9beebb07687b059a6827aa7ce975b41
+4ddfe6fd4aa8342ba3d0d3467d0e1ad8b01c79aba492175bb7393a0b416a7134
+290278119a6bed91498a22a1dcc74ca4ce01db8d5660e88377f1b81898986450
+9d97749bd76b668bf9fe1c10984a1a58a71ed038b39af333ecdbbc75a645deda
+0928174e1d47d296deed3dbf333a2a7acb3e43843fb2122cd3ceffc585c625c4
+73823a181317f21a66c0f915f83659a6827aa7cf5c50fc3b0942017141b9bdd8
+5d53d0e2cd9794cf4d46cfb4386a891dff6764b9c2b422ddf3816155e69600fc
+d70e4177226119ae120b25f2339bb7a70d0ae64b9a8015620253f329d4f6d315
+0a02b0adfa40bd44502b7ef635cb0895268d49fa9ffd3874ef5be3e795a7de69
+d10fb29e0511b3b155f266967ef7af82aef667add659a6827aa7c16e621d1a2b
+9154556dfdefb4a7ee01a772afb5c7c5a5cffa6e197bd296b81837d96a17cb6c
+b63c8d283e266904991296e108be3bf207e9a5333c5e6de23735080cc959a682
+7aa7ce975b39c5d84de96daf9b1eca4ef600a1c709d61f62e6099fa64cb476a2
+57e7be1f11b73e188fc4be732efcad7448d340000ddeb036b41e11374032829f
+5eb183f80492abbf56e4c56124afbd8864b42d48300bd9748cb7eb486fbd55b2
+5bda07424467042074c4920c9f5d16f195c54f5655cadc364270ad8559a6827a
+a7ce0596c5f7174edf93d23ccb89a6aa9aa99cec4f54e38a757f41a4aded17c7
+a32246b925da5f2cf15a85f553a82a111615cc7f1829daadcb05dbcdfe14ff14
+36b102bf1d8d4b946c66fa5cd0afc59a3e2ed2c47dbd4edbb6169575284e8ede
+8ac1c9a7cd23b105a0874b63eedbd627a65ba19c7f4159a359a6827aa7cecea2
+d68ebe1ebec08fa568ef0a59b5d48fcc512183676c22e5d81b6ab0f1844c12e4
+e3ed354e8acc50608d6132f7a9d87572418476a8014fd71e65091d94aba07301
+3e31e4bd18091410918d5eabb95ed7ad9a981f0c9bc36bbc292732d335f84e64
+705cba3a86aded3e46e91d3b81fb2b8a57355ac0b05f0dcdbc00434bbc505550
+de38501aa23d34c7ce5cafe02046cd1997eb9b457a4c12cd6c4ae67d3f59a682
+7aa7cecea2a5c379002258ce63216db40b4d56b2ea05308dcecfdac198b5315b
+1bdf6b31f3702e2a42b880bb9db9519adc431494ca4e1a8434a761549c22ce6f
+ed22c95870da1cb22c761bb2130279eeb767da917227c691c120f8a5c9d93964
+d534a4b955a8673159a6827aa7cecea2d66be8249ff27ba66022c3a1f10262da
+a69d7749c8a3b56cf1323b1572719a2f494c46b1a7ec69b2c042b2c8b1cb7c5f
+a74c84f23951b178b160681502d4aa78bc9c81ef864b7da85720590c27990057
+b1f0386790c6545adb16f38eb0b5efb73aaffdcc3cdaa491eabd1337482671d6
+2c1125d7088a28d2c304ff937053326962804dcc3a633278e16f84562524a084
+70a62e167ef09b6a04eb63ccf26ee462c93194d412022022d70eb86697bab7c9
+d8256fed4d7748b642f94c55e9d2fc328809685275014ab3a9e5232fc036028b
+0c009f876159a6827aa7ceea4eae04cb9336c81070d5f5fb572b64834a9592db
+0fe508808447cf6a1d0cc3b885e24ec04c90b83de32625da2903d5be237a1fa1
+63b142f29ea7a99c60d5d0bd6cfb09ee44c5ff6b6280ecb9716f0ad45fe1406b
+88813c3ac7df48b573cf9caad2d294a7edd95a34c5b4212b0dd9a6e6131fb0c6
+df28784d3ee5fc71c2efa13bc0ae4bc3d32459a6827aa7c16e62615b8f2d7b87
+1347a08f5429f231cb88ec10af68ef44363189a1addb5705290332fe76930866
+86f627b6104e5cdd7fd79c3759a6827aa7cfca1d3aa0e121728b6513966f2c7f
+711ab38c948aa6029aa925cae0a914784203c064860db370a0d558e9b69a94b7
+1bc548202d9714751068d8c13ac70f6e60c5ab41af725dde531c92aeee7662dc
+f45cee1bcf18043e5fd34614177e4ed5366715665cba68318bf22a8b5bcd85fe
+5f0a18b10a4bbcbf49c1efd6610bb18c8d512dd1e8394866c2f2b84261db88fc
+d89b070a1924eaea3004e5800e3d8998fb27123c9e5c4f4bfcb366966db49797
+6355f73160d42d48d859a6827aa7cecea2d6862108436784a420b690ec542d01
+9919cd42d3425fe029920f4565455f63bd9c38f38d8a67e4c074988d9a90131f
+7b85c64209643527a4247b7d0db360353abd6393f6960d6668e6c10f379425a6
+b9c7f13975c32204408545a3029ef17eb6d8063d92846fb1b84c04108bf9b1dd
+962dfd66ccc1d6b8f950028f146f08947805b60fe717c30e59a6827aa7cecea2
+ae0c57b6566851b9df08f63f191d29f2bd38488f406e30da51eb0ce3b06e31b1
+3adfaca3fc523834a7c89e5c65e634dd74a83cad626b27181579e503bd7e49ce
+1eeb5e9bd585f084df95e8fae9a96bea4546c37c6347f6dc46227803ae58d726
+38c0bd8ab8b0e40d61aa6b4cf159a6827aa7cecea2a5c3790ffb533873a8d55d
+9c776f535bfeb971bfd2f404f74c3323ad1835596a26f6aa9f651a6eadb8ec62
+67dfdec4c2f05d43f7e91976510ceccf9aa79b7d33ab729a134aac97039507ec
+4509c98e59a6827aa7ce975b39d91998e79bbd65196e72aa7204aac28537497c
+ecab72a2b67dfa62fc4ce7969bab519055f9a9ede9a7664689917f9b33c9c157
+910225f65bef0a83be78207a021f196cd6781d6f2a34f385082478ad1914aacb
+71a44fb4ec780ab8720bc0f611090c3a272dd22617bf2f706a1fabda96492ee1
+d013cfa3430f59a6827aa7ce71bc8d14e27adcaa68996dab89d8df7398871549
+3394711c74d05b9b0b716c5c192cf4e35d646f60405ca28854072391019ef837
+7226c04ed7344d9ad0504a4c696a7f5c95f3e223ab9b6a3187bbcef853f623c9
+0057e2c8fbe4ae7025c66fea4581f1c5138632d2451dfeeb59eaab9b7d1f05e8
+b56f386449009418b087b6ac73d4f919b566554388bbbdc7d70f3d4523776863
+c9ef443943cf2206acdd2953d7d8e897cc1f2c49d49541f2cbdbf00afce637f8
+6395ea916240aade5c3fe27120e159a6827aa7ce7c9d47cd04ae62270346719f
+bc692535271e9601b1347cb114c580e18cf599be8cfd47e474e220fbc0991cd1
+e3d94d36b063ba87be05fd517ba02966cf879936f1fa59a6827aa7cecea2d686
+21eb7547b408cbc8c2d2635a6502449e36592f9eac65521525a45839b4cd7284
+e4a6ef4087824cb9bb90d294e978dc6c28e3c8feeed0f6dcc58348301877694f
+a75c6174ebc45d35adb371425be97220369d8f9552091f05dcec4a69145a13b7
+5d424b0ee73ba2e871dd837a5b5c3b7f1e2882dce3512aab06495bd235bf7e25
+ad87ac8b21decb08ea1059a6827aa7cecea2a5b2c26b22af476fa61393146fe5
+2c18f2f006e758a66c9c655becaacda779b323142db6556fe112ba6591b3988c
+784379fdc3ff92fcf8fb53e74b9403e1096058c6d130c9b757939b839ab1cbf6
+f3df351aa812023c83749b2459d504c8481816ae150a033366eafd861cd7a240
+c73d28690d54aac1ce30a32577e85559a6827aa7ce975b415cf78fcf35ffe879
+7bd638130c35798ea1ca5523895418638dfb0ec1818c9c70b4b79b5257947c96
+dfd8cfd5f7bdd980393bf30ea40ab5ae00757cc3e2a1ba360fe9f864c5a8d210
+822179708e13ee586b668c2f698da7aeda24532ef3bf2959a6827aa7ceea4eae
+383322af6536ed6b5911c99a5404e4810bb848e07b8ccaa7c2806179e9ebd141
+3adfb8c375b6a3d21124f63b399d9167e04bef5f569158af74f1d9ff5d624368
+a3932cb0af0405883af7851546b75d2aac3c672e05e3d4ebb782c2872e3c0efa
+e5ad637301f27807c4a9f746689e6902f11f36f6e30789d400a9635d431aded1
+784cde3cdea531345084a6b2487ed12359a6827aa7cecea25b1a912fb8886f3e
+0afdfb99f9fe1d0eb8d5028a11c28db2bc5328172e0c7186d00df24dc83f118b
+3e32acf547eaee5f77fe2fc408765218af5055ddcf490347f59efacf6f82f3ac
+db4bec3aca0f67e12d6486e43a05e9b431803088e0bb5fa245fdc4e0e225d6ef
+08b9534b16d7a57f28fe8d0b82b787738ed4ebb6ed7788783f0605ba47e41a78
+8d23bf>
+%%EndResource
+/F5_0 /IHAIZV+LMRoman9-Regular 0 pdfMakeFont16L3
+%%BeginResource: font BZIVMZ+LMRoman7-Regular
+/CIDInit /ProcSet findresource begin
+20 dict begin
+/CIDFontName /BZIVMZ+LMRoman7-Regular def
+/CIDFontType 0 def
+/CIDSystemInfo 3 dict dup begin
+  /Registry (Adobe) def
+  /Ordering (Identity) def
+  /Supplement 0 def
+end def
+/FontMatrix [0.001 0 0 0.001 0 0] def
+/FontBBox [-483 -292 1562 1124] def
+/FontInfo 1 dict dup begin
+  /FSType 8 def
+end def
+/CIDCount 122 def
+/FDBytes 1 def
+/GDBytes 2 def
+/CIDMapOffset 0 def
+/FDArray 1 array
+dup 0 10 dict begin
+/FontType 1 def
+/FontMatrix [1 0 0 1 0 0] def
+/PaintType 0 def
+/Private 32 dict begin
+/BlueValues [-20 0 431 446 664 674 683 703] def
+/BlueScale 0.0455 def
+/BlueFuzz 0 def
+/StdHW [36] def
+/StdVW [79] def
+/StemSnapH [26 28 30 32 33 36 38 45 47 54 86 115] def
+/StemSnapV [28 34 36 75 79 80 84 91 95 103 107 114] def
+currentdict end def
+currentdict end put
+def
+(Hex) 3895 StartData
+00017100017a00017a00017a00017a00017a
+00017a00017a00017a00017a00017a00017a
+00017a00017a00017a00017a00017a00017a
+00017a00017a00017a00017a00017a00017a
+00017a00017a00017a00017a00017a00020c
+00020c00020c00020c00020c00020c00028e
+000301000301000301000301000301000301
+000301000301000301000301000301000301
+00037a00037a0003e9000469000502000502
+00050200050200050200050200056800060b
+0006f40006f40006f4000790000790000790
+0007900007e10007e10007e10007e10007e1
+0007e10008190008190008c500096f0009fc
+000a6e000a6e000a6e000a6e000ae7000b25
+000b25000b25000b25000b25000b25000b4f
+000b4f000b4f000b4f000b4f000b4f000b4f
+000b4f000bb0000bb0000c6d000c6d000c6d
+000cff000cff000cff000cff000d47000d47
+000dcb000dcb000e1c000e1c000e1c000e1c
+000e1c000e1c000e1c000e1c000e1c000eba
+000eba000eba000f37
+59a6827aa7c170019a59a6827aa7ce95b4a94e61425709bdbcd23aaa4ba7c80d
+fe089e5dbed57868555f7ecee0023a37a5933ce608d455f2354464a7667d1250
+f66ad65a0237615afbcbe666caac0d11a6ba1ce1adeb3c0e52a153aab2e8af33
+ca64ef89cffa08d450877d27c8f78e1eb5e7ad59184f1d718b9fcbd57fa992a9
+064a08961f22186534afa0b91ab88230f89342607cdead7069c36559a6827aa7
+cf955eccbfd5b51424fd978de9343d132ba0fb3bedbccbc38324c624a5e6ea22
+22b30430c3bf31905a875e4ce569df694a010b177cbeb3c029bba4e9dd4981e1
+ca60d0e9b857a273a4482eeaad422bf21ce52449fa68ce402a565ae90c156cd3
+c2fbfac44f1d09798525aa0fdda0c4da25b66ec8e6ed4c36e8f4a2183659a682
+7aa7cf2d7af636f4b2db87532a96517bd6cecf5f4288c104c8d0f2183ef78562
+e861c86ff506a278dc050515f625f6c88d11cc41dbc372d4ffc446948dca87b7
+7b1dd51703252d99af1a6b3c964e7c68d748bb8b1f769ace3133bc4cce818cff
+2ce749e9f87f1463222d01873c666c3259a6827aa7cf2d7af6338e60747769a6
+adc8879663a2c8056877b9c0e93fcfede485452dc8c44c88c6862439be85a85e
+68f9771c2a382b01e08eb363c17aba6979f2e4c6af8afd041c309fca9c5e99fc
+31ffb4251114543dc78c231a59e130aa939dddb7b78ce9c035dd6fb315d2408b
+de89ee6c09c4c7eece59a6827aa7cfb2bb4945c68cb2cc3018b801afde368ad7
+ae73a5eb38a2ef9ece57eabe980213f294855cb8921e461cabf4e3f133b4cdfb
+4ba8b68c020fb6d64c889724cd9598533e5979770dafa188c3bee36763df1b7e
+05fc4e782f6d31aaf912d7b293480875b99b069eaf49951859a6827aa7cec8d5
+319dfb0bd95018048219962721a6b17cd7dc0051f6509ca63f2726e25c96f126
+ea2e5975564eefd8f45b62733b2c009eae41d9945c80274a7ba78da5334ddc12
+9018cf19ce9b1412a5243aeb8d5efe5f610de585e704d57dcef666931e8b0c1c
+d0789bcca0d5bf19b7a7ce936a04c63639a0b9966876e93459a6827aa7ce95b4
+a96c4302ea4f9b1c2d975e2621108d3c594fc4e9fdf3c51495f2acb647dc900d
+730a9a310e91f363f089797cd049307e430e29064c7fca6b11272291581a2945
+2946b9f54070936454e7ce119dc698d50ea347c9100633e34c13e616afa9b170
+258abaef127c6d3e622baf47fc7a96d8b4f7f425108b6d484c71c1070c1f8291
+4daa32ccded6918259746c54311562911a59a6827aa7ce95b4dad28308ca194f
+7b5bf6b1195ae16b6cae5bd796c7dbedcfe1be42484c4c86b93595dd92c2108d
+1761f0da9b8097d65ed26bfb3d76c5076bc37089e766cb4f4606c8961ebcd298
+b97a51b6b5e0f161cff8fd6a5c71ecb7fa080c98238e3959a6827aa7ccb3b8d0
+3fcf85999e425bebe23b54381646ae4288ac5cd4ea6ea06c09d5d7176402d8a2
+356d8fe30aa94af12cda73c2ece2866cb413ce5d416a8d36cd642b69dbb25205
+6d5a66f784a7af33a9fd7037be50db0887923df910838a6c0985afd2861a370e
+94312c76a993711b982d8ef10ff4c966fd790cb8ee195cbc002a8a3211ffa5f2
+fac574d5d5559a5fb3bc7b2290ac8fc759e02508693ab493299959a6827aa7ce
+95b4a94faaeb35c0826b5c8462db4bd66b8198430c91c6d59640487936e184c1
+57acd3bd472a09adb1d1908c176702d28875a3fa07142748f36b0db9f6ecc915
+82dc6ba7875c24a9be225c0b86531bc9e86bb8533bf3ea86feb3f06ca736a799
+0565ca4f0f3010f729a2bf5842f8692a98dc18ebf07e10c02356efdaf8efe743
+7b157d4065065930480473b45a9c37001bef5c8d65a70f1805eabd316314d6d3
+8c4ea753300a23b6721f9f856de4e894881af3737b6464e17346def7c836f471
+1372633d02f5792be58c6f30b65e52853a845e0a25a8dc5c69b5f393d2b38bd8
+c1390e59a6827aa7cff9fb954de72e32d125cf6258c2e0a53edad6ae7fa1b037
+75e57c93e5376fee03dab8f58e91893c82d4d1f58405bee040b72aa176332a3e
+851b9fe118a7798ffb12dd4f4ff1b54fdd6c848898ac33f9c5a3adc15d179315
+cdc7130f5273444e69c511cec199054de2c5f4580b66128c2b1234b1b93f4a6e
+a7774cc9c2cf9bcd5ad9c4a8ea84f0be650b3f46825bfdeda3235a9ff81a2759
+a6827aa7c10b9639c2ae25f3634e5a42d7d5602a696fff03c5c9fad1ab2ad0a4
+f1a7434f7d5afc3e6095b36a2fa59375c247af13d72888f6e4015347cb025bae
+fbc1cead373c5f0a05614796ee35ce5b59a6827aa7c10b9639c94b40ab266e94
+054683191af40dc5d07d04a4f7d0869e67e1a86bde60bc8bbdab982f3e07696d
+875e42b3fbd531d059a6827aa7cc239a965dd7bf9fc2f1fa3b7abbd2400daeec
+cf81b8db264f53d4d32606d91ce9fa06b5fb2abcef748602715994cfe93e3ddf
+b962c7c184d12a4233a1fea3dbf04fa6d84090e0ee7b338356dd4a7f286930a5
+4fcbf1388e733c707e7921998a8acb7a9a2eaca929bfd315d3b3b576280ee69d
+1d551960cd0cb6c2ab6b9a195bbff2a8c9f01f1cd3ee526443e78c9a4c2931a9
+a20b58f9a83a3d5d116cd14f3db08cb188830f4559a6827aa7cc84c21a025a46
+0c9a8395f6373a1d7c7a8357d1a8a1a4db04b9e681f3464a35dadf0cd1e71d6e
+e5a56d6be3bf07a5dbfa1386e57562a647dbc45f7ede320b28929b382fe0af85
+ad9baa1790cb7c7d61f49a7865a2dae649c25e8986e02aaec9c48bb8e97a92bd
+122d08b0b33df21729af5d03fbfddedafea51728d28f1974dabd14460dac8cd2
+000226c5eb53d8574a38440c0bd6473fcdee6bdd175e41cc7bc11ec4387f59a6
+827aa7cff9fb954de72096009d5a91da1968cd9a0a4ec77b9ebcb29484b51ed8
+dc398221964d7f8b62bb6c2ce4d864b5f114c7954e71566f15be242497937e94
+7ca1de1f36b93f33cc77ea3c98a7326248f2e6a6b3aa4b9930ef00303d3a4344
+adf6d2f1e80e652b0d6eae0b06a65e4acacff626f222f1d0ce406fd8050f8139
+0a9f36961a9d2c5b5f303e59a6827aa7cf2d7af608fa59c772c321e69ee1d81e
+5a64408480bf13d607f1dacfcfc777c02d3b3252e9587b1488a34862e7bf8b96
+c552f9df3570564a0a386cfc18701487c11337b6c5f86ba08749ee9e0d14ec36
+991a98e261355dc6a9cbdd726d0d6a7863536130c865eb94dcbdfeecae59a682
+7aa7ce95b4d0c79a71df811a230485c6177aad25ae31d12709bab3ecb43e3db5
+c6dc0920926a8a4953032ee9b1a23b42018cb452b6abbd1680ff942c5383e218
+7ece52b7be85cff978797263414897a553c01f08f6173978f77754bd2e6a09b8
+484df1c8831b65d7f5a79bf65371b239f6d0f087624559a6827aa7ce95b4a997
+77b27ee7f7afd51c785a3fb04644d0ad2a37531c5c8d49f06eb7d025a2b332ed
+d6c5647e34e38debb93e852332a4b0b1f9126a4c59a6827aa7c10b9645e52a0e
+ff836691bca46b4484b5bf4ebfd9fdb8aa4cf8b322c9b15a9a349fc1ff3059a6
+827aa7ce0aa963c42f6735221d3a9509beadc3977ba885568c40a5c3f8994396
+e45b5e75949634d89a0b01bc7ef91693bb60285e8e47ac3886d628704192d323
+c3bcf9639399029eca141591c031a0a951cf1741b52fc3b9c5aafb339c731e59
+a6827aa7ce016fe979f9f013eb74db0cc4cc38b14f4d2a642c594d5a10bb9480
+769ee231522d01310abaa5c772dad857bc73e9d94cea540c4459aff215e6491e
+884fbcb970de34a77c588b040a729a644c51d73723a8ed4ff8e29c1a913b4881
+094264a7d10b6f0d65f20c60840cd1ce444b65809187dc6a976e6a0ed4c6d6fd
+9155fc65afa2f097d3fd096f5fc7e72d62f4e38556305c9f6111c353904b384d
+0e3dd1de52f45a43f68bbdc717a3c621d0801dde8f94bf4ff4a103d159a6827a
+a7ce95b4a96c435fe9fabee4f267e65f68c7d6c4bbd53e27cbc3b6f633a489f8
+7c43c2ddc4dc8e0d3206c5f86892dffcf8fb5a5e806cc0ab4e29707eceb98426
+b9e0d7cd184ef31ec013ba5a5eedfb49b298f04fcd7d455f211df7a8512efecb
+d3e04f2d429075bfc848ec1a674b48276efc402b1ec2c6adb7def84dbb9ff9e3
+af848feb4562ef0f0c6912c068fa59a6827aa7ce0aa963e452e2177c85610172
+0f859f5379715d3aa120fe13a3ad3f4a1b10c7d00b3e897bcc8cd2cc7c9d7eae
+f39afc3a3ef9f7077b28c3def0611baaa4e9aa188b4b59a6827aa7ce95b4da9d
+c489dba33a79e166a6e55142d0068d7f54e46957b6e33ccd8501d81befaa62be
+3239ba99a1639bcb78393059de21de726828bee25ee20df07eef261ceab644dd
+245ea732cf91dd88d2d6a44114c94d535221d6213d36c8c88152ef72e512899e
+80d7ed7bcc3ade076b8d4b79344d486a2a09e0e6274fd2017d8059a6827aa7cf
+2d7af608fa59c770264f80d8374a970088f46511d38701a183d14bf11c59137b
+4984eee7d070e21d5d89f706bc44c2531cee0a569585eeb44412072b8540be9b
+7a0dd08e63d21212b7521c59a6827aa7ceb4b52a4aa8d0497b4b0a4796bdf484
+f75d5e42d0044ec6aefbbaeaeb42b424f77edd4bcb3e4f2fb8bc2da3ae623bf5
+e4683a031af695cd869ade03197822ad046e5bda9527cc975a549adf69f8faa5
+f599dba58252699b758a7d8bd9d3b809078aec7830e0d41d78334b47f7ce4eef
+ae59925409716fa5ab771af380379153a5b966ea48993cecf23a1506438eb132
+3be6c410770072e68259a6827aa7ce95b426ff380311e01cc23c53af57f470db
+679e90fcab78ccf1962ba29deb0a7f4b4166662597fcdf269ad326b0f9ffd035
+271d8c4e3051f3fa45d90c6fba3e84b83a13f175b47866be015a92d71a1d0e19
+4ca81fef82bb2c1e10ab9bc893105e0522ff929629012ee8c8c583a63cd8bc08
+c5ec57bffd58>
+%%EndResource
+/F7_0 /BZIVMZ+LMRoman7-Regular 0 pdfMakeFont16L3
+%%BeginResource: font IXFAWU+LMRoman9-Bold
+/CIDInit /ProcSet findresource begin
+20 dict begin
+/CIDFontName /IXFAWU+LMRoman9-Bold def
+/CIDFontType 0 def
+/CIDSystemInfo 3 dict dup begin
+  /Registry (Adobe) def
+  /Ordering (Identity) def
+  /Supplement 0 def
+end def
+/FontMatrix [0.001 0 0 0.001 0 0] def
+/FontBBox [-501 -299 1649 1136] def
+/FontInfo 1 dict dup begin
+  /FSType 8 def
+end def
+/CIDCount 123 def
+/FDBytes 1 def
+/GDBytes 2 def
+/CIDMapOffset 0 def
+/FDArray 1 array
+dup 0 10 dict begin
+/FontType 1 def
+/FontMatrix [1 0 0 1 0 0] def
+/PaintType 0 def
+/Private 32 dict begin
+/BlueValues [-12 0 444 453 656 676 686 698] def
+/BlueScale 0.0455 def
+/BlueFuzz 0 def
+/StdHW [49] def
+/StdVW [117] def
+/StemSnapH [36 40 43 45 46 49 50 57 64 66 79 157] def
+/StemSnapV [51 57 59 111 117 130 133 141 145 156 157 173] def
+currentdict end def
+currentdict end put
+def
+(Hex) 3661 StartData
+00017400017d00017d00017d00017d00017d
+00017d00017d00017d00017d00017d00017d
+00017d00017d00017d00017d00017d00017d
+00017d00017d00017d00017d00017d00017d
+00017d00017d00017d00017d00017d0001ff
+0001ff0001ff0001ff0001ff0001ff0001ff
+0001ff0001ff0001ff0001ff0001ff0001ff
+0001ff0001ff00026b00026b00026b00026b
+0002d50002d50003320003b30003b30003b3
+0003b30003b30003b30003b30003b300045b
+00053300053300053300053300058e0005ac
+0005ac0005f90005f90005f90005f90005f9
+0005f90006230006230006ca0006ca0006ca
+0007330007330007330007b300080c00080c
+0008810008fa0008fa0008fa0008fa0008fa
+0008fa0008fa0008fa0008fa0008fa0008fa
+0008fa000957000a14000ab3000ab3000ab3
+000ab3000ab3000ab3000b11000b59000b59
+000b59000b59000ba8000ba8000ba8000ba8
+000ba8000c53000c53000cf3000cf3000d87
+000d87000d87000d87000e4d
+59a6827aa7c170019a59a6827aa7ce8ba49a11227b0c3e45cfdc7c3be491a6c1
+2dc9ccb4a9a2f97da08af335cd8ded3f4b56a31d02a8ead05f9ff3c91ec3138a
+95de6c08dd9651c21b9d48df5600da68c54916f68522fc6699317e7ed8272b10
+23dca3ef2b9931f3cfe0938174cf7ed56ec869bbc55340d346360a0d68955e4c
+45ed2f1a0b33f8c17f21de59a6827aa7cefa2772086041a7597f5e42c0dacfe6
+b76c0971ba3cccb56afa3cdb7f4a7c32561ea275f57eb4b746461e3908082127
+a2c6fc32d5f8847ef8c2aec5ad400d6ea6f9f37f1ebf9baf3455fccc852a24d7
+cef832fcbd5d4984ff7d90457e97a8cb4025382dccf59e59a6827aa7cf039448
+ae33d66ce7f742c021bd4a3686c3b6233d24d61ff16dbe77f1bfa5d089013bc7
+ef92edd33f7bc77f241703c8195f16fbe7d8f0f7e36896f5589f8c830df12f4b
+b6ba5e33181865ed01a1c15f78e801af1b084e90cbb4ba546943a3635cebd296
+5f59a6827aa7cfbbfa1289b6d1c3a2131b3305e7f45a80dc819d20d6e606665b
+40b03cddb1ae1ac6544ef7f5652b74f15b7ebcb951391fcd3318818b72a4b7e9
+494bd98c2c4154296d5115eb682e8a0fe9d44510d13370544ddf2883b1a559a6
+827aa7ceeb1c1ad76114c2cac4e257922ba8a73150654ff07b3218cf890bbe49
+f9358048cdc84731d25e84482444a9de9289f1a61c051039a6602d62e790773b
+319a35860362bad78353a660af1ba6b62885a8fa6d175ee3eae084469a81b3bc
+5accef6f30d772ded06ea8b7caf63b50b158109053f506c933a248e5a9cf0d59
+a6827aa7cc8d1c8a9317f43f4f30e4bbd0a6ccfeb1b38176f7440cddb9ff0598
+fcaf91f08407a6415cf36d6277fa48e8b3f958eb95001ec51526942f702d7e03
+fc5d3235475db06ad94dbe39e717264bb09a4fa9a2b7b8f43b1b9197695aa300
+8cc6ffc86e9a631c100d9d569b3b892daa2967c62de656ac3b6f78d6e7af851c
+a9744a2fefa3bef817d1220d2dbf3e022f4747846d0ad1423badb9eae188bd73
+6447e29105df1b59a6827aa7cebc26ae489857004084799b3d0777b9da6bc95c
+0931986d96be088ecf672d6c5e1804919efc204d560d6ad4bec877456bc4aa2a
+22a346abd673e92a34ebca4ec6fa6c8c6f0beab5d77a776daa6a8fe0d9e72c9d
+01a61dd7252f68d1ef363389e760060ed6fa697083d59cf908acf6d85b01a6db
+20495136888c0a3c931a61c85ed6892be514e7984bf3e522ba750ac91ee2716e
+af4860d84a13833185c6086fee2db65e5385d8abde6753b4edc4a57947705f7c
+671b4d9812b9562c6a6436ec70753f00385326357820dc24f82414dd51b1e259
+a6827aa7cf0394492e9f34149fbac2747c3332b1ee0b6ed31ef463fbc927e83b
+ffd377e7aaa5ec710669c385413a2e031188c4b94ac6ec1f3918171893aa4c56
+082ccd5e104accb3831dd1336ea01478d16b8f13997000d925a559a6827aa7ce
+46080ec3b1815b2ad0228436fc475c199f186c50dbca2c3059a6827aa7c10187
+5a2de294b46cec287a8c2171c44fdb908a39deb8ced1d21a888d7db9d9cc7187
+4bf587b77a095fd00eafb1f776eb8eaccc2ede0cb9d3332a1eb010ee9c0f758f
+35aed5dd1059a6827aa7c101875a2a9fee21c5c7f044231f5e905368feadd54b
+66b1c991b3e650a6172007b79eba7b59a6827aa7cc4d78f25d0a7fc409593d65
+b7af036333a0402948a0fe7105afb3c2cd8eaeb39880a01cd4c441aad3c00fbf
+1262a638e145555d0dcdad4e1d0bf40b15b71268e704b7cac13572c361f5701d
+df7caed8025d9503183f84f9c9f01f677af20a46f8dc77bf4b176c1eede3836b
+e2af78bdad2addb5fb6cff6d1c2874bea7d9f25b6196c988930d04aa0fd50adb
+a93b3ab31355a3c4f00d8aa7f91c8961dd0d591cf65259a6827aa7cf03944742
+c761cba36e949eba6c74cc8225ec2c388f95896e6441427a7601583037e8c731
+7701353b4d8eaaf742dc280f1db7e8e1e7f1fce8fbf3d51b3de7b18265263beb
+b9e5288683ee6aafb93d6e006c6037deae367d789f92e73a906d1a5ea7d47259
+a6827aa7ccb62d9c5f2e782971a36559fde2012babd69ff061da3b4071ff93d6
+b8191f4316bc41ddc6a112f3cc92493e484defd57dd05ca1a9a808be8c2bb70e
+83ce4da7716d6049b6d308e212cbddcd86b3549dbf767d5cdc3ee132b305ef71
+2229530c3bc579b45fab1a88374652b04e37d86ebd14f683a3d8cf9f6e484f59
+a6827aa7cebc26d3c71b25e8966307aaebc0329c42e502d555013d9d473aa82f
+9211e833d34549a96ab43ff4350e3eb69e029d8f9c4ea35327f1ab1d094536f7
+d55f0e15d952975af40e356dc80faca4d19d5aaa148f50d959a6827aa7cf9a56
+4e29c55aec3d2f697196b88f574f598ef2e59362de3d12728a9297238b1df5cc
+e593efaabc18fe192452b22cca506486daf04f618c754aa32cd76145cd741419
+5b0ec56d1d8e6dadf0e075a6ebddaa4646b6811b4cee443e0cc0f45ad2e96f6a
+05bd08933ab6bf27b6ac73cb8859a6827aa7cf039448a8b9aa42fbbaad687105
+ac2ba714202ad3bd6f140b6403bc2f2bfb596f57b24c451f76d378fef2655936
+9a7f0f33f20c37f30f2581a74bcfcfcdc10a5c7d62514eeac616a0b318e97bd1
+c22a0fccbd89003c8e200231937a094b27ac56b5d03e0666c2c46c1b317b5d58
+f7a61d1a1ad959a6827aa7ce24960fb326e661fb209ed893389aff51079db48b
+3f2b18467544db40fd3529e24906c5eb02c82530a574a66712dee0bee820b79c
+ca492d765663fda693c35ee598d391078a02fb8ad1e2ac2e7fdf87027e33b6e2
+61a49859a6827aa7cf039448b791fcf11feab11e7fea89da187a4fd208954eb0
+545ee5577b5db483c36f6e9775c50f07b330aa9428614dedf9ef78bbdfb0e4b8
+f7be04408c62e224280d04db94fc48db48c3bf8b85e24ef608742df05aeebc94
+573d5785b4dcc54abbe78444a956280be1b2ed4fcccb32220c23fe641862c240
+86def2a98f9bacf1a738567d928d2002bdfd6cc6f2b56d47336674431c519927
+0cdd2f9e983858467b04a73460a2ec0c54cb501aaf2c54b83b72a55fe996ec11
+59a6827aa7ce3f6dc9af752e44c53760fa760605a20c83fc06d758d65680b563
+076720dc15619d591d621f1b7794532dc890c12681c63168504adebf8e1713a7
+92d5925754faa074248e78e3d8534bae375b018eaf058308f6dba8de821d157d
+53236a65eab70b106b41ea74e3b00af09bfa149cb4df2d406047b22076dc4b33
+4920f5e74bd1ccea80958bb243763e561387b825621745e6875b857cf85ccb59
+a6827aa7cfed44d9c2e909777a66350413dab40d50f89ff12655cf41305a60c3
+25822a412557134a9fa2e05c88f4f5498c5fecc05ccd2bcd60b49bdfd51cc1e9
+c85ccd80930d003e1208a045a2665b4094a158be9f0665335797b4fa9459a682
+7aa7ce38b62d39ed6637084adfeab78fd7dc4f00247e42ce02eb3f35804dc488
+b6d13ef3677663bea5b6a382139bc0edb2c875d29f7d145cd90ad1232a79c34e
+37bcd7964a59a6827aa7cf0394492e9f341497cb9c25f4fb2ae2d3691713b0c3
+129fc6898cef3aac23230fbe58c128f893ace61cafdb958bac577f9c6d3a1c7d
+93fd8f39d39995857c942e306c403a75255f496959a6827aa7cfcd76d06eb636
+adccfac0e25961d36a075965474983df7f1d01ee2893de0307f4ca652aa92713
+d2171f32625a1e198146a8b29a306ecd27f1ce2269c802348ce48dbbc8e9b920
+cfc70d35692e09b980ec4137609375abc396db1fe64de1a47d3ef91a7a033d89
+ac3559afb984396ca7dc6e84537ec59f7dc62c28c954aaf57dbec9a6a08b784f
+e6c165f86521ce0eafdb3f466bfa8cede53213d418c0245738df656f19622d59
+a6827aa7cf236a94636f3baa31d9533e5c3e4bdaf7baf30080b38393db17e54e
+cc441fd161ba4d8109295b546bab9003407b5c9b5be028630af21ff8ee5f2d47
+e989af063568e45f6f54a44c087fc81bca69f7b116ceff112e9177f490f761d5
+cb79e58582c5d7c27acbf3368d49cf2a08a4340f9a452be552501f0044eef097
+b3666e893bac0406a5fa3906b306e6295e5318b591ef9c145cfd1be47e1f9c59
+a6827aa7cf236ae43db8ac75e07516c19e6f5e7787adf53489bb1932bdade150
+11227e062c9b1e5419901f8df6e6b461066460a1e36408af4ca98a89812863d5
+7ade415a5464a36c1f291bb4b0f7d4b9719be5cff35e9be89fde558fe9d54791
+f638eaec1ceb7dbfe9bd7ee2b95ebbd91e8f9ad8315d6d91b00d879e51410ec6
+29cf6c80cd56fde200f750b723bdaa765d97f359a6827aa7cf609a679221e2b6
+e69018f6a4d8cedc3b0b99900b7ffd58fbf970986e64f9370d9cc2b2667acd4b
+b3402c04ad7bf63ea29a5fd41f3e802cb183ab1909288bae3978eaee08647950
+09a0308c7a0fc9447daf6dc083c62852d95b5f806c51955e3d8a760538b04f07
+fd4961261fab203cf53630e277bfa68510c423c338acf3fc15086edc9ed16f45
+33adaf36d56afc998887594942219c1ee1497000262aa624fa2e0ea9bdccd1f2
+02404547f2b5f36f4f679205f46facb4e404bc6ca827275e6a>
+%%EndResource
+/F9_0 /IXFAWU+LMRoman9-Bold 0 pdfMakeFont16L3
+%%EndSetup
+pdfStartPage
+%%EndPageSetup
+[] 0 d
+1 i
+0 j
+0 J
+10 M
+1 w
+/DeviceGray {} cs
+[0] sc
+/DeviceGray {} CS
+[0] SC
+false op
+false OP
+{} settransfer
+0 0 334.18 134.54 re
+W
+q
+q
+[1 0 0 1 72 62.54259] cm
+/DeviceGray {} cs
+[0] sc
+/DeviceGray {} CS
+[0] SC
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+q
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+0.3985 w
+q
+q
+/DeviceRGB {} CS
+[0.09 0.533 0.898] SC
+/DeviceRGB {} cs
+[0.09 0.533 0.898] sc
+28.34666 102.04802 11.33867 7.37015 re
+f
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 43.56966 103.49144] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F5_0 8.966376 Tf
+(\000*\000y\000#\000,)
+[6.653051
+0
+4.608717
+0
+5.119801
+0
+2.564384
+0] Tj
+-343 TJm
+(\000K\000Q)
+[7.675218
+0
+4.608717
+0] Tj
+-29 TJm
+(\000/\0002\000H)
+[5.119801
+0
+4.097634
+0
+2.564384
+0] Tj
+-343 TJm
+(\000K\000\034)
+[7.675218
+0
+4.608717
+0] Tj
+28 TJm
+(\000v)
+[4.859776
+0] Tj
+-342 TJm
+(\000\034\000b\000F)
+[4.608717
+0
+3.631382
+0
+4.859776
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+/DeviceRGB {} CS
+[1 0.573 0.169] SC
+/DeviceRGB {} cs
+[1 0.573 0.169] sc
+175.74936 102.04802 11.33867 7.37015 re
+f
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 190.97235 103.49593] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F5_0 8.966376 Tf
+(\000*\000k\000,)
+[6.653051
+0
+4.608717
+0
+2.564384
+0] Tj
+-343 TJm
+(\000;\000\034\000i\0002)
+[4.608717
+0
+4.608717
+0
+3.58655
+0
+4.097634
+0] Tj
+-343 TJm
+(\000T\000H\000m\000b)
+[5.119801
+0
+2.564384
+0
+5.119801
+0
+3.631382
+0] Tj
+-343 TJm
+(\000K\000Q)
+[7.675218
+0
+4.608717
+0] Tj
+-29 TJm
+(\000/\0002\000H)
+[5.119801
+0
+4.097634
+0
+2.564384
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+/DeviceRGB {} CS
+[0.797 0.829 0.853] SC
+/DeviceRGB {} cs
+[0.797 0.829 0.853] sc
+17.008 0 m
+337.32541 0 l
+S
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 9.1555 -2.2456] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F7_0 6.973848 Tf
+(\000y)
+[3.96812
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+/DeviceRGB {} CS
+[0.797 0.829 0.853] SC
+/DeviceRGB {} cs
+[0.797 0.829 0.853] sc
+17.008 14.17332 m
+337.32541 14.17332 l
+S
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 9.1555 11.85799] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F7_0 6.973848 Tf
+(\000k)
+[3.96812
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+/DeviceRGB {} CS
+[0.797 0.829 0.853] SC
+/DeviceRGB {} cs
+[0.797 0.829 0.853] sc
+17.008 28.34666 m
+337.32541 28.34666 l
+S
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 9.1555 25.99646] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F7_0 6.973848 Tf
+(\0009)
+[3.96812
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+/DeviceRGB {} CS
+[0.797 0.829 0.853] SC
+/DeviceRGB {} cs
+[0.797 0.829 0.853] sc
+17.008 42.52 m
+337.32541 42.52 l
+S
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 9.1555 40.2744] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F7_0 6.973848 Tf
+(\000e)
+[3.96812
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+/DeviceRGB {} CS
+[0.797 0.829 0.853] SC
+/DeviceRGB {} cs
+[0.797 0.829 0.853] sc
+17.008 56.69334 m
+337.32541 56.69334 l
+S
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 9.1555 54.44774] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F7_0 6.973848 Tf
+(\0003)
+[3.96812
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+/DeviceRGB {} CS
+[0.797 0.829 0.853] SC
+/DeviceRGB {} cs
+[0.797 0.829 0.853] sc
+17.008 70.86667 m
+337.32541 70.86667 l
+S
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 5.18733 68.62106] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F7_0 6.973848 Tf
+(\000R\000y)
+[3.96812
+0
+3.96812
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+/DeviceRGB {} CS
+[0.631 0.689 0.733] SC
+/DeviceRGB {} cs
+[0.631 0.689 0.733] sc
+[2.98883 2.98883] 0 d
+121.89069 -22.67734 m
+121.89069 96.37868 l
+S
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 22.93503 87.63383] cm
+/DeviceRGB {} CS
+[0 0.498 0.3451] SC
+/DeviceRGB {} cs
+[0 0.498 0.3451] sc
+/DeviceRGB {} CS
+[0 0.498 0.345] SC
+/DeviceRGB {} cs
+[0 0.498 0.345] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F9_0 8.966376 Tf
+(\000J\000\034\000i\000+)
+[10.060274
+0
+5.155666
+0
+4.124533
+0
+4.716314
+0] Tj
+32 TJm
+(\000?\0002\000/)
+[5.890909
+0
+4.868742
+0
+5.890909
+0] Tj
+-393 TJm
+(\000:\000S\000h\000@\000P\000a\000a)
+[8.33873
+0
+7.244832
+0
+7.379327
+0
+3.532752
+0
+7.971108
+0
+5.890909
+0
+5.890909
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 136.97072 88.47221] cm
+/DeviceRGB {} CS
+[0 0.498 0.3451] SC
+/DeviceRGB {} cs
+[0 0.498 0.3451] sc
+/DeviceRGB {} CS
+[0 0.498 0.345] SC
+/DeviceRGB {} cs
+[0 0.498 0.345] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F9_0 8.966376 Tf
+(\0001\000t\000T\000H\000Q\000`\000\034\000i\000Q\000`\000v)
+[6.966874
+0
+5.603985
+0
+5.890909
+0
+2.949938
+0
+5.308095
+0
+4.375591
+0
+5.155666
+0
+4.124533
+0
+5.308095
+0
+4.375591
+0
+5.603985
+0] Tj
+-394 TJm
+(\000`\000m\000M\000b)
+[4.375591
+0
+5.890909
+0
+5.890909
+0
+4.187298
+0] Tj
+-394 TJm
+(\000r\000B\000i\000?)
+[7.666251
+0
+2.949938
+0
+4.124533
+0
+5.890909
+0] Tj
+-394 TJm
+(\000/\000B\000z\0002\000`\0002\000M)
+[5.890909
+0
+2.949938
+0
+6.186799
+0
+4.868742
+0
+4.375591
+0
+4.868742
+0
+5.890909
+0] Tj
+32 TJm
+(\000i)
+[4.124533
+0] Tj
+-393 TJm
+(\000b\0002\000i\000i\000B\000M\000;\000b)
+[4.187298
+0
+4.868742
+0
+4.124533
+0
+4.124533
+0
+2.949938
+0
+5.890909
+0
+5.308095
+0
+4.187298
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+/DeviceRGB {} CS
+[0.09 0.533 0.898] SC
+/DeviceRGB {} cs
+[0.09 0.533 0.898] sc
+25.512 0 15.59066 70.86667 re
+f
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+q
+/DeviceRGB {} CS
+[1 0.573 0.169] SC
+/DeviceRGB {} cs
+[1 0.573 0.169] sc
+43.93733 0 15.59065 35.43332 re
+f
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 28.69856 72.11357] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F5_0 8.966376 Tf
+(\000R\000y)
+[4.608717
+0
+4.608717
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 49.42827 36.68022] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F5_0 8.966376 Tf
+(\0008)
+[4.608717
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 33.78166 -8.08058] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F7_0 6.973848 Tf
+(\000R\000k\000y\000")
+[3.96812
+0
+3.96812
+0
+3.96812
+0
+5.572105
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+/DeviceRGB {} CS
+[0.09 0.533 0.898] SC
+/DeviceRGB {} cs
+[0.09 0.533 0.898] sc
+76.53601 0 15.59067 28.34666 re
+f
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+q
+/DeviceRGB {} CS
+[1 0.573 0.169] SC
+/DeviceRGB {} cs
+[1 0.573 0.169] sc
+94.96133 0 15.59067 7.08665 re
+f
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 82.02695 29.39632] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F5_0 8.966376 Tf
+(\0009)
+[4.608717
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 100.45229 8.1363] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F5_0 8.966376 Tf
+(\000R)
+[4.608717
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 86.78976 -8.08058] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F7_0 6.973848 Tf
+(\000k\000y\000")
+[3.96812
+0
+3.96812
+0
+5.572105
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+/DeviceRGB {} CS
+[0.09 0.533 0.898] SC
+/DeviceRGB {} cs
+[0.09 0.533 0.898] sc
+133.22935 0 15.59067 70.86667 re
+f
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+q
+/DeviceRGB {} CS
+[1 0.573 0.169] SC
+/DeviceRGB {} cs
+[1 0.573 0.169] sc
+151.65468 0 15.59067 28.34666 re
+f
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 136.41592 72.11357] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F5_0 8.966376 Tf
+(\000R\000y)
+[4.608717
+0
+4.608717
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 157.14563 29.39632] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F5_0 8.966376 Tf
+(\0009)
+[4.608717
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 132.3213 -16.0508] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-67.05678 -31.19619 Td
+/F7_0 6.973848 Tf
+(\000J\000m\000b\0002)
+[7.169116
+0
+4.400498
+0
+3.159153
+0
+3.542715
+0] Tj
+-75.83687 -39.1663 Td
+(\0001\000K)
+[5.355915
+0
+6.548443
+0] Tj
+30 TJm
+(\000#)
+[4.400498
+0] Tj
+-30 TJm
+(\0002\000`)
+[3.542715
+0
+3.110336
+0] Tj
+-385 TJm
+(\000R\000X\000R)
+[3.96812
+0
+2.252553
+0
+3.96812
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+/DeviceRGB {} CS
+[0.09 0.533 0.898] SC
+/DeviceRGB {} cs
+[0.09 0.533 0.898] sc
+187.08803 0 15.59067 21.26 re
+f
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+q
+/DeviceRGB {} CS
+[1 0.573 0.169] SC
+/DeviceRGB {} cs
+[1 0.573 0.169] sc
+205.51337 0 15.59066 0 re
+f
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 192.57898 22.50688] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F5_0 8.966376 Tf
+(\000j)
+[4.608717
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 211.0043 1.24689] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F5_0 8.966376 Tf
+(\000y)
+[4.608717
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 186.83206 -16.0508] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -31.19619 Td
+/F7_0 6.973848 Tf
+(\000L\0002\000K\000Q\000i\000`\000Q\000M)
+[5.878954
+0
+3.542715
+0
+6.548443
+0
+3.96812
+0
+3.110336
+0
+3.110336
+0
+3.96812
+0
+4.400498
+0] Tj
+-71.65953 -39.1663 Td
+(\000Q\000`\000B\000;\000B\000M\000\034\000H)
+[3.96812
+0
+3.110336
+0
+2.252553
+0
+3.96812
+0
+2.252553
+0
+4.400498
+0
+3.96812
+0
+2.252553
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+/DeviceRGB {} CS
+[0.09 0.533 0.898] SC
+/DeviceRGB {} cs
+[0.09 0.533 0.898] sc
+240.94672 0 15.59065 28.34666 re
+f
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+q
+/DeviceRGB {} CS
+[1 0.573 0.169] SC
+/DeviceRGB {} cs
+[1 0.573 0.169] sc
+259.37204 0 15.59066 0 re
+f
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 246.43765 29.39632] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F5_0 8.966376 Tf
+(\0009)
+[4.608717
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 264.86298 1.24689] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F5_0 8.966376 Tf
+(\000y)
+[4.608717
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 240.69073 -16.0508] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -31.19619 Td
+/F7_0 6.973848 Tf
+(\000L\0002\000K\000Q\000i\000`\000Q\000M)
+[5.878954
+0
+3.542715
+0
+6.548443
+0
+3.96812
+0
+3.110336
+0
+3.110336
+0
+3.96812
+0
+4.400498
+0] Tj
+-67.8553 -39.1663 Td
+(\000`\0002\000`\000m\000M)
+[3.110336
+0
+3.542715
+0
+3.110336
+0
+4.400498
+0
+4.400498
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+/DeviceRGB {} CS
+[0.09 0.533 0.898] SC
+/DeviceRGB {} cs
+[0.09 0.533 0.898] sc
+294.80539 0 15.59067 63.78 re
+f
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+q
+/DeviceRGB {} CS
+[1 0.573 0.169] SC
+/DeviceRGB {} cs
+[1 0.573 0.169] sc
+313.23073 0 15.59065 35.43332 re
+f
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 300.29633 65.0269] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F5_0 8.966376 Tf
+(\000N)
+[4.608717
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 318.72166 36.68022] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-75.83687 -39.1663 Td
+/F5_0 8.966376 Tf
+(\0008)
+[4.608717
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+q
+q
+q
+[-1 0 0 -1 0 0] cm
+q
+Q
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+[-1 0 0 -1 0 0] cm
+q
+Q
+0 J
+[] 0 d
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 295.08641 -16.19028] cm
+/DeviceRGB {} CS
+[0.0784 0.2235 0.3333] SC
+/DeviceRGB {} cs
+[0.0784 0.2235 0.3333] sc
+/DeviceRGB {} CS
+[0.078 0.224 0.333] SC
+/DeviceRGB {} cs
+[0.078 0.224 0.333] sc
+[1 0 0 1 0 0] Tm
+0 0 Td
+-71.69092 -31.19619 Td
+/F7_0 6.973848 Tf
+(\000:\0002\000K\000B\000M\000B)
+[6.164882
+0
+3.542715
+0
+6.548443
+0
+2.252553
+0
+4.400498
+0
+2.252553
+0] Tj
+-75.83687 -39.1663 Td
+(\000>\000v\000/\000`\000Q\000;\0002\000M)
+[5.878954
+0
+4.184309
+0
+4.400498
+0
+3.110336
+0
+3.96812
+0
+3.96812
+0
+3.542715
+0
+4.400498
+0] Tj
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+Q
+/DeviceGray {} CS
+[1] SC
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+q
+[1 0 0 1 -75.83687 -39.1663] cm
+Q
+Q
+Q
+Q
+Q
+Q
+Q
+Q
+Q
+Q
+showpage
+%%PageTrailer
+pdfEndPage
+%%Trailer
+end
+%%DocumentSuppliedResources:
+%%+ font IHAIZV+LMRoman9-Regular
+%%+ font BZIVMZ+LMRoman7-Regular
+%%+ font IXFAWU+LMRoman9-Bold
+%%EOF

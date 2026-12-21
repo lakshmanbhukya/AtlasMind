@@ -6,6 +6,10 @@ The runner applies the verified one-turn protocol to the frozen 100-query popula
 
 Use Node.js 24 and the server dependencies. The help command runs offline. A live batch uses `GROQ_API_KEY` from the environment or `server/.env`. Start live requests after the model and budget review in Phase 14.
 
+The repository cleanup updated the root engine declaration in the server lockfile. Its SHA-256 changed, so the existing scored checkpoints require the historical lockfile and the matching source, runtime and model settings. The freeze's lockfile is available in the [accepted archive](../../eval2/camera_ready/baseline/accepted-baseline.zip) and in the pre-cleanup commit `b9539ce6661563600331e52a0384e236fcc28980`. Use a separate historical checkout for reproduction. New experiments using changed source fingerprints require a separately versioned protocol and fresh checkpoints.
+
+Runtime cleanup moved collection scope, domain errors and write approvals into separate services. The current runner uses `camera-ready-extension-v2` and fingerprints all three extracted modules. Use fresh checkpoint filenames for this version. Historical v1 runs retain their original identity and recorded fingerprints.
+
 ```powershell
 node eval2/camera_ready/run.js --help
 node eval2/camera_ready/run.js --model openai/gpt-oss-120b --condition C2 --offset 0 --limit 5 --output eval2/camera_ready/results/120b-c2.sqlite

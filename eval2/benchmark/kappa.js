@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('fs');
+const { readJsonl } = require('../runners/runnerInputs');
 const path = require('path');
 const crypto = require('crypto');
 
@@ -365,7 +366,7 @@ function validateLabels(options = {}) {
   }
 
   const sheetRows = parseCsv(fs.readFileSync(sheetPath, 'utf8'));
-  const queries = fs.readFileSync(testSplitPath, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse);
+  const queries = readJsonl(testSplitPath);
 
   // Check 1: Designated doubleLabel rows must have labelerB
   const designatedRows = sheetRows.filter((r) => r.doubleLabel === '1' || r.doubleLabel === 1);
@@ -457,7 +458,7 @@ function validateLabels(options = {}) {
  * 3. Merge human labels into test_split.jsonl and update manifest.json hash.
  */
 function mergeHumanLabels(sheetMap) {
-  const queries = fs.readFileSync(TEST_SPLIT_PATH, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse);
+  const queries = readJsonl(TEST_SPLIT_PATH);
 
   const updatedQueries = queries.map((q) => {
     const row = sheetMap.get(q.id);

@@ -10,7 +10,7 @@ const { runClarificationProtocol } = require('./clarificationProtocol');
 const { version: exampleBank } = require('./examples/select');
 const { scorePipeline, scoreExecution } = require('./score');
 
-const protocol = 'camera-ready-extension-v1';
+const protocol = 'camera-ready-extension-v2';
 const root = path.resolve(__dirname, '../..');
 const benchmarkPath = 'eval2/camera_ready/benchmark/queries.jsonl';
 const queries = fs.readFileSync(path.join(root, benchmarkPath), 'utf8').trimEnd().split(/\r?\n/).map(JSON.parse);
@@ -29,12 +29,15 @@ const sources = [
     'server/package-lock.json',
     'server/src/prompts/systemPrompt.js',
     'server/src/services/ambiguityGate.js',
+    'server/src/services/collectionScope.js',
     'server/src/services/groqService.js',
     'server/src/services/interpretationComplianceVerifier.js',
     'server/src/services/queryExecutionEngine.js',
+    'server/src/services/queryEngineErrors.js',
     'server/src/services/quotaLimiter.js',
     'server/src/services/safetyGuard.js',
     'server/src/services/schemaProfiler.js',
+    'server/src/services/writeApprovalService.js',
 ];
 
 function fingerprint(filename) {

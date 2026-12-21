@@ -2,19 +2,42 @@ name: AtlasMind CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, 'codex/camera-ready-phase-26' ]
     paths:
       - 'server/**'
+      - 'eval2/**'
+      - 'models/**'
+      - '.github/workflows/ci.yml'
   pull_request:
-    branches: [ main ]
+    branches: [ main, 'codex/camera-ready-phase-26' ]
     paths:
       - 'server/**'
+      - 'eval2/**'
+      - 'models/**'
+      - '.github/workflows/ci.yml'
 
 jobs:
   build-and-test-server:
     runs-on: ubuntu-latest
+    outputs:
+      server_changed: ${{ steps.server-changes.outputs.changed }}
     steps:
     - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    - name: Check for server release changes
+      id: server-changes
+      if: github.event_name == 'push'
+      env:
+        BEFORE: ${{ github.event.before }}
+      run: |
+        if [ "$BEFORE" = '0000000000000000000000000000000000000000' ]; then
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+        elif git diff --quiet "$BEFORE" "$GITHUB_SHA" -- server/; then
+          echo 'changed=false' >> "$GITHUB_OUTPUT"
+        else
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+        fi
     - name: Use Node.js
       uses: actions/setup-node@v4
       with:
@@ -29,6 +52,10 @@ jobs:
       run: |
         cd server
         npm test
+
+    - name: Build server image for review
+      if: github.event_name == 'pull_request'
+      run: docker build -t atlasmind-server:ci ./server
     
     - name: Discord Notification
       if: success()
@@ -43,7 +70,7 @@ jobs:
   release:
     needs: [build-and-test-server]
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.build-and-test-server.outputs.server_changed == 'true'
     steps:
     - uses: actions/checkout@v4
     

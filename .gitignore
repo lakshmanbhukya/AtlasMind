@@ -4,18 +4,39 @@ atlas-mind/
 scratch/
 evaluation/
 docs/AMBIGUITY_RESEARCH_EVALUATION.md
-eval2/models.json
-eval2/state/
-eval2/camera_ready/results/*.sqlite*
+# Local evaluation configuration, quota state and checkpoints
+/eval2/models.json
+/eval2/state/
+/eval2/camera_ready/results/*.sqlite*
+/server/eval2/models.json
+/server/eval2/state/
+
+# Server dependencies, credentials and generated files
+/server/**/node_modules/
+/server/**/.env
+/server/**/uploads/
+/server/coverage/
 
 # Generated test reports, bytecode and manuscript previews
 **/__pycache__/
 *.pyc
 archive/publication/*.png
 archive/publication/lib31/
+/archive/publication/final830/proofcheck/pack-*.png
+/archive/publication/final830/proofcheck/test-*.png
+/archive/publication/final830/rebuild/pack-*.png
+/archive/publication/final830/rebuild/test-*.png
+/manuscript/*.log
+/manuscript/*.aux
+/manuscript/*.out
+/manuscript/*.synctex.gz
+/archive/publication/final830/proofcheck/**/*.log
+/archive/publication/final830/rebuild/**/*.log
+/archive/publication/recheck830/**/*.log
 
 # Local revision plans and reviewer working notes
 /docs/planning/
 /docs/CAMERA_READY.md
 /docs/research/reviewer-response.md
 /AGENTS.md
+/tmp/

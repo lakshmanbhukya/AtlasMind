@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('fs');
+const { readJsonl, validateSingleApiKey } = require('./runnerInputs');
 const path = require('path');
 const https = require('https');
 require(path.resolve(__dirname, '../../server/node_modules/dotenv')).config({
@@ -8,7 +9,7 @@ require(path.resolve(__dirname, '../../server/node_modules/dotenv')).config({
 });
 const { processNaturalLanguageQuery } = require('../../server/src/services/queryPipelineService');
 const { QuotaExhaustedError } = require('../../server/src/services/quotaLimiter');
-const { computeRecordOutcome, resolveOracleAction } = require('./e2e_eval');
+const { computeRecordOutcome, resolveOracleAction, loadGroundTruthMap } = require('./e2e_eval');
 
 // Ensure EVAL_MODE is active
 process.env.EVAL_MODE = '1';
@@ -16,29 +17,6 @@ process.env.STRICT_MODEL = '1';
 process.env.EVAL_SCHEMA_SNAPSHOT = path.resolve(__dirname, '../schemas/schemas_snapshot.json');
 
 const TOKENS_PER_CALL_ESTIMATE = 1900; // measured ~1.9K tokens / call
-
-/**
- * Single-key enforcement:
- * Enforces exactly one Groq API key from environment.
- * Prohibits multiple keys, key rotation (GROQ_API_KEYS), and comma/semicolon-delimited keys.
- * Never logs or exposes the key prefix or secret in error messages.
- *
- * @param {object} env
- * @returns {string} apiKey
- */
-function validateSingleApiKey(env = process.env) {
-  const apiKey = env.GROQ_API_KEY;
-  if (!apiKey || typeof apiKey !== 'string' || apiKey.trim() === '') {
-    throw new Error('GROQ_API_KEY environment variable is missing.');
-  }
-  if (env.GROQ_API_KEYS) {
-    throw new Error('Single API key required. Key rotation / multiple keys via GROQ_API_KEYS are strictly prohibited.');
-  }
-  if (apiKey.includes(',') || apiKey.includes(';') || apiKey.includes(' ')) {
-    throw new Error('Single API key required. Comma-separated or multiple keys in GROQ_API_KEY are strictly prohibited.');
-  }
-  return apiKey.trim();
-}
 
 /**
  * Token and cost estimation helper
@@ -151,15 +129,11 @@ async function runTargetedRerun(options = {}) {
 
   // Load ground truth map from test_split.jsonl
   const testSplitPath = options.testSplitPath || path.resolve(__dirname, '../benchmark/test_split.jsonl');
-  let groundTruthMap = new Map();
-  if (fs.existsSync(testSplitPath)) {
-    const testQueries = fs.readFileSync(testSplitPath, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse);
-    groundTruthMap = new Map(testQueries.map((q) => [q.id, q]));
-  }
+  const groundTruthMap = loadGroundTruthMap(testSplitPath);
 
   // Load queries from e2e_subset.jsonl
   const subsetPath = options.subsetPath || path.resolve(__dirname, '../benchmark/e2e_subset.jsonl');
-  const rawQueries = fs.readFileSync(subsetPath, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse);
+  const rawQueries = readJsonl(subsetPath);
 
   // Join ground truth and find flips
   const flippedQueries = [];
@@ -264,7 +238,7 @@ async function runTargetedRerun(options = {}) {
 
   const rawPath = options.resultsPath || path.resolve(__dirname, '../results/e2e_raw.jsonl');
   let existingRecords = fs.existsSync(rawPath)
-    ? fs.readFileSync(rawPath, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse)
+    ? readJsonl(rawPath)
     : [];
 
   let tokensConsumedThisRun = 0;

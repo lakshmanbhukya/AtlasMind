@@ -254,7 +254,8 @@ sequenceDiagram
 The central deep domain engine for AtlasMind:
 - **Unified Domain Core**: Replaces legacy duplicate orchestration across HTTP routes. Powers both text (`POST /api/query`) and voice (`POST /api/voice`) through a single transport-agnostic interface:
   - `executeNaturalLanguageQuery(context, input)`: Complete natural language query lifecycle returning typed domain outcomes (`success`, `clarification_required`, `approval_required`, `safety_blocked`).
-  - `executeApprovedWrite(context, input)`: Encapsulated Human-in-the-Loop mutating write validation, single-use `jti` replay prevention, and database execution.
+  - `executeApprovedWrite(context, input)`: Delegates Human-in-the-Loop mutating write validation, single-use `jti` replay prevention, and database execution to `writeApprovalService.js`.
+- **Collection Scope** (`collectionScope.js`): Validates requested collection names against the user's database and calculates the effective scope.
 - **Strongly-Typed Domain Errors**: Throws deterministic domain error classes (`ValidationError`, `ScopeError`, `TokenExpiredError`, `UnauthorizedTokenError`, `TokenAlreadyUsedError`, `SafetyViolationError`, `ExecutionError`) mapped to HTTP status codes by thin route adapters.
 - **Phased Pipeline Stages**:
   1. Connection pool acquisition (`userDbPool`).
@@ -274,7 +275,7 @@ Protects against hallucinated business logic:
 - **Anti-Injection Validator (`validateClarifications`)**: Ensures clarification choices from the client match real schema fields. Discards hallucinated or malicious string injections.
 - **Telemetry Observability Engine**: Records granular events (`ambiguity_asked`, `ambiguity_skipped`, `ambiguity_resolved`, `ambiguity_bypassed`, `clarification_edit`) to calculate empirical KPIs (Ask Rate, Resolution Rate, Edit-after-Result Rate).
 
-### 3.3 Cryptographic Human-in-the-Loop Write Guard (`QueryExecutionEngine.executeApprovedWrite`)
+### 3.3 Cryptographic Human-in-the-Loop Write Guard (`server/src/services/writeApprovalService.js`)
 - **Mutating Write Interception**: Inspects collection names and aggregation stages. Any pipeline containing `$out`, `$merge`, or collection mutating commands (`deleteMany`, `updateMany`, `insertOne`) is intercepted during query execution.
 - **Signed Approval Tokens**: Generates an HMAC-SHA256 signed JWT (`approvalToken`) with a 10-minute expiration containing `jti` (UUID), `connectionId`, `collection`, `pipeline`, and `scope`.
 - **Atomic Replay Prevention**: Write execution atomically inserts the token's `jti` into the central database's `approval_tokens` unique collection index. Duplicate submissions fail fast with `TokenAlreadyUsedError` (HTTP 409).

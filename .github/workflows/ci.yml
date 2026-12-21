@@ -2,14 +2,14 @@ name: AtlasMind CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, 'codex/camera-ready-phase-26' ]
     paths:
       - 'server/**'
       - 'eval2/**'
       - 'models/**'
       - '.github/workflows/ci.yml'
   pull_request:
-    branches: [ main ]
+    branches: [ main, 'codex/camera-ready-phase-26' ]
     paths:
       - 'server/**'
       - 'eval2/**'

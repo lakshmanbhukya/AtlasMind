@@ -26,6 +26,6 @@ The server suite verifies cookie authentication and connection ownership in the 
 
 ## Review history
 
-The four preceding phases are grouped into commits for the baseline inventory, repository and tooling cleanup, server architecture, and research tooling. The cleanup branch starts from the camera-ready branch at `b9539ce`, which is the intended draft PR base. The existing GitHub Actions workflow automatically runs for pull requests targeting `main`; local test results above cover this intermediate review branch.
+The four preceding phases are grouped into commits for the baseline inventory, repository and tooling cleanup, server architecture, and research tooling. The cleanup branch starts from the camera-ready branch at `b9539ce`, which is the PR base. GitHub Actions also runs for pushes and pull requests targeting `codex/camera-ready-phase-26`. Docker Hub publishing remains restricted to pushes to `main` with server changes.
 
-The cleanup branch is prepared for a user-authorized push to the configured GitHub origin and draft PR against `codex/camera-ready-phase-26`.
+The cleanup is available for review in [PR #20](https://github.com/lakshmanbhukya/AtlasMind/pull/20).

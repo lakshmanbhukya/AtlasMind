@@ -1,13 +1,14 @@
 # Build stage
-FROM node:20-alpine AS build
+FROM node:24-alpine AS build
 WORKDIR /app
 COPY package*.json ./
-RUN npm install --production
+RUN npm ci --omit=dev
 
 # Final stage
-FROM node:20-alpine
+FROM node:24-alpine
 WORKDIR /app
 COPY --from=build /app/node_modules ./node_modules
-COPY . .
+COPY package*.json ./
+COPY src ./src
 EXPOSE 3001
 CMD ["node", "src/index.js"]

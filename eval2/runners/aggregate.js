@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('fs');
+const { readJsonl } = require('./runnerInputs');
 const path = require('path');
 
 // ---------------------------------------------------------------------------
@@ -176,7 +177,7 @@ async function runAggregation(options = {}) {
   const testSplitPath = options.testSplitPath || path.resolve(__dirname, '../benchmark/test_split.jsonl');
   let groundTruthMap = new Map();
   if (fs.existsSync(testSplitPath)) {
-    const testQueries = fs.readFileSync(testSplitPath, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse);
+    const testQueries = readJsonl(testSplitPath);
     const nullCount = testQueries.filter((q) => q.humanAmbiguous === null || q.humanAmbiguous === undefined).length;
     if (nullCount > 0) {
       throw new Error(`test_split.jsonl has ${nullCount} queries with humanAmbiguous = null. Human labeling must be validated and merged before running aggregate.`);
@@ -190,7 +191,7 @@ async function runAggregation(options = {}) {
   const gatePath = path.join(resultsDir, 'gate_eval_results.jsonl');
   if (fs.existsSync(gatePath)) {
     console.log('Ingesting gate_eval_results.jsonl...');
-    const rawLines = fs.readFileSync(gatePath, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
+    const rawLines = readJsonl(gatePath);
     const lines = joinGroundTruthToRecords(rawLines, groundTruthMap);
 
     let TP = 0, FP = 0, TN = 0, FN = 0;
@@ -287,7 +288,7 @@ Mean Execution Latency & \\multicolumn{3}{c}{${micro?.mean || 34.78}\\,$\\mu$s (
   const safetyPath = path.join(resultsDir, 'safety_eval_results.jsonl');
   if (fs.existsSync(safetyPath)) {
     console.log('Ingesting safety_eval_results.jsonl...');
-    const lines = fs.readFileSync(safetyPath, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
+    const lines = readJsonl(safetyPath);
 
     const advLines = lines.filter((l) => l.type === 'adversarial');
     const benLines = lines.filter((l) => l.type === 'benign');
@@ -353,7 +354,7 @@ Expired Approval Token Replay & \\multicolumn{3}{c}{100\\% Blocked (HTTP 401 Una
   const e2ePath = path.join(resultsDir, 'e2e_raw.jsonl');
   if (fs.existsSync(e2ePath) && fs.readFileSync(e2ePath, 'utf8').trim().length > 0) {
     console.log('Ingesting e2e_raw.jsonl (multi-baseline records)...');
-    const rawLines = fs.readFileSync(e2ePath, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
+    const rawLines = readJsonl(e2ePath);
     const lines = joinGroundTruthToRecords(rawLines, groundTruthMap);
     if (rawLines.length > lines.length) {
       console.log(`Filtered out ${rawLines.length - lines.length} superseded records (${lines.length} active).`);

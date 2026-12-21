@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('fs');
+const { validateSingleApiKey } = require('./runnerInputs');
 const path = require('path');
 require(path.resolve(__dirname, '../../server/node_modules/dotenv')).config({
   path: path.resolve(__dirname, '../../server/.env'),
@@ -15,23 +16,6 @@ const { checkPipelineFilterCriteria, queryRequiresOrdering, compareResults } = r
 process.env.EVAL_MODE = '1';
 process.env.STRICT_MODEL = '1';
 process.env.EVAL_SCHEMA_SNAPSHOT = path.resolve(__dirname, '../schemas/schemas_snapshot.json');
-
-/**
- * Single-key validation (no rotation, strictly 1 key).
- */
-function validateSingleApiKey(env = process.env) {
-  const apiKey = env.GROQ_API_KEY;
-  if (!apiKey || typeof apiKey !== 'string' || apiKey.trim() === '') {
-    throw new Error('GROQ_API_KEY environment variable is missing.');
-  }
-  if (env.GROQ_API_KEYS) {
-    throw new Error('Single API key required. Key rotation / multiple keys via GROQ_API_KEYS are strictly prohibited.');
-  }
-  if (apiKey.includes(',') || apiKey.includes(';') || apiKey.includes(' ')) {
-    throw new Error('Single API key required. Comma-separated or multiple keys in GROQ_API_KEY are strictly prohibited.');
-  }
-  return apiKey.trim();
-}
 
 /**
  * Execute a single query under a specific configuration (C0a, C0b, C2)

@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('fs');
+const { readJsonl } = require('./runnerInputs');
 const path = require('path');
 require(path.resolve(__dirname, '../../server/node_modules/dotenv')).config({
   path: path.resolve(__dirname, '../../server/.env'),
@@ -20,8 +21,7 @@ async function runBenchmarkComparison(options = {}) {
 
   // Load benchmark subset
   const subsetPath = options.subsetPath || path.resolve(__dirname, '../benchmark/e2e_subset.jsonl');
-  let queries = fs.readFileSync(subsetPath, 'utf8')
-    .trim().split('\n').filter(Boolean).map(JSON.parse);
+  let queries = readJsonl(subsetPath);
 
   if (limit && limit > 0) {
     queries = queries.slice(0, limit);

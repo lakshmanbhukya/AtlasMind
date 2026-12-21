@@ -13,7 +13,14 @@ ARCHIVE = BASE / 'accepted-baseline.zip'
 REVISED = {
     'manuscript/main.tex',
     'eval2/runners/aggregate.js',
+    'eval2/benchmark/kappa.js',
+    'eval2/runners/e2e_eval.js',
+    'eval2/runners/run_benchmark_comparison.js',
+    'eval2/runners/run_fair_comparison.js',
+    'eval2/runners/run_targeted_reeval.js',
     'eval2/reproducibility/REPRODUCIBILITY.md',
+    'server/package.json',
+    'server/package-lock.json',
 }
 
 
@@ -29,6 +36,12 @@ def verify(work):
             dest.parent.mkdir(parents=True, exist_ok=True)
             if name in REVISED:
                 dest.write_bytes(archive.read(name))
+            elif name == 'eval2/benchmark/disagreements.csv':
+                archived = archive.read(name)
+                current = (ROOT / name).read_bytes()
+                if current.replace(b'\r\n', b'\n') != archived.replace(b'\r\n', b'\n'):
+                    raise ValueError(f'Unexpected benchmark content: {name}')
+                dest.write_bytes(archived)
             else:
                 copyfile(ROOT / name, dest)
 

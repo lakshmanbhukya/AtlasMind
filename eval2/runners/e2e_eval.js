@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('fs');
+const { readJsonl } = require('./runnerInputs');
 const path = require('path');
 require(path.resolve(__dirname, '../../server/node_modules/dotenv')).config({
   path: path.resolve(__dirname, '../../server/.env'),
@@ -165,7 +166,7 @@ function resolveOracleAction({ item, firstData, oracleMode = 'primary' }) {
 
 function loadGroundTruthMap(testSplitPath = path.resolve(__dirname, '../benchmark/test_split.jsonl')) {
   if (!fs.existsSync(testSplitPath)) return new Map();
-  const testQueries = fs.readFileSync(testSplitPath, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse);
+  const testQueries = readJsonl(testSplitPath);
   return new Map(testQueries.map((q) => [q.id, q]));
 }
 
@@ -225,11 +226,7 @@ async function runE2EEvaluation(options = {}) {
 
   // Load 100-query stratified subset
   const e2eSubsetPath = options.e2eSubsetPath || path.resolve(__dirname, '../benchmark/e2e_subset.jsonl');
-  const rawQueries = fs.readFileSync(e2eSubsetPath, 'utf8')
-    .trim()
-    .split('\n')
-    .filter(Boolean)
-    .map((l) => JSON.parse(l));
+  const rawQueries = readJsonl(e2eSubsetPath);
 
   const queries = joinGroundTruthToQueries(rawQueries, groundTruthMap);
 

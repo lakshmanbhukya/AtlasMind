@@ -15,7 +15,7 @@ Archive SHA-256 `98d31e1c76602f03780c01e4cff611781cc78bc0e62acbc071f145694b8e799
 
 From the repository root, run `python eval2/camera_ready/verification/verifyHistorical.py` with Python 3, Node.js and the local SQLite files listed in the [execution inventory](../../eval2/camera_ready/results/execution-correctness/inventory.json).
 
-The [verification script](../../eval2/camera_ready/verification/verifyHistorical.py) creates a temporary checkout for the historical checks. Phase 25A uses the archived manuscript, aggregation runner and reproduction guide, then compares the other 68 files from the current checkout against the frozen manifest. Phase 32 uses the [illustrated draft](../../archive/publication/illustrated-original.tex). The runner audit checks the current code with temporary LF copies of the two manifest inputs. The original archive and working files stay unchanged.
+The [verification script](../../eval2/camera_ready/verification/verifyHistorical.py) creates a temporary checkout for the historical checks. Phase 25A uses the archived manuscript, reproduction guide, server package metadata and lockfile, and six evaluation scripts revised during cleanup. The script's `REVISED` set lists these ten files. It verifies that the current `disagreements.csv` matches the archive after line-ending normalization and uses the archived bytes in the temporary checkout. The other 60 files come from the current checkout and are checked against the frozen manifest. Phase 32 uses the [illustrated draft](../../archive/publication/illustrated-original.tex). The runner audit checks the current code with temporary LF copies of the two manifest inputs. The original archive and working files stay unchanged.
 
 ### Original Phase 02 check
 
